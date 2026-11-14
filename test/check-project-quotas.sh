@@ -10,7 +10,7 @@ sizes() {
         xargs -0 sh -c '
             for file do
                 case "$file" in
-                    */check-project-quotas.sh) continue ;;
+                    */AGENTS.md|*/check-project-quotas.sh) continue ;;
                 esac
                 if [ -f "$file" ]; then wc -c < "$file"; fi
             done
