@@ -27,6 +27,16 @@ limit() {
     fi
 }
 
+agents_size=$(
+    git ls-files --cached --others --exclude-standard -z -- ':(glob)**/AGENTS.md' |
+        xargs -0 sh -c '
+            for file do
+                if [ -f "$file" ]; then wc -c < "$file"; fi
+            done
+        ' sh | awk '{ total += $1 } END { print total + 0 }'
+)
+limit 'AGENTS.md files' "$agents_size" 8192
+
 set -- $(sizes src)
 src=$1
 limit 'largest src/ file' "$2" 4096
