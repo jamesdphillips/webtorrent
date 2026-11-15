@@ -1,13 +1,23 @@
-- POSIX-compatible shell script only; I'll make an exception for tests. Maybe.
+# Vocab
 
-# Quotas
+Whether doc, code, or comment,
 
-- No source code file may exceed 4096 bytes.
-- Combined src/ and lib/ ("source code") size must not exceed 64 KiB (65536 bytes).
-- src/ size must not exceed lib/ size.
-- test/ size must not exceed 4 times the combined src/ and lib/ size.
-- AGENTS.md files are excluded from other size caps; collectively they must not exceed 8 KiB (8192 bytes).
-- check-project-quotas.sh is exempt from all size caps.
-- Each doc/ document must not exceed 8 KiB; doc/ must not exceed twice the combined src/ and lib/ size.
-- Each man/ document must not exceed 8 KiB; man/ must not exceed the combined src/ and lib/ size.
-- data/ must not exceed 16 times the source code quota (1 MiB).
+Terse, pithy.
+
+Short words[^1] are paths often frequented, worn down like a great canyon. Keep em' short and you'll be easily read widely.
+
+Standard Technical English. Keep it simple and unambiguous.
+
+# Experiment
+
+If your response has more then 256 bytes of text,
+too much. stop.
+It might be that you need to recheck your assumptions and
+make a decision.
+Otherwise, reduce it down to it's bare essentials and be prepared for questions.
+
+# Contributing?
+
+See `./contrib/**/*.md`
+
+[^1]: or Chinese/Kanji characters with fewer strokes

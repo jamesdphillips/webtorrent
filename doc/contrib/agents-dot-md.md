@@ -1,0 +1,1 @@
+This is a human + agent equality zone. All written word, graphics, or code should be written with both auidences equally in mind. As such AGENTS.md should focus solely on agent SPECIFIC instructions. They should probably be fairly light, I would suspect.
