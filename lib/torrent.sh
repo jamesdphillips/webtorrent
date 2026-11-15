@@ -10,7 +10,7 @@ usage() {
 }
 
 engine() {
-    aria2c --no-conf --console-log-level=warn --summary-interval=0 \
+    exec aria2c --no-conf --console-log-level=warn --summary-interval=0 \
         --download-result=hide --seed-time=0 --check-integrity=true \
         --file-allocation=none --auto-file-renaming=false \
         --enable-dht=true --enable-dht6=false \

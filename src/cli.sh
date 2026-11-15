@@ -1,6 +1,7 @@
 . "$SRC_DIR/../lib/torrent.sh"
 mode=download
 out=.
+out_set=no
 stream=no
 source=
 case ${1-} in
@@ -9,18 +10,20 @@ esac
 while [ "$#" -gt 0 ]; do
     case $1 in
         -h|--help) usage; exit 0 ;;
-        --stdout) [ "$out" = . ] || fail 'choose --out or --stdout'; stream=yes ;;
+        --stdout) [ "$out_set" = no ] || fail 'choose --out or --stdout'; stream=yes ;;
         -o|--out)
             [ "$#" -ge 2 ] || fail '--out needs a directory'
             [ "$stream" = no ] || fail 'choose --out or --stdout'
             out=$2
+            out_set=yes
             [ -n "$out" ] || fail 'empty output directory'
             shift ;;
         --out=*)
             [ "$stream" = no ] || fail 'choose --out or --stdout'
             out=${1#*=}
+            out_set=yes
             [ -n "$out" ] || fail 'empty output directory' ;;
-        --) shift; [ "$#" -eq 1 ] || fail 'one source required'; source=$1; break ;;
+        --) [ -z "$source" ] || fail 'one source required'; shift; [ "$#" -eq 1 ] || fail 'one source required'; source=$1; break ;;
         -*) fail "unknown option: $1" ;;
         *) [ -z "$source" ] || fail 'one source required'; source=$1 ;;
     esac
@@ -37,7 +40,7 @@ case $source in
     *) source=./$source ;;
 esac
 if [ "$mode" = info ]; then
-    [ "$stream" = no ] && [ "$out" = . ] || fail 'info takes no output option'
+    [ "$stream" = no ] && [ "$out_set" = no ] || fail 'info takes no output option'
     [ -f "$source" ] || fail 'info needs a local torrent file'
     exec aria2c --no-conf --show-files -- "$source"
 fi
