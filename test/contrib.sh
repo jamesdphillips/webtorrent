@@ -19,7 +19,7 @@ for file in bin/* src/* lib/* test/*; do
 done
 
 # Check authored docs, not the owner's read-only originals or raw references.
-for file in AGENTS.md README.md doc/*.md man/*.md bin/AGENTS.md src/AGENTS.md lib/AGENTS.md ref/AGENTS.md; do
+for file in AGENTS.md README.md doc/*.md man/*.md src/AGENTS.md lib/AGENTS.md ref/AGENTS.md; do
     [ -f "$file" ] || fail "missing doc $file"
 
     awk '
