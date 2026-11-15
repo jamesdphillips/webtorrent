@@ -8,6 +8,6 @@ It is immutable.
 
 If you have access to the `.git` you are extra blessed with an account of their journey.
 
-Run `python3 test/swarm.py` for local peer, URL, magnet, stdout, and error tests. Python is test-only; aria2 is the sole added runtime tool. Tests invoke the CLI with dash and need loopback sockets.
+Run `dash test/swarm.sh` for local transfer tests. Tests use aria2, BSD netcat, and OpenSSL; they need no Python and use only local sockets.
 
 Run `dash test/check-project-quotas.sh` for size checks.
