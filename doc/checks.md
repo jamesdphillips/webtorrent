@@ -1,17 +1,16 @@
 # Checks
 
-Run from the repo root:
+After [setup](setup.md), run from the repo root:
 
 ```sh
 dash test/contrib.sh
 dash test/check-project-quotas.sh
 dash test/swarm.sh
+dash test/webtorrent.sh
 ```
 
-The transfer test needs aria2, BSD netcat (`nc -k -l`), OpenSSL, and local sockets. It runs the CLI with dash and checks files, URLs, magnets, bytes, errors, and temp cleanup. No Python is used.
+The local test uses aria2, BSD netcat, and OpenSSL. It checks URLs, magnets, info, stdout, multi-file output, corrupt-file recovery, errors, and cleanup through dash.
 
-The [fixtures](glossary.md#fixture) follow the saved [BitTorrent specs](../ref/SOURCES). Test ports are chosen from the process ID; a port in use will fail the test. Each command has a 30-second limit.
+The [WebRTC](glossary.md#webrtc) test uses two native peers and a public WebSocket tracker. Both disable TCP, uTP, DHT, and webseeds. It checks stdout bytes and magnet metadata with `--out`. `WEBTORRENT_TRACKER` selects a tracker; network failure can fail this test.
 
-The rule check covers file modes, shell syntax, layout, local doc links, and saved source hashes. Size checks bound files and totals. They bound `bin/` by `src/` to keep wrappers small; app code need not be smaller than shared code.
-
-Review meaning and [POSIX](glossary.md#posix-shell) use too. These checks cannot prove every writing or design rule.
+Commands have a 30-second limit. `KEEP_WORK=yes` retains test files. Other checks cover modes, syntax, doc links, source hashes, and sizes; they cannot prove every design or writing rule.

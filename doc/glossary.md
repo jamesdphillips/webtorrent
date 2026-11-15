@@ -2,7 +2,7 @@
 
 ## aria2
 
-The native download tool used by this command. Its command is `aria2c`. See the [manual and source records](../ref/SOURCES).
+The prior download tool, now used only as an independent test seeder. Its command is `aria2c`. See the [manual and source records](../ref/SOURCES).
 
 ## POSIX shell
 
@@ -38,7 +38,7 @@ Sending checked torrent data to other peers.
 
 ## WebRTC
 
-A browser peer connection protocol. aria2 does not support these peers.
+A peer connection protocol used by browser torrent clients. The selected native engine supports it; aria2 does not.
 
 ## Fixture
 
@@ -51,3 +51,11 @@ The original source project from which a saved reference is copied.
 ## SHA-256
 
 A digest used here to check that saved source files have not changed.
+
+## Anacrolix torrent
+
+The Go library and native `torrent` command used as this project's engine. It supports both WebRTC and ordinary torrent peers. See the [saved source](../ref/anacrolix/README.md).
+
+## mmap
+
+A file mapping that lets the OS load and store file data as memory is used. This engine mode avoids its default part-file handling.

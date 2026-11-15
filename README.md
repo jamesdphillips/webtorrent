@@ -1,9 +1,10 @@
-Download torrents with POSIX shell and aria2. No JavaScript runtime or build step.
+Download from WebTorrent and normal torrent peers with a POSIX shell wrapper and one native engine. No JavaScript runtime.
 
 This is a prototype.
 
 ```sh
+bin/install-engine
 bin/webtorrent download file.torrent --out downloads
 ```
 
-[Setup and usage](man/README.md) · [Contributing](doc/contrib.md) · [Project notes](doc/README.md)
+[Setup](doc/setup.md) · [Usage](man/README.md) · [Engine options](doc/engines.md) · [Contributing](doc/contrib.md)

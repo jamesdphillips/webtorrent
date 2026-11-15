@@ -5,3 +5,5 @@ Read [contributing](contrib.md), then the [layout](layout.md) and [checks](check
 The [original guide](../.og/doc/contrib/README.md) holds the shared rules. Agents may read it but only the owner may change `.og/`.
 
 See the [rule audit](audit.md) for the gaps found and fixed.
+
+[Engine choice](engines.md) · [Build setup](setup.md)
