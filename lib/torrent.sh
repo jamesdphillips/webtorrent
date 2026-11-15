@@ -12,7 +12,7 @@ usage() {
 engine() {
     exec aria2c --no-conf --console-log-level=warn --summary-interval=0 \
         --download-result=hide --seed-time=0 --check-integrity=true \
-        --file-allocation=none --auto-file-renaming=false \
+        --follow-torrent=mem --file-allocation=none --auto-file-renaming=false \
         --enable-dht=true --enable-dht6=false \
         --dht-file-path=/dev/null --dht-file-path6=/dev/null "$@"
 }

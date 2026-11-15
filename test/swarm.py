@@ -1,4 +1,3 @@
-"""Run the CLI with dash against a local swarm."""
 from peer import *
 from cli import run
 import time
@@ -20,13 +19,12 @@ for server in (peer, tracker):
 
 
 try:
-    with tempfile.TemporaryDirectory(prefix='torrent test ') as folder:
+    with tempfile.TemporaryDirectory(prefix='test ') as folder:
         base = pathlib.Path(folder)
         torrent = base / 'source.torrent'
         torrent.write_bytes(TORRENT)
         assert b'file with spaces.bin' in run('info', torrent).stdout
-        result = run('download', torrent, '--out', base / 'out')
-        assert result.stdout == b''
+        assert run('download', torrent, '--out', base / 'out').stdout == b''
         assert (base / 'out/file with spaces.bin').read_bytes() == PAYLOAD
         assert run(torrent, '--stdout').stdout == PAYLOAD
         assert run(URL + '/file.torrent', '--stdout').stdout == PAYLOAD
@@ -70,12 +68,18 @@ try:
         run(multi, '--out', base / 'multi out')
         assert (base / 'multi out/bundle/small').read_bytes() == b'hi'
         assert (base / 'multi out/bundle/large').read_bytes() == PAYLOAD
+        peer.payload = b'hi'
+        info = encode({b'name': b'tiny', b'length': 2, b'piece length': 65536,
+                       b'pieces': hashlib.sha1(b'hi').digest()})
+        peer.info_hash = hashlib.sha1(info).digest()
+        tracker.torrent = b'd8:announce' + encode((URL + '/announce').encode()) + b'4:info' + info + b'e'
+        assert run(URL + '/file.torrent', '--stdout').stdout == b'hi'
         for args in [(), ('--bogus',), (torrent, '--out'),
                      (torrent, '--out', '.', '--stdout'),
                      ('info', torrent, '--stdout'), (torrent, torrent), (torrent, '--', torrent),
                      (base / 'missing.torrent', '--stdout')]:
             assert run(*args, ok=False).stdout == b''
-    print('PASS: torrent, URL, magnet, info, output bytes, and errors')
+    print('PASS: local swarm and CLI checks')
 finally:
     tracker.shutdown()
     peer.shutdown()
