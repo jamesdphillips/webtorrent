@@ -12,7 +12,9 @@ stop() {
 }
 clean() {
     for pid in "$guard" "$cli" "$seeder" "$tracker" "$server"; do stop "$pid"; done
-    rm -rf "$work"
+    if [ "${KEEP_WORK:-no}" = yes ]; then printf 'Test files: %s\n' "$work" >&2
+    else rm -rf "$work"
+    fi
 }
 trap clean 0
 trap 'exit 130' INT

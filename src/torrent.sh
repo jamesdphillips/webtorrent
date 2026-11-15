@@ -14,7 +14,7 @@ usage() {
 engine() {
     mkdir -p "$1" || exit 1
     cd "$1" || exit 1
-    exec "$engine" download --webtorrent --no-progress --no-port-forward --verify "$source"
+    exec "$engine" download --mmap --webtorrent --no-progress --no-port-forward --verify "$source"
 }
 
 # Keep bytes off stdout until the engine has checked the full download.

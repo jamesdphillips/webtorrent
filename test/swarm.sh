@@ -24,6 +24,10 @@ grep tiny "$work/actual" >/dev/null
 run 0 download "$work/file.torrent" --out "$work/out with spaces"
 [ ! -s "$work/actual" ]
 cmp "$work/seed/tiny" "$work/out with spaces/tiny"
+chmod u+w "$work/out with spaces/tiny"
+printf xx >"$work/out with spaces/tiny"
+run 0 "$work/file.torrent" --out "$work/out with spaces"
+cmp "$work/seed/tiny" "$work/out with spaces/tiny"
 run 0 "$work/file.torrent" --stdout
 cmp "$work/seed/tiny" "$work/actual"
 run 0 "http://127.0.0.1:$http_port/file.torrent" --stdout
