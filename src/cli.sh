@@ -1,0 +1,48 @@
+. "$SRC_DIR/../lib/torrent.sh"
+mode=download
+out=.
+stream=no
+source=
+case ${1-} in
+    download|info) mode=$1; shift ;;
+esac
+while [ "$#" -gt 0 ]; do
+    case $1 in
+        -h|--help) usage; exit 0 ;;
+        --stdout) [ "$out" = . ] || fail 'choose --out or --stdout'; stream=yes ;;
+        -o|--out)
+            [ "$#" -ge 2 ] || fail '--out needs a directory'
+            [ "$stream" = no ] || fail 'choose --out or --stdout'
+            out=$2
+            [ -n "$out" ] || fail 'empty output directory'
+            shift ;;
+        --out=*)
+            [ "$stream" = no ] || fail 'choose --out or --stdout'
+            out=${1#*=}
+            [ -n "$out" ] || fail 'empty output directory' ;;
+        --) shift; [ "$#" -eq 1 ] || fail 'one source required'; source=$1; break ;;
+        -*) fail "unknown option: $1" ;;
+        *) [ -z "$source" ] || fail 'one source required'; source=$1 ;;
+    esac
+    shift
+done
+[ -n "$source" ] || { usage >&2; exit 1; }
+command -v aria2c >/dev/null 2>&1 || fail 'install aria2 (aria2c required)'
+case $source in
+    *[!0123456789abcdefABCDEF]*|'') ;;
+    *) [ "${#source}" -ne 40 ] || source="magnet:?xt=urn:btih:$source" ;;
+esac
+case $source in
+    magnet:*|http://*|https://*|/*) ;;
+    *) source=./$source ;;
+esac
+if [ "$mode" = info ]; then
+    [ "$stream" = no ] && [ "$out" = . ] || fail 'info takes no output option'
+    [ -f "$source" ] || fail 'info needs a local torrent file'
+    exec aria2c --no-conf --show-files -- "$source"
+fi
+if [ "$stream" = yes ]; then
+    stdout_download
+else
+    engine --dir="$out" -- "$source" >&2
+fi
