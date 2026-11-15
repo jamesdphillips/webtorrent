@@ -17,3 +17,8 @@ diataxis/*: exact upstream revision unknown.
 These files entered this repo at b4edaa2 on 2026-11-14. Today's check confirmed their embedded titles and their unchanged bytes against that commit; it did not re-fetch or establish missing historic provenance.
 
 Wayback CDX checked 2026-11-15: aria2 manual snapshot 20250114163217, status 200, digest 4HZVDUJTZVEYH2MVEKFG6PUBGFXEBGQJ. No new archive was submitted. Exact commit URLs pin the new source copies.
+
+Native-engine review checked 2026-11-15:
+Anacrolix torrent v1.61.0: 486bcbe758e0cff0f750fcee9c26268a11250d77. Copies taken from the Go checksum-verified module cache. Built with CGO_ENABLED=0 and -tags=noboltdb; no Go runtime install is required to run the result.
+libtorrent v2.1.2: 6da363d2994f17c0b3c0450d124cf73a31a73847. Raw files fetched by exact commit. WebTorrent is enabled by default; dependencies are in the saved CMakeLists.txt.
+The selected engine passed local peer transfers and WebRTC-only transfers through wss://tracker.openwebtorrent.com. Both WebRTC test peers disabled TCP/uTP, DHT, and webseeds. The current development revision 5d7afc650bedd68a99e25066025154f04511af43 reproduced the default-storage recovery race; it was tested temporarily, not installed or copied here. The selected build uses the supported mmap option instead.
