@@ -1,0 +1,19 @@
+Checked 2026-11-15.
+
+New copies fetched by exact Git commit:
+
+aria2 release-1.37.0: 02f2d0d8472b3c38c29b4dba8c75ebd5fdd2899a (aria2/aria2c.rst and aria2/COPYING).
+bittorrent.org: 7b7b41f46d57ff1d1cb1e24ed6e9bacfbf958c06 (bittorrent/bep_0003.rst and bittorrent/bep_0023.rst).
+URLs and uses are listed in SOURCES. SHA256SUMS pins the saved bytes.
+
+Existing copies retained without edits:
+
+posix-2024/*: Issue 8, 2024; no upstream commit recorded.
+dash/*: Debian dash 0.5.12-2, as named in the manual.
+rfc3986.txt: RFC 3986, January 2005.
+sha2.html: Coreutils 9.12, as named in its header.
+diataxis/*: exact upstream revision unknown.
+
+These files entered this repo at b4edaa2 on 2026-11-14. Today's check confirmed their embedded titles and their unchanged bytes against that commit; it did not re-fetch or establish missing historic provenance.
+
+Wayback CDX checked 2026-11-15: aria2 manual snapshot 20250114163217, status 200, digest 4HZVDUJTZVEYH2MVEKFG6PUBGFXEBGQJ. No new archive was submitted. Exact commit URLs pin the new source copies.

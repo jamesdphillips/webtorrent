@@ -1,0 +1,35 @@
+Saved sources. Keep upstream bytes and licenses intact.
+
+aria2/aria2c.rst: CLI flags, metadata handling, piece checks, and engine limits.
+https://github.com/aria2/aria2/blob/02f2d0d8472b3c38c29b4dba8c75ebd5fdd2899a/doc/manual-src/en/aria2c.rst
+License: included in the manual and aria2/COPYING.
+Archived rendered manual: https://web.archive.org/web/20250114163217/https://aria2.github.io/manual/en/html/aria2c.html
+The archive is a reading aid; the pinned source copy is authoritative here.
+
+bittorrent/bep_0003.rst: torrent encoding used by test/swarm.sh.
+bittorrent/bep_0023.rst: compact peer list used by test/swarm.sh.
+https://github.com/bittorrent/bittorrent.org/tree/7b7b41f46d57ff1d1cb1e24ed6e9bacfbf958c06/beps
+Both documents retain their public-domain notices.
+
+posix-2024/: shell syntax, commands, definitions, and environment.
+https://pubs.opengroup.org/onlinepubs/9799919799/
+Copyright terms remain in posix-2024/copyright.html.
+
+dash/: dash 0.5.12-2 manual and Debian copyright record.
+https://manpages.debian.org/bookworm/dash/dash.1.en.html
+https://metadata.ftp-master.debian.org/changelogs/main/d/dash/dash_0.5.12-2_copyright
+
+rfc3986.txt: URI syntax.
+https://www.rfc-editor.org/rfc/rfc3986.txt
+
+sha2.html: GNU Coreutils 9.12 SHA-2 manual; license notice is in the file.
+https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html
+
+diataxis/: documentation structure and its colophon.
+https://diataxis.fr/
+https://diataxis.fr/colophon/
+
+Earlier copies were first committed in b4edaa2. Their original download times and exact upstream revisions were not recorded; UPSTREAM says so rather than guessing.
+
+Verify from the repo root: shasum -a 256 -c ref/SHA256SUMS
+No archives are stored or extracted. Records and file hashes describe the raw saved files. See doc/checks.md for the full checks.
