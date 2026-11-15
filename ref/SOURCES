@@ -42,3 +42,7 @@ libtorrent/: alternative v2.1.2; upgrade guide, build dependencies, and BSD lice
 https://github.com/arvidn/libtorrent/tree/6da363d2994f17c0b3c0450d124cf73a31a73847
 
 Native-engine build and transfer evidence: doc/engines.md and doc/checks.md. The prior aria2 manual remains for the independent local seeder test.
+
+libtorrent/c/: raw C ABI and its build rules from the same v2.1.2 commit as the other libtorrent files. libtorrent.h needs native pointers, variadic calls, and structures; the existing BSD license applies. The binding's CMake parent enables Python only; its C build is described by Jamfile.
+
+Required compiler probe: dash test/cc-capabilities.sh. The local ../shcc-cli manual and linker were inspected; its documented output is shell/awk, not host objects. No fallback compiler was invoked. Native write() and -ltorrent-rasterbar both fail in the probe.
