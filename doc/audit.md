@@ -8,6 +8,6 @@ Fixes:
 - Move app-only helpers from `lib/` to `src/`. Replace the size ratio that rewarded the wrong layout with a bound on thin wrappers.
 - Link both full rule indexes from the agent's entry point. Keep shared rules in docs.
 - Add glossary links, source copies, exact source records, and file hashes.
-- Mark the command as a [prototype](../glossary.md#prototype) while its contract can change.
+- Mark the command as a [prototype](glossary.md#prototype) while its contract can change.
 
 `.og/` is unchanged. [Checks](checks.md) catch mechanical gaps; the agent must still read and apply the full rules.

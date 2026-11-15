@@ -2,11 +2,11 @@
 
 ## aria2
 
-The native download tool used by this command. Its command is `aria2c`. See the [manual and source records](ref/SOURCES).
+The native download tool used by this command. Its command is `aria2c`. See the [manual and source records](../ref/SOURCES).
 
 ## POSIX shell
 
-The portable shell language defined by [POSIX Issue 8](ref/posix-2024/shell.html). Dash is the shell used for tests.
+The portable shell language defined by [POSIX Issue 8](../ref/posix-2024/shell.html). Dash is the shell used for tests.
 
 ## JavaScript runtime
 
@@ -18,7 +18,7 @@ A working first version whose contract may still change.
 
 ## Torrent
 
-A file that names shared files and contains the data needed to fetch and check them. See [BEP 3](ref/bittorrent/bep_0003.rst).
+A file that names shared files and contains the data needed to fetch and check them. See [BEP 3](../ref/bittorrent/bep_0003.rst).
 
 ## Magnet
 

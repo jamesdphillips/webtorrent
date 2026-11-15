@@ -1,6 +1,6 @@
-Download [torrents](glossary.md#torrent) with [POSIX shell](glossary.md#posix-shell) and [aria2](glossary.md#aria2). No [JavaScript runtime](glossary.md#javascript-runtime) or build step.
+Download torrents with POSIX shell and aria2. No JavaScript runtime or build step.
 
-This is a [prototype](glossary.md#prototype).
+This is a prototype.
 
 ```sh
 bin/webtorrent download file.torrent --out downloads
