@@ -18,6 +18,8 @@ Otherwise, reduce it down to it's bare essentials and be prepared for questions.
 
 # Contributing?
 
-See `./contrib/**/*.md`
+See [doc/README.md](./doc/README.md).
+
+Only the repo owner may change `.og/`. Agents must not edit, move, or delete its contents.
 
 [^1]: or Chinese/Kanji characters with fewer strokes
