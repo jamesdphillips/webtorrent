@@ -1,4 +1,4 @@
-. "$SRC_DIR/../lib/torrent.sh"
+. "$SRC_DIR/torrent.sh"
 mode=download
 out=.
 out_set=no

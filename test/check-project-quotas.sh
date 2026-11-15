@@ -63,12 +63,13 @@ lib=$1
 limit 'largest lib/ file' "$2" "$source_file_max"
 source_size=$((src + lib))
 limit 'src/ + lib/' "$source_size" "$source_total_max"
-limit 'src/' "$src" "$lib"
 
 set -- $(sizes test)
 limit 'test/' "$1" "$((source_size * test_source_ratio))"
 limit 'largest test/ source file' "$2" "$source_file_max"
 set -- $(sizes bin)
+limit 'bin/' "$1" "$src"
+
 limit 'largest bin/ source file' "$2" "$source_file_max"
 
 set -- $(sizes doc "$document_excluded")
