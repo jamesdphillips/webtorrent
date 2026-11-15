@@ -30,22 +30,24 @@ while [ "$#" -gt 0 ]; do
     shift
 done
 [ -n "$source" ] || { usage >&2; exit 1; }
-command -v aria2c >/dev/null 2>&1 || fail 'install aria2 (aria2c required)'
+engine=$(command -v "${WEBTORRENT_ENGINE:-${XDG_CACHE_HOME:-$HOME/.cache}/webtorrent-cli/bin/torrent}") || fail 'run bin/install-engine first'
+case $engine in /*) ;; *) engine=$PWD/$engine ;; esac
 case $source in
     *[!0123456789abcdefABCDEF]*|'') ;;
     *) [ "${#source}" -ne 40 ] || source="magnet:?xt=urn:btih:$source" ;;
 esac
 case $source in
     magnet:*|http://*|https://*|/*) ;;
-    *) source=./$source ;;
+    *) source=$PWD/$source ;;
 esac
 if [ "$mode" = info ]; then
     [ "$stream" = no ] && [ "$out_set" = no ] || fail 'info takes no output option'
     [ -f "$source" ] || fail 'info needs a local torrent file'
-    exec aria2c --no-conf --show-files -- "$source"
+    exec "$engine" metainfo "$source" pprint --files
 fi
 if [ "$stream" = yes ]; then
     stdout_download
 else
-    engine --dir="$out" -- "$source" >&2
+    case $out in /*) ;; *) out=./$out ;; esac
+    engine "$out" >&2
 fi

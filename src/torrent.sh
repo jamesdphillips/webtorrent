@@ -12,18 +12,16 @@ usage() {
 }
 
 engine() {
-    exec aria2c --no-conf --console-log-level=warn --summary-interval=0 \
-        --download-result=hide --seed-time=0 --check-integrity=true \
-        --follow-torrent=mem --file-allocation=none --auto-file-renaming=false \
-        --enable-dht=true --enable-dht6=false \
-        --dht-file-path=/dev/null --dht-file-path6=/dev/null "$@"
+    mkdir -p "$1" || exit 1
+    cd "$1" || exit 1
+    exec "$engine" download --webtorrent --no-progress --no-port-forward --verify "$source"
 }
 
 # Keep bytes off stdout until the engine has checked the full download.
 stdout_download() {
     work_open webtorrent
     mkdir "$work/data" || exit 1
-    engine --dir="$work/data" -- "$source" >&2 &
+    engine "$work/data" >&2 &
     child=$!
     wait "$child"
     result=$?
