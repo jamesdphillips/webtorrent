@@ -1,2 +1,1 @@
-user man[ual] docs live here
-- keep it short, pithy even
+Before editing here, read the [writing rules](../doc/writing.md). Keep user help here; keep contributor notes in `doc/`.

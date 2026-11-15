@@ -1,10 +1,9 @@
-Download torrents with POSIX shell and [aria2](https://aria2.github.io/). No JavaScript runtime or build step.
+Download [torrents](glossary.md#torrent) with [POSIX shell](glossary.md#posix-shell) and [aria2](glossary.md#aria2). No [JavaScript runtime](glossary.md#javascript-runtime) or build step.
+
+This is a [prototype](glossary.md#prototype).
 
 ```sh
-brew install aria2
 bin/webtorrent download file.torrent --out downloads
-bin/webtorrent 'magnet:?xt=urn:btih:…' --stdout > file
-bin/webtorrent info file.torrent
 ```
 
-[Usage](man/README.md) · [Contributing](doc/README.md)
+[Setup and usage](man/README.md) · [Contributing](doc/contrib.md) · [Project notes](doc/README.md)
