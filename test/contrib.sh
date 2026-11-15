@@ -1,6 +1,9 @@
 set -eu
 cd "$(dirname "$0")/.."
 fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
+work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-build.XXXXXXXX")
+trap 'rm -rf "$work"' 0
+c_bytes=0
 for file in bin/* src/* lib/* test/*; do
     [ -f "$file" ] || continue
     case $file in
@@ -10,6 +13,12 @@ for file in bin/* src/* lib/* test/*; do
             [ "$(head -n 1 "$file")" = '#!/bin/sh' ] || fail "$file needs #!/bin/sh"
             case ${file##*/} in *.*) fail "$file has an extension" ;; esac
             [ "$(wc -l < "$file")" -le 3 ] || fail "$file is not a thin binding" ;;
+        *.c)
+            c_bytes=$((c_bytes + $(wc -c < "$file")))
+            [ "$c_bytes" -lt 8192 ] || fail 'authored C reaches 8 KiB'
+            [ ! -x "$file" ] || fail "$file is executable"
+            dash ../shcc-cli/bin/cc -native -c "$file" -o "$work/check.o"
+            continue ;;
         *.sh)
             [ ! -x "$file" ] || fail "$file is executable"
             case $(head -n 1 "$file") in '#!'*) fail "$file has a shebang" ;; esac ;;
