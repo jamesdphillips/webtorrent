@@ -1,4 +1,4 @@
-# Probe the required compiler without falling back to a host compiler.
+# Probe the required compiler without invoking a host C compiler.
 set -eu
 ROOT=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-cc.XXXXXXXX")
@@ -11,21 +11,30 @@ dash "$cc" "$work/basic.c" -o "$work/basic"
 status=0
 dash "$work/basic" || status=$?
 [ "$status" -eq 42 ]
-[ "$(head -n 1 "$work/basic")" = '#!/bin/sh' ]
-printf 'PASS: required compiler builds and runs shell/awk output\n'
-printf 'extern int write(int fd, char *data, int size);\nint main(void) { char c; c = 65; return write(1, &c, 1); }\n' >"$work/io.c"
-if dash "$cc" "$work/io.c" -o "$work/io" 2>"$work/error"; then
-    printf 'AVAILABLE: write can link; revisit native engine plan\n'
-else
-    cat "$work/error" >&2
-    grep -F 'undefined function: write' "$work/error" >/dev/null
-    printf 'UNAVAILABLE: native write linkage\n'
-fi
-printf 'int main(void) { return 0; }\n' >"$work/link.c"
-if dash "$cc" "$work/link.c" -ltorrent-rasterbar -o "$work/link" 2>"$work/error"; then
-    printf 'AVAILABLE: library flag; revisit native engine plan\n'
-else
-    cat "$work/error" >&2
-    grep -F 'unsupported option: -ltorrent-rasterbar' "$work/error" >/dev/null
-    printf 'UNAVAILABLE: native library link flag\n'
-fi
+cat >"$work/native.c" <<'C'
+extern void *malloc(int size);
+extern void free(void *p);
+extern int write(int fd, void *data, int size);
+extern int printf(char *format, ...);
+int main(int argc, char **argv) {
+    void *p;
+    int n;
+    if (argc != 2) return 2;
+    p = malloc(1);
+    if (p == 0) return 3;
+    *(char *)p = 65;
+    n = write(1, p, 1);
+    free(p);
+    if (n != 1) return 4;
+    n = printf(argv[1], 1, 2, 3, 4, 5, 6, 7, 8, 9);
+    if (n < 1) return 5;
+    return 0;
+}
+C
+dash "$cc" -native -c "$work/native.c" -o "$work/native.o"
+dash "$cc" -native "$work/native.o" -lc -o "$work/native"
+file "$work/native" | grep 'Mach-O.*arm64' >/dev/null
+"$work/native" ' %d %d %d %d %d %d %d %d %d' >"$work/actual"
+printf 'A 1 2 3 4 5 6 7 8 9' >"$work/expected"
+cmp "$work/expected" "$work/actual"
+printf 'PASS: required compiler supports native objects, library links, pointers, write, and variadic calls\n'
