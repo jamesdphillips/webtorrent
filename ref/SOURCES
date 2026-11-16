@@ -52,3 +52,5 @@ Block-ABI-Apple.rst comes from LLVM commit 3623fe661ae35c6c80ac221f14d85be76aa87
 sdk-header-hashes.txt identifies the installed SDK 27.2 headers read for the public Network/Security and system libffi APIs. Paths are relative to `xcrun --show-sdk-path`; SDK headers are not bundled here. Actual linked paths and code sizes are printed by test/dtls-handshake.sh. See doc/transport.md for scope and remaining work.
 
 os-transport/rfc9260.txt: current SCTP packet, association, and CRC32C rules; raw RFC Editor text with original notices. https://www.rfc-editor.org/rfc/rfc9260.txt
+
+os-transport/rfc3720.txt: Appendix B.4 CRC32C vectors used by test/sctp.awk. The SCTP codec is our POSIX awk code, not an imported CRC library. https://www.rfc-editor.org/rfc/rfc3720.txt
