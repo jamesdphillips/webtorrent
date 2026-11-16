@@ -46,3 +46,7 @@ Native-engine build and transfer evidence: doc/engines.md and doc/checks.md. The
 libtorrent/c/: raw C ABI and its build rules from the same v2.1.2 commit as the other libtorrent files. libtorrent.h needs native pointers, variadic calls, and structures; the existing BSD license applies. The binding's CMake parent enables Python only; its C build is described by Jamfile.
 
 Required compiler probe: dash test/cc-capabilities.sh. The local ../shcc-cli manual and linker were inspected; its documented output is shell/awk, not host objects. No fallback compiler was invoked. Native write() and -ltorrent-rasterbar both fail in the probe.
+
+os-transport/: low-dependency transport references. RFC 8831 defines WebRTC data channels; RFC 8832 defines channel setup; RFC 8261 defines SCTP-over-DTLS. Original notices are retained. Origins: https://www.rfc-editor.org/rfc/rfc8831.txt, https://www.rfc-editor.org/rfc/rfc8832.txt, https://www.rfc-editor.org/rfc/rfc8261.txt.
+Block-ABI-Apple.rst comes from LLVM commit 3623fe661ae35c6c80ac221f14d85be76aa870f1 (llvmorg-21.1.0); LLVM-LICENSE.TXT is retained. https://github.com/llvm/llvm-project/tree/3623fe661ae35c6c80ac221f14d85be76aa870f1/clang/docs
+sdk-header-hashes.txt identifies the installed SDK 27.2 headers read for the public Network/Security and system libffi APIs. Paths are relative to `xcrun --show-sdk-path`; SDK headers are not bundled here. Actual linked paths and code sizes are printed by test/dtls-handshake.sh. See doc/transport.md for scope and remaining work.
