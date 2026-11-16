@@ -1,9 +1,12 @@
 . "$(dirname "$0")/dtls-fixture.sh"
-inside= outside=
+inside= outside= incoming= outgoing=
 relay_clean() {
-    for pid in "$inside" "$outside"; do
+    for pid in "$inside" "$outside" "$incoming" "$outgoing"; do
         [ -n "$pid" ] || continue
         kill "$pid" 2>/dev/null || :
+    done
+    for pid in "$inside" "$outside" "$incoming" "$outgoing"; do
+        [ -n "$pid" ] || continue
         wait "$pid" 2>/dev/null || :
     done
     clean
@@ -13,17 +16,23 @@ local_port=$((port + 1))
 relay_port=$((port + 2))
 dtls_port=$((port + 3))
 mkfifo "$work/server.in" "$work/client.in" "$work/inside.in" "$work/outside.in"
+mkfifo "$work/from-peer" "$work/from-dtls"
 exec 6<>"$work/client.in" 7<>"$work/inside.in" 8<>"$work/outside.in" 9<>"$work/server.in"
 "$dtls_openssl" s_server -dtls1_2 -accept "$port" -cert "$work/cert.pem" \
     -key "$work/key.pem" -Verify 1 -verify_return_error -CAfile "$work/client.pem" \
     -quiet <"$work/server.in" >"$work/server.out" 2>"$work/server.err" \
     6>&- 7>&- 8>&- 9>&- & server=$!
 # Each plain UDP pipe has one fixed peer. FIFO frames retain datagram boundaries.
+dash bin/udp-route in "$work/outside.in" "$work/send.lock" "$work/inside.in" \
+    local:remote VOkJxbRl1RmTxUk/WvJxBt 127.0.0.1 "$port" <"$work/from-peer" \
+    6>&- 7>&- 8>&- 9>&- & incoming=$!
+dash bin/udp-route out "$work/outside.in" "$work/send.lock" <"$work/from-dtls" \
+    6>&- 7>&- 8>&- 9>&- & outgoing=$!
 "$work/client" 127.0.0.1 "$port" - dtls_verify dtls_state dtls_receive - \
-    127.0.0.1 "$local_port" <"$work/outside.in" >"$work/inside.in" \
+    127.0.0.1 "$local_port" <"$work/outside.in" >"$work/from-peer" \
     6>&- 7>&- 8>&- 9>&- & outside=$!
 "$work/client" 127.0.0.1 "$dtls_port" - dtls_verify dtls_state dtls_receive - \
-    127.0.0.1 "$relay_port" <"$work/inside.in" >"$work/outside.in" \
+    127.0.0.1 "$relay_port" <"$work/inside.in" >"$work/from-dtls" \
     6>&- 7>&- 8>&- 9>&- & inside=$!
 sleep 1
 "$work/client" 127.0.0.1 "$relay_port" dtls_configure dtls_verify dtls_state dtls_receive probe \
@@ -48,4 +57,4 @@ cmp "$work/expected" "$work/actual"
 exec 6>&-
 wait "$client"; client=
 grep webtorrent-client "$work/server.err" >/dev/null
-printf 'PASS: mutual DTLS and binary datagrams through bound OS UDP relay pipes\n'
+printf 'PASS: mutual DTLS and binary datagrams through the shared-port router\n'
