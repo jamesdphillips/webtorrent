@@ -30,5 +30,21 @@ sleep 1
 "$work/client" 127.0.0.1 "$port" ping "$fingerprint" \
     dtls_configure dtls_verify dtls_state dtls_receive >"$work/actual"
 cmp "$work/pong" "$work/actual"
+kill "$server" 2>/dev/null || :
+wait "$server" 2>/dev/null || :
+server=
+openssl s_server -dtls1_2 -accept "127.0.0.1:$port" -cert "$work/cert.pem" \
+    -key "$work/key.pem" -quiet -naccept 1 <"$work/pong" >"$work/reject.out" 2>"$work/reject.err" & server=$!
+sleep 1
+wrong=0000000000000000000000000000000000000000000000000000000000000000
+status=0
+"$work/client" 127.0.0.1 "$port" ping "$wrong" \
+    dtls_configure dtls_verify dtls_state dtls_receive >"$work/rejected" || status=$?
+[ "$status" -eq 3 ] && [ ! -s "$work/rejected" ]
+malformed=111111111111111111111111111111111111111111111111111111111111111g
+status=0
+"$work/client" 127.0.0.1 "$port" ping "$malformed" \
+    dtls_configure dtls_verify dtls_state dtls_receive >"$work/malformed" || status=$?
+[ "$status" -eq 1 ] && [ ! -s "$work/malformed" ]
 otool -L "$work/client"
-printf 'PASS: OS DTLS handshake and received payload with SHA-256 peer verification\n'
+printf 'PASS: OS DTLS handshake, payload, rejected wrong/malformed fingerprints\n'
