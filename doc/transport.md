@@ -11,6 +11,6 @@ The peer validates our client certificate; the client checks the server fingerpr
 
 Runtime imports: Security, Network, CoreFoundation, libffi, and libSystem, all from the OS. The test peer is macOS LibreSSL. Build: shcc, shell/awk, SDK, assembler, linker. Authored `.c` files: 8,186 bytes; the test prints size and rejects non-OS imports.
 
-The awk [SCTP](glossary.md#sctp) and [STUN](stun.md) codecs pass wire checks. A [limited Safari binary channel](browser.md) now passes cookie setup, DATA, and cumulative ACKs.
+The awk [SCTP](glossary.md#sctp) and [STUN](stun.md) codecs pass wire checks. A [limited Safari binary channel](browser.md) passes cookie setup, channel OPEN/ACK, DATA, and cumulative ACKs.
 
-Still needed: general [ICE](glossary.md#ice), SCTP reliability, channel negotiation, and torrent logic. [Pipe contract](transport-io.md). This cannot download yet.
+Still needed: general [ICE](glossary.md#ice), SCTP reliability, and torrent logic. [Pipe contract](transport-io.md). This cannot download yet.

@@ -1,4 +1,4 @@
-# One-shot cookie, DATA, and reply checks for the negotiated browser probe.
+# One-shot cookie, channel OPEN/ACK, DATA, and reply checks for the browser.
 { for (i=1; i<=NF; i++) raw[++count]=$i }
 END {
     at=1
@@ -16,15 +16,31 @@ END {
             pos=13
             while (pos<=n) {
                 len=be_get(p,pos+2,2)
-                if (phase=="data" && p[pos]==11 && len==4) {
+                if (p[pos]==0 && len>=16 && p[pos+1]%4==3 && be_get(p,pos+12,4)==50) {
+                    if (be_get(p,pos+4,4)!=peer_tsn || be_get(p,pos+10,2)!=0) exit 1
+                    stream=be_get(p,pos+8,2)
+                    for (i=1; i<=len-16; i++) message[i]=p[pos+15+i]
+                    if (stream>=64 || !dcep_open(message,len-16,stream,0,fields)) exit 1
+                    if (fields["label"]!="probe" || fields["protocol"]!="") exit 1
+                    got_open=1
+                    if (phase=="open") {
+                        size=sctp_sack(r,5000,5000,peer_tag,peer_tsn,65536)
+                        dtls_emit(r,size)
+                        data[1]=2
+                        size=sctp_data(r,5000,5000,peer_tag,1,stream,0,50,data,1)
+                        dtls_emit(r,size); exit
+                    }
+                }
+                if (phase=="data" && got_open && p[pos]==3 && len>=16 && be_get(p,pos+4,4)==1) {
                     data[1]=0; data[2]=255; data[3]=10; data[4]=13
-                    size=sctp_data(r,5000,5000,peer_tag,1,0,0,53,data,4)
+                    size=sctp_data(r,5000,5000,peer_tag,2,stream,1,53,data,4)
                     dtls_emit(r,size); exit
                 }
                 if (phase=="ack" && p[pos]==0 && p[pos+1]%4==3 && len==20) {
-                    if (be_get(p,pos+4,4)!=peer_tsn || be_get(p,pos+8,4)!=0 || be_get(p,pos+12,4)!=53) exit 1
+                    reply_tsn=(peer_tsn+1)%4294967296
+                    if (!got_open || be_get(p,pos+4,4)!=reply_tsn || be_get(p,pos+8,2)!=stream || be_get(p,pos+10,2)!=1 || be_get(p,pos+12,4)!=53) exit 1
                     if (p[pos+16]!=255 || p[pos+17]!=0 || p[pos+18]!=13 || p[pos+19]!=10) exit 1
-                    size=sctp_sack(r,5000,5000,peer_tag,peer_tsn,65536)
+                    size=sctp_sack(r,5000,5000,peer_tag,reply_tsn,65536)
                     dtls_emit(r,size); exit
                 }
                 pos+=int((len+3)/4)*4

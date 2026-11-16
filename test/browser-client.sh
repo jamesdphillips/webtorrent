@@ -2,7 +2,7 @@
 cat <<'JS'
 window.wtProbe={events:[],candidates:[],messages:[]};
 wtProbe.pc=new RTCPeerConnection({iceServers:[]});
-wtProbe.dc=wtProbe.pc.createDataChannel('probe',{negotiated:true,id:0});
+wtProbe.dc=wtProbe.pc.createDataChannel('probe');
 wtProbe.dc.binaryType='arraybuffer';
 wtProbe.dc.onopen=()=>wtProbe.events.push('dc:open');
 wtProbe.dc.onmessage=e=>{

@@ -79,3 +79,7 @@ A protocol for checking reachability and finding a peer's public address. ICE us
 ## SCTP
 
 Stream Control Transmission Protocol: the reliable message transport used inside a WebRTC data channel.
+
+## DCEP
+
+Data Channel Establishment Protocol: OPEN and ACK messages that set up a WebRTC channel on SCTP streams. See [RFC 8832](../ref/os-transport/rfc8832.txt) and [codec scope](dcep.md).

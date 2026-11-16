@@ -48,10 +48,11 @@ until [ -f "$probe_signal/stop" ]; do
     fi
     if [ -s "$probe_signal/app.out" ]; then
         od -An -v -tu1 "$probe_signal/app.out" >"$work/bytes"
-        for phase in cookie data ack; do
+        for phase in cookie open data ack; do
             [ ! -f "$work/$phase.sent" ] || continue
             awk -v phase="$phase" -f lib/bytes.awk -f lib/sctp.awk -f lib/sctp-cookie.awk \
-                -f lib/sctp-message.awk -f test/browser-sctp.awk "$work/bytes" >"$work/$phase"
+                -f lib/sctp-message.awk -f lib/utf8.awk -f lib/dcep.awk \
+                -f test/browser-sctp.awk "$work/bytes" >"$work/$phase"
             if [ -s "$work/$phase" ]; then
                 cat "$work/$phase" >&6
                 touch "$work/$phase.sent"
