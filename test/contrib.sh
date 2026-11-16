@@ -19,6 +19,9 @@ for file in bin/* src/* lib/* test/*; do
             [ ! -x "$file" ] || fail "$file is executable"
             dash ../shcc-cli/bin/cc -native -c "$file" -o "$work/check.o"
             continue ;;
+        *.awk)
+            [ ! -x "$file" ] || fail "$file is executable"
+            continue ;;
         *.sh)
             [ ! -x "$file" ] || fail "$file is executable"
             case $(head -n 1 "$file") in '#!'*) fail "$file has a shebang" ;; esac ;;
