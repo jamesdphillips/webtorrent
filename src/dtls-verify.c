@@ -1,24 +1,24 @@
 /* OS certificate and identity calls. */
 
-extern void *sec_trust_copy_ref(void *);
-extern void *SecTrustCopyCertificateChain(void *);
-extern void *CFArrayGetValueAtIndex(void *, long);
-extern long CFArrayGetCount(void *);
-extern void *SecCertificateCopyData(void *);
-extern void *CFDataGetBytePtr(void *);
-extern long CFDataGetLength(void *);
-extern void CFRelease(void *);
-extern void *CC_SHA256(void *, int, char *);
-extern int timingsafe_bcmp(void *, void *, long);
-extern int os_complete(char *, int);
-extern void *nw_tls_copy_sec_protocol_options(void *);
-extern void sec_protocol_options_set_verify_block(void *, void *, void *);
-extern void sec_release(void *);
+void *sec_trust_copy_ref(void *);
+void *SecTrustCopyCertificateChain(void *);
+void *CFArrayGetValueAtIndex(void *, long);
+long CFArrayGetCount(void *);
+void *SecCertificateCopyData(void *);
+void *CFDataGetBytePtr(void *);
+long CFDataGetLength(void *);
+void CFRelease(void *);
+void *CC_SHA256(void *, int, char *);
+int timingsafe_bcmp(void *, void *, long);
+int os_complete(char *, int);
+void *nw_tls_copy_sec_protocol_options(void *);
+void sec_protocol_options_set_verify_block(void *, void *, void *);
+void sec_release(void *);
 extern void *queue;
 extern void *verify_block;
-extern void sec_protocol_options_set_local_identity(void *, void *);
+void sec_protocol_options_set_local_identity(void *, void *);
 void *local_identity;
-extern int read(int, void *, int);
+int read(int, void *, int);
 char peer_fingerprint[33];
 int peer_verified;
 void dtls_configure(void *self, void *options) {
@@ -51,12 +51,12 @@ void dtls_verify(void *self, void *metadata, void *trust, char *complete) {
 	if (ref) CFRelease(ref);
 }
 
-extern void *CFDataCreate(void *, void *, long);
-extern void *CFStringCreateWithCString(void *, char *, int);
-extern void *CFDictionaryCreate(void *, void **, void **, long, void *, void *);
-extern void *CFDictionaryGetValue(void *, void *);
-extern int SecPKCS12Import(void *, void *, void **);
-extern void *sec_identity_create(void *);
+void *CFDataCreate(void *, void *, long);
+void *CFStringCreateWithCString(void *, char *, int);
+void *CFDictionaryCreate(void *, void **, void **, long, void *, void *);
+void *CFDictionaryGetValue(void *, void *);
+int SecPKCS12Import(void *, void *, void **);
+void *sec_identity_create(void *);
 extern void *kSecImportExportPassphrase, *kSecImportToMemoryOnly;
 extern void *kSecImportItemIdentity, *kCFBooleanTrue;
 int read_identity(char *password) {

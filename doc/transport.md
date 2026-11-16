@@ -4,12 +4,12 @@
 
 ```sh
 dash test/dtls-handshake.sh
-dash test/sctp.sh
+dash test/dtls-relay.sh
 ```
 
-The peer requires and validates our client certificate. The client checks the server fingerprint. Identity import uses process memory only. Wrong passwords, absent identity, and bad fingerprints fail. One authenticated session carries multiple binary datagrams both ways.
+The peer validates our client certificate; the client checks the server fingerprint. Identity import uses process memory only. Bad identities and fingerprints fail. Binary datagrams pass both ways, directly and through bound [UDP relay pipes](udp.md).
 
-Runtime imports: Security, Network, CoreFoundation, libffi, and libSystem, all from the OS. The test peer is macOS's LibreSSL. Build tools: shcc, shell/awk, SDK, assembler, linker. Authored `.c` files total 8,174 bytes; the test prints binary size and rejects non-OS imports.
+Runtime imports: Security, Network, CoreFoundation, libffi, and libSystem, all from the OS. The test peer is macOS's LibreSSL. Build tools: shcc, shell/awk, SDK, assembler, linker. Authored `.c` files total 8,186 bytes; the test prints binary size and rejects non-OS imports.
 
 The awk [SCTP](glossary.md#sctp) and [STUN](stun.md) codecs pass published vectors and bad-packet checks; no association or path selection yet.
 

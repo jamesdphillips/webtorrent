@@ -1,10 +1,10 @@
 /* Process-lifetime OS blocks. */
 
 extern int _NSConcreteGlobalBlock, ffi_type_pointer, ffi_type_uint8, ffi_type_void;
-extern void *calloc(int, int);
-extern void *dlsym(void *, char *);
-extern int ffi_prep_cif(void *, int, int, void *, void **);
-extern void ffi_call(void *, void *, void *, void **);
+void *calloc(int, int);
+void *dlsym(void *, char *);
+int ffi_prep_cif(void *, int, int, void *, void **);
+void ffi_call(void *, void *, void *, void **);
 long block_descriptor[2];
 
 void *os_block(char *name) {
