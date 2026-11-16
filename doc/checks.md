@@ -15,6 +15,7 @@ dash test/sctp.sh
 dash test/sctp-session.sh
 dash test/sctp-tx.sh
 dash test/sctp-retry.sh
+dash test/sctp-rx.sh
 dash test/dcep.sh
 dash test/stun.sh
 dash test/stun-reply.sh
@@ -24,4 +25,4 @@ dash test/stun-reply.sh
 
 The rule check covers modes, syntax, links, hashes, and the C cap; it compiles `.c` only with shcc. Size checks bound files. [STUN checks](stun.md) use RFC vectors.
 
-Legacy `test/swarm.sh` and `test/webtorrent.sh` need explicit `WEBTORRENT_ENGINE`. They use aria2, BSD netcat, OpenSSL, and a public tracker. Neither proves the new transport.
+Legacy `test/swarm.sh` and `test/webtorrent.sh` need `WEBTORRENT_ENGINE`. They use aria2, BSD netcat, OpenSSL, and a public tracker. Neither proves this transport.
