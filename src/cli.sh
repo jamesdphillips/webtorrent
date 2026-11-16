@@ -30,7 +30,8 @@ while [ "$#" -gt 0 ]; do
     shift
 done
 [ -n "$source" ] || { usage >&2; exit 1; }
-engine=$(command -v "${WEBTORRENT_ENGINE:-${XDG_CACHE_HOME:-$HOME/.cache}/webtorrent-cli/bin/torrent}") || fail 'run bin/install-engine first'
+[ -n "${WEBTORRENT_ENGINE:-}" ] || fail 'small transport is not yet a download engine; choose a legacy engine explicitly with WEBTORRENT_ENGINE'
+engine=$(command -v "$WEBTORRENT_ENGINE") || fail 'WEBTORRENT_ENGINE is not executable'
 case $engine in /*) ;; *) engine=$PWD/$engine ;; esac
 case $source in
     *[!0123456789abcdefABCDEF]*|'') ;;

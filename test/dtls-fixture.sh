@@ -13,12 +13,7 @@ clean() {
 trap clean 0
 trap 'exit 130' INT
 trap 'exit 143' TERM HUP
-sdk=$(xcrun --show-sdk-path)
-for framework in Security Network CoreFoundation; do
-    ln -s "$sdk/System/Library/Frameworks/$framework.framework/$framework.tbd" "$work/lib$framework.tbd"
-done
-../shcc-cli/bin/cc -native lib/os-block.c src/dtls-verify.c src/dtls-client.c \
-    -L "$work" -lSecurity -lNetwork -lCoreFoundation -lffi -o "$work/client"
+bin/build-transport "$work/client"
 openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=localhost -days 1 \
     -keyout "$work/key.pem" -out "$work/cert.pem" >"$work/cert.log" 2>&1
 openssl pkcs12 -export -inkey "$work/key.pem" -in "$work/cert.pem" \

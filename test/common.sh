@@ -1,4 +1,5 @@
 set -eu
+[ -n "${WEBTORRENT_ENGINE:-}" ] || { printf 'Set WEBTORRENT_ENGINE explicitly for legacy-engine tests.\n' >&2; exit 1; }
 ROOT=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-test.XXXXXXXX")
 TMPDIR=$work/tmp

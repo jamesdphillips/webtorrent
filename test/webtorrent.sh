@@ -1,5 +1,5 @@
 . "$(dirname "$0")/common.sh"
-REAL_TORRENT=${WEBTORRENT_ENGINE:-${XDG_CACHE_HOME:-$HOME/.cache}/webtorrent-cli/bin/torrent}
+REAL_TORRENT=$WEBTORRENT_ENGINE
 export REAL_TORRENT
 announce=${WEBTORRENT_TRACKER:-wss://tracker.openwebtorrent.com}
 mkdir "$work/seed"
