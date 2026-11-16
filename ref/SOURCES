@@ -61,3 +61,5 @@ os-transport/rfc8489.txt: STUN framing, integrity, and fingerprint rules. os-tra
 https://www.rfc-editor.org/rfc/rfc8489.txt
 https://www.rfc-editor.org/rfc/rfc5769.txt
 https://www.rfc-editor.org/rfc/rfc8445.txt
+
+os-transport/rfc7983.txt: first-byte STUN/DTLS classification for one receiving socket. Raw RFC Editor text, original notices retained. https://www.rfc-editor.org/rfc/rfc7983.txt
