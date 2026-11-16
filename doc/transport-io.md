@@ -4,6 +4,8 @@ The probe takes host, port, callback names, and a test password. See `test/dtls-
 
 [UDP and local bind modes](udp.md).
 
+[Retry clock mode](clock.md).
+
 File descriptors:
 
 - 0: datagrams to encrypt, each with a four-byte little-endian length and then bytes; 1–4096 bytes per datagram.

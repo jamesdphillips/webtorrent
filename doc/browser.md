@@ -4,4 +4,4 @@ On 2026-11-15, Safari 27.2 exchanged binary messages with our [WebRTC](glossary.
 
 Safari opens a reliable channel through [DCEP](glossary.md#dcep) on a fixed IPv4 path. This proves a small exchange, not a full torrent engine. Still needed: full SCTP timers/retry, fragmentation, receive ordering, flow control, heartbeat handling, and general ICE path selection.
 
-No installs. Three native processes share one 38,752-byte binary; two shell routers use awk and OS commands. Authored C stays at 8,186 bytes; five direct OS imports. [Build and dependencies](udp.md) · [Repeat the probe](browser-check.md).
+No installs. Three native processes share one 38,784-byte binary; two shell routers use awk and OS commands. Authored C stays at 8,131 bytes; five direct OS imports. [Build and dependencies](udp.md) · [Repeat the probe](browser-check.md).

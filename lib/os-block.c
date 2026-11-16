@@ -5,7 +5,7 @@ void *calloc(int, int);
 void *dlsym(void *, char *);
 int ffi_prep_cif(void *, int, int, void *, void **);
 void ffi_call(void *, void *, void *, void **);
-long block_descriptor[2];
+long descriptor[2];
 
 void *os_block(char *name) {
 	char *block;
@@ -14,11 +14,11 @@ void *os_block(char *name) {
 	if (function == 0) return 0;
 	block = calloc(1, 32);
 	if (block == 0) return 0;
-	block_descriptor[1] = 32;
+	descriptor[1] = 32;
 	*(void **)block = (void *)&_NSConcreteGlobalBlock;
 	*(int *)(block + 8) = 268435456;
 	*(void **)(block + 16) = function;
-	*(void **)(block + 24) = block_descriptor;
+	*(void **)(block + 24) = descriptor;
 	return block;
 }
 

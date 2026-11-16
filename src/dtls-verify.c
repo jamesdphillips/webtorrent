@@ -14,13 +14,12 @@ int os_complete(char *, int);
 void *nw_tls_copy_sec_protocol_options(void *);
 void sec_protocol_options_set_verify_block(void *, void *, void *);
 void sec_release(void *);
-extern void *queue;
-extern void *verify_block;
+extern void *queue, *verify_block;
 void sec_protocol_options_set_local_identity(void *, void *);
 void *local_identity;
 int read(int, void *, int);
 char peer_fingerprint[33];
-int peer_verified;
+int verified;
 void dtls_configure(void *self, void *options) {
 	void *security;
 	security = nw_tls_copy_sec_protocol_options(options);
@@ -44,8 +43,8 @@ void dtls_verify(void *self, void *metadata, void *trust, char *complete) {
 		CC_SHA256(CFDataGetBytePtr(der), CFDataGetLength(der), digest);
 		bad = timingsafe_bcmp(digest, peer_fingerprint, 32);
 	}
-	peer_verified = bad == 0;
-	os_complete(complete, peer_verified);
+	verified = bad == 0;
+	os_complete(complete, verified);
 	if (der) CFRelease(der);
 	if (chain) CFRelease(chain);
 	if (ref) CFRelease(ref);

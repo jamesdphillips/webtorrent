@@ -71,3 +71,5 @@ os-transport/safari-binary-proof.json: raw Safari evaluation result for the auto
 os-transport/rfc3629.txt: UTF-8 validity rules used for data-channel labels and protocol strings. Raw RFC Editor text, original notices retained. https://www.rfc-editor.org/rfc/rfc3629.txt
 
 os-transport/safari-dcep-proof.json: raw Safari evaluation for a normally opened channel (negotiated false, ID 1), binary bytes, events, and RTCStats. Same local test setup as safari-binary-proof.json; no persistent secret.
+
+The SDK header hash list also records usr/include/_time.h for CLOCK_MONOTONIC_RAW=4 and clock_gettime_nsec_np. This OS call supplies the native pipe's clock mode; SDK headers remain unbundled.
