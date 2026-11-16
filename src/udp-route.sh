@@ -22,7 +22,7 @@ while :; do
             frame_send "$route_work" "$2" "$3"
         fi
     elif [ "$first" -le 3 ] && [ "$1" = in ]; then
-        if dash "$SRC_DIR/../bin/stun-reply" "$5" "$6" "$7" "$8" \
+        if "$SRC_DIR/../bin/stun-reply" "$5" "$6" "$7" "$8" \
             <"$route_work/payload" >"$route_work/reply"; then
             mv "$route_work/reply" "$route_work/payload"
             frame_wrap "$route_work"
