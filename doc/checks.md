@@ -16,6 +16,7 @@ dash test/sctp-session.sh
 dash test/sctp-tx.sh
 dash test/sctp-retry.sh
 dash test/sctp-rx.sh
+dash test/browser-receive.sh
 dash test/dcep.sh
 dash test/stun.sh
 dash test/stun-reply.sh

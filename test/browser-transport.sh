@@ -16,6 +16,7 @@ probe_clean() {
 trap probe_clean 0
 . "$(dirname "$0")/browser-signal.sh"
 . "$(dirname "$0")/browser-retry.sh"
+. "$(dirname "$0")/browser-step.sh"
 mkfifo "$work/app.in" "$work/inside.in" "$work/outside.in" "$work/from-peer" "$work/from-dtls"
 exec 6<>"$work/app.in" 7<>"$work/inside.in" 8<>"$work/outside.in"
 dash bin/udp-route in "$work/outside.in" "$work/send.lock" "$work/inside.in" \
@@ -24,7 +25,7 @@ dash bin/udp-route in "$work/outside.in" "$work/send.lock" "$work/inside.in" \
 dash bin/udp-route out "$work/outside.in" "$work/send.lock" <"$work/from-dtls" \
     6>&- 7>&- 8>&- 2>"$probe_signal/out.err" & outgoing=$!
 "$work/client" "$peer_ip" "$peer_port" - dtls_verify dtls_state dtls_receive - \
-    0.0.0.0 "$port" <"$work/outside.in" >"$work/from-peer" 6>&- 7>&- 8>&- & outside=$!
+    "$local_ip" "$port" <"$work/outside.in" >"$work/from-peer" 6>&- 7>&- 8>&- & outside=$!
 "$work/client" 127.0.0.1 "$dtls_port" - dtls_verify dtls_state dtls_receive - \
     127.0.0.1 "$relay_port" <"$work/inside.in" >"$work/from-dtls" 6>&- 7>&- 8>&- & inside=$!
 printf 'Answer ready: %s/answer.sdp\n' "$probe_signal"
@@ -42,6 +43,14 @@ AWK
 tries=0
 until [ -f "$probe_signal/stop" ]; do
     tries=$((tries + 1)); [ "$tries" -lt 60 ] || break
+    for role in inside outside incoming outgoing; do
+        case $role in inside) pid=$inside ;; outside) pid=$outside ;; incoming) pid=$incoming ;; outgoing) pid=$outgoing ;; esac
+        if ! kill -0 "$pid" 2>/dev/null; then
+            status=0; wait "$pid" || status=$?
+            printf '%s relay exited: %s\n' "$role" "$status" >&2
+            exit 1
+        fi
+    done
     if ! kill -0 "$client" 2>/dev/null; then
         status=0; wait "$client" || status=$?; client=
         printf 'Native exit: %s\n' "$status"
@@ -50,26 +59,7 @@ until [ -f "$probe_signal/stop" ]; do
     if [ -s "$probe_signal/app.out" ]; then
         od -An -v -tu1 "$probe_signal/app.out" >"$work/bytes"
         browser_tx sacks "$work/bytes"
-        for phase in cookie open data ack; do
-            [ ! -f "$work/$phase.sent" ] || continue
-            awk -v phase="$phase" -f lib/bytes.awk -f lib/sctp.awk -f lib/sctp-cookie.awk \
-                -f lib/sctp-message.awk -f lib/utf8.awk -f lib/dcep.awk \
-                -f test/browser-sctp.awk "$work/bytes" >"$work/$phase"
-            if [ -s "$work/$phase" ]; then
-                case $phase in open|data) browser_track ;; esac
-                if [ "$phase" = data ] && [ "${DROP_DATA_ONCE:-no}" = yes ]; then
-                    touch "$probe_signal/data.dropped"
-                    printf 'Dropped first outbound binary DATA for retry test\n'
-                else
-                    cat "$work/$phase" >&6
-                fi
-                touch "$work/$phase.sent"
-                if [ "$phase" = ack ]; then
-                    touch "$probe_signal/verified"
-                    printf 'PASS: browser binary reply, SCTP checksum/tag, cumulative ACK sent\n'
-                fi
-            fi
-        done
+        for phase in cookie open data ack; do browser_step; done
     fi
     browser_retry
     sleep 1

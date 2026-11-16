@@ -27,7 +27,7 @@ a=ice-pwd:VOkJxbRl1RmTxUk/WvJxBt
 a=fingerprint:sha-256 $local_fingerprint
 a=setup:active
 a=sctp-port:5000
-a=max-message-size:4096
+a=max-message-size:65536
 a=candidate:1 1 UDP 2130706431 $local_ip $port typ host
 a=end-of-candidates
 EOF

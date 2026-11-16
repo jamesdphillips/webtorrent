@@ -75,3 +75,5 @@ os-transport/safari-dcep-proof.json: raw Safari evaluation for a normally opened
 The SDK header hash list also records usr/include/_time.h for CLOCK_MONOTONIC_RAW=4 and clock_gettime_nsec_np. This OS call supplies the native pipe's clock mode; SDK headers remain unbundled.
 
 os-transport/safari-retry-proof.json: raw browser data-channel result after the local first-DATA loss test. os-transport/safari-retry-state.txt: unmodified final sender state from that run. They show one four-byte delivery each way, two retries, cumulative ACK 2, and no active timer. No address or persistent secret is included.
+
+os-transport/safari-fragment-trace.hex: unmodified macOS od -An -v -tx1 rendering of the 24,572-byte framed, decrypted SCTP stream from the successful large-message run. os-transport/safari-fragment-proof.json: raw Safari evaluation result. All user payloads are synthetic test bytes; no address, certificate key, or ICE password is included. See UPSTREAM for context.
