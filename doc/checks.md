@@ -1,16 +1,17 @@
 # Checks
 
-After [setup](setup.md), run from the repo root:
+Run from the repo root:
 
 ```sh
 dash test/contrib.sh
 dash test/check-project-quotas.sh
-dash test/swarm.sh
-dash test/webtorrent.sh
+dash test/engine-default.sh
+dash test/dtls-handshake.sh
+dash test/sctp.sh
 ```
 
-The local test uses aria2, BSD netcat, and OpenSSL. It checks URLs, magnets, info, stdout, multi-file output, corrupt-file recovery, errors, and cleanup through dash.
+[DTLS](glossary.md#dtls) tests use macOS's LibreSSL peer, mutual authentication, binary datagrams, and rejection cases. `DTLS_OPENSSL` selects another existing test peer. No packages are installed. `KEEP_WORK=yes` retains test files. The awk codec uses independent RFC checksum vectors; [SCTP](glossary.md#sctp) association and browser tests remain pending.
 
-The [WebRTC](glossary.md#webrtc) test uses two native peers and a public WebSocket tracker. Both disable TCP, uTP, DHT, and webseeds. It checks stdout bytes and magnet metadata with `--out`. `WEBTORRENT_TRACKER` selects a tracker; network failure can fail this test.
+The rule check covers source modes, shell syntax, local links, source hashes, and the C cap; it compiles `.c` files only with shcc. Size checks bound files and totals. These cannot prove every design rule.
 
-Commands have a 30-second limit. `KEEP_WORK=yes` retains test files. Other checks cover modes, syntax, doc links, source hashes, and sizes; they cannot prove every design or writing rule.
+Legacy `test/swarm.sh` and `test/webtorrent.sh` require `WEBTORRENT_ENGINE` explicitly. The first uses an existing aria2 seeder, BSD netcat, and OpenSSL; the second uses a public tracker. They are not proofs of the new transport.

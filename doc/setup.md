@@ -1,11 +1,13 @@
-# Engine setup
+# Build setup
 
-With Go 1.24+ and network access, run:
+Use the existing `../shcc-cli/bin/cc` and macOS SDK tools:
 
 ```sh
-bin/install-engine
+bin/build-transport /tmp/webtorrent-dtls
 ```
 
-This builds Anacrolix v1.61.0 with C code and the piece database disabled. The engine goes to `${XDG_CACHE_HOME:-$HOME/.cache}/webtorrent-cli/bin/torrent`. No PATH change or Go install is needed to run it afterward.
+This builds a [DTLS](glossary.md#dtls) pipe at the requested path. It installs nothing, invokes no host C/C++ compiler, and fetches no packages. SDK link stubs are temporary; the result imports OS libraries only. Only macOS arm64 is supported here.
 
-Set `GO` to choose the build tool. `WEBTORRENT_ENGINE` can select an executable built with the same flags and command interface. The database-fallback warning on stderr is expected. See [engine choice](engines.md) and [usage](../man/README.md).
+The result is a transport prototype, not a torrent engine. There is no automatic Go installer or engine choice. An existing legacy engine may be used only by setting `WEBTORRENT_ENGINE` to its executable path explicitly; its dependencies are separate from this transport.
+
+[Progress](transport.md) · [Checks](checks.md)

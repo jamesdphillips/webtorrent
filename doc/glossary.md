@@ -38,7 +38,7 @@ Sending checked torrent data to other peers.
 
 ## WebRTC
 
-A peer connection protocol used by browser torrent clients. The selected native engine supports it; aria2 does not.
+A peer connection protocol used by browser torrent clients. The small OS transport does not yet implement a complete data channel. aria2 does not support these peers.
 
 ## Fixture
 
@@ -54,15 +54,19 @@ A digest used here to check that saved source files have not changed.
 
 ## Anacrolix torrent
 
-The Go library and native `torrent` command used as this project's engine. It supports both WebRTC and ordinary torrent peers. See the [saved source](../ref/anacrolix/README.md).
+A prior Go engine, now an explicit legacy option only. See the [saved source](../ref/anacrolix/README.md).
 
 ## mmap
 
-A file mapping that lets the OS load and store file data as memory is used. This engine mode avoids its default part-file handling.
+A file mapping that lets the OS load and store file data as memory is used. The prior Go engine used this to avoid a recovery race.
 
 ## DTLS
 
 TLS encryption adapted to datagrams. WebRTC data channels carry SCTP packets inside it.
+
+## PKCS#12
+
+A file format for a private key and its certificate. The probe imports this identity into process memory only.
 
 ## ICE
 

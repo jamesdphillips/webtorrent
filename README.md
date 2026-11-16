@@ -1,10 +1,9 @@
-Download from WebTorrent and normal torrent peers with a POSIX shell wrapper and one native engine. No JavaScript runtime.
-
-This is a prototype.
+Build a small WebRTC transport from OS facilities, shell/awk, and under 8 KiB of C compiled with `shcc`. This is a prototype: DTLS works; a browser data channel is not yet proved.
 
 ```sh
-bin/install-engine
-bin/webtorrent download file.torrent --out downloads
+bin/build-transport /tmp/webtorrent-dtls
 ```
 
-[Setup](doc/setup.md) · [Usage](man/README.md) · [Engine options](doc/engines.md) · [Contributing](doc/contrib.md)
+No torrent engine is installed or selected by default.
+
+[Progress](doc/transport.md) · [Setup](doc/setup.md) · [Checks](doc/checks.md) · [Contributing](doc/contrib.md)

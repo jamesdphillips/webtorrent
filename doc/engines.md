@@ -1,13 +1,13 @@
 # Engine choice
 
-We need [WebRTC](glossary.md#webrtc) and normal torrent peers.
+The chosen route is a small [DTLS](glossary.md#dtls) pipe using OS libraries, with protocol logic in shell/awk. It is not yet a [WebRTC](glossary.md#webrtc) data channel or torrent engine. See [progress](transport.md).
 
-| Option | WebRTC | Cost |
+Prior options remain explicit legacy choices only:
+
+| Option | WebRTC | Added cost |
 | --- | --- | --- |
-| [Anacrolix torrent](../ref/anacrolix/README.md) | Yes | Existing Go command and shell wrapper. Chosen. |
-| [libtorrent 2.1.2](../ref/libtorrent/upgrade_to_2.1.rst) | Yes | C++ adapter, Boost, TLS, libdatachannel. Not built here. |
-| aria2 | No | Cannot meet the peer requirement. |
+| [Anacrolix](../ref/anacrolix/README.md) | Yes | About 24 MB binary here; Go and source modules to build. |
+| [libtorrent](../ref/libtorrent/upgrade_to_2.1.rst) | Yes | C++ stack, Boost, TLS, libdatachannel; C binding absent from the installed package. |
+| aria2 | No | Native downloader and its shared libraries. |
 
-Our v1.61.0 Mac build is about 24 MB and links only OS libraries. Go modules are build dependencies. No custom Go code is added; Go is not needed to run it.
-
-[mmap](glossary.md#mmap) avoids a corrupt-file recovery race in default storage. The database is disabled to keep stdout clean. See [tests](checks.md), [setup](setup.md), and [pinned sources](../ref/SOURCES).
+Neither a Go engine nor libtorrent is a default dependency of the new transport. No further installs without user approval. The former Go installer is removed. [Build only](setup.md).
