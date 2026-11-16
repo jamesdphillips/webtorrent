@@ -72,6 +72,10 @@ A file format for a private key and its certificate. The probe imports this iden
 
 Interactive Connectivity Establishment: testing and selecting a network path between peers, using STUN and sometimes relay servers.
 
+## STUN
+
+A protocol for checking reachability and finding a peer's public address. ICE uses it to check paths. See [RFC 8489](../ref/os-transport/rfc8489.txt).
+
 ## SCTP
 
 Stream Control Transmission Protocol: the reliable message transport used inside a WebRTC data channel.

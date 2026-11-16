@@ -11,6 +11,6 @@ The peer requires and validates our client certificate. The client checks the se
 
 Runtime imports: Security, Network, CoreFoundation, libffi, and libSystem, all from the OS. The test peer is macOS's LibreSSL. Build tools: shcc, shell/awk, SDK, assembler, linker. Authored `.c` files total 8,174 bytes; the test prints binary size and rejects non-OS imports.
 
-The awk [SCTP](glossary.md#sctp) codec passes published checksum vectors and malformed-packet checks; no association state exists yet.
+The awk [SCTP](glossary.md#sctp) and [STUN](stun.md) codecs pass published vectors and bad-packet checks; no association or path selection yet.
 
-Still needed: [ICE](glossary.md#ice), SCTP association/channel setup, browser tests, and torrent logic. [Pipe contract](transport-io.md). This is not yet a download engine.
+Still needed: [ICE](glossary.md#ice), SCTP/channel setup, browser tests, and torrent logic. [Pipe contract](transport-io.md). This cannot download yet.
