@@ -56,3 +56,8 @@ os-transport/rfc9260.txt: current SCTP packet, association, and CRC32C rules; ra
 os-transport/rfc3720.txt: Appendix B.4 CRC32C vectors used by test/sctp.awk. The SCTP codec is our POSIX awk code, not an imported CRC library. https://www.rfc-editor.org/rfc/rfc3720.txt
 
 The DTLS peer now defaults to /usr/bin/openssl, the existing macOS LibreSSL command. UPSTREAM records the distinct-certificate test and current sizes. No raw reference bytes changed in this recheck; SHA256SUMS still covers the same inputs.
+
+os-transport/rfc8489.txt: STUN framing, integrity, and fingerprint rules. os-transport/rfc5769.txt: independent STUN request and IPv4/IPv6 response vectors. os-transport/rfc8445.txt: ICE connectivity checks and roles. Raw RFC Editor text with original notices retained.
+https://www.rfc-editor.org/rfc/rfc8489.txt
+https://www.rfc-editor.org/rfc/rfc5769.txt
+https://www.rfc-editor.org/rfc/rfc8445.txt
