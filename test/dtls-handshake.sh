@@ -46,5 +46,11 @@ status=0
 "$work/client" 127.0.0.1 "$port" ping "$malformed" \
     dtls_configure dtls_verify dtls_state dtls_receive >"$work/malformed" || status=$?
 [ "$status" -eq 1 ] && [ ! -s "$work/malformed" ]
-otool -L "$work/client"
+otool -L "$work/client" >"$work/libraries"
+cat "$work/libraries"
+awk 'NR > 1 {
+    if ($1 !~ /^\/usr\/lib\// && $1 !~ /^\/System\/Library\//) exit 1
+    count++
+} END { if (count != 5) exit 1 }' "$work/libraries"
+printf 'Transport binary bytes: %s\n' "$(wc -c < "$work/client" | tr -d ' ')"
 printf 'PASS: OS DTLS handshake, payload, rejected wrong/malformed fingerprints\n'

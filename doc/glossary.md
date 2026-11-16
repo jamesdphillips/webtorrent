@@ -59,3 +59,15 @@ The Go library and native `torrent` command used as this project's engine. It su
 ## mmap
 
 A file mapping that lets the OS load and store file data as memory is used. This engine mode avoids its default part-file handling.
+
+## DTLS
+
+TLS encryption adapted to datagrams. WebRTC data channels carry SCTP packets inside it.
+
+## ICE
+
+Interactive Connectivity Establishment: testing and selecting a network path between peers, using STUN and sometimes relay servers.
+
+## SCTP
+
+Stream Control Transmission Protocol: the reliable message transport used inside a WebRTC data channel.
