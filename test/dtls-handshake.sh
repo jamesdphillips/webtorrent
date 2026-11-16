@@ -4,9 +4,9 @@ printf pong >"$work/pong"
 printf ping >"$work/ping"
 mkfifo "$work/server.in"
 exec 9<>"$work/server.in"
-openssl s_server -dtls1_2 -accept "127.0.0.1:$port" -cert "$work/cert.pem" \
-    -key "$work/key.pem" -Verify 1 -verify_return_error -CAfile "$work/cert.pem" \
-    -quiet -naccept 1 <"$work/server.in" >"$work/server.out" 2>"$work/server.err" & server=$!
+"$dtls_openssl" s_server -dtls1_2 -accept "$port" -cert "$work/cert.pem" \
+    -key "$work/key.pem" -Verify 1 -verify_return_error -CAfile "$work/client.pem" \
+    -quiet <"$work/server.in" >"$work/server.out" 2>"$work/server.err" & server=$!
 sleep 1
 mkfifo "$work/client.in"
 exec 8<>"$work/client.in"
@@ -39,6 +39,7 @@ exec 8>&-
 wait "$client"
 client=
 grep 'verify return:1' "$work/server.err" >/dev/null
+grep webtorrent-client "$work/server.err" >/dev/null
 status=0
 "$work/client" 127.0.0.1 "$port" \
     dtls_configure dtls_verify dtls_state dtls_receive wrong-password \
@@ -52,8 +53,8 @@ status=0
 kill "$server" 2>/dev/null || :
 wait "$server" 2>/dev/null || :
 server=
-openssl s_server -dtls1_2 -accept "127.0.0.1:$port" -cert "$work/cert.pem" \
-    -key "$work/key.pem" -quiet -naccept 1 <"$work/pong" >"$work/reject.out" 2>"$work/reject.err" & server=$!
+"$dtls_openssl" s_server -dtls1_2 -accept "$port" -cert "$work/cert.pem" \
+    -key "$work/key.pem" -quiet <"$work/pong" >"$work/reject.out" 2>"$work/reject.err" & server=$!
 sleep 1
 wrong=$work/wrong
 dd if=/dev/zero of="$wrong" bs=32 count=1 2>/dev/null

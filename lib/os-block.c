@@ -27,12 +27,12 @@ int os_complete(char *block, int ok) {
 	void *types[2];
 	void *values[2];
 	long cif[8];
-	int status;
+	int rc;
 	types[0] = (void *)&ffi_type_pointer;
 	types[1] = (void *)&ffi_type_uint8;
 	values[0] = (void *)&block;
 	values[1] = (void *)&ok;
-	status = ffi_prep_cif(cif, 1, 2, (void *)&ffi_type_void, types);
-	if (status == 0) ffi_call(cif, *(void **)(block + 16), 0, values);
-	return status;
+	rc = ffi_prep_cif(cif, 1, 2, (void *)&ffi_type_void, types);
+	if (rc == 0) ffi_call(cif, *(void **)(block + 16), 0, values);
+	return rc;
 }

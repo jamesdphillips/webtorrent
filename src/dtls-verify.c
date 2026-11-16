@@ -32,9 +32,7 @@ int read_fingerprint(void) {
 	return read(4, peer_fingerprint, 33) != 32;
 }
 void dtls_verify(void *self, void *metadata, void *trust, char *complete) {
-	void *ref;
-	void *chain;
-	void *der;
+	void *ref, *chain, *der;
 	char digest[32];
 	int bad;
 	ref = sec_trust_copy_ref(trust);
@@ -66,10 +64,7 @@ int read_identity(char *password) {
 	int size;
 	void *keys[2];
 	void *values[2];
-	void *items;
-	void *options;
-	void *data;
-	void *identity;
+	void *items, *options, *data, *identity;
 	size = read(3, blob, 8192);
 	if (size < 1 || size == 8192) return 1;
 	data = CFDataCreate(0, blob, size);
@@ -77,7 +72,9 @@ int read_identity(char *password) {
 	keys[1] = kSecImportToMemoryOnly;
 	values[0] = CFStringCreateWithCString(0, password, 134217984);
 	values[1] = kCFBooleanTrue;
+	if (!data || !values[0]) return 1;
 	options = CFDictionaryCreate(0, keys, values, 2, 0, 0);
+	if (!options) return 1;
 	if (SecPKCS12Import(data, options, &items)) return 1;
 	if (CFArrayGetCount(items) == 0) return 1;
 	identity = CFDictionaryGetValue(CFArrayGetValueAtIndex(items, 0), kSecImportItemIdentity);
