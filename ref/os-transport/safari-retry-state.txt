@@ -1,0 +1,13 @@
+tsn 2
+sent 332393741
+clock 332454035
+rto 13344
+failed 0
+var 556
+due 0
+srtt 1112
+bytes 4
+retries 2
+ack 2
+window 4718592
+active 0

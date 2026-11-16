@@ -2,7 +2,7 @@
 [ "$#" -eq 4 ] || exit 1
 probe_signal=$1 peer_ip=$2 peer_port=$3 local_ip=$4
 . "$(dirname "$0")/dtls-fixture.sh"
-rm -f "$probe_signal/app.out" "$probe_signal/verified"
+rm -f "$probe_signal/app.out" "$probe_signal/verified" "$probe_signal/retries" "$probe_signal/data.dropped"
 inside= outside= incoming= outgoing=
 probe_clean() {
     for pid in "$inside" "$outside" "$incoming" "$outgoing"; do
@@ -15,6 +15,7 @@ probe_clean() {
 }
 trap probe_clean 0
 . "$(dirname "$0")/browser-signal.sh"
+. "$(dirname "$0")/browser-retry.sh"
 mkfifo "$work/app.in" "$work/inside.in" "$work/outside.in" "$work/from-peer" "$work/from-dtls"
 exec 6<>"$work/app.in" 7<>"$work/inside.in" 8<>"$work/outside.in"
 dash bin/udp-route in "$work/outside.in" "$work/send.lock" "$work/inside.in" \
@@ -48,13 +49,20 @@ until [ -f "$probe_signal/stop" ]; do
     fi
     if [ -s "$probe_signal/app.out" ]; then
         od -An -v -tu1 "$probe_signal/app.out" >"$work/bytes"
+        browser_tx sacks "$work/bytes"
         for phase in cookie open data ack; do
             [ ! -f "$work/$phase.sent" ] || continue
             awk -v phase="$phase" -f lib/bytes.awk -f lib/sctp.awk -f lib/sctp-cookie.awk \
                 -f lib/sctp-message.awk -f lib/utf8.awk -f lib/dcep.awk \
                 -f test/browser-sctp.awk "$work/bytes" >"$work/$phase"
             if [ -s "$work/$phase" ]; then
-                cat "$work/$phase" >&6
+                case $phase in open|data) browser_track ;; esac
+                if [ "$phase" = data ] && [ "${DROP_DATA_ONCE:-no}" = yes ]; then
+                    touch "$probe_signal/data.dropped"
+                    printf 'Dropped first outbound binary DATA for retry test\n'
+                else
+                    cat "$work/$phase" >&6
+                fi
                 touch "$work/$phase.sent"
                 if [ "$phase" = ack ]; then
                     touch "$probe_signal/verified"
@@ -63,6 +71,10 @@ until [ -f "$probe_signal/stop" ]; do
             fi
         done
     fi
+    browser_retry
     sleep 1
 done
 [ -f "$probe_signal/verified" ]
+if [ "${DROP_DATA_ONCE:-no}" = yes ]; then
+    [ -f "$probe_signal/data.dropped" ] && [ -s "$probe_signal/retries" ]
+fi

@@ -1,0 +1,1 @@
+{"channel":"open","id":1,"messages":[[0,255,10,13]],"stats":[{"id":"D1","timestamp":1794794011055,"type":"data-channel","bytesReceived":4,"bytesSent":4,"dataChannelIdentifier":1,"label":"probe","messagesReceived":1,"messagesSent":1,"protocol":"","state":"open"}]}

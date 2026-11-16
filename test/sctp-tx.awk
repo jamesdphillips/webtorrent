@@ -1,0 +1,30 @@
+function check(ok,why) {
+    if (!ok) { print "FAIL: " why > "/dev/stderr"; exit 1 }
+}
+BEGIN {
+    check(sctp_tx_init(s,4294967295,4,0),"sender init")
+    check(sctp_tx_start(s,4294967295,4,0),"first send")
+    check(!sctp_tx_start(s,0,1,1),"one outstanding chunk")
+    check(!sctp_tx_tick(s,999),"no early retry")
+    check(sctp_tx_tick(s,1000)==1 && s["due"]==3000,"first retry doubles RTO")
+    check(!sctp_tx_tick(s,2999),"backoff wait")
+    check(sctp_tx_tick(s,3000)==1 && s["due"]==7000,"second backoff")
+    check(!sctp_tx_ack(s,0,100,3500) && s["active"],"reject unsent future TSN across wrap")
+    check(sctp_tx_ack(s,4294967295,4,3500)==2 && !s["active"],"ACK cancels timer")
+    check(!("srtt" in s) && s["rto"]==4000,"Karn: no RTT sample after retry")
+    check(!sctp_tx_tick(s,9000),"no retry after ACK")
+    check(sctp_tx_start(s,0,4,9000),"TSN wraps to zero")
+    check(!sctp_tx_ack(s,4294967294,100,9100),"drop stale ACK")
+    check(sctp_tx_ack(s,0,8,9200)==2 && s["srtt"]==200 && s["rto"]==1000,"new RTT sample and minimum")
+    check(sctp_tx_start(s,1,4,9300),"next DATA")
+    check(sctp_tx_ack(s,1,8,9700)==2 && s["srtt"]==225 && s["var"]==125 && s["rto"]==1000,"smoothed RTT uses old SRTT")
+    check(sctp_tx_start(s,2,4,9800),"window credit")
+    check(sctp_tx_ack(s,1,2,9900)==1 && s["window"]==0,"subtract outstanding bytes from credit")
+    check(sctp_tx_ack(s,2,0,10000)==2 && !sctp_tx_start(s,3,1,10001),"zero window blocks new DATA")
+    check(sctp_tx_ack(s,2,100,10002)==1 && sctp_tx_start(s,3,1,10003),"window update reopens sender")
+    check(sctp_tx_tick(s,10002)==-1,"clock regression rejected")
+    check(sctp_tx_init(s,1,1024,0) && !sctp_tx_start(s,1,1025,0),"conservative datagram size")
+    check(sctp_tx_start(s,1,1024,0),"bounded DATA")
+    for (i=1; i<=10; i++) check(sctp_tx_tick(s,s["due"])==1,"finite retries")
+    check(s["rto"]==60000 && sctp_tx_tick(s,s["due"])==-1 && s["failed"],"RTO cap and retry limit")
+}

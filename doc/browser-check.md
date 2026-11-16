@@ -6,3 +6,5 @@
 4. Check `wtProbe.dc.readyState` is `open` and `wtProbe.messages` is `[[0,255,10,13]]`. The native probe writes `DIR/verified` only after checking the binary reply and sending its ACK. Touch `DIR/stop`; close the peer connection.
 
 Both waits stop at 60 seconds. No `verified` file means failure. `KEEP_WORK=yes` retains native test files. This is a manual [limited proof](browser.md), not a full ICE or torrent test.
+
+[Loss test](retry.md).
