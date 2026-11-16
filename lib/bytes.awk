@@ -1,0 +1,29 @@
+# Shared byte and CRC operations. Call with LC_ALL=C.
+function xor32(a,b,    bit,value) {
+    bit=1; value=0
+    while (a || b) {
+        if (a%2 != b%2) value+=bit
+        a=int(a/2); b=int(b/2); bit*=2
+    }
+    return value
+}
+function crc32(bytes,n,poly,zero_checksum,    crc,i,j,byte) {
+    crc=4294967295
+    for (i=1; i<=n; i++) {
+        byte=(zero_checksum && i>=9 && i<=12) ? 0 : bytes[i]
+        crc=xor32(crc,byte)
+        for (j=0; j<8; j++)
+            crc=(crc%2) ? xor32(int(crc/2),poly) : int(crc/2)
+    }
+    return 4294967295-crc
+}
+function be_put(bytes,at,value,width,    i) {
+    for (i=width-1; i>=0; i--) {
+        bytes[at+i]=value%256; value=int(value/256)
+    }
+}
+function be_get(bytes,at,width,    i,value) {
+    value=0
+    for (i=0; i<width; i++) value=value*256+bytes[at+i]
+    return value
+}
