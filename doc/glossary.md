@@ -38,7 +38,7 @@ Sending checked torrent data to other peers.
 
 ## WebRTC
 
-A peer connection protocol used by browser torrent clients. The small OS transport does not yet implement a complete data channel. aria2 does not support these peers.
+A peer connection protocol used by browser torrent clients. This OS transport has a limited binary channel proved with Safari; the full torrent protocol is pending. aria2 does not support these peers.
 
 ## Fixture
 

@@ -6,4 +6,4 @@ Append `LOCAL_HOST LOCAL_PORT` to either mode to bind a local address. Each pipe
 
 `dash test/udp.sh` checks binary datagrams, boundaries, replies, and bad framing between bound loopback ports. `dash test/dtls-relay.sh` forwards encrypted datagrams through two plain UDP pipes while a third pipe runs DTLS. Mutual identity and binary payload checks still pass. All three processes use the same 38,752-byte executable and OS libraries.
 
-The [port-sharing router](udp-route.md) now separates STUN and DTLS. Path selection and browser transfer remain pending. [Sources](../ref/SOURCES).
+The [port-sharing router](udp-route.md) separates STUN and DTLS. A [limited Safari exchange](browser.md) passes; general path selection is pending. [Sources](../ref/SOURCES).

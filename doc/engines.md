@@ -1,6 +1,6 @@
 # Engine choice
 
-The chosen route is a small [DTLS](glossary.md#dtls) pipe using OS libraries, with protocol logic in shell/awk. It is not yet a [WebRTC](glossary.md#webrtc) data channel or torrent engine. See [progress](transport.md).
+The route is a small [DTLS](glossary.md#dtls) pipe using OS libraries, with protocol logic in shell/awk. A limited [WebRTC](glossary.md#webrtc) binary channel works with Safari; the torrent engine is pending. See [progress](transport.md).
 
 Prior options remain explicit legacy choices only:
 

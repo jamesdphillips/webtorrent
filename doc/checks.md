@@ -11,12 +11,13 @@ dash test/udp.sh
 dash test/udp-route.sh
 dash test/dtls-relay.sh
 dash test/sctp.sh
+dash test/sctp-session.sh
 dash test/stun.sh
 dash test/stun-reply.sh
 ```
 
-[DTLS](glossary.md#dtls) tests use macOS LibreSSL, mutual authentication, binary datagrams, UDP relays, and rejection cases. `DTLS_OPENSSL` selects another existing peer. No installs. `KEEP_WORK=yes` retains DTLS test files. Codecs use RFC vectors; [SCTP](glossary.md#sctp) association and browser tests remain pending.
+[DTLS](glossary.md#dtls) tests use macOS LibreSSL, mutual authentication, binary datagrams, UDP relays, and rejection cases. `DTLS_OPENSSL` selects another existing peer. No installs. `KEEP_WORK=yes` retains DTLS test files. Codecs use RFC vectors and a captured Safari cookie. [Manual browser proof](browser-check.md).
 
-The rule check covers modes, shell syntax, links, source hashes, and the C cap; it compiles `.c` files only with shcc. Size checks bound files and totals. [STUN checks](stun.md) use RFC vectors, not live ICE.
+The rule check covers modes, syntax, links, source hashes, and the C cap; it compiles `.c` files only with shcc. Size checks bound files and totals. [STUN checks](stun.md) use RFC vectors.
 
 Legacy `test/swarm.sh` and `test/webtorrent.sh` need explicit `WEBTORRENT_ENGINE`. The first uses aria2, BSD netcat, and OpenSSL; the second uses a public tracker. Neither proves the new transport.

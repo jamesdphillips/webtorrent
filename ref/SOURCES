@@ -65,3 +65,5 @@ https://www.rfc-editor.org/rfc/rfc8445.txt
 os-transport/rfc7983.txt: first-byte STUN/DTLS classification for one receiving socket. Raw RFC Editor text, original notices retained. https://www.rfc-editor.org/rfc/rfc7983.txt
 
 os-transport/safari-init-ack.hex: local Safari 27.2 SCTP INIT-ACK captured after verified DTLS. Unmodified 96-byte packet shown by macOS od -An -v -tx1. It contains no certificate, key, address, or ICE password. This is a test observation, not an upstream specification.
+
+os-transport/safari-binary-proof.json: raw Safari evaluation result for the automated probe: open channel, received binary bytes, events, and RTCStats. No browser page, address, private key, or password. See UPSTREAM for run context.

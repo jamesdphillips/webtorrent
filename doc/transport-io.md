@@ -13,4 +13,4 @@ File descriptors:
 
 Close input only after expected replies arrive. The parent must supervise the child and close input on an error frame; a blocked input reader is not an independent network timeout. The initial handshake has a ten-second limit.
 
-Certificate trust comes from the supplied fingerprint. No keychain or trust settings are changed. This path needs macOS 15+ on arm64; tests ran on 27.2.1. Browser interoperability is pending.
+Trust comes from the supplied fingerprint. No keychain or trust settings change. This needs macOS 15+ on arm64; tested on 27.2.1. [Safari proof and limits](browser.md).

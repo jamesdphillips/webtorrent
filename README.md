@@ -1,4 +1,4 @@
-Build a small WebRTC transport from OS facilities, shell/awk, and under 8 KiB of C compiled with `shcc`. This is a prototype: DTLS works; a browser data channel is not yet proved.
+Build a small WebRTC transport from OS facilities, shell/awk, and under 8 KiB of C compiled with `shcc`. A limited binary data channel works with Safari. This is a prototype; the torrent engine is pending.
 
 ```sh
 bin/build-transport /tmp/webtorrent-dtls
