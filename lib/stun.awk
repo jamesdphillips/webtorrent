@@ -46,3 +46,19 @@ function stun_mapped(b,attrs,address,    at,len,family,i) {
     for (i=1; i<=len-4; i++) address[i]=xor32(b[at+7+i],b[i+4])
     return xor32(be_get(b,at+6,2),8466)
 }
+# Minimal IPv4 Binding success response; authenticate the request before use.
+# Caller fills the 20-byte HMAC at 37, then the final CRC at 61.
+function stun_binding_reply(b,ip,port,r,    i,parts) {
+    if (be_get(b,1,2)!=1 || split(ip,parts,".")!=4 || port !~ /^[0-9]+$/ || port<1 || port>65535) return 0
+    for (i=1; i<=4; i++)
+        if (parts[i] !~ /^[0-9]+$/ || parts[i]>255) return 0
+    for (i=1; i<=64; i++) r[i]=0
+    for (i=5; i<=20; i++) r[i]=b[i]
+    r[1]=1; r[2]=1; be_put(r,3,44,2)
+    be_put(r,21,32,2); be_put(r,23,8,2); r[26]=1
+    be_put(r,27,xor32(port,8466),2)
+    for (i=1; i<=4; i++) r[28+i]=xor32(parts[i],b[i+4])
+    be_put(r,33,8,2); be_put(r,35,20,2)
+    be_put(r,57,32808,2); be_put(r,59,4,2)
+    return 64
+}
