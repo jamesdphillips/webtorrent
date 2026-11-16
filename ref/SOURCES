@@ -50,3 +50,5 @@ Required compiler probe: dash test/cc-capabilities.sh. The local ../shcc-cli man
 os-transport/: low-dependency transport references. RFC 8831 defines WebRTC data channels; RFC 8832 defines channel setup; RFC 8261 defines SCTP-over-DTLS. Original notices are retained. Origins: https://www.rfc-editor.org/rfc/rfc8831.txt, https://www.rfc-editor.org/rfc/rfc8832.txt, https://www.rfc-editor.org/rfc/rfc8261.txt.
 Block-ABI-Apple.rst comes from LLVM commit 3623fe661ae35c6c80ac221f14d85be76aa870f1 (llvmorg-21.1.0); LLVM-LICENSE.TXT is retained. https://github.com/llvm/llvm-project/tree/3623fe661ae35c6c80ac221f14d85be76aa870f1/clang/docs
 sdk-header-hashes.txt identifies the installed SDK 27.2 headers read for the public Network/Security and system libffi APIs. Paths are relative to `xcrun --show-sdk-path`; SDK headers are not bundled here. Actual linked paths and code sizes are printed by test/dtls-handshake.sh. See doc/transport.md for scope and remaining work.
+
+os-transport/rfc9260.txt: current SCTP packet, association, and CRC32C rules; raw RFC Editor text with original notices. https://www.rfc-editor.org/rfc/rfc9260.txt
