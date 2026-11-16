@@ -9,3 +9,5 @@ See the [rule audit](audit.md) for the gaps found and fixed.
 [Engine choice](engines.md) · [Build setup](setup.md)
 
 [Small OS transport progress](transport.md)
+
+[Transport proof audit](proof.md) · [Dependency cost](dependencies.md)
