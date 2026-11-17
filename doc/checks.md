@@ -9,6 +9,8 @@ dash test/quota-categories.sh
 dash test/engine-default.sh
 dash test/torrent-info.sh
 dash test/download.sh
+dash test/tracker-response.sh
+dash test/peer-download.sh
 dash test/clock.sh
 dash test/dtls-handshake.sh
 dash test/udp.sh
@@ -29,4 +31,4 @@ dash test/stun-reply.sh
 
 Rules check modes, syntax, links, hashes, and the C cap; `.c` uses shcc. [STUN checks](stun.md) use RFC vectors.
 
-Download checks use loopback HTTP seeds, corrupt mirrors, and cross-file piece hashes.
+[Peer scope and rejection checks](peers.md).

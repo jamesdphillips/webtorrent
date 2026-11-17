@@ -4,6 +4,8 @@ HTTP download check, 2026-11-17: the user's resurrection01938gut_archive.torrent
 
 Go removal, 2026-11-17: removed the engine adapter, transfer tests, and anacrolix/ source snapshots at the user's request. SHA256SUMS now lists only retained sources. Local torrent info uses BEP 3 and shell/awk, with OpenSSL SHA-1 over the original info bytes. Earlier engine reports below are historical and do not describe the current CLI.
 
+TCP peer download check, 2026-11-17: saved BEP 3 and 23 define tracker announces, both peer-list formats, handshakes, and block messages. A 40,000-byte torrent without HTTP seeds downloads from two loopback peers each holding one piece. Binary blocks include every byte value; one piece crosses output files. Wrong info hashes, wrong block indices, and corrupt pieces fail without published output. An independent already-installed aria2 1.37.0 seeder also supplied a 60,000-byte torrent over TCP, with both pieces verified. Aria2 is a test-only peer, not a client engine. No install, Go, JavaScript runtime, C, or compiler change. Magnets, DHT, UDP trackers, browser torrent peers, and seeding remain outside this downloader's current scope.
+
 Sources checked 2026-11-15 unless dated otherwise below.
 
 New copies fetched by exact Git commit:

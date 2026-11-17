@@ -18,6 +18,7 @@ function url_part(node,    i,c,text) {
     return text
 }
 function download_plan(    j,k,node,part,path,suffix,seed,seeds,n,old) {
+    tracker_plan()
     safe_part(name)
     print b_text(name) > (plan_dir "/name")
     printf "%.0f\n",piece_length > (plan_dir "/piece-length")

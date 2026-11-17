@@ -6,8 +6,8 @@ License: included in the manual and aria2/COPYING.
 Archived rendered manual: https://web.archive.org/web/20250114163217/https://aria2.github.io/manual/en/html/aria2c.html
 The archive is a reading aid; the pinned source copy is authoritative here.
 
-bittorrent/bep_0003.rst: torrent encoding used by the local metadata reader and test/torrent-info.sh.
-bittorrent/bep_0023.rst: compact peer list reference for future peer discovery.
+bittorrent/bep_0003.rst: metadata, HTTP announces, and TCP peer framing used by the downloader and its tests.
+bittorrent/bep_0023.rst: compact and original tracker peer lists used by src/tracker-response.awk.
 bittorrent/bep_0019.rst: HTTP seed URLs and file layout used by src/download.sh. Public-domain text, pinned to the same bittorrent.org commit below.
 https://github.com/bittorrent/bittorrent.org/tree/7b7b41f46d57ff1d1cb1e24ed6e9bacfbf958c06/beps
 Both documents retain their public-domain notices.
@@ -40,7 +40,7 @@ The Go engine adapter, its transfer tests, and anacrolix/ snapshots were removed
 libtorrent/: alternative v2.1.2; upgrade guide, build dependencies, and BSD license. Source review only; not built here.
 https://github.com/arvidn/libtorrent/tree/6da363d2994f17c0b3c0450d124cf73a31a73847
 
-Current engine scope: doc/engines.md and doc/checks.md. The aria2 manual is retained as historical reference only.
+Current engine scope: doc/engines.md and doc/checks.md. The aria2 manual also defines flags for the optional independent test seeder in test/peer-interop.sh; aria2 is not a runtime dependency.
 
 libtorrent/c/: raw C ABI and its build rules from the same v2.1.2 commit as the other libtorrent files. libtorrent.h needs native pointers, variadic calls, and structures; the existing BSD license applies. The binding's CMake parent enables Python only; its C build is described by Jamfile.
 

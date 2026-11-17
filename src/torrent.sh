@@ -9,7 +9,7 @@ torrent_run() {
     od -An -v -tu1 "$source" > "$work/bytes" || fail 'cannot read torrent'
     awk -v info_file="$work/info" -f "$SRC_DIR/../lib/utf8.awk" \
         -f "$SRC_DIR/../lib/bencode.awk" -f "$SRC_DIR/../lib/bencode-json.awk" \
-        -f "$SRC_DIR/torrent-plan.awk" -f "$SRC_DIR/torrent-info.awk" \
+        -f "$SRC_DIR/tracker-plan.awk" -f "$SRC_DIR/torrent-plan.awk" -f "$SRC_DIR/torrent-info.awk" \
         -v plan_dir="$work" -v download="$([ "$mode" = download ] && printf yes)" \
         "$work/bytes" > "$work/json" || exit 1
     if [ "$mode" = download ]; then

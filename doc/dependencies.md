@@ -11,6 +11,6 @@ Measured on macOS 27.2.1 arm64, SDK 27.2:
 | Build | Existing sibling shcc, xcrun, SDK, assembler, linker |
 | Added runtime packages | Zero |
 
-The shell path uses sh, awk, cat, curl, dd, dirname, mkdir, mkfifo, mktemp, mv, od, pwd, rm, rmdir, sleep, and wc. Builds also use ln; tests use dash, jq, and Safari. OS commands are reused.
+The shell path uses sh, awk, cat, cmp, curl, dd, dirname, grep, mkdir, mkfifo, mktemp, mv, nc, od, pwd, rm, rmdir, sleep, tr, and wc. Builds also use ln; tests use dash, jq, and Safari. OS commands are reused.
 
 No JavaScript runtime, Go engine, C++ stack, or package manager runs on this path. [Engine scope](engines.md) · [Imports and source records](../ref/UPSTREAM) · [Proof audit](proof.md).

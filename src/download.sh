@@ -2,6 +2,7 @@ fetch_file() {
     curl --disable --fail --location --silent --show-error --globoff \
         --proto '=http,https' --proto-redir '=http,https' --max-redirs 5 \
         --connect-timeout 15 --speed-time 30 --speed-limit 1 \
+        --max-time "${4-0}" \
         --max-filesize "$2" --output "$3" -- "$1"
 }
 verify_pieces() {
@@ -30,7 +31,6 @@ seed_download() {
     verify_pieces
 }
 torrent_download() {
-    [ -s "$work/seeds" ] || fail 'no HTTP seeds; peer downloads are not implemented yet'
     mkdir "$work/data" || exit 1
     name=$(cat "$work/name")
     if [ "$stream" = no ]; then
@@ -43,7 +43,18 @@ torrent_download() {
         if seed_download; then downloaded=yes; break; fi
         printf 'webtorrent: seed failed length or piece checks; trying next\n' >&2
     done < "$work/seeds"
-    [ "$downloaded" = yes ] || fail 'no seed supplied verified torrent data'
+    if [ "$downloaded" = no ]; then
+        . "$SRC_DIR/peer.sh"
+        if [ "$(cat "$work/total")" -eq 0 ]; then : > "$work/payload"
+        else peer_download || fail 'no source supplied verified torrent data'
+        fi
+        position=0
+        while IFS="$tab" read -r index size path suffix; do
+            dd if="$work/payload" of="$work/data/$index" bs=1 skip="$position" count="$size" 2>/dev/null || exit 1
+            [ "$(wc -c < "$work/data/$index")" -eq "$size" ] || fail 'short verified payload'
+            position=$((position+size))
+        done < "$work/files"
+    fi
     if [ "$stream" = yes ]; then
         largest=0; selected=1
         while IFS="$tab" read -r index size path suffix; do

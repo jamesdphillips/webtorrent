@@ -1,4 +1,4 @@
-Build a small WebRTC transport from OS facilities, shell/awk, and under 8 KiB of C compiled with `shcc`. A limited binary data channel works with Safari. This is a prototype; the torrent engine is pending.
+Download v1 torrents using shell/awk and OS commands. A separate small WebRTC transport uses under 8 KiB of C compiled with `shcc`; its limited binary data channel works with Safari. Browser torrent transfers are pending.
 
 ```sh
 bin/build-transport /tmp/webtorrent-dtls
@@ -10,6 +10,6 @@ Read a local torrent without an engine:
 bin/webtorrent info FILE.torrent | jq '.Files[].Path'
 ```
 
-Download a local torrent through its HTTP seeds with `bin/webtorrent FILE.torrent`. Every piece is checked before files appear. Peer downloads are pending. [Usage](man/README.md)
+Download with `bin/webtorrent FILE.torrent`. HTTP seeds and HTTP-tracker/TCP peers are supported. Every piece is checked before files appear. [Usage](man/README.md)
 
 [Progress](doc/transport.md) · [Setup](doc/setup.md) · [Checks](doc/checks.md) · [Contributing](doc/contrib.md)
