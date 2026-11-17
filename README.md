@@ -12,4 +12,6 @@ bin/webtorrent info FILE.torrent | jq '.Files[].Path'
 
 Download with `bin/webtorrent FILE.torrent`. HTTP seeds and HTTP-tracker/TCP peers are supported. Every piece is checked before files appear. [Usage](man/README.md)
 
+Serve downloaded files with `bin/webtorrent seed FILE.torrent`. [Seeding](man/seed.md)
+
 [Progress](doc/transport.md) · [Setup](doc/setup.md) · [Checks](doc/checks.md) · [Contributing](doc/contrib.md)

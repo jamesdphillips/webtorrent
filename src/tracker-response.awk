@@ -29,4 +29,5 @@ END {
             peer(b_text(host),b_uint(b_field[node,"port"]),id)
         }
     } else b_fail("missing peers")
+    if (interval_file!="") printf "%.0f\n",b_uint(b_field[root,"interval"]) > interval_file
 }

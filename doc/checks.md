@@ -11,6 +11,7 @@ dash test/torrent-info.sh
 dash test/download.sh
 dash test/tracker-response.sh
 dash test/peer-download.sh
+dash test/seed.sh
 dash test/clock.sh
 dash test/dtls-handshake.sh
 dash test/udp.sh

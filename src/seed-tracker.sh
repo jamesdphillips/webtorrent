@@ -1,0 +1,20 @@
+seed_announce() {
+    announce_delay=0
+    while IFS= read -r tracker; do
+        case $tracker in *\?*) separator='&' ;; *) separator='?' ;; esac
+        uploaded=$(cat "$work/uploaded")
+        query="info_hash=$info_query&peer_id=$peer_query&port=$listen_port&uploaded=$uploaded&downloaded=0&left=0&compact=1"
+        [ -z "$1" ] || query=$query\&event=$1
+        if fetch_file "$tracker$separator$query" 1048576 "$work/seed-announce-$1" "$2" && [ "$1" != stopped ]; then
+            od -An -v -tu1 "$work/seed-announce-$1" > "$work/seed-announce-bytes"
+            if awk -v interval_file="$work/seed-interval" \
+                -f "$SRC_DIR/../lib/utf8.awk" -f "$SRC_DIR/../lib/bencode.awk" \
+                -f "$SRC_DIR/../lib/bencode-json.awk" -f "$SRC_DIR/tracker-response.awk" \
+                "$work/seed-announce-bytes" > /dev/null; then
+                interval=$(cat "$work/seed-interval")
+                [ "$interval" -le "$announce_delay" ] || announce_delay=$interval
+            fi
+        fi
+    done < "$work/trackers"
+    [ "$announce_delay" -gt 0 ] || announce_delay=1800
+}

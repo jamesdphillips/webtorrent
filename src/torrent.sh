@@ -1,6 +1,6 @@
 . "$SRC_DIR/../lib/work.sh"
 fail() { printf 'webtorrent: %s\n' "$*" >&2; exit 1; }
-usage() { printf '%s\n' 'Usage: webtorrent [download] FILE.torrent [--out DIR | --stdout]' '       webtorrent info FILE.torrent'; }
+usage() { printf '%s\n' 'Usage: webtorrent [download] FILE.torrent [--out DIR | --stdout]' '       webtorrent info FILE.torrent' '       webtorrent seed FILE.torrent [--out DIR] [--port NUMBER]'; }
 
 torrent_run() {
     LC_ALL=C
@@ -10,10 +10,15 @@ torrent_run() {
     awk -v info_file="$work/info" -f "$SRC_DIR/../lib/utf8.awk" \
         -f "$SRC_DIR/../lib/bencode.awk" -f "$SRC_DIR/../lib/bencode-json.awk" \
         -f "$SRC_DIR/tracker-plan.awk" -f "$SRC_DIR/torrent-plan.awk" -f "$SRC_DIR/torrent-info.awk" \
-        -v plan_dir="$work" -v download="$([ "$mode" = download ] && printf yes)" \
+        -v plan_dir="$work" -v download="$([ "$mode" != info ] && printf yes)" \
         "$work/bytes" > "$work/json" || exit 1
-    if [ "$mode" = download ]; then
+    if [ "$mode" != info ]; then
         . "$SRC_DIR/download.sh"
+        if [ "$mode" = seed ]; then
+            . "$SRC_DIR/seed.sh"
+            torrent_seed
+            return
+        fi
         torrent_download
         return
     fi

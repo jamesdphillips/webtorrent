@@ -1,6 +1,8 @@
 # A single outstanding 16 KiB request; binary bytes never enter shell variables.
 peer_read() {
-    dd bs=1 count="$1" <&4 > "$2" 2>/dev/null || return 1
+    dd bs=1 count="$1" <&4 > "$2" 2>/dev/null & read_child=$!
+    wait "$read_child" || return 1
+    read_child=
     [ "$(wc -c < "$2")" -eq "$1" ]
 }
 peer_number() {

@@ -15,4 +15,4 @@ dash test/peer-interop.sh
 
 The last check uses an already-installed aria2 only as an independent test seeder; it skips if absent. No install occurs. Runtime uses OS nc, not aria2.
 
-This first downloader has no parallel requests, resume across runs, incoming connections, seeding, DHT, UDP trackers, magnet lookup, v2-only metadata, or browser torrent peer support. [BEP 3 and 23 sources](../ref/SOURCES).
+Downloads lack parallel requests, resume across runs, DHT, UDP trackers, magnets, v2-only metadata, and browser peers. Use [seed](../man/seed.md) for uploads. [BEP 3 and 23 sources](../ref/SOURCES).

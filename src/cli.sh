@@ -3,11 +3,16 @@ mode=download
 out=$PWD
 out_set=no
 stream=no
+listen_port=6881
+port_set=no
 source=
-case ${1-} in info|download) mode=$1; shift ;; esac
+case ${1-} in info|download|seed) mode=$1; shift ;; esac
 while [ "$#" -gt 0 ]; do
     case $1 in
         -h|--help) usage; exit 0 ;;
+        --port)
+            [ "$#" -ge 2 ] || fail '--port needs a number'
+            listen_port=$2; port_set=yes; shift ;;
         --stdout) [ "$out_set" = no ] || fail 'choose --out or --stdout'; stream=yes ;;
         -o|--out)
             [ "$#" -ge 2 ] || fail '--out needs a directory'
@@ -27,5 +32,11 @@ case $source in /*) ;; *) source=$PWD/$source ;; esac
 [ -f "$source" ] && [ -r "$source" ] || fail 'needs a readable local torrent file'
 if [ "$mode" = info ]; then
     [ "$stream" = no ] && [ "$out_set" = no ] || fail 'info takes no output option'
+fi
+if [ "$mode" = seed ]; then
+    [ "$stream" = no ] || fail 'seed takes no --stdout option'
+    case $listen_port in ''|*[!0-9]*|????????*) fail 'invalid port' ;; esac
+    [ "$listen_port" -gt 0 ] && [ "$listen_port" -le 65535 ] || fail 'invalid port'
+else [ "$port_set" = no ] || fail '--port is only for seed'
 fi
 torrent_run

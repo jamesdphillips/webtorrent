@@ -4,4 +4,6 @@ The route is a small [DTLS](glossary.md#dtls) pipe using OS libraries, with prot
 
 The Go adapter is removed. The downloader uses shell/awk, curl, nc, and OpenSSL for HTTP seeds and HTTP-tracker/TCP peers. Every piece is checked before publishing files. [Peer scope](peers.md).
 
+The [seed command](../man/seed.md) checks local data and serves a snapshot to incoming TCP peers. It uses the same OS tools.
+
 No alternate engine is selected or installed. The saved libtorrent and aria2 sources are past research, not runtime dependencies. [Build](setup.md) · [Checks](checks.md)
