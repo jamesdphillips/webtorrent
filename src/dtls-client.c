@@ -1,5 +1,6 @@
 /* Framed DTLS pipe. */
-void *os_block(char *);
+#include "../lib/os-block.h"
+#include "dtls.h"
 void *dispatch_queue_create(char *, void *);
 void *dispatch_data_create(void *, long, void *, void *);
 void *dispatch_data_create_map(void *, void **, long *);
@@ -27,9 +28,6 @@ extern void *__stdinp, *__stdoutp;
 long fread(void *, long, long, void *);
 long fwrite(void *, long, long, void *);
 void setbuf(void *, void *);
-extern int verified;
-int read_fingerprint(void);
-int read_identity(char *);
 void *queue, *conn, *verify_block, *receive_block, *done;
 int failed, ready;
 void dtls_receive(void *self, void *data, void *context, int complete, void *error) {

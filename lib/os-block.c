@@ -1,4 +1,5 @@
 /* Process-lifetime OS blocks. */
+#include "os-block.h"
 
 extern int _NSConcreteGlobalBlock, ffi_type_pointer, ffi_type_uint8, ffi_type_void;
 void *calloc(int, int);

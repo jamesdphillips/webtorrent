@@ -3,6 +3,7 @@ cd "$(dirname "$0")/.."
 fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-build.XXXXXXXX")
 trap 'rm -rf "$work"' 0
+. ./lib/c-source.sh
 c_bytes=0
 for file in bin/* src/* lib/* test/*; do
     [ -f "$file" ] || continue
@@ -17,9 +18,10 @@ for file in bin/* src/* lib/* test/*; do
             c_bytes=$((c_bytes + $(wc -c < "$file")))
             [ "$c_bytes" -lt 8192 ] || fail 'authored C reaches 8 KiB'
             [ ! -x "$file" ] || fail "$file is executable"
-            dash ../shcc-cli/bin/cc -native -c "$file" -o "$work/check.o"
+            c_source "$file" > "$work/source.c"
+            dash ../shcc-cli/bin/cc -native -c "$work/source.c" -o "$work/check.o"
             continue ;;
-        *.awk)
+        *.awk|*.h)
             [ ! -x "$file" ] || fail "$file is executable"
             continue ;;
         *.sh)

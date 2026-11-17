@@ -1,4 +1,6 @@
 /* OS certificate and identity calls. */
+#include "../lib/os-block.h"
+#include "dtls.h"
 
 void *sec_trust_copy_ref(void *);
 void *SecTrustCopyCertificateChain(void *);
@@ -10,11 +12,9 @@ long CFDataGetLength(void *);
 void CFRelease(void *);
 void *CC_SHA256(void *, int, char *);
 int timingsafe_bcmp(void *, void *, long);
-int os_complete(char *, int);
 void *nw_tls_copy_sec_protocol_options(void *);
 void sec_protocol_options_set_verify_block(void *, void *, void *);
 void sec_release(void *);
-extern void *queue, *verify_block;
 void sec_protocol_options_set_local_identity(void *, void *);
 void *local_identity;
 int read(int, void *, int);
