@@ -7,6 +7,7 @@ dash test/contrib.sh
 dash test/check-project-quotas.sh
 dash test/quota-categories.sh
 dash test/engine-default.sh
+dash test/torrent-info.sh
 dash test/clock.sh
 dash test/dtls-handshake.sh
 dash test/udp.sh
@@ -27,4 +28,4 @@ dash test/stun-reply.sh
 
 Rules check modes, syntax, links, hashes, and the C cap; `.c` uses shcc. [STUN checks](stun.md) use RFC vectors.
 
-Legacy `test/swarm.sh` and `test/webtorrent.sh` need `WEBTORRENT_ENGINE`. They use aria2, BSD netcat, OpenSSL, and a public tracker. Neither proves this transport.
+Local file checks cover paths, JSON, hashes, and malformed input without network access.

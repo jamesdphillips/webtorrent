@@ -6,8 +6,8 @@ License: included in the manual and aria2/COPYING.
 Archived rendered manual: https://web.archive.org/web/20250114163217/https://aria2.github.io/manual/en/html/aria2c.html
 The archive is a reading aid; the pinned source copy is authoritative here.
 
-bittorrent/bep_0003.rst: torrent encoding used by test/swarm.sh.
-bittorrent/bep_0023.rst: compact peer list used by test/swarm.sh.
+bittorrent/bep_0003.rst: torrent encoding used by the local metadata reader and test/torrent-info.sh.
+bittorrent/bep_0023.rst: compact peer list reference for future peer discovery.
 https://github.com/bittorrent/bittorrent.org/tree/7b7b41f46d57ff1d1cb1e24ed6e9bacfbf958c06/beps
 Both documents retain their public-domain notices.
 
@@ -34,14 +34,12 @@ Earlier copies were first committed in b4edaa2. Their original download times an
 Verify from the repo root: shasum -a 256 -c ref/SHA256SUMS
 No archives are stored or extracted. Records and file hashes describe the raw saved files. See doc/checks.md for the full checks.
 
-anacrolix/: selected engine v1.61.0. Raw README, MPL-2.0 license, module files, CLI source, WebRTC signaling, mmap storage, and in-memory piece completion fallback.
-https://github.com/anacrolix/torrent/tree/486bcbe758e0cff0f750fcee9c26268a11250d77
-The files were copied from the checksum-verified Go module cache. go.mod and go.sum pin its build inputs; no custom Go adapter is compiled.
+The Go engine adapter, its transfer tests, and anacrolix/ snapshots were removed on 2026-11-17 at the user's request. Historical reviews remain in UPSTREAM; prior raw snapshots and licenses remain in Git history.
 
 libtorrent/: alternative v2.1.2; upgrade guide, build dependencies, and BSD license. Source review only; not built here.
 https://github.com/arvidn/libtorrent/tree/6da363d2994f17c0b3c0450d124cf73a31a73847
 
-Native-engine build and transfer evidence: doc/engines.md and doc/checks.md. The prior aria2 manual remains for the independent local seeder test.
+Current engine scope: doc/engines.md and doc/checks.md. The aria2 manual is retained as historical reference only.
 
 libtorrent/c/: raw C ABI and its build rules from the same v2.1.2 commit as the other libtorrent files. libtorrent.h needs native pointers, variadic calls, and structures; the existing BSD license applies. The binding's CMake parent enables Python only; its C build is described by Jamfile.
 

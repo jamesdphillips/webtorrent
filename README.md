@@ -4,6 +4,12 @@ Build a small WebRTC transport from OS facilities, shell/awk, and under 8 KiB of
 bin/build-transport /tmp/webtorrent-dtls
 ```
 
-No torrent engine is installed or selected by default.
+Read a local torrent without an engine:
+
+```sh
+bin/webtorrent info FILE.torrent | jq '.Files[].Path'
+```
+
+Downloads are not implemented yet. [File details](man/README.md)
 
 [Progress](doc/transport.md) · [Setup](doc/setup.md) · [Checks](doc/checks.md) · [Contributing](doc/contrib.md)

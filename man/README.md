@@ -1,13 +1,13 @@
 # webtorrent
 
-The small transport is a [prototype](../doc/glossary.md#prototype); it cannot download torrents yet. No engine is selected or installed automatically. [Progress](../doc/transport.md) · [Build](../doc/setup.md)
+Read a local [torrent](../doc/glossary.md#torrent) without a download engine:
 
-The legacy shell interface remains available only with an explicit `WEBTORRENT_ENGINE` executable:
+```sh
+webtorrent info FILE.torrent | jq '.Files[].Path'
+```
 
-`webtorrent [download] SOURCE [--out DIR | --stdout]`
+This prints JSON with the name, file lengths, path arrays, tracker fields, piece counts, and [info hash](../doc/glossary.md#info-hash). A single file has `[Name]` as its path; paths in a multi-file torrent are relative to its named root. No data files are fetched or written.
 
-Pass a local [torrent](../doc/glossary.md#torrent), torrent URL, [magnet](../doc/glossary.md#magnet), or 40-digit hex [info hash](../doc/glossary.md#info-hash). Quote URLs and magnets. Output defaults to `.`; names come from the torrent. Oversized existing files are not trimmed by the prior engine.
+The reader supports v1 torrents, including hybrid files with v1 metadata. It rejects malformed input, invalid UTF-8 text, and lengths above 2^53−1 bytes without JSON output. OpenSSL hashes the original info bytes; no download engine or JavaScript runtime is needed.
 
-`--stdout` saves the whole torrent privately, then emits its largest file; ties use the first found. Temp files are cleared on exit. Logs use stderr; failed downloads emit no payload.
-
-`webtorrent info FILE.torrent` lists local file details through the selected legacy engine. Background seeding is deferred.
+Downloads and background seeding are pending. The small OS transport is a [prototype](../doc/glossary.md#prototype). [Progress](../doc/transport.md) · [Build](../doc/setup.md)

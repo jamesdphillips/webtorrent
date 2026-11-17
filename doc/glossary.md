@@ -2,7 +2,7 @@
 
 ## aria2
 
-The prior download tool, now used only as an independent test seeder. Its command is `aria2c`. See the [manual and source records](../ref/SOURCES).
+An earlier download tool, no longer used by this project. See the [saved manual and source records](../ref/SOURCES).
 
 ## POSIX shell
 
@@ -51,14 +51,6 @@ The original source project from which a saved reference is copied.
 ## SHA-256
 
 A digest used here to check that saved source files have not changed.
-
-## Anacrolix torrent
-
-A prior Go engine, now an explicit legacy option only. See the [saved source](../ref/anacrolix/README.md).
-
-## mmap
-
-A file mapping that lets the OS load and store file data as memory is used. The prior Go engine used this to avoid a recovery race.
 
 ## DTLS
 

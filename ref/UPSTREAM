@@ -1,4 +1,6 @@
-Checked 2026-11-15.
+Go removal, 2026-11-17: removed the engine adapter, transfer tests, and anacrolix/ source snapshots at the user's request. SHA256SUMS now lists only retained sources. Local torrent info uses BEP 3 and shell/awk, with OpenSSL SHA-1 over the original info bytes. Earlier engine reports below are historical and do not describe the current CLI.
+
+Sources checked 2026-11-15 unless dated otherwise below.
 
 New copies fetched by exact Git commit:
 
