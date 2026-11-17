@@ -8,6 +8,7 @@ dash test/check-project-quotas.sh
 dash test/quota-categories.sh
 dash test/engine-default.sh
 dash test/torrent-info.sh
+dash test/download.sh
 dash test/clock.sh
 dash test/dtls-handshake.sh
 dash test/udp.sh
@@ -28,4 +29,4 @@ dash test/stun-reply.sh
 
 Rules check modes, syntax, links, hashes, and the C cap; `.c` uses shcc. [STUN checks](stun.md) use RFC vectors.
 
-Local file checks cover paths, JSON, hashes, and malformed input without network access.
+Download checks use loopback HTTP seeds, corrupt mirrors, and cross-file piece hashes.

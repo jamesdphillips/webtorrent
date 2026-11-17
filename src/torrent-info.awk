@@ -54,5 +54,6 @@ END {
     result=result ",\"Files\":" files "}"
     for (i=b_start[info]; i<=b_end[info]; i++) printf "%c",b_bytes[i] > info_file
     close(info_file)
+    if (download=="yes") download_plan()
     print result
 }

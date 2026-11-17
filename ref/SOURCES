@@ -8,6 +8,7 @@ The archive is a reading aid; the pinned source copy is authoritative here.
 
 bittorrent/bep_0003.rst: torrent encoding used by the local metadata reader and test/torrent-info.sh.
 bittorrent/bep_0023.rst: compact peer list reference for future peer discovery.
+bittorrent/bep_0019.rst: HTTP seed URLs and file layout used by src/download.sh. Public-domain text, pinned to the same bittorrent.org commit below.
 https://github.com/bittorrent/bittorrent.org/tree/7b7b41f46d57ff1d1cb1e24ed6e9bacfbf958c06/beps
 Both documents retain their public-domain notices.
 

@@ -10,6 +10,6 @@ Read a local torrent without an engine:
 bin/webtorrent info FILE.torrent | jq '.Files[].Path'
 ```
 
-Downloads are not implemented yet. [File details](man/README.md)
+Download a local torrent through its HTTP seeds with `bin/webtorrent FILE.torrent`. Every piece is checked before files appear. Peer downloads are pending. [Usage](man/README.md)
 
 [Progress](doc/transport.md) · [Setup](doc/setup.md) · [Checks](doc/checks.md) · [Contributing](doc/contrib.md)

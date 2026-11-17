@@ -7,7 +7,7 @@ trap 'exit 143' TERM HUP
 if WEBTORRENT_ENGINE=/usr/bin/true dash bin/webtorrent download "$work/missing.torrent" \
     --out "$work/data" >"$work/out" 2>"$work/error"; then exit 1; fi
 [ ! -s "$work/out" ] && [ ! -e "$work/data" ]
-grep 'downloads are not implemented' "$work/error" >/dev/null
+grep 'readable local torrent' "$work/error" >/dev/null
 dash bin/webtorrent --help >"$work/help"
 grep 'webtorrent info' "$work/help" >/dev/null
 if dash bin/build-transport >"$work/out" 2>"$work/error"; then exit 1; fi
