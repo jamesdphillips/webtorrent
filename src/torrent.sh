@@ -1,13 +1,14 @@
 . "$SRC_DIR/../lib/work.sh"
 . "$SRC_DIR/../lib/http.sh"
 fail() { printf 'webtorrent: %s\n' "$*" >&2; exit 1; }
-usage() { printf '%s\n' 'Usage: webtorrent [download] FILE.torrent [--out DIR | --stdout]' '       webtorrent info FILE.torrent' '       webtorrent seed FILE.torrent [--out DIR] [--port NUMBER]'; }
+usage() { printf '%s\n' 'Usage: webtorrent [download] SOURCE [--out DIR | --stdout]' '       webtorrent info SOURCE' '       webtorrent seed SOURCE [--out DIR] [--port NUMBER]' 'SOURCE: torrent file, HTTP/HTTPS URL, or v1 magnet URI.'; }
 
 torrent_run() {
     LC_ALL=C
     export LC_ALL
     work_open webtorrent-info
     case $source in
+        magnet:\?*) . "$SRC_DIR/magnet.sh"; magnet_resolve ;;
         http://*|https://*)
             fetch_file "$source" 16777216 "$work/source.torrent" 60 || fail 'cannot fetch torrent metadata'
             source=$work/source.torrent ;;

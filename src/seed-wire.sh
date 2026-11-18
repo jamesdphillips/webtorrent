@@ -23,7 +23,7 @@ seed_exchange() {
     cmp -s "$work/protocol" "$work/expected-protocol" || return 1
     dd if="$work/handshake" bs=1 skip=28 count=20 2>/dev/null > "$work/remote-sha"
     cmp -s "$work/remote-sha" "$work/info-sha" || return 1
-    { printf '\023BitTorrent protocol\000\000\000\000\000\000\000\000'
+    { printf '\023BitTorrent protocol\000\000\000\000\000\020\000\000'
       cat "$work/info-sha" "$work/peer-id"
     } >&3
     awk -v count="$num_pieces" '
@@ -34,6 +34,12 @@ seed_exchange() {
             for(i=0;i<count;i+=8) printf "%c",(count-i>=8 ? 255 : 256-2^(8-(count-i)))
         }
     ' >&3
+    remote_id=0; metadata_size=0; part=0
+    flag=$(od -An -j25 -N1 -tu1 "$work/handshake")
+    if [ "$((flag/16%2))" -eq 1 ]; then
+        printf 'd1:md11:ut_metadatai1ee13:metadata_sizei%see' "$(wc -c < "$work/info" | tr -d ' ')" > "$work/extension"
+        peer_extended 0 "$work/extension" || return 1
+    fi
     interested=no
     while peer_read 4 "$work/length"; do
         length=$(peer_number "$work/length")
@@ -42,6 +48,7 @@ seed_exchange() {
         peer_read "$length" "$work/message" || return 1
         type=$(od -An -N1 -tu1 "$work/message" | tr -d ' ')
         case $type in
+            20) seed_metadata || return 1 ;;
             2) [ "$length" -eq 1 ] || return 1; interested=yes; peer_send 1 || return 1 ;;
             3) [ "$length" -eq 1 ] || return 1; interested=no; peer_send 0 || return 1 ;;
             6) [ "$interested" = yes ] && [ "$length" -eq 13 ] || return 1

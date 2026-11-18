@@ -2,12 +2,15 @@ percent_bytes() {
     od -An -v -tu1 "$1" | awk '{ for (i=1;i<=NF;i++) printf "%%%02X",$i }'
 }
 tracker_peers() {
-    openssl dgst -sha1 -binary "$work/info" > "$work/info-sha" || return 1
-    openssl rand 20 > "$work/peer-id" || return 1
+    if [ ! -f "$work/info-sha" ]; then
+        openssl dgst -sha1 -binary "$work/info" > "$work/info-sha" || return 1
+    fi
+    if [ ! -f "$work/peer-id" ]; then openssl rand 20 > "$work/peer-id" || return 1; fi
     info_query=$(percent_bytes "$work/info-sha")
     peer_query=$(percent_bytes "$work/peer-id")
     total=$(cat "$work/total")
     : > "$work/peers"
+    if [ -f "$work/magnet-peers" ]; then cat "$work/magnet-peers" >> "$work/peers" || return 1; fi
     while IFS= read -r tracker; do
         case $tracker in *\?*) separator='&' ;; *) separator='?' ;; esac
         query="info_hash=$info_query&peer_id=$peer_query&port=6881&uploaded=0&downloaded=0&left=$total&compact=1&event=started"

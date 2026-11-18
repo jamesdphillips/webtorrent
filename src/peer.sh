@@ -2,24 +2,7 @@ peer_transfer() (
     net=
     trap '[ -z "$net" ] || { kill "$net" 2>/dev/null || :; wait "$net" 2>/dev/null || :; }' 0
     trap 'exit 1' INT HUP TERM
-    rm -f "$work/peer.in" "$work/peer.out"
-    mkfifo "$work/peer.in" "$work/peer.out" || exit 1
-    exec 3<>"$work/peer.in"
-    nc -w 30 "$host" "$port" < "$work/peer.in" > "$work/peer.out" 3>&- & net=$!
-    exec 4<"$work/peer.out"
-    { printf '\023BitTorrent protocol\000\000\000\000\000\000\000\000'
-      cat "$work/info-sha" "$work/peer-id"
-    } >&3
-    peer_read 68 "$work/handshake" || exit 1
-    dd if="$work/handshake" bs=1 count=20 2>/dev/null > "$work/protocol"
-    printf '\023BitTorrent protocol' > "$work/expected-protocol"
-    cmp -s "$work/protocol" "$work/expected-protocol" || exit 1
-    dd if="$work/handshake" bs=1 skip=28 count=20 2>/dev/null > "$work/remote-sha"
-    cmp -s "$work/remote-sha" "$work/info-sha" || exit 1
-    if [ "$expected_id" != - ]; then
-        received_id=$(dd if="$work/handshake" bs=1 skip=48 count=20 2>/dev/null | od -An -v -tx1 | tr -d ' \n')
-        [ "$received_id" = "$expected_id" ] || exit 1
-    fi
+    peer_open && peer_hello || exit 1
     peer_send 2 || exit 1
     choked=yes; known=no
     : > "$work/available"
@@ -67,6 +50,7 @@ peer_transfer() (
 peer_download() {
     . "$SRC_DIR/tracker.sh"
     . "$SRC_DIR/../lib/peer-wire.sh"
+    . "$SRC_DIR/../lib/peer-hello.sh"
     tracker_peers || return 1
     piece_length=$(cat "$work/piece-length")
     num_pieces=$(wc -l < "$work/hashes")

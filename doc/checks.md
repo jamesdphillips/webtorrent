@@ -13,3 +13,5 @@ The suite covers modes, syntax, links, source hashes, quotas, local and URL meta
 C compiles only with shcc and must remain below 8 KiB. Size checks bound authored files. [STUN checks](stun.md) use RFC vectors.
 
 [Peer scope and rejection checks](peers.md) · [Torrent URL checks](../test/torrent-url.sh)
+
+[Optional independent magnet check](../test/magnet-interop.sh) uses an already-installed aria2 peer; it installs nothing.

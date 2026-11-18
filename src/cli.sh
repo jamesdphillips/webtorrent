@@ -28,9 +28,10 @@ done
 [ -n "$source" ] || { usage >&2; exit 1; }
 [ -n "$out" ] || fail 'empty output directory'
 case $out in /*) ;; *) out=$PWD/$out ;; esac
-case $source in http://*|https://*) ;; /*) ;; *) source=$PWD/$source ;; esac
+case $source in [Mm][Aa][Gg][Nn][Ee][Tt]:\?*) source=magnet:${source#*:} ;; esac
+case $source in magnet:\?*|http://*|https://*) ;; /*) ;; *) source=$PWD/$source ;; esac
 case $source in
-    http://*|https://*) ;;
+    magnet:\?*|http://*|https://*) ;;
     *) [ -f "$source" ] && [ -r "$source" ] || fail 'needs a readable local torrent file' ;;
 esac
 if [ "$mode" = info ]; then

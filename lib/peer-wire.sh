@@ -21,7 +21,7 @@ peer_send() {
         }
     ' >&3
 }
-peer_message() {
+peer_frame() {
     peer_read 4 "$work/length" || return 1
     length=$(peer_number "$work/length")
     [ "$length" -le 1048576 ] || return 1
@@ -29,6 +29,9 @@ peer_message() {
     [ "$length" -ne 0 ] || return 0
     peer_read "$length" "$work/message" || return 1
     type=$(od -An -N1 -tu1 "$work/message" | tr -d ' ')
+}
+peer_message() {
+    peer_frame || return 1
     case $type in
         0|1)
             [ "$length" -eq 1 ] || return 1

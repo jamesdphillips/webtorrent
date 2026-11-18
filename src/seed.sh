@@ -31,6 +31,9 @@ torrent_seed() {
     . "$SRC_DIR/seed-tracker.sh"
     . "$SRC_DIR/seed-wire.sh"
     . "$SRC_DIR/../lib/peer-wire.sh"
+    . "$SRC_DIR/../lib/peer-hello.sh"
+    . "$SRC_DIR/../lib/metadata.sh"
+    . "$SRC_DIR/seed-metadata.sh"
     openssl dgst -sha1 -binary "$work/info" > "$work/info-sha" || exit 1
     openssl rand 20 > "$work/peer-id" || exit 1
     info_query=$(percent_bytes "$work/info-sha")
