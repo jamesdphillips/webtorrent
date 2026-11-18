@@ -50,7 +50,9 @@ function b_parse(depth,    node,c,n,digits,first,key,key_hex,previous,value) {
                 key=b_parse(depth+1)
                 if (b_type[key]!="s") b_fail("dictionary key is not a string")
                 key_hex=b_hex(key)
-                if (n && "x" key_hex <= "x" previous) b_fail("unsorted or duplicate key")
+                # DHT accepts unsorted keys; repeated keys never pass.
+                if ((n && !b_unordered && "x" key_hex <= "x" previous) || b_seen[node,key_hex]++)
+                    b_fail("unsorted or duplicate key")
                 previous=key_hex
             }
             value=b_parse(depth+1)

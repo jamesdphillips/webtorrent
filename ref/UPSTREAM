@@ -24,6 +24,12 @@ DHT sources, 2026-11-17: bep_0005.rst and bep_0032.rst copied unmodified from ht
 
 Datagram failure isolation, 2026-11-17: sending to an invalid IPv6 scope no longer closes the shared socket. The loopback regression checks a receive timeout followed by continued operation. The shcc-built UDP helper remains 50,960 bytes; authored C totals 8,109 bytes, unchanged by this fix. Framing failures still terminate the helper. No source copies, imports, or packages changed.
 
+DHT packet engine, 2026-11-18: saved BEP 5/32 now drive the prototype in src/dht-*.awk. Local tests cover exact ping bytes, source/transaction/ID matching, binary current/previous tokens, implied ports, IPv4/IPv6 peer storage, unverified-node discovery, bounded parallel lookup, seed-only announces, separate K=8 routing tables, bucket splits, stale-contact ping failures, refresh target ranges, and bounded storage. Real IPv4/IPv6 UDP tests and an independent installed aria2 1.37.0 bootstrap/get_peers exchange pass. The caller publishes readiness only after successful state commit. CLI socket lifecycle, rotating IP-bound token keys, private-torrent exclusion, saved contacts, and peer PORT hints remain pending; this is not yet CLI DHT support.
+
+The dht.libtorrent.org:25401 bootstrap returned a 416-byte nodes field and a 608-byte nodes6 field, with the root v key after y. Strict ordering rejected this otherwise valid response. Only DHT now opts into unordered dictionaries; duplicate keys remain invalid and torrent parsing stays strict. A subsequent 15-second public walk received 34 datagrams and verified 25 routing contacts. A 45-second walk received 62 datagrams, verified 27 nodes, retained 26 routing contacts, and obtained four get_peers tokens. Neither walk announced a torrent. Trials against dht.transmissionbt.com:6881 and router.bittorrent.com:6881 received no datagrams within 15 seconds; this does not identify the cause. Bootstrap names were checked against Transmission's official libtransmission/tr-dht.cc DefaultBootstraps list. No runtime engine or package was installed.
+
+Wayback CDX returned dated text/html pages for BEP 5 at https://web.archive.org/web/20080218114429/http://bittorrent.org:80/beps/bep_0005.html (digest TCXEDLREBSJWXJSGT5WBXCNXKCIGOBZP) and BEP 32 at https://web.archive.org/web/20100612212839/http://bittorrent.org/beps/bep_0032.html (digest R5N4R7PGG6RFXKLMJMGXP4EBAY3QQANU). The pinned raw sources remain authoritative and unchanged.
+
 Sources checked 2026-11-15 unless dated otherwise below.
 
 New copies fetched by exact Git commit:

@@ -26,4 +26,15 @@ printf 'd2:\000\000i1e1:\000i2ee' > "$work/input"
 od -An -v -tu1 "$work/input" > "$work/bytes"
 if LC_ALL=C awk -f lib/bencode.awk -f "$work/alias.awk" "$work/bytes" 2> "$work/error"; then exit 1; fi
 grep 'unsorted or duplicate' "$work/error" >/dev/null
+# DHT tolerates key order; repeated keys remain invalid, including nonadjacent ones.
+printf 'd2:ydi1e2:idi2ee' > "$work/input"
+od -An -v -tu1 "$work/input" > "$work/bytes"
+cat > "$work/unordered.awk" <<'AWK'
+END {root=b_parse(0);if(b_value[b_field[root,"id"]]!=2 || b_value[b_field[root,"yd"]]!=1)exit 1}
+AWK
+if awk -f lib/bencode.awk -f "$work/unordered.awk" "$work/bytes" 2> "$work/error"; then exit 1; fi
+awk -v b_unordered=1 -f lib/bencode.awk -f "$work/unordered.awk" "$work/bytes"
+printf 'd2:ydi1e2:idi2e2:ydi3ee' > "$work/input"
+od -An -v -tu1 "$work/input" > "$work/bytes"
+if awk -v b_unordered=1 -f lib/bencode.awk -f "$work/unordered.awk" "$work/bytes" 2> "$work/error"; then exit 1; fi
 printf 'PASS: binary dictionary keys, exact ordering, no NUL alias to text keys\n'

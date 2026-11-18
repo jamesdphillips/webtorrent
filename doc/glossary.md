@@ -24,6 +24,14 @@ A file that names shared files and contains the data needed to fetch and check t
 
 A link that names shared data by its info hash, without a local torrent file.
 
+## DHT
+
+A distributed hash table: peers find each other through UDP nodes that store peer addresses by info hash. See [BEP 5](../ref/bittorrent/bep_0005.rst).
+
+## KRPC
+
+The bencoded UDP request/reply protocol used by the DHT.
+
 ## Info hash
 
 The SHA-1 digest of a torrent's encoded info section. It identifies the torrent.
