@@ -22,9 +22,3 @@ function b_json(node,    i,text,separator) {
 	}
 	return text (b_type[node]=="d" ? "}" : "]")
 }
-function b_uint(node,    value) {
-	value=b_value[node]
-	if (b_type[node]!="i" || value!~/^[0-9]+$/ || value+0>9007199254740991)
-		b_fail("length must be an exact nonnegative integer")
-	return value+0
-}

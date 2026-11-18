@@ -1,4 +1,10 @@
 # Retain byte spans for hashes of the original encoding.
+function b_uint(node,    value) {
+	value=b_value[node]
+	if (b_type[node]!="i" || value!~/^[0-9]+$/ || value+0>9007199254740991)
+		b_fail("length must be an exact nonnegative integer")
+	return value+0
+}
 function b_fail(message) {
 	print "webtorrent: invalid torrent: " message > "/dev/stderr"
 	exit 1
