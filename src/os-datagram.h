@@ -1,0 +1,26 @@
+struct addrinfo {
+ int flags, family, type, protocol;
+ unsigned length;
+ char *name;
+ char *address;
+ struct addrinfo *next;
+};
+struct pollfd { int fd; short events, returned; };
+int getaddrinfo(char *,char *,struct addrinfo *,struct addrinfo **);
+void freeaddrinfo(struct addrinfo *);
+int socket(int,int,int);
+int setsockopt(int,int,int,void *,unsigned);
+int bind(int,void *,unsigned);
+int getsockname(int,void *,unsigned *);
+long recvfrom(int,void *,long,int,void *,unsigned *);
+long sendto(int,void *,long,int,void *,unsigned);
+int poll(struct pollfd *,unsigned,int);
+long read(int,void *,long);
+long write(int,void *,long);
+void *memcpy(void *,void *,long);
+void *memset(void *,int,long);
+int memcmp(void *,void *,long);
+int strcmp(char *,char *);
+int atoi(char *);
+void *malloc(long);
+long clock_gettime_nsec_np(int);

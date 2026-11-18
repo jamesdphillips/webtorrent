@@ -12,6 +12,10 @@ Metadata source check, 2026-11-17: BEP 9 and 10 copied unmodified from bittorren
 
 Magnet check, 2026-11-17: v1 hex/base32 topics resolve through HTTP trackers or explicit peer hints. A 20,000-byte binary padding field makes the info dictionary cross the 16 KiB metadata-block boundary. Local transfers preserve its exact info hash and payload. Otherwise-valid substituted metadata, wrong block indices, and oversized metadata are rejected before use. An already-installed aria2 1.37.0 both downloaded a magnet from our seed and served magnet metadata/payload to our client. Metadata extension IDs are negotiated per peer. Tracker-free DHT lookup and v2-only magnets remain pending. No runtime engine, install, JavaScript, C, or compiler change.
 
+Datagram foundation, 2026-11-17: raw IPv4/IPv6 sockets, sender addresses, empty and 50 KiB binary datagrams, monotonic clock values, and poll deadline/cancellation checks pass in test/datagram.sh. Socket/DNS/poll ABI declarations come from local SDK 27.2 headers pinned by socket-sdk-hashes.txt. OS declarations moved to interface files; all authored C totals 8,109 bytes and headers 3,483 bytes. The new shcc-built helper is 50,960 bytes and imports only libSystem. Typed block function-pointer invocation replaces libffi; mutual DTLS and rejection tests pass with a 38,512-byte pipe importing four OS libraries. Full Safari transport remains the earlier limited proof. No installs.
+
+UDP tracker source, 2026-11-17: bep_0015.rst copied unmodified from https://raw.githubusercontent.com/bittorrent/bittorrent.org/7b7b41f46d57ff1d1cb1e24ed6e9bacfbf958c06/beps/bep_0015.rst. No license notice is embedded in this text. Wayback CDX returned https://web.archive.org/web/20080219070937/http://bittorrent.org:80/beps/bep_0015.html, digest JQRWMWB5Y6AYOUIXCL2SUPPT4SH45YXV. The pinned raw source defines the planned connect/announce implementation.
+
 Sources checked 2026-11-15 unless dated otherwise below.
 
 New copies fetched by exact Git commit:

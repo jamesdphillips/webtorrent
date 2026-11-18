@@ -16,6 +16,6 @@ for framework in Security Network CoreFoundation; do
 done
 "$SRC_DIR/../../shcc-cli/bin/cc" -native "$work/os-block.c" \
     "$work/dtls-verify.c" "$work/dtls-client.c" \
-    -L "$work" -lSecurity -lNetwork -lCoreFoundation -lffi -o "$work/transport"
+    -L "$work" -lSecurity -lNetwork -lCoreFoundation -o "$work/transport"
 mv "$work/transport" "$output"
 printf 'Built transport probe: %s\n' "$output"

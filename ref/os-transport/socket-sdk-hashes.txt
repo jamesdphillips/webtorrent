@@ -1,0 +1,5 @@
+390119ad68b7867984474b5273abbe405383a3c8a93effd0a3d07a60ce47a20e  usr/include/netdb.h
+809417bb85e700534f8f1a426b4e70f4b0bce0747199ba9f2e7d93b071aaeac9  usr/include/sys/poll.h
+14405cbcbbdf72944e0425f95e5f3627b534f25eefd0e93ba9544a31c9f85cd7  usr/include/sys/socket.h
+e97c1992215250067fb553af2722633a240fdeb675e7560551e872b81a90e8bd  usr/include/netinet/in.h
+0c5af27c35561b09b988f7eba5ace52de8f22fccfa62e3d1225fc666b2bf8119  usr/include/netinet6/in6.h

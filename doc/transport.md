@@ -9,8 +9,8 @@ dash test/dtls-relay.sh
 
 Peers validate client certificates; the client checks the server fingerprint. Identity import uses process memory only. Bad identities and fingerprints fail. Binary datagrams pass both ways, directly and through [UDP relay pipes](udp.md).
 
-Imports: Security, Network, CoreFoundation, libffi, and libSystem, all from the OS. The test peer is macOS LibreSSL. Build: shcc, shell/awk, SDK, assembler, linker. Authored `.c`: 8,082 bytes plus 295 header bytes; tests reject non-OS imports.
+DTLS imports: OS Security, Network, CoreFoundation, and libSystem. The test peer is macOS LibreSSL. Build: shcc, shell/awk, SDK, assembler, linker. All authored `.c`: 8,109 bytes plus 3,483 header bytes. [Raw UDP](datagram.md) imports only libSystem.
 
 The awk [SCTP](glossary.md#sctp) and [STUN](stun.md) codecs pass wire checks. A [limited Safari binary channel](browser.md) passes cookie setup, channel OPEN/ACK, DATA, and cumulative ACKs.
 
-General [ICE](glossary.md#ice), SCTP reliability, and browser torrent transfers remain pending. [CLI downloads](../man/README.md) work separately. [Pipe contract](transport-io.md).
+Full [ICE](glossary.md#ice), SCTP reliability, and browser torrent transfers remain pending. [CLI downloads](../man/README.md) work separately. [Pipe contract](transport-io.md).

@@ -1,23 +1,9 @@
 /* OS certificate and identity calls. */
 #include "../lib/os-block.h"
 #include "dtls.h"
+#include "os-security.h"
 
-void *sec_trust_copy_ref(void *);
-void *SecTrustCopyCertificateChain(void *);
-void *CFArrayGetValueAtIndex(void *, long);
-long CFArrayGetCount(void *);
-void *SecCertificateCopyData(void *);
-void *CFDataGetBytePtr(void *);
-long CFDataGetLength(void *);
-void CFRelease(void *);
-void *CC_SHA256(void *, int, char *);
-int timingsafe_bcmp(void *, void *, long);
-void *nw_tls_copy_sec_protocol_options(void *);
-void sec_protocol_options_set_verify_block(void *, void *, void *);
-void sec_release(void *);
-void sec_protocol_options_set_local_identity(void *, void *);
 void *local_identity;
-int read(int, void *, int);
 char peer_fingerprint[33];
 int verified;
 void dtls_configure(void *self, void *options) {
@@ -50,14 +36,6 @@ void dtls_verify(void *self, void *metadata, void *trust, char *complete) {
 	if (ref) CFRelease(ref);
 }
 
-void *CFDataCreate(void *, void *, long);
-void *CFStringCreateWithCString(void *, char *, int);
-void *CFDictionaryCreate(void *, void **, void **, long, void *, void *);
-void *CFDictionaryGetValue(void *, void *);
-int SecPKCS12Import(void *, void *, void **);
-void *sec_identity_create(void *);
-extern void *kSecImportExportPassphrase, *kSecImportToMemoryOnly;
-extern void *kSecImportItemIdentity, *kCFBooleanTrue;
 int read_identity(char *password) {
 	char blob[8192];
 	int size;

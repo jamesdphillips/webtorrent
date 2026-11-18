@@ -4,4 +4,4 @@ On 2026-11-15, Safari 27.2 exchanged binary data with our [WebRTC](glossary.md#w
 
 Safari opens a channel through [DCEP](glossary.md#dcep) on a fixed IPv4 path. [Dropped DATA recovery](retry.md) and [ordered receive](receive.md) pass. Full association/ACK timing, congestion control, heartbeats, stream reset, general ICE, and torrent logic remain pending.
 
-No installs. Three native processes share one 38,784-byte binary; two shell routers use awk and OS commands. Authored C stays at 8,131 bytes; five direct OS imports. [Build and dependencies](udp.md) · [Repeat the probe](browser-check.md).
+That proof used no installs: three native processes shared a 38,784-byte binary, two shell routers used awk and OS commands, and 8,131 authored C bytes had five direct OS imports. [Current costs](dependencies.md) · [Repeat the probe](browser-check.md).

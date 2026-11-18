@@ -73,6 +73,6 @@ cat "$work/libraries"
 awk 'NR > 1 {
     if ($1 !~ /^\/usr\/lib\// && $1 !~ /^\/System\/Library\//) exit 1
     count++
-} END { if (count != 5) exit 1 }' "$work/libraries"
+} END { if (count != 4) exit 1 }' "$work/libraries"
 printf 'Transport binary bytes: %s\n' "$(wc -c < "$work/client" | tr -d ' ')"
 printf 'PASS: mutual OS DTLS, payload, rejected bad identities/fingerprints\n'

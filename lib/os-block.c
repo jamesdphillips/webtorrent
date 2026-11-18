@@ -1,11 +1,7 @@
 /* Process-lifetime OS blocks. */
 #include "os-block.h"
+#include "os-block-runtime.h"
 
-extern int _NSConcreteGlobalBlock, ffi_type_pointer, ffi_type_uint8, ffi_type_void;
-void *calloc(int, int);
-void *dlsym(void *, char *);
-int ffi_prep_cif(void *, int, int, void *, void **);
-void ffi_call(void *, void *, void *, void **);
 long descriptor[2];
 
 void *os_block(char *name) {
@@ -25,15 +21,9 @@ void *os_block(char *name) {
 
 /* Boolean completion. */
 int os_complete(char *block, int ok) {
-	void *types[2];
-	void *values[2];
-	long cif[8];
-	int rc;
-	types[0] = (void *)&ffi_type_pointer;
-	types[1] = (void *)&ffi_type_uint8;
-	values[0] = (void *)&block;
-	values[1] = (void *)&ok;
-	rc = ffi_prep_cif(cif, 1, 2, (void *)&ffi_type_void, types);
-	if (rc == 0) ffi_call(cif, *(void **)(block + 16), 0, values);
-	return rc;
+	typedef void Completion(void *, unsigned char);
+	Completion *invoke;
+	invoke = *(Completion **)(block + 16);
+	invoke(block, ok);
+	return 0;
 }
