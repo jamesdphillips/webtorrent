@@ -45,6 +45,14 @@ for host in 127.0.0.1 ::1; do
     [ ! -s "$udp_dir/body" ]
 done
 wait "$server"; server=
+# An invalid IPv6 scope must not destroy a shared socket used for other peers.
+od -An -v -tu1 "$work/destination" | awk '
+{for(i=1;i<=NF;i++)b[++n]=$i}
+END{b[9]=254;b[10]=128;for(i=25;i<=28;i++)b[i]=255;for(i=1;i<=28;i++)printf "%c",b[i]}' > "$work/unreachable"
+printf probe > "$work/want"
+udp_timeout 100
+udp_send "$work/unreachable" "$work/want"
+if udp_receive; then exit 1; else [ "$?" -eq 2 ]; fi
 first=$(transport_now "$udp_binary")
 udp_timeout 100
 if udp_receive; then exit 1; else [ "$?" -eq 2 ]; fi

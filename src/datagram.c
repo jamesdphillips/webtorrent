@@ -60,11 +60,11 @@ int main(int argc,char **argv) {
    if(!size) { if(io(0,(char *)&timeout,4,0)!=4 || timeout< -1) return 4; continue; }
    if(size<28 || size>65563 || io(0,packet,size,0)!=size) return 4;
    if((packet[1]!=2 && packet[1]!=30) || packet[0]!=(packet[1]==2 ? 16 : 28)) return 4;
-   map(packet); if(sendto(fd,packet+28,size-28,0,packet,28)!=size-28) return 5;
+   map(packet); if(sendto(fd,packet+28,size-28,0,packet,28)!=size-28) continue;
   }
   if(fds[1].returned) {
    memset(packet,0,28); len=28;
-   n=recvfrom(fd,packet+28,65535,0,packet,&len); if(n<0) return 5;
+   n=recvfrom(fd,packet+28,65535,0,packet,&len); if(n<0) continue;
    unmap(packet); size=n+28;
    if(io(1,(char *)&size,4,1)!=4 || io(1,packet,size,1)!=size) return 3;
   }
