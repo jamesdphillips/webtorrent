@@ -10,7 +10,7 @@ Read a local torrent without an engine:
 bin/webtorrent info FILE.torrent | jq '.Files[].Path'
 ```
 
-Download with `bin/webtorrent FILE.torrent`. HTTP seeds and HTTP-tracker/TCP peers are supported. Every piece is checked before files appear. [Usage](man/README.md)
+Download with `bin/webtorrent FILE.torrent` or an HTTP/HTTPS torrent URL. HTTP seeds and HTTP-tracker/TCP peers are supported. Every piece is checked before files appear. [Usage](man/README.md) · [Sources](man/sources.md)
 
 Serve downloaded files with `bin/webtorrent seed FILE.torrent`. [Seeding](man/seed.md)
 

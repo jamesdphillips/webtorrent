@@ -28,8 +28,11 @@ done
 [ -n "$source" ] || { usage >&2; exit 1; }
 [ -n "$out" ] || fail 'empty output directory'
 case $out in /*) ;; *) out=$PWD/$out ;; esac
-case $source in /*) ;; *) source=$PWD/$source ;; esac
-[ -f "$source" ] && [ -r "$source" ] || fail 'needs a readable local torrent file'
+case $source in http://*|https://*) ;; /*) ;; *) source=$PWD/$source ;; esac
+case $source in
+    http://*|https://*) ;;
+    *) [ -f "$source" ] && [ -r "$source" ] || fail 'needs a readable local torrent file' ;;
+esac
 if [ "$mode" = info ]; then
     [ "$stream" = no ] && [ "$out_set" = no ] || fail 'info takes no output option'
 fi

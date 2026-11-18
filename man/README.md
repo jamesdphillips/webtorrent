@@ -1,6 +1,6 @@
 # webtorrent
 
-Read a local [torrent](../doc/glossary.md#torrent) without a download engine:
+Read a local [torrent](../doc/glossary.md#torrent) or [HTTP/HTTPS torrent URL](sources.md):
 
 ```sh
 webtorrent info FILE.torrent | jq '.Files[].Path'

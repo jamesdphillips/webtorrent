@@ -1,4 +1,5 @@
 . "$SRC_DIR/../lib/work.sh"
+. "$SRC_DIR/../lib/http.sh"
 fail() { printf 'webtorrent: %s\n' "$*" >&2; exit 1; }
 usage() { printf '%s\n' 'Usage: webtorrent [download] FILE.torrent [--out DIR | --stdout]' '       webtorrent info FILE.torrent' '       webtorrent seed FILE.torrent [--out DIR] [--port NUMBER]'; }
 
@@ -6,6 +7,11 @@ torrent_run() {
     LC_ALL=C
     export LC_ALL
     work_open webtorrent-info
+    case $source in
+        http://*|https://*)
+            fetch_file "$source" 16777216 "$work/source.torrent" 60 || fail 'cannot fetch torrent metadata'
+            source=$work/source.torrent ;;
+    esac
     od -An -v -tu1 "$source" > "$work/bytes" || fail 'cannot read torrent'
     awk -v info_file="$work/info" -f "$SRC_DIR/../lib/utf8.awk" \
         -f "$SRC_DIR/../lib/bencode.awk" -f "$SRC_DIR/../lib/bencode-json.awk" \

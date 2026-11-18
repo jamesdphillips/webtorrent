@@ -2,8 +2,9 @@
 set -eu
 port=$1
 body=$2
+status=${3-200 OK}
 mkfifo "$body.requests" "$body.replies"
-{ printf 'HTTP/1.1 200 OK\r\nContent-Length: %s\r\nConnection: close\r\n\r\n' "$(wc -c < "$body")"
+{ printf 'HTTP/1.1 %s\r\nContent-Length: %s\r\nConnection: close\r\n\r\n' "$status" "$(wc -c < "$body")"
   cat "$body"
 } > "$body.response"
 child=
