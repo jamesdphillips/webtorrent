@@ -1,7 +1,8 @@
 set -eu
 export WEBTORRENT_DHT=yes
 cd "$(dirname "$0")/.."
-. ./lib/children.sh
+LIB_DIR=$PWD/lib
+. ./lib/core/children.sh
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-private.XXXXXXXX")
 seeder= announcer= empty_server= good_server= bad_server=
 trap 'stop_children "$announcer" "$seeder" "$empty_server" "$good_server" "$bad_server";rm -rf "$work"' 0

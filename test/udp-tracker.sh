@@ -1,6 +1,7 @@
 set -eu
 export WEBTORRENT_DHT=no
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-udp-tracker-test.XXXXXXXX")
 tracker= seeder=
 mode=${1-good}
@@ -37,7 +38,7 @@ tries=0
 until grep 'seeding TCP' "$work/seed.error" >/dev/null; do
     tries=$((tries+1)); [ "$tries" -lt 10 ] || { cat "$work/seed.error"; exit 1; }; sleep 1
 done
-. lib/clock.sh
+. lib/core/clock.sh
 started=$(transport_now "$work/datagram")
 if [ "$mode" = quiet ]; then
     tries=0

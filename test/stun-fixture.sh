@@ -1,5 +1,6 @@
 set -eu
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 LC_ALL=C
 export LC_ALL
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-stun.XXXXXXXX")

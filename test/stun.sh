@@ -1,7 +1,7 @@
 . "$(dirname "$0")/stun-fixture.sh"
 for id in 1 2 3; do
     sed -n "${id}p" "$work/vectors" >"$work/vector"
-    awk -v work="$work" -f lib/bytes.awk -f lib/stun.awk -f test/stun.awk \
+    awk -v work="$work" -f lib/core/bytes.awk -f lib/ice/stun.awk -f test/stun.awk \
         "$work/vector" >"$work/input.$id"
     /usr/bin/openssl dgst -sha1 -hmac 'VOkJxbRl1RmTxUk/WvJxBt' -binary \
         <"$work/input.$id" >"$work/mac"

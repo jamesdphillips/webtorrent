@@ -1,6 +1,7 @@
 set -eu
 export WEBTORRENT_DHT=no
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-magnet.XXXXXXXX")
 seeder= tracker=
 cleanup() {
@@ -17,7 +18,7 @@ port=$((42000+$$%10000)); announce_port=$((port+1))
 mkdir "$work/parser"
 # Fixed vector: ASCII foobar followed by fourteen zero bytes.
 printf 'magnet:?xt=urn:btih:MZXW6YTBOIAAAAAAAAAAAAAAAAAAAAAA\n' |
-    awk -v directory="$work/parser" -f src/magnet.awk
+    awk -v directory="$work/parser" -f lib/metainfo/magnet.awk
 vector=$(od -An -v -tx1 "$work/parser/info-sha" | tr -d ' \n')
 [ "$vector" = 666f6f6261720000000000000000000000000000 ]
 mkdir "$work/seed" "$work/temp"

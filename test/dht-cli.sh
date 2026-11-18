@@ -1,13 +1,14 @@
 set -eu
 export WEBTORRENT_DHT=yes
 cd "$(dirname "$0")/.."
-SRC_DIR=$PWD/src
+LIB_DIR=$PWD/lib
+LIB_DIR=$PWD/lib
 . ./test/dht-helper.sh
-. ./lib/datagram.sh
-. ./lib/clock.sh
-. ./src/dht-token.sh
-. ./src/dht-worker.sh
-. ./lib/peer-wire.sh
+. ./lib/native/datagram.sh
+. ./lib/core/clock.sh
+. ./lib/dht/token.sh
+. ./lib/dht/worker.sh
+. ./lib/peer/wire.sh
 router= seeder= probe_router= probe_tcp=
 cleanup() {
     stop_children "${read_child-}" "$probe_tcp" "$probe_router" "$seeder" "$router"

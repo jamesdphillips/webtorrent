@@ -6,6 +6,8 @@ The [original guide](../.og/doc/contrib/README.md) holds the shared rules. Agent
 
 See the [rule audit](audit.md) for the gaps found and fixed.
 
+[Library modules and quotas](modules.md) · [Library entry points](library.md)
+
 [Engine choice](engines.md) · [Build setup](setup.md)
 
 [Small OS transport progress](transport.md)

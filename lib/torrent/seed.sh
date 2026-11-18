@@ -24,13 +24,13 @@ seed_close() {
 }
 torrent_seed() {
 	seed_snapshot
-	. "$SRC_DIR/tracker.sh"
-	. "$SRC_DIR/seed-tracker.sh"
-	. "$SRC_DIR/seed-wire.sh"
-	. "$SRC_DIR/../lib/peer-wire.sh"
-	. "$SRC_DIR/../lib/peer-hello.sh"
-	. "$SRC_DIR/../lib/metadata.sh"
-	. "$SRC_DIR/seed-metadata.sh"
+	. "$LIB_DIR/tracker/client.sh"
+	. "$LIB_DIR/tracker/seed.sh"
+	. "$LIB_DIR/peer/seed.sh"
+	. "$LIB_DIR/peer/wire.sh"
+	. "$LIB_DIR/peer/hello.sh"
+	. "$LIB_DIR/peer/metadata.sh"
+	. "$LIB_DIR/peer/metadata-seed.sh"
 	tracker_identity || exit 1
 	piece_length=$(cat "$work/piece-length")
 	num_pieces=$(wc -l < "$work/hashes")

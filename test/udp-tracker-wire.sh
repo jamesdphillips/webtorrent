@@ -1,12 +1,13 @@
 set -eu
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 LC_ALL=C
 export LC_ALL
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-udp-wire.XXXXXXXX")
 trap 'rm -rf "$work"' 0
 run() {
     od -An -v -tu1 "$work/input" > "$work/bytes"
-    awk -f lib/bytes.awk -f src/udp-tracker.awk "$@" "$work/bytes" > "$work/out" 2> "$work/error"
+    awk -f lib/core/bytes.awk -f lib/tracker/udp.awk "$@" "$work/bytes" > "$work/out" 2> "$work/error"
 }
 printf '\001\002\003\004' > "$work/input"
 run -v mode=connect
@@ -64,10 +65,10 @@ run -v mode=valid -v issued=100000 -v now=159999
 if run -v mode=valid -v issued=100000 -v now=160000; then exit 1; fi
 if run -v mode=valid -v issued=100000 -v now=99999; then exit 1; fi
 mkdir "$work/url"
-printf 'udp://[fe80::1%%25en0]:1337/path?auth=x\n' | awk -v directory="$work/url" -f src/udp-url.awk
+printf 'udp://[fe80::1%%25en0]:1337/path?auth=x\n' | awk -v directory="$work/url" -f lib/core/udp-url.awk
 [ "$(cat "$work/url/host")" = fe80::1%en0 ]
 [ "$(cat "$work/url/url-data")" = '/path?auth=x' ]
 for url in 'udp://host:0/' 'udp://host:65536/' 'udp://-bad:80/' 'udp://user@host:80/' 'udp://::1:80/' 'udp://host:80/\bad'; do
-    if printf '%s\n' "$url" | awk -v directory="$work/url" -f src/udp-url.awk > "$work/out" 2> "$work/error"; then exit 1; fi
+    if printf '%s\n' "$url" | awk -v directory="$work/url" -f lib/core/udp-url.awk > "$work/out" 2> "$work/error"; then exit 1; fi
 done
 printf 'PASS: UDP tracker wire vectors, opaque cookies, 64-bit counts, IPv6, URL chunks, retry expiry\n'

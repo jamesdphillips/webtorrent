@@ -1,31 +1,33 @@
-. "$SRC_DIR/../lib/work.sh"
-. "$SRC_DIR/../lib/http.sh"
-. "$SRC_DIR/dht.sh"
-fail() { printf 'webtorrent: %s\n' "$*" >&2; exit 1; }
-usage() { printf '%s\n' 'Usage: webtorrent [download] SOURCE [--out DIR | --stdout]' '       webtorrent info SOURCE' '       webtorrent seed SOURCE [--out DIR] [--port NUMBER]' 'Options: --dht-node HOST:PORT, --state DIR, --no-dht' 'SOURCE: torrent file, HTTP/HTTPS URL, or v1 magnet URI.'; }
-
-torrent_run() {
+. "$LIB_DIR/core/work.sh"
+. "$LIB_DIR/core/http.sh"
+. "$LIB_DIR/dht/client.sh"
+torrent_run() ( torrent_exec "$@"; )
+torrent_exec() {
+	fail() { printf 'webtorrent: %s\n' "$*" >&2; exit 1; }
+	[ "$#" -eq 8 ] || fail 'torrent_run needs MODE SOURCE OUT STREAM STATE PORT DHT NODES'
+	mode=$1; source=$2; out=$3; stream=$4; state=$5; listen_port=$6; dht_enabled=$7; dht_nodes=$8
+	case $mode in info|download|seed) ;; *) fail 'invalid torrent mode' ;; esac
 	LC_ALL=C
 	export LC_ALL
 	work_open webtorrent-info
 	case $source in
-		magnet:\?*) . "$SRC_DIR/magnet.sh"; magnet_resolve ;;
+		magnet:\?*) . "$LIB_DIR/torrent/magnet.sh"; magnet_resolve ;;
 		http://*|https://*)
 			fetch_file "$source" 16777216 "$work/source.torrent" 60 || fail 'cannot fetch torrent metadata'
 			source=$work/source.torrent ;;
 	esac
 	od -An -v -tu1 "$source" > "$work/bytes" || fail 'cannot read torrent'
-	awk -v info_file="$work/info" -f "$SRC_DIR/../lib/utf8.awk" \
-		-f "$SRC_DIR/../lib/bencode.awk" -f "$SRC_DIR/../lib/bencode-json.awk" \
-		-f "$SRC_DIR/tracker-plan.awk" -f "$SRC_DIR/torrent-plan.awk" -f "$SRC_DIR/torrent-info.awk" \
+	awk -v info_file="$work/info" -f "$LIB_DIR/core/utf8.awk" \
+		-f "$LIB_DIR/core/bencode.awk" -f "$LIB_DIR/core/json.awk" \
+		-f "$LIB_DIR/metainfo/discovery.awk" -f "$LIB_DIR/metainfo/files.awk" -f "$LIB_DIR/metainfo/info.awk" \
 		-v plan_dir="$work" -v download="$([ "$mode" != info ] && printf yes)" \
 		"$work/bytes" > "$work/json" || exit 1
 	private=$(cat "$work/private")
 	[ "$private" != 1 ] || dht_stop
 	if [ "$mode" != info ]; then
-		. "$SRC_DIR/download.sh"
+		. "$LIB_DIR/torrent/download.sh"
 		if [ "$mode" = seed ]; then
-			. "$SRC_DIR/seed.sh"
+			. "$LIB_DIR/torrent/seed.sh"
 			torrent_seed
 			return
 		fi

@@ -1,12 +1,13 @@
 set -eu
 cd "$(dirname "$0")/.."
-SRC_DIR=$PWD/src
+LIB_DIR=$PWD/lib
+LIB_DIR=$PWD/lib
 LC_ALL=C; export LC_ALL
 . ./test/dht-helper.sh
-. ./lib/datagram.sh
-. ./lib/clock.sh
-. ./src/dht-token.sh
-. ./src/dht-worker.sh
+. ./lib/native/datagram.sh
+. ./lib/core/clock.sh
+. ./lib/dht/token.sh
+. ./lib/dht/worker.sh
 udp_binary=$work/udp
 bin/build-datagram "$udp_binary"
 worker_a= worker_b= udp_pid= udp_reader=
@@ -19,7 +20,7 @@ cleanup() {
 }
 trap cleanup 0
 trap 'exit 1' HUP INT TERM
-start_worker() { exec "${DHT_WORKER_SHELL:-dash}" ./test/dht-worker-entry.sh "$SRC_DIR" "$udp_binary" "$@"; }
+start_worker() { exec "${DHT_WORKER_SHELL:-dash}" ./test/dht-worker-entry.sh "$LIB_DIR" "$udp_binary" "$@"; }
 closed_worker() {
     [ -f "$1/closed" ]
     if kill -0 "$(cat "$1/native-pid")" 2>/dev/null; then exit 1; fi
@@ -51,14 +52,14 @@ cat > "$work/token.awk" <<'AWK'
 END{r=b_parse(0);v=b_field[b_field[r,"r"],"token"];if(b_length[v]!=8)exit 1;print "x" b_hex(v)}
 AWK
 get_peers "$work/server4"
-token=$(awk -f lib/bencode.awk -f "$work/token.awk" "$work/reply-bytes")
+token=$(awk -f lib/core/bencode.awk -f "$work/token.awk" "$work/reply-bytes")
 cp "$udp_dir/local" "$work/first-client"
 udp_close; udp_open "$work/client2" 0
 if cmp -s "$work/first-client" "$udp_dir/local"; then exit 1; fi
 announce "$work/server4"
 grep -a '1:y1:r' "$udp_dir/body" > /dev/null
 get_peers "$work/server6"
-other=$(awk -f lib/bencode.awk -f "$work/token.awk" "$work/reply-bytes")
+other=$(awk -f lib/core/bencode.awk -f "$work/token.awk" "$work/reply-bytes")
 [ "$other" != "$token" ]
 announce "$work/server6"
 grep -a 'i203e' "$udp_dir/body" > /dev/null

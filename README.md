@@ -15,3 +15,5 @@ Download with `bin/webtorrent FILE.torrent`, an HTTP/HTTPS torrent URL, or a v1 
 Serve downloaded files with `bin/webtorrent seed FILE.torrent`. [Seeding](man/seed.md)
 
 [Progress](doc/transport.md) · [Setup](doc/setup.md) · [Checks](doc/checks.md) · [Contributing](doc/contrib.md)
+
+[Library modules](doc/modules.md) · [Library usage](doc/library.md)

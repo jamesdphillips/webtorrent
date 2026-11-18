@@ -10,8 +10,8 @@ cleanup() {
 }
 trap cleanup 0
 trap 'exit 1' INT TERM HUP
-. ./lib/peer-wire.sh
-. ./lib/peer-hello.sh
+. ./lib/peer/wire.sh
+. ./lib/peer/hello.sh
 mkfifo "$work/in" "$work/out"
 exec 3<>"$work/out"
 nc -l 127.0.0.1 "$port" < "$work/out" > "$work/in" 3>&- & net=$!

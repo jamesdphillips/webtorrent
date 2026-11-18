@@ -1,5 +1,6 @@
 set -eu
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-dns-test.XXXXXXXX")
 trap 'rm -rf "$work"' 0
 bin/build-datagram "$work/udp"

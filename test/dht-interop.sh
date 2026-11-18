@@ -1,13 +1,14 @@
 set -eu
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 LC_ALL=C; export LC_ALL
 aria2=$(command -v aria2c) || { printf 'SKIP: aria2c is not installed\n'; exit 0; }
-SRC_DIR=$PWD/src
+LIB_DIR=$PWD/lib
 . ./test/dht-helper.sh
-. ./lib/datagram.sh
-. ./lib/clock.sh
-. ./src/dht-token.sh
-. ./src/dht-worker.sh
+. ./lib/native/datagram.sh
+. ./lib/core/clock.sh
+. ./lib/dht/token.sh
+. ./lib/dht/worker.sh
 udp_binary=$work/udp
 aria= worker=
 cleanup() {

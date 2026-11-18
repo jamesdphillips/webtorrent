@@ -1,6 +1,6 @@
 dht_resolve() {
 	mkdir -p resolve
-	printf '%s\n' "$1" | awk -v directory=resolve -f "$SRC_DIR/udp-url.awk" || return 1
+	printf '%s\n' "$1" | awk -v directory=resolve -f "$LIB_DIR/core/udp-url.awk" || return 1
 	"$udp_binary" resolve "$(cat "resolve/host")" "$(cat "resolve/port")" all > resolved & resolver=$!
 	while kill -0 "$resolver" 2>/dev/null; do
 		kill -0 "$$" 2>/dev/null || exit 0
@@ -54,8 +54,8 @@ dht_worker() {
 		if awk -v dir=. -v own="$own" -v target="$target" -v listen="$listen" \
 			-v now="$now" -v mode="$mode" -v seed="$seed" \
 			-v current_token="$current_token" -v previous_token="$previous_token" \
-			-f "$SRC_DIR/../lib/bytes.awk" -f "$SRC_DIR/../lib/bencode.awk" -f "$SRC_DIR/dht-wire.awk" \
-			-f "$SRC_DIR/dht-table.awk" -f "$SRC_DIR/dht-packet.awk" -f "$SRC_DIR/dht-step.awk" bytes 2>/dev/null; then
+			-f "$LIB_DIR/core/bytes.awk" -f "$LIB_DIR/core/bencode.awk" -f "$LIB_DIR/dht/wire.awk" \
+			-f "$LIB_DIR/dht/table.awk" -f "$LIB_DIR/dht/packet.awk" -f "$LIB_DIR/dht/step.awk" bytes 2>/dev/null; then
 			mv next state
 			mv peers-next peers
 			mv routes-next routes

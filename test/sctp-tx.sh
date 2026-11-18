@@ -1,4 +1,5 @@
 set -eu
 cd "$(dirname "$0")/.."
-awk -f lib/sctp-tx.awk -f test/sctp-tx.awk
+LIB_DIR=$PWD/lib
+awk -f lib/sctp/tx.awk -f test/sctp-tx.awk
 printf 'PASS: SCTP retry deadlines, backoff, Karn RTT, credit, TSN wrap, and limit\n'

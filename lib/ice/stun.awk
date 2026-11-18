@@ -1,5 +1,5 @@
 # STUN wire codec, RFC 8489. Layout and fingerprint checks do not authenticate.
-# Load lib/bytes.awk first. Callers must verify the HMAC before using attributes.
+# Load lib/core/bytes.awk first. Callers must verify the HMAC before using attributes.
 function stun_layout(b,n,attrs,    i,at,len,type,after_mac) {
 	for (i in attrs) delete attrs[i]
 	if (n<20 || n>65552 || n%4) return 0

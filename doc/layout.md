@@ -2,7 +2,7 @@
 
 Follow the [original layout](../.og/doc/folder-structure.md).
 
-`bin/` holds executable commands: no extension, `#!/bin/sh`, and only a binding to `src/`. Put app code in `src/` and shared helpers in `lib/`.
+`bin/` holds executable commands: no extension, `#!/bin/sh`, and only a binding to `src/`. `src/` parses command arguments and presents errors and help. Reusable code lives in the subject modules under `lib/`; libraries do not call CLI files. [Modules and quotas](modules.md) · [Library entry points](library.md).
 
 Shell files ending in `.sh` have no shebang and are not executable. Pass them to dash or source them.
 

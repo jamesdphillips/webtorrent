@@ -1,9 +1,10 @@
 set -eu
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 work=$(mktemp -d /tmp/webtorrent-dht-token-test.XXXXXXXX)
 trap 'rm -rf "$work"' 0
 dir=$work
-. ./src/dht-token.sh
+. ./lib/dht/token.sh
 native=$work/udp
 bin/build-datagram "$native"
 cd "$work"

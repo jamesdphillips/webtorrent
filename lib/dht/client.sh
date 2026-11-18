@@ -1,7 +1,7 @@
-. "$SRC_DIR/../lib/datagram.sh"
-. "$SRC_DIR/../lib/clock.sh"
-. "$SRC_DIR/dht-token.sh"
-. "$SRC_DIR/dht-worker.sh"
+. "$LIB_DIR/native/datagram.sh"
+. "$LIB_DIR/core/clock.sh"
+. "$LIB_DIR/dht/token.sh"
+. "$LIB_DIR/dht/worker.sh"
 dht_stop() {
 	[ -z "${dht_pid-}" ] || { kill "$dht_pid" 2>/dev/null || :; wait "$dht_pid" 2>/dev/null || :; }
 	dht_pid=
@@ -20,7 +20,7 @@ dht_start() {
 	: > "$dht/bootstrap"
 	(umask 077; mkdir -p "$state") || return 1
 	udp_binary=$work/udp-pipe
-	[ -x "$udp_binary" ] || "$SRC_DIR/../bin/build-datagram" "$udp_binary" || return 1
+	[ -x "$udp_binary" ] || build_datagram "$udp_binary" || return 1
 	dht_hash=x$(od -An -v -tx1 "$work/info-sha" | tr -d ' \n')
 	[ "${#dht_hash}" -eq 41 ] || return 1
 	dht_worker "$dht" "$state/dht-routes" "x$(openssl rand -hex 20)" "$dht_hash" "$1" & dht_pid=$!

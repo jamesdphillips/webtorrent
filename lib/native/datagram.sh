@@ -1,12 +1,13 @@
 # Private UDP socket with framed sender addresses and native poll deadlines.
-. "$SRC_DIR/../lib/children.sh"
+. "$LIB_DIR/core/children.sh"
+. "$LIB_DIR/native/build-datagram.sh"
 udp_open() {
 	udp_dir=$1; udp_pid= udp_reader=
 	case $2 in ''|*[!0-9]*|????????*) return 1 ;; esac
 	[ "$2" -le 65535 ] || return 1
 	mkdir -p "$udp_dir" || return 1
 	if [ ! -x "$udp_binary" ]; then
-		"$SRC_DIR/../bin/build-datagram" "$udp_binary" || return 1
+		build_datagram "$udp_binary" || return 1
 	fi
 	mkfifo "$udp_dir/in" "$udp_dir/out" || return 1
 	exec 7<>"$udp_dir/in"

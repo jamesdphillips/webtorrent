@@ -1,5 +1,5 @@
 . "$(dirname "$0")/stun-fixture.sh"
-. lib/frame.sh
+. lib/core/frame.sh
 password=VOkJxbRl1RmTxUk/WvJxBt
 sed -n '1p' "$work/vectors" | awk '{ for (i=2; i<=NF; i++) printf "%c",$i }' >"$work/payload"
 frame_wrap "$work"

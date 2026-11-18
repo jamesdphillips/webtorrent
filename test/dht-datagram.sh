@@ -1,9 +1,10 @@
 set -eu
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 LC_ALL=C; export LC_ALL
-SRC_DIR=$PWD/src
+LIB_DIR=$PWD/lib
 . ./test/dht-helper.sh
-. ./lib/datagram.sh
+. ./lib/native/datagram.sh
 udp_binary=$work/udp
 server= udp_pid= udp_reader=
 cleanup() {
@@ -55,7 +56,7 @@ printf 'd1:ad2:id20:mnopqrstuvwxyz1234569:info_hash20:mnopqrstuvwxyz123456e1:q9:
 cat > "$work/token.awk" <<'AWK'
 END{r=b_parse(0);if(b_hex(b_field[b_field[r,"r"],"token"])!="00ff01")exit 1}
 AWK
-awk -f lib/bencode.awk -f "$work/token.awk" "$work/reply-bytes"
+awk -f lib/core/bencode.awk -f "$work/token.awk" "$work/reply-bytes"
 for pair in "$v4 bad" "$v6 good"; do
     set -- $pair
     if [ "$2" = good ]; then tok='\000\377\001'; else tok=bad; fi
@@ -68,6 +69,6 @@ printf 'd1:ad2:id20:mnopqrstuvwxyz1234569:info_hash20:mnopqrstuvwxyz123456e1:q9:
 cat > "$work/values.awk" <<'AWK'
 END{r=b_parse(0);v=b_field[b_field[r,"r"],"values"];if(b_count[v]!=1 || b_hex(b_item[v,1])!="000000000000000000000000000000011ae2")exit 1}
 AWK
-awk -f lib/bencode.awk -f "$work/values.awk" "$work/reply-bytes"
+awk -f lib/core/bencode.awk -f "$work/values.awk" "$work/reply-bytes"
 wait "$server"; server=
 printf 'PASS: DHT queries and binary replies over real IPv4/IPv6 UDP sockets\n'

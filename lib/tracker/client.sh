@@ -1,4 +1,4 @@
-. "$SRC_DIR/udp-tracker.sh"
+. "$LIB_DIR/tracker/udp.sh"
 percent_bytes() {
 	od -An -v -tu1 "$1" | awk '{ for (i=1;i<=NF;i++) printf "%%%02X",$i }'
 }
@@ -29,7 +29,7 @@ tracker_peers() {
 		query="info_hash=$info_query&peer_id=$peer_query&port=6881&uploaded=0&downloaded=0&left=$total&compact=1&event=started"
 		if fetch_file "$tracker$separator$query" 1048576 "$work/announce" 30; then
 			od -An -v -tu1 "$work/announce" > "$work/announce-bytes" || continue
-			if awk -f "$SRC_DIR/../lib/bencode.awk" -f "$SRC_DIR/tracker-response.awk" \
+			if awk -f "$LIB_DIR/core/bencode.awk" -f "$LIB_DIR/tracker/response.awk" \
 				"$work/announce-bytes" > "$work/tracker-peers"; then
 				cat "$work/tracker-peers" >> "$work/peers"
 				[ "$private" != 1 ] || return 0

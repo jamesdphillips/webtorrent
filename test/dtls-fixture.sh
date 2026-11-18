@@ -1,6 +1,7 @@
 # OpenSSL is an existing test peer only, not a transport runtime dependency.
 set -eu
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-dtls.XXXXXXXX")
 dtls_openssl=${DTLS_OPENSSL:-/usr/bin/openssl}
 

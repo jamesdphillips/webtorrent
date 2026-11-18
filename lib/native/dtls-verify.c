@@ -1,5 +1,5 @@
 /* OS certificate and identity calls. */
-#include "../lib/os-block.h"
+#include "os-block.h"
 #include "dtls.h"
 #include "os-security.h"
 

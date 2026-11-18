@@ -1,5 +1,6 @@
 set -eu
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 LC_ALL=C; export LC_ALL
 . ./test/dht-helper.sh
 printf -- '- %s\n' "$v4" > "$node/bootstrap"
@@ -43,7 +44,7 @@ END{
 }
 AWK
 od -An -v -tu1 "$work/reply" > "$work/check-bytes"
-awk -f lib/bencode.awk -f "$work/announce.awk" "$work/check-bytes"
+awk -f lib/core/bencode.awk -f "$work/announce.awk" "$work/check-bytes"
 # At most three outstanding lookup queries per address family.
 node=$work/parallel; mkdir "$node"; : > "$node/bootstrap"
 for i in 1 2 3 4 5 6 7 8 9 10; do

@@ -4,7 +4,7 @@ sed -n '1p' "$work/vectors" | awk '{ for (i=2; i<=NF; i++) printf "%c",$i }' >"$
 reply() { dash bin/stun-reply "$1" "$2" "$3" "$4" <"$work/request"; }
 reply evtj:h6vY "$password" 192.0.2.1 32853 >"$work/response"
 od -An -v -tu1 "$work/response" >"$work/response.bytes"
-awk -v expected="$work/expected" -f lib/bytes.awk -f lib/stun.awk \
+awk -v expected="$work/expected" -f lib/core/bytes.awk -f lib/ice/stun.awk \
     -f test/stun-reply.awk "$work/response.bytes" >"$work/preimage"
 /usr/bin/openssl dgst -sha1 -hmac "$password" -binary <"$work/preimage" >"$work/mac"
 cmp "$work/expected" "$work/mac"
@@ -19,7 +19,7 @@ reject evtj:h6vY "$password" 192.0.2.1 65536
 cp "$work/request" "$work/original"
 od -An -v -tu1 "$work/request" >"$work/bytes"
 # A changed MAC with a fresh valid CRC must still fail authentication.
-awk -f lib/bytes.awk -f lib/stun.awk -f - "$work/bytes" >"$work/request" <<'AWK'
+awk -f lib/core/bytes.awk -f lib/ice/stun.awk -f - "$work/bytes" >"$work/request" <<'AWK'
 { for (i=1; i<=NF; i++) b[++n]=$i }
 END {
     if (!stun_layout(b,n,a)) exit 1
@@ -29,9 +29,14 @@ END {
 }
 AWK
 reject evtj:h6vY "$password" 192.0.2.1 32853
+. "$LIB_DIR/ice/reply.sh"
+if stun_reply evtj:h6vY "$password" 192.0.2.1 32853 < "$work/request" > "$work/rejected"; then exit 1; fi
+[ ! -s "$work/rejected" ]
+if stun_reply evtj:h6vY wrongpassword 192.0.2.1 32853 < "$work/original" > "$work/rejected"; then exit 1; fi
+[ ! -s "$work/rejected" ]
 cp "$work/original" "$work/request"
 # A username appended after integrity is unprotected and cannot override it.
-awk -f lib/bytes.awk -f lib/stun.awk -f - "$work/bytes" >"$work/request" <<'AWK'
+awk -f lib/core/bytes.awk -f lib/ice/stun.awk -f - "$work/bytes" >"$work/request" <<'AWK'
 { for (i=1; i<=NF; i++) b[++n]=$i }
 END {
     for (i=1; i<=n-8; i++) r[i]=b[i]

@@ -37,7 +37,7 @@ torrent_download() {
 		printf 'webtorrent: seed failed length or piece checks; trying next\n' >&2
 	done < "$work/seeds"
 	if [ "$downloaded" = no ]; then
-		. "$SRC_DIR/peer.sh"
+		. "$LIB_DIR/torrent/peers.sh"
 		if [ "$(cat "$work/total")" -eq 0 ]; then : > "$work/payload"
 		else peer_download || fail 'no source supplied verified torrent data'
 		fi

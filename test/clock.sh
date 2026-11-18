@@ -1,11 +1,12 @@
 set -eu
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-clock.XXXXXXXX")
 trap 'rm -rf "$work"' 0
 trap 'exit 130' INT
 trap 'exit 143' TERM HUP
 bin/build-transport "$work/pipe"
-. lib/clock.sh
+. lib/core/clock.sh
 first_ms=$(transport_now "$work/pipe")
 "$work/pipe" >"$work/first"
 sleep 1

@@ -17,7 +17,7 @@ mkfifo "$work/in" "$work/out"
 exec 3<>"$work/out"
 nc -l 127.0.0.1 "$port" < "$work/out" > "$work/in" 3>&- & net=$!
 exec 4<"$work/in"
-. ./lib/peer-wire.sh
+. ./lib/peer/wire.sh
 peer_read 68 "$work/hello" || exit 1
 if [ "$mode" = wrong-hash ]; then
     dd if="$work/hello" bs=1 count=28 2>/dev/null >&3

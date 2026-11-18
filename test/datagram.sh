@@ -1,6 +1,7 @@
 set -eu
 cd "$(dirname "$0")/.."
-SRC_DIR=$PWD/src
+LIB_DIR=$PWD/lib
+LIB_DIR=$PWD/lib
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-datagram-test.XXXXXXXX")
 udp_pid= udp_reader= server=
 cleanup() {
@@ -11,8 +12,8 @@ cleanup() {
 trap cleanup 0
 trap 'exit 130' INT
 trap 'exit 143' TERM HUP
-. lib/datagram.sh
-. lib/clock.sh
+. lib/native/datagram.sh
+. lib/core/clock.sh
 udp_binary=$work/datagram
 bin/build-datagram "$udp_binary"
 (

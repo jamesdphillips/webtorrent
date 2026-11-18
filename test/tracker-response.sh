@@ -1,11 +1,12 @@
 set -eu
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-tracker-test.XXXXXXXX")
 trap 'rm -rf "$work"' 0
 parse() {
     od -An -v -tu1 "$work/input" > "$work/bytes"
-    awk -f lib/utf8.awk -f lib/bencode.awk -f lib/bencode-json.awk \
-        -f src/tracker-response.awk "$work/bytes" > "$work/result" 2> "$work/error"
+    awk -f lib/core/utf8.awk -f lib/core/bencode.awk -f lib/core/json.awk \
+        -f lib/tracker/response.awk "$work/bytes" > "$work/result" 2> "$work/error"
 }
 printf 'd8:intervali60e5:peers6:\177\000\000\001\032\341e' > "$work/input"
 parse

@@ -37,7 +37,7 @@ done
 "$work/client" 127.0.0.1 "$relay_port" dtls_configure dtls_verify dtls_state dtls_receive probe \
     127.0.0.1 "$dtls_port" <"$work/app.in" 3<"$work/identity.p12" 4<"$fingerprint" \
     >"$probe_signal/app.out" 6>&- 7>&- 8>&- & client=$!
-awk -f lib/bytes.awk -f lib/sctp.awk -f - >&6 <<'AWK'
+awk -f lib/core/bytes.awk -f lib/sctp/packet.awk -f - >&6 <<'AWK'
 BEGIN { n=sctp_init(b,5000,5000,16909060,1); dtls_emit(b,n) }
 AWK
 tries=0

@@ -2,6 +2,8 @@
 
 Use the existing `../shcc-cli/bin/cc` and macOS SDK tools:
 
+In a Git [worktree](glossary.md#worktree), provide that same sibling compiler path, or a symlink to the existing shcc checkout. No second compiler is needed.
+
 ```sh
 bin/build-transport /tmp/webtorrent-dtls
 ```

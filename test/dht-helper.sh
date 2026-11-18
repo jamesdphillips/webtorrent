@@ -12,8 +12,8 @@ packet() { printf '%s\n' "$1" | unhex > "$work/input"; cat >> "$work/input"; }
 step() {
  od -An -v -tu1 "$work/input" > "$work/bytes"
  awk -v dir="$node" -v own="$own" -v target="$target" -v now="$now" -v mode="$mode" -v seed=1 -v listen="$listen" \
- -v current_token="$current" -v previous_token="$previous" -f lib/bytes.awk -f lib/bencode.awk \
- -f src/dht-wire.awk -f src/dht-table.awk -f src/dht-packet.awk -f src/dht-step.awk "$@" "$work/bytes" || return 1
+ -v current_token="$current" -v previous_token="$previous" -f lib/core/bytes.awk -f lib/core/bencode.awk \
+ -f lib/dht/wire.awk -f lib/dht/table.awk -f lib/dht/packet.awk -f lib/dht/step.awk "$@" "$work/bytes" || return 1
  mv "$node/next" "$node/state"
  if [ -s "$node/ready-next" ]; then mv "$node/ready-next" "$node/ready"; fi
  awk '{print $2}' "$node/send" | unhex > "$work/reply"

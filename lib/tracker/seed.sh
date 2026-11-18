@@ -28,7 +28,7 @@ seed_announce() {
 		if fetch_file "$tracker$separator$query" 1048576 "$work/seed-announce-$1" "$2" && [ "$1" != stopped ]; then
 			od -An -v -tu1 "$work/seed-announce-$1" > "$work/seed-announce-bytes"
 			if awk -v interval_file="$work/seed-interval" \
-				-f "$SRC_DIR/../lib/bencode.awk" -f "$SRC_DIR/tracker-response.awk" \
+				-f "$LIB_DIR/core/bencode.awk" -f "$LIB_DIR/tracker/response.awk" \
 				"$work/seed-announce-bytes" > /dev/null; then
 				interval=$(cat "$work/seed-interval")
 				[ "$interval" -le "$announce_delay" ] || announce_delay=$interval

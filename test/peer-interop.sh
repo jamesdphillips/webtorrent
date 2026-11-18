@@ -2,6 +2,7 @@
 export WEBTORRENT_DHT=no
 set -eu
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 command -v aria2c >/dev/null || { printf 'SKIP: no independent aria2 seeder installed\n'; exit 0; }
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-peer-interop.XXXXXXXX")
 children=

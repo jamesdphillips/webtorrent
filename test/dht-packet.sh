@@ -1,5 +1,6 @@
 set -eu
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 LC_ALL=C; export LC_ALL
 . ./test/dht-helper.sh
 # Exact BEP 5 ping example.
@@ -16,7 +17,7 @@ for ep in "$v4" "$v6"; do
 END {r=b_parse(0);a=b_field[r,"r"];if(b_hex(b_field[a,"token"])!="00ff01")exit 1}
 AWK
  od -An -v -tu1 "$work/reply" > "$work/response-bytes"
- awk -f lib/bencode.awk -f "$work/check.awk" "$work/response-bytes"
+ awk -f lib/core/bencode.awk -f "$work/check.awk" "$work/response-bytes"
  printf 'd1:ad2:id20:mnopqrstuvwxyz12345612:implied_porti1e9:info_hash20:mnopqrstuvwxyz1234564:porti0e5:token3:\000\377\001e1:q13:announce_peer1:t2:aa1:y1:qe' | packet "$ep"
  step
  cmp "$work/want" "$work/reply"

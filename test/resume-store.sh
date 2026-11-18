@@ -1,5 +1,6 @@
 set -eu
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-resume-store.XXXXXXXX")
 children=
 cleanup() {

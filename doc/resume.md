@@ -4,4 +4,4 @@
 
 Run `dash test/resume-store.sh` for binary snapshots, missing/truncated/corrupt entries, wrong lengths, invalid keys, links, concurrent writers/readers, and temporary-file cleanup. Cache symlinks are rejected on reads; atomic writes replace the link itself. A symlinked cache folder is rejected.
 
-This is a storage prototype. CLI integration, restart after interrupted TCP/HTTP transfers, and HTTP ranges remain pending. The source quota has 51 bytes free; the requested larger quota awaits the owner's decision. [Peer scope](peers.md) · [Source records](../ref/UPSTREAM).
+This is a storage prototype. CLI integration, restart after interrupted TCP/HTTP transfers, and HTTP ranges remain pending. [Module budgets](modules.md) now separate CLI and library code. [Peer scope](peers.md) · [Source records](../ref/UPSTREAM).

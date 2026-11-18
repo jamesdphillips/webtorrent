@@ -1,6 +1,6 @@
 # DHT worker
 
-The [DHT](glossary.md#dht) worker lives in `src/dht-worker.sh` and `src/dht-token.sh`. Each command owns its socket and private work directory.
+The [DHT](glossary.md#dht) worker lives in `lib/dht/worker.sh` and `lib/dht/token.sh`. Each command owns its socket and private work directory.
 
 Run `dash test/dht-token.sh`, `dash test/dht-worker.sh`, and `dash test/dht-worker-sh.sh`. The last uses the system shell. The [independent check](../test/dht-interop.sh) runs this worker against installed aria2.
 

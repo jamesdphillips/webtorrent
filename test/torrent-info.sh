@@ -1,6 +1,7 @@
 set -eu
 export WEBTORRENT_DHT=no
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 root=$PWD
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-info-test.XXXXXXXX")
 trap 'rm -rf "$work"' 0

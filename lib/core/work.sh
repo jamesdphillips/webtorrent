@@ -1,4 +1,4 @@
-. "$SRC_DIR/../lib/children.sh"
+. "$LIB_DIR/core/children.sh"
 work_close() {
 	stop_children "${udp_request-}" "${fetch_child-}" "${dht_pid-}"
 	[ -z "${stage-}" ] || rm -rf "$stage"

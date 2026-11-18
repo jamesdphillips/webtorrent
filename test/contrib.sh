@@ -1,11 +1,13 @@
 set -eu
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-build.XXXXXXXX")
 trap 'rm -rf "$work"' 0
-. ./lib/c-source.sh
+. ./lib/native/c-source.sh
 c_bytes=0
-for file in bin/* src/* lib/* test/*; do
+git ls-files --cached --others --exclude-standard -- bin src lib test > "$work/files"
+while IFS= read -r file; do
     [ -f "$file" ] || continue
     case $file in
         */AGENTS.md) continue ;;
@@ -30,7 +32,7 @@ for file in bin/* src/* lib/* test/*; do
         *) fail "$file is not shell code; review the consent rule" ;;
     esac
     dash -n "$file"
-done
+done < "$work/files"
 
 # Check authored docs, not the owner's read-only originals or raw references.
 for file in AGENTS.md README.md doc/*.md man/*.md src/AGENTS.md lib/AGENTS.md ref/AGENTS.md; do

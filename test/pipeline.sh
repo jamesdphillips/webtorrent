@@ -1,6 +1,7 @@
 set -eu
 export WEBTORRENT_DHT=no
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 mode=${1-good}; shell=${2-dash}
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-pipeline.XXXXXXXX")
 tracker= server= client= watchdog=

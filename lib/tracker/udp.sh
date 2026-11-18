@@ -1,7 +1,7 @@
 udp_codec() {
 	od -An -v -tu1 "$1" > "$udp_dir/bytes" || return 1
 	shift
-	awk -f "$SRC_DIR/../lib/bytes.awk" -f "$SRC_DIR/udp-tracker.awk" "$@" "$udp_dir/bytes"
+	awk -f "$LIB_DIR/core/bytes.awk" -f "$LIB_DIR/tracker/udp.awk" "$@" "$udp_dir/bytes"
 }
 udp_exchange() {
 	udp_now=$(transport_now "$udp_binary") || return 1
@@ -36,13 +36,13 @@ udp_task() {
 	trap - 0
 	exec 3>&- 4<&-
 	udp_pid= udp_reader= directory=
-	. "$SRC_DIR/../lib/datagram.sh"
-	. "$SRC_DIR/../lib/clock.sh"
+	. "$LIB_DIR/native/datagram.sh"
+	. "$LIB_DIR/core/clock.sh"
 	trap 'udp_close; [ -z "$directory" ] || rm -rf "$directory"' 0
 	trap 'exit 1' INT HUP TERM
 	udp_binary=$work/datagram
 	directory=$(mktemp -d "$work/udp-tracker.XXXXXXXX") || exit 1
-	printf '%s\n' "$1" | awk -v directory="$directory" -f "$SRC_DIR/udp-url.awk" || exit 1
+	printf '%s\n' "$1" | awk -v directory="$directory" -f "$LIB_DIR/core/udp-url.awk" || exit 1
 	udp_open "$directory/socket" 0 || exit 1
 	"$udp_binary" resolve "$(cat "$directory/host")" "$(cat "$directory/port")" > "$udp_dir/to" || exit 1
 	family=$(od -An -j1 -N1 -tu1 "$udp_dir/to" | tr -d ' ')

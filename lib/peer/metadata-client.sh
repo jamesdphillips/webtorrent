@@ -47,21 +47,3 @@ metadata_peer() (
 	openssl dgst -sha1 -binary "$work/metadata" > "$work/metadata-sha" || exit 1
 	cmp -s "$work/metadata-sha" "$work/info-sha"
 )
-magnet_resolve() {
-	printf '%s\n' "$source" | awk -v directory="$work" -f "$SRC_DIR/magnet.awk" || exit 1
-	. "$SRC_DIR/tracker.sh"
-	. "$SRC_DIR/../lib/peer-wire.sh"
-	. "$SRC_DIR/../lib/peer-hello.sh"
-	. "$SRC_DIR/../lib/metadata.sh"
-	tracker_peers || :
-	acquired=no
-	while :; do
-	while read -r host port expected_id; do
-		if metadata_peer; then acquired=yes; break; fi
-	done < "$work/peers"
-	[ "$acquired" = no ] && dht_peers || break
-	done
-	[ "$acquired" = yes ] || fail 'no peer supplied hash-verified magnet metadata'
-	{ cat "$work/magnet-prefix" "$work/metadata"; printf e; } > "$work/source.torrent"
-	source=$work/source.torrent
-}

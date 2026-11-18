@@ -1,6 +1,7 @@
 set -eu
 cd "$(dirname "$0")/.."
-for check in contrib check-project-quotas quota-categories engine-default bencode-binary torrent-info \
+LIB_DIR=$PWD/lib
+for check in contrib check-project-quotas quota-categories library engine-default bencode-binary torrent-info \
     torrent-url magnet magnet-reject download tracker-response udp-tracker-wire udp-tracker peer-download pipeline resume-store seed clock datagram datagram-dns \
     dht-packet dht-routing dht-lookup dht-datagram dht-token dht-worker dht-worker-sh dht-cli private-tracker dtls-handshake udp \
     udp-route dtls-relay sctp sctp-session sctp-tx sctp-retry sctp-rx \

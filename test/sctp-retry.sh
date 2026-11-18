@@ -1,5 +1,6 @@
 set -eu
 cd "$(dirname "$0")/.."
+LIB_DIR=$PWD/lib
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-retry.XXXXXXXX")
 trap 'rm -rf "$work"' 0
 trap 'exit 130' INT
@@ -7,11 +8,11 @@ trap 'exit 143' TERM HUP
 base=1000000000000
 event() {
     awk -v event="$1" -v now="$((base + $2))" -v state_file="$work/state" \
-        -v packet_file="$work/saved.frame" -f lib/bytes.awk -f lib/sctp.awk \
-        -f lib/sctp-tx.awk -f test/browser-tx.awk "$3"
+        -v packet_file="$work/saved.frame" -f lib/core/bytes.awk -f lib/sctp/packet.awk \
+        -f lib/sctp/tx.awk -f test/browser-tx.awk "$3"
 }
 data() {
-    awk -v tsn="$1" -f lib/bytes.awk -f lib/sctp.awk -f lib/sctp-message.awk -f - <<'AWK'
+    awk -v tsn="$1" -f lib/core/bytes.awk -f lib/sctp/packet.awk -f lib/sctp/message.awk -f - <<'AWK'
 BEGIN { d[1]=0; d[2]=255; d[3]=10; d[4]=13
     n=sctp_data(p,5000,5000,1,tsn,1,0,53,d,4); dtls_emit(p,n) }
 AWK
@@ -24,7 +25,7 @@ cmp "$work/data.frame" "$work/saved.frame"
 [ "$(event tick 1000 /dev/null)" = retry ]
 cmp "$work/data.frame" "$work/saved.frame"
 # A SACK may include duplicate TSNs without any gap block.
-awk -f lib/bytes.awk -f lib/sctp.awk -f lib/sctp-message.awk -f - >"$work/sack.frame" <<'AWK'
+awk -f lib/core/bytes.awk -f lib/sctp/packet.awk -f lib/sctp/message.awk -f - >"$work/sack.frame" <<'AWK'
 BEGIN { n=sctp_sack(p,5000,5000,16909060,1,8)
     be_put(p,15,20,2); be_put(p,27,1,2); be_put(p,29,1,4)
     sctp_checksum(p,32); dtls_emit(p,32) }
@@ -37,7 +38,7 @@ data 2 >"$work/data.frame"
 od -An -v -tu1 "$work/data.frame" >"$work/data.bytes"
 event track 1200 "$work/data.bytes"
 cp "$work/state" "$work/before"
-awk -f lib/bytes.awk -f lib/sctp.awk -f lib/sctp-message.awk -f - >"$work/bad.frame" <<'AWK'
+awk -f lib/core/bytes.awk -f lib/sctp/packet.awk -f lib/sctp/message.awk -f - >"$work/bad.frame" <<'AWK'
 BEGIN { n=sctp_sack(p,5000,5000,16909060,2,8)
     be_put(p,27,1,2); sctp_checksum(p,n); dtls_emit(p,n) }
 AWK

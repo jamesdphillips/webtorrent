@@ -20,6 +20,22 @@ A working first version whose contract may still change.
 
 Sending more requests before earlier replies arrive, with a bound on pending work.
 
+## Module
+
+A group of code with one responsibility, declared dependencies, and its own size budget.
+
+## Subshell
+
+A shell execution context whose variable, descriptor, option, and trap changes are isolated from its caller.
+
+## Worktree
+
+A separate Git checkout with its own working files and branch, sharing the repository history.
+
+## Bencode
+
+BitTorrent's byte encoding for strings, integers, lists, and dictionaries. Defined in saved [BEP 3](../ref/bittorrent/bep_0003.rst).
+
 ## Torrent
 
 A file that names shared files and contains the data needed to fetch and check them. See [BEP 3](../ref/bittorrent/bep_0003.rst).

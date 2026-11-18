@@ -1,12 +1,12 @@
 set -eu
-SRC_DIR=$PWD/src
+LIB_DIR=$PWD/lib
 binary=$1
 port=$2
 peer_port=$3
 info_sha=$4
 log=$5
 mode=${6-good}
-. lib/datagram.sh
+. lib/native/datagram.sh
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-udp-tracker-server.XXXXXXXX")
 udp_pid= udp_reader=
 trap 'udp_close; rm -rf "$work"' 0

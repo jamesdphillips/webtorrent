@@ -1,8 +1,9 @@
 set -eu
 export WEBTORRENT_DHT=yes
 cd "$(dirname "$0")/.."
-SRC_DIR=$PWD/src
-. ./lib/children.sh
+LIB_DIR=$PWD/lib
+LIB_DIR=$PWD/lib
+. ./lib/core/children.sh
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-dht-public.XXXXXXXX")
 client=
 trap 'stop_children "$client"; rm -rf "$work"' 0
