@@ -7,7 +7,6 @@ struct addrinfo {
 };
 struct pollfd { int fd; short events, returned; };
 int getaddrinfo(char *,char *,struct addrinfo *,struct addrinfo **);
-void freeaddrinfo(struct addrinfo *);
 int socket(int,int,int);
 int setsockopt(int,int,int,void *,unsigned);
 int bind(int,void *,unsigned);

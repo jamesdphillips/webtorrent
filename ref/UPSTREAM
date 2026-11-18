@@ -30,6 +30,8 @@ The dht.libtorrent.org:25401 bootstrap returned a 416-byte nodes field and a 608
 
 Wayback CDX returned dated text/html pages for BEP 5 at https://web.archive.org/web/20080218114429/http://bittorrent.org:80/beps/bep_0005.html (digest TCXEDLREBSJWXJSGT5WBXCNXKCIGOBZP) and BEP 32 at https://web.archive.org/web/20100612212839/http://bittorrent.org/beps/bep_0032.html (digest R5N4R7PGG6RFXKLMJMGXP4EBAY3QQANU). The pinned raw sources remain authoritative and unchanged.
 
+Complete DNS results, 2026-11-18: the socket helper's optional `resolve HOST PORT all` mode writes every IPv4/IPv6 result as a 28-byte address record. The original mode still returns one result. Literal-address and dual-family localhost tests pass; UDP binary, timeout, and rejection regressions remain green. The installed SDK socket/header hashes match their saved record. The one-shot DNS process owns its allocation lifetime, so a redundant freeaddrinfo call and declaration were removed. Authored C totals 8,180 bytes and headers 3,445 bytes; the shcc-built helper is 50,944 bytes with only libSystem imported. No package or raw reference changed.
+
 Sources checked 2026-11-15 unless dated otherwise below.
 
 New copies fetched by exact Git commit:

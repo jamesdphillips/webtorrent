@@ -28,15 +28,17 @@ int main(int argc,char **argv) {
  int fd,zero,size,port,timeout; unsigned len; long n;
  if(argc==1) { n=clock_gettime_nsec_np(4); return io(1,(char *)&n,8,1)!=8; }
  packet=malloc(65564); if(!packet) return 1;
- if(argc==4 && !strcmp(argv[1],"resolve")) {
+ if((argc==4 || (argc==5 && !strcmp(argv[4],"all"))) && !strcmp(argv[1],"resolve")) {
   memset(&hints,0,sizeof(hints)); hints.type=2;
   if(getaddrinfo(argv[2],argv[3],&hints,&list)) return 1;
-  p=list;
-  while(p && p->family!=2 && p->family!=30) p=p->next;
-  if(!p || p->length>28) return 1;
-  memset(packet,0,28); memcpy(packet,p->address,p->length); unmap(packet);
-  freeaddrinfo(list);
-  return io(1,packet,28,1)!=28;
+  n=0;
+  for(p=list;p;p=p->next) {
+   if((p->family!=2 && p->family!=30) || p->length>28) continue;
+   memset(packet,0,28); memcpy(packet,p->address,p->length); unmap(packet);
+   if(io(1,packet,28,1)!=28) return 1;
+   n++; if(argc==4) break;
+  }
+  return !n;
  }
  if(argc!=2) return 1;
  port=atoi(argv[1]); if(port<0 || port>65535) return 1;

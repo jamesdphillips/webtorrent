@@ -5,8 +5,8 @@ Measured on macOS 27.2.1 arm64, SDK 27.2:
 | Part | Cost |
 | --- | --- |
 | Native DTLS pipe | 38,512 bytes |
-| Raw UDP helper | 50,960 bytes; only libSystem imported |
-| Authored C | 8,109 bytes plus 3,483 header bytes; OS boundaries |
+| Raw UDP helper | 50,944 bytes; only libSystem imported |
+| Authored C | 8,180 bytes plus 3,445 header bytes; OS boundaries |
 | DTLS imports | OS Security, Network, CoreFoundation, libSystem |
 | Keyed digest helper | Existing `/usr/bin/openssl`: LibreSSL 3.3.6, 1,704,416 bytes |
 | Build | Existing sibling shcc, xcrun, SDK, assembler, linker |

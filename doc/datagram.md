@@ -6,7 +6,7 @@ Build the OS socket adapter with shcc:
 bin/build-datagram /tmp/webtorrent-udp
 ```
 
-`/tmp/webtorrent-udp PORT` binds a dual IPv4/IPv6 socket; port 0 asks the OS to choose. It first emits its local address. `/tmp/webtorrent-udp resolve HOST PORT` writes one resolved address. With no arguments it emits an eight-byte monotonic nanosecond clock.
+`/tmp/webtorrent-udp PORT` binds a dual IPv4/IPv6 socket; port 0 lets the OS choose. It first emits its local address. `resolve HOST PORT` writes one resolved address; append `all` for every address, each 28 bytes. With no arguments it emits an eight-byte monotonic nanosecond clock.
 
 Stream frames start with a four-byte little-endian length, then a 28-byte Darwin socket address and the datagram. The first frame has only the local address. Incoming IPv4-mapped addresses normalize to IPv4. Empty datagrams are valid. Lengths range from 28 to 65,563 bytes.
 
