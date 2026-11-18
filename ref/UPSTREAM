@@ -32,6 +32,8 @@ Wayback CDX returned dated text/html pages for BEP 5 at https://web.archive.org/
 
 Complete DNS results, 2026-11-18: the socket helper's optional `resolve HOST PORT all` mode writes every IPv4/IPv6 result as a 28-byte address record. The original mode still returns one result. Literal-address and dual-family localhost tests pass; UDP binary, timeout, and rejection regressions remain green. The installed SDK socket/header hashes match their saved record. The one-shot DNS process owns its allocation lifetime, so a redundant freeaddrinfo call and declaration were removed. Authored C totals 8,180 bytes and headers 3,445 bytes; the shcc-built helper is 50,944 bytes with only libSystem imported. No package or raw reference changed.
 
+DHT worker proof, 2026-11-18: test-only shell prototypes now bind tokens to sender IPs, preserve them across source-port changes, rotate five-minute HMAC-SHA256 secrets, reject keys after ten minutes, and propagate crypto failures. Two real local UDP nodes discover an announced peer. Verified routes persist atomically and are revalidated on restart. A nested subshell caused the first dash shutdown test to leave its inner worker running; a brace-bodied background function fixes PID ownership. Tests now assert native-child exit after normal shutdown and forced launcher death under both dash and the normal system shell. The worker checks its launcher's lifetime on each poll cycle. The independent installed aria2 bootstrap/get_peers check also uses this worker. CLI discovery remains pending; no application quota, C, package, or raw reference changed.
+
 Sources checked 2026-11-15 unless dated otherwise below.
 
 New copies fetched by exact Git commit:

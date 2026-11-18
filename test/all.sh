@@ -2,7 +2,7 @@ set -eu
 cd "$(dirname "$0")/.."
 for check in contrib check-project-quotas quota-categories engine-default bencode-binary torrent-info \
     torrent-url magnet magnet-reject download tracker-response udp-tracker-wire udp-tracker peer-download seed clock datagram datagram-dns \
-    dht-packet dht-routing dht-lookup dht-datagram dtls-handshake udp \
+    dht-packet dht-routing dht-lookup dht-datagram dht-token dht-worker dht-worker-sh dtls-handshake udp \
     udp-route dtls-relay sctp sctp-session sctp-tx sctp-retry sctp-rx \
     browser-receive dcep stun stun-reply; do
     dash "test/$check.sh"

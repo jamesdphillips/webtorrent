@@ -47,7 +47,7 @@ for kind in wrong-source wrong-id wrong-transaction valid; do
  if [ "$kind" = valid ]; then
   grep "C $v4 $target 1000" "$node/state" >/dev/null
   [ "$(wc -l < "$node/routes-next")" -eq 1 ]
-  ! grep '^P ' "$node/state" >/dev/null
+  if grep '^P ' "$node/state" >/dev/null; then exit 1; fi
  else
   grep '^P x00000002 ' "$node/state" >/dev/null
   [ ! -s "$node/routes-next" ]
