@@ -59,10 +59,7 @@ seed_exchange() {
 	done
 }
 seed_block() {
-	values=$(od -An -v -tu1 "$work/message" | awk '
-		{for(i=1;i<=NF;i++) b[++n]=$i}
-		END {for(i=2;i<=13;i++) {v=v*256+b[i];if((i-1)%4==0) {printf "%.0f ",v;v=0}}}')
-	set -- $values
+	set -- $(peer_values "$work/message" 3)
 	index=$1; offset=$2; size=$3
 	[ "$index" -lt "$num_pieces" ] && [ "$size" -gt 0 ] && [ "$size" -le 16384 ] || return 1
 	position=$((index*piece_length+offset))

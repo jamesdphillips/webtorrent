@@ -1,12 +1,16 @@
 set -eu
 cd "$(dirname "$0")/.."
 for check in contrib check-project-quotas quota-categories engine-default bencode-binary torrent-info \
-    torrent-url magnet magnet-reject download tracker-response udp-tracker-wire udp-tracker peer-download seed clock datagram datagram-dns \
+    torrent-url magnet magnet-reject download tracker-response udp-tracker-wire udp-tracker peer-download pipeline seed clock datagram datagram-dns \
     dht-packet dht-routing dht-lookup dht-datagram dht-token dht-worker dht-worker-sh dht-cli private-tracker dtls-handshake udp \
     udp-route dtls-relay sctp sctp-session sctp-tx sctp-retry sctp-rx \
     browser-receive dcep stun stun-reply; do
     dash "test/$check.sh"
 done
+for mode in duplicate unsolicited unaligned wrong-index wrong-size corrupt short oversized flood; do
+    dash test/pipeline.sh "$mode"
+done
+dash test/pipeline.sh duplicate system
 for mode in wrong-source wrong-transaction drop quiet; do
     dash test/udp-tracker.sh "$mode"
 done

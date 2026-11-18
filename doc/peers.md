@@ -1,6 +1,6 @@
 # Peer downloads
 
-Local v1 [torrents](glossary.md#torrent) use HTTP seeds, then HTTP/HTTPS/UDP trackers and outgoing TCP peers. Trackers may return compact endpoints or lists of hosts, ports, and peer IDs. Each connection requests one block at a time, up to 16 KiB. Checked pieces survive a peer failure; partial pieces are discarded. Existing output is preserved.
+Local v1 [torrents](glossary.md#torrent) use HTTP seeds, then HTTP/HTTPS/UDP trackers and outgoing TCP peers. Trackers may return compact endpoints or lists of hosts, ports, and peer IDs. Each connection [pipelines](pipeline.md) up to eight 16 KiB blocks. Checked pieces survive peer failure; partial pieces are discarded. Existing output is preserved.
 
 Checks use two partial seeders and pieces spanning files:
 
@@ -15,4 +15,4 @@ dash test/peer-interop.sh
 
 The last check uses installed aria2 as an independent seeder and skips if absent. Runtime uses OS nc.
 
-Downloads lack parallel requests, resume across runs, v2-only metadata, and browser peers. [DHT](dht.md) supplies more peers when trackers fail. Use [seed](../man/seed.md) for uploads and [sources](../man/sources.md) for magnets. [Trackers](trackers.md) · [Sources](../ref/SOURCES).
+Peers are tried in turn. Resume across runs, v2-only metadata, and browser peers are pending. [DHT](dht.md) supplies more peers when trackers fail. Use [seed](../man/seed.md) for uploads and [sources](../man/sources.md) for magnets. [Trackers](trackers.md) · [Sources](../ref/SOURCES).

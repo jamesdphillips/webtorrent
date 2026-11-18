@@ -14,13 +14,13 @@ trap 'exit 130' INT
 trap 'exit 143' TERM HUP
 tracker=$((42000+$$%10000)); peer=$((tracker+1))
 mkdir -p "$work/seed/bundle"
-awk 'BEGIN {for(i=0;i<60000;i++) printf "%c",i%256}' > "$work/payload"
+awk 'BEGIN {for(i=0;i<300001;i++) printf "%c",i%256}' > "$work/payload"
 dd if="$work/payload" bs=1 count=27000 of="$work/seed/bundle/a" 2>/dev/null
 dd if="$work/payload" bs=1 skip=27000 of="$work/seed/bundle/b" 2>/dev/null
 {
-    printf 'd5:filesld6:lengthi27000e4:pathl1:aeed6:lengthi33000e4:pathl1:beee4:name6:bundle12:piece lengthi32768e6:pieces40:'
-    dd if="$work/payload" bs=32768 count=1 2>/dev/null | openssl dgst -sha1 -binary
-    dd if="$work/payload" bs=32768 skip=1 count=1 2>/dev/null | openssl dgst -sha1 -binary
+    printf 'd5:filesld6:lengthi27000e4:pathl1:aeed6:lengthi273001e4:pathl1:beee4:name6:bundle12:piece lengthi262144e6:pieces40:'
+    dd if="$work/payload" bs=262144 count=1 2>/dev/null | openssl dgst -sha1 -binary
+    dd if="$work/payload" bs=262144 skip=1 count=1 2>/dev/null | openssl dgst -sha1 -binary
     printf e
 } > "$work/info"
 url=http://127.0.0.1:$tracker/announce

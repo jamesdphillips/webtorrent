@@ -6,7 +6,7 @@ License: included in the manual and aria2/COPYING.
 Archived rendered manual: https://web.archive.org/web/20250114163217/https://aria2.github.io/manual/en/html/aria2c.html
 The archive is a reading aid; the pinned source copy is authoritative here.
 
-bittorrent/bep_0003.rst: metadata, HTTP announces, and TCP peer framing used by the downloader, seed command, and their tests.
+bittorrent/bep_0003.rst: metadata, HTTP announces, TCP peer framing, and request pipelining used by the downloader, seed command, and their tests.
 bittorrent/bep_0023.rst: compact and original tracker peer lists used by src/tracker-response.awk.
 bittorrent/bep_0019.rst: HTTP seed URLs and file layout used by src/download.sh. Public-domain text, pinned to the same bittorrent.org commit below.
 bittorrent/bep_0009.rst and bep_0010.rst: magnet topics, peer hints, extension negotiation, and hash-verified metadata blocks used by magnet resolution and metadata seeding. Public-domain texts, pinned to the same commit below.

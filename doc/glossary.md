@@ -16,6 +16,10 @@ A tool such as Node.js that runs JavaScript code. This project needs none.
 
 A working first version whose contract may still change.
 
+## Pipelining
+
+Sending more requests before earlier replies arrive, with a bound on pending work.
+
 ## Torrent
 
 A file that names shared files and contains the data needed to fetch and check them. See [BEP 3](../ref/bittorrent/bep_0003.rst).

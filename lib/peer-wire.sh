@@ -8,6 +8,10 @@ peer_read() {
 peer_number() {
 	od -An -v -tu1 "$1" | awk '{ for(i=1;i<=NF;i++) n=n*256+$i } END { printf "%.0f\n",n }'
 }
+peer_values() {
+	od -An -v -j1 -N"$(($2*4))" -tu1 "$1" | awk '
+		{for(i=1;i<=NF;i++){v=v*256+$i;if(++n%4==0){printf "%.0f ",v;v=0}}}'
+}
 peer_send() {
 	awk -v kind="$1" -v number="${2-0}" -v offset="${3-0}" -v size="${4-0}" '
 		function u32(n, i,b) {
@@ -39,6 +43,7 @@ peer_frame() {
 	fi
 }
 peer_message() {
+	messages=$((messages+1)); [ "$messages" -le 256 ] || return 1
 	peer_frame || return 1
 	case $type in
 		0|1)
