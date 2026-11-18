@@ -8,12 +8,13 @@ function hex(text,    i,n,c) {
     }
     return n
 }
-function decode(text,    i,c,out) {
+function decode(text,    i,c,n,out) {
     for(i=1;i<=length(text);i++) {
         c=substr(text,i,1)
         if(c=="%") {
             if(i+2>length(text)) fail("truncated percent escape")
-            c=sprintf("%c",hex(substr(text,i+1,2))); i+=2
+            n=hex(substr(text,i+1,2)); if(!n) fail("zero byte in parameter")
+            c=sprintf("%c",n); i+=2
         }
         out=out c
     }

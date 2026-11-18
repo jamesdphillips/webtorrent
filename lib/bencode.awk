@@ -8,11 +8,18 @@ function b_take() {
     return b_bytes[b_pos++]
 }
 function b_text(node,    i,text) {
-    for (i=0; i<b_length[node]; i++)
+    for (i=0; i<b_length[node]; i++) {
+        if (!b_bytes[b_at[node]+i]) b_fail("zero byte in text")
         text=text sprintf("%c",b_bytes[b_at[node]+i])
+    }
     return text
 }
-function b_parse(depth,    node,c,n,digits,first,key,previous,value) {
+function b_hex(node,    i,text) {
+    for (i=0; i<b_length[node]; i++)
+        text=text sprintf("%02x",b_bytes[b_at[node]+i])
+    return text
+}
+function b_parse(depth,    node,c,n,digits,first,key,key_hex,previous,value) {
     if (depth>64) b_fail("nesting exceeds 64 levels")
     node=++b_nodes; b_start[node]=b_pos
     c=b_take()
@@ -42,15 +49,15 @@ function b_parse(depth,    node,c,n,digits,first,key,previous,value) {
             if (c==100) {
                 key=b_parse(depth+1)
                 if (b_type[key]!="s") b_fail("dictionary key is not a string")
-                value=b_text(key)
-                if (n && "x" value <= "x" previous) b_fail("unsorted or duplicate key")
-                previous=value
+                key_hex=b_hex(key)
+                if (n && "x" key_hex <= "x" previous) b_fail("unsorted or duplicate key")
+                previous=key_hex
             }
             value=b_parse(depth+1)
             b_item[node,++n]=value
             if (key) {
                 b_key[node,n]=key
-                b_field[node,b_text(key)]=value
+                if (key_hex!~/^(..)*00/) b_field[node,b_text(key)]=value
             }
         }
         b_take(); b_count[node]=n

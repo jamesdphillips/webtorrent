@@ -55,7 +55,8 @@ uri="magnet:?xt=urn:btih:$hash&tr=http%3A%2F%2F127.0.0.1%3A$announce_port%2Fanno
 dash bin/webtorrent "$uri" --out "$work/download" > "$work/out" 2> "$work/error" || { cat "$work/error"; exit 1; }
 cmp "$work/seed/tiny" "$work/download/tiny"
 for uri in 'magnet:?dn=missing' 'magnet:?xt=urn:btih:nope' \
-    "magnet:?xt=urn:btih:$hash&x.pe=--bad:9" "magnet:?xt=urn:btih:$hash&tr=%0a"; do
+    "magnet:?xt=urn:btih:$hash&x.pe=--bad:9" "magnet:?xt=urn:btih:$hash&tr=%0a" \
+    "magnet:?xt=urn:btih:$hash&x.pe=127.0.0.1%00:$port"; do
     if dash bin/webtorrent info "$uri" > "$work/out" 2> "$work/error"; then exit 1; fi
     [ ! -s "$work/out" ]
 done

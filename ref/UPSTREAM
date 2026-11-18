@@ -20,6 +20,8 @@ UDP URL source, 2026-11-17: BEP 41 copied unmodified from https://raw.githubuser
 
 UDP tracker check, 2026-11-17: IPv4/IPv6 connect/announce and peer discovery pass with local TCP download and magnet metadata transfers, seed start/stopped events, exact opaque cookies, 64-bit counters, shared dual-stack keys, and URLData chunks. Wrong sources and transaction IDs are ignored; a dropped announce retransmits after 15 seconds. Seeding stops promptly while a tracker is silent. Wire tests cover connection expiry and exponential retry limits. OpenTrackr's official https://opentrackr.org/ page published udp://tracker.opentrackr.org:1337/announce; a real stopped announce was accepted with interval 3513 seconds, without advertising a live peer. UDP tracker operations are caller-bounded, normally to 30 seconds and 3 for stopped events. No install, Go, JavaScript runtime, or new C changes beyond the datagram foundation.
 
+DHT sources, 2026-11-17: bep_0005.rst and bep_0032.rst copied unmodified from https://raw.githubusercontent.com/bittorrent/bittorrent.org/7b7b41f46d57ff1d1cb1e24ed6e9bacfbf958c06/beps/ with their public-domain notices. They define the planned KRPC node and IPv6 routing work. Binary dictionary keys now retain exact byte ordering and cannot alias NUL-containing keys to known text fields; regressions cover empty-byte prefixes and an id-key collision. Magnet percent decoding also rejects NUL instead of dropping it.
+
 Sources checked 2026-11-15 unless dated otherwise below.
 
 New copies fetched by exact Git commit:
