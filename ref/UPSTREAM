@@ -22,7 +22,7 @@ UDP tracker check, 2026-11-17: IPv4/IPv6 connect/announce and peer discovery pas
 
 DHT sources, 2026-11-17: bep_0005.rst and bep_0032.rst copied unmodified from https://raw.githubusercontent.com/bittorrent/bittorrent.org/7b7b41f46d57ff1d1cb1e24ed6e9bacfbf958c06/beps/ with their public-domain notices. They define the planned KRPC node and IPv6 routing work. Binary dictionary keys now retain exact byte ordering and cannot alias NUL-containing keys to known text fields; regressions cover empty-byte prefixes and an id-key collision. Magnet percent decoding also rejects NUL instead of dropping it.
 
-Datagram failure isolation, 2026-11-17: sending to an invalid IPv6 scope no longer closes the shared socket. The loopback regression checks a receive timeout followed by continued operation. The shcc-built UDP helper remains 50,960 bytes; authored C totals 8,105 bytes. Framing failures still terminate the helper. No source copies, imports, or packages changed.
+Datagram failure isolation, 2026-11-17: sending to an invalid IPv6 scope no longer closes the shared socket. The loopback regression checks a receive timeout followed by continued operation. The shcc-built UDP helper remains 50,960 bytes; authored C totals 8,109 bytes, unchanged by this fix. Framing failures still terminate the helper. No source copies, imports, or packages changed.
 
 Sources checked 2026-11-15 unless dated otherwise below.
 
