@@ -5,6 +5,8 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-quotas.XXXXXXXX")
 trap 'rm -rf "$work"' 0
 mkdir -p "$work/src" "$work/lib" "$work/test" "$work/doc"
 cp "$quota_script" "$work/test/check-project-quotas.sh"
+source_max=$(sed -n 's/^source_total_max=//p' "$quota_script")
+chunks=$(((source_max+4095)/4096))
 cd "$work"
 git init -q
 fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
@@ -24,13 +26,17 @@ for suffix in h hh hpp hxx H d.ts d.mts d.cts pyi mli; do
     i=$((i + 1))
 done
 i=0
-while [ "$i" -lt 16 ]; do
-    bytes 4096 > "lib/source$i.sh"
-    if [ "$i" -lt 6 ]; then bytes 4096 > "lib/api$i.h"; fi
+while [ "$i" -lt "$chunks" ]; do
+    size=$((source_max-i*4096)); [ "$size" -le 4096 ] || size=4096
+    bytes "$size" > "lib/source$i.sh"
+    if [ "$i" -lt "$((chunks-10))" ]; then
+        size=$((source_max-(i+10)*4096)); [ "$size" -le 4096 ] || size=4096
+        bytes "$size" > "lib/api$i.h"
+    fi
     i=$((i + 1))
 done
 passes 'independent source and interface quotas'
-grep -F 'source 65536 bytes; interfaces 65536 bytes' result >/dev/null ||
+grep -F "source $source_max bytes; interfaces $source_max bytes" result >/dev/null ||
     fail 'interface classification'
 bytes 1 > lib/extra.h
 rejects 'interface total limit' 'FAIL: src/ + lib/ interfaces:'
