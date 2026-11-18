@@ -32,7 +32,9 @@ udp_tracker() {
 	udp_request=
 	return "$udp_status"
 }
-udp_task() (
+udp_task() {
+	trap - 0
+	exec 3>&- 4<&-
 	udp_pid= udp_reader= directory=
 	. "$SRC_DIR/../lib/datagram.sh"
 	. "$SRC_DIR/../lib/clock.sh"
@@ -77,4 +79,4 @@ udp_task() (
 		udp_now=$(transport_now "$udp_binary") || exit 1
 	done
 	exit 1
-)
+}

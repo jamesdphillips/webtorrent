@@ -1,4 +1,4 @@
-# Decode od decimal bytes; retain spans so hashes use the original encoding.
+# Retain byte spans for hashes of the original encoding.
 function b_fail(message) {
 	print "webtorrent: invalid torrent: " message > "/dev/stderr"
 	exit 1
@@ -50,7 +50,7 @@ function b_parse(depth,    node,c,n,digits,first,key,key_hex,previous,value) {
 				key=b_parse(depth+1)
 				if (b_type[key]!="s") b_fail("dictionary key is not a string")
 				key_hex=b_hex(key)
-				# DHT accepts unsorted keys; repeated keys never pass.
+				# DHT tolerates order, never duplicates.
 				if ((n && !b_unordered && "x" key_hex <= "x" previous) || b_seen[node,key_hex]++)
 					b_fail("unsorted or duplicate key")
 				previous=key_hex

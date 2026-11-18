@@ -1,6 +1,6 @@
 peer_transfer() (
 	net=
-	trap '[ -z "$net" ] || { kill "$net" 2>/dev/null || :; wait "$net" 2>/dev/null || :; }' 0
+	trap 'stop_children "$net"' 0
 	trap 'exit 1' INT HUP TERM
 	peer_open && peer_hello || exit 1
 	peer_send 2 || exit 1
@@ -51,11 +51,13 @@ peer_download() {
 	. "$SRC_DIR/tracker.sh"
 	. "$SRC_DIR/../lib/peer-wire.sh"
 	. "$SRC_DIR/../lib/peer-hello.sh"
-	tracker_peers || return 1
+	tracker_peers || :
 	piece_length=$(cat "$work/piece-length")
 	num_pieces=$(wc -l < "$work/hashes")
 	[ "$piece_length" -le 4294967295 ] && [ "$num_pieces" -le 4294967295 ] || return 1
 	mkdir "$work/pieces" || return 1
+	rm -f "$work/dht-seen"
+	while :; do
 	while read -r host port expected_id; do
 		printf 'webtorrent: contacting peer %s:%s\n' "$host" "$port" >&2
 		peer_transfer || :
@@ -69,5 +71,7 @@ peer_download() {
 			return 0
 		fi
 	done < "$work/peers"
+	dht_peers || break
+	done
 	return 1
 }

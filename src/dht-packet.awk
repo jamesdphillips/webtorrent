@@ -13,10 +13,10 @@ function handle(    root,ep,y,t,a,r,id,q,method,hash,node,i,f,w,want4,want6,resu
  y=blob(b_field[root,"y"])
  if(y!="x71"){
   if(!(t in pe) || pe[t]!=ep)return
-  if(y=="x65"){failed[ep]++;clear_pending(t);return}
+  if(y=="x65"){fail_node(ep);clear_pending(t);return}
   if(y!="x72")return
   r=b_field[root,"r"];id=blob(b_field[r,"id"])
-  if(length(id)!=41 || id==own || (pi[t]!="-" && pi[t]!=id))return
+  if(length(id)!=41 || id==own || (seen[ep] && pi[t]!="-" && pi[t]!=id))return
   if(!valid_contacts(b_field[r,"nodes"],26) || !valid_contacts(b_field[r,"nodes6"],38))return
   node=b_field[r,"values"]
   if(node){if(b_type[node]!="l")return;for(i=1;i<=b_count[node];i++)if(b_type[b_item[node,i]]!="s" || (b_length[b_item[node,i]]!=6 && b_length[b_item[node,i]]!=18))return}
@@ -30,7 +30,7 @@ function handle(    root,ep,y,t,a,r,id,q,method,hash,node,i,f,w,want4,want6,resu
  }
  a=b_field[root,"a"];id=blob(b_field[a,"id"])
  if(b_type[a]!="d" || length(id)!=41){error(ep,t,203);return}
- if((ep in cid) && cid[ep]==id && seen[ep])heard[ep]=now
+ if((ep in cid) && cid[ep]==id && seen[ep]){heard[ep]=now;failed[ep]=0}
  q=blob(b_field[root,"q"]);method=methods[q]
  if(method=="ping"){response(ep,t,"64323a6964" hs(own));return}
  if(method==""){error(ep,t,204);return}

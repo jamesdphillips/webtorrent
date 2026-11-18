@@ -11,6 +11,7 @@ END {
 	if (b_pos!=b_size+1 || b_type[root]!="d") b_fail("expected one dictionary")
 	info=b_field[root,"info"]
 	if (b_type[info]!="d") b_fail("missing info dictionary")
+	print (b_type[b_field[info,"private"]]=="i" && b_value[b_field[info,"private"]]==1 ? 1 : 0) > (plan_dir "/private")
 	name=b_field[info,"name"]
 	if (b_type[name]!="s" || !b_length[name]) b_fail("missing name")
 	name_json=b_quote(name)

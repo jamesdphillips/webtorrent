@@ -17,11 +17,8 @@ seed_snapshot() {
 	verify_pieces || fail 'seed files failed torrent piece checks'
 }
 seed_close() {
-	for child in "${read_child-}" "$net" "$ticker"; do
-		[ -n "$child" ] || continue
-		kill "$child" 2>/dev/null || :
-		wait "$child" 2>/dev/null || :
-	done
+	stop_children "${read_child-}" "$net" "$ticker"
+	dht_stop
 	seed_announce stopped 3 || :
 	work_close
 }
@@ -34,11 +31,7 @@ torrent_seed() {
 	. "$SRC_DIR/../lib/peer-hello.sh"
 	. "$SRC_DIR/../lib/metadata.sh"
 	. "$SRC_DIR/seed-metadata.sh"
-	openssl dgst -sha1 -binary "$work/info" > "$work/info-sha" || exit 1
-	openssl rand 20 > "$work/peer-id" || exit 1
-	info_query=$(percent_bytes "$work/info-sha")
-	peer_query=$(percent_bytes "$work/peer-id")
-	total=$(cat "$work/total")
+	tracker_identity || exit 1
 	piece_length=$(cat "$work/piece-length")
 	num_pieces=$(wc -l < "$work/hashes")
 	[ "$piece_length" -le 4294967295 ] && [ "$num_pieces" -le 4294967295 ] || fail 'torrent exceeds peer wire limits'
@@ -50,9 +43,7 @@ torrent_seed() {
 	(
 		trap - 0
 		sleeper=
-		trap 'for child in "$sleeper" "${fetch_child-}" "${udp_request-}"; do
-			[ -z "$child" ] || { kill "$child" 2>/dev/null || :; wait "$child" 2>/dev/null || :; }
-		done; exit' TERM INT HUP
+		trap 'stop_children "$sleeper" "${fetch_child-}" "${udp_request-}"; exit' TERM INT HUP
 		: > "$work/seed-ready"
 		seed_announce started 30 || :
 		while :; do

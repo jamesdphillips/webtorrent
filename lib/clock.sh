@@ -1,4 +1,4 @@
-# Milliseconds from the native pipe's OS clock mode.
+# Native monotonic milliseconds.
 transport_now() {
 	"$1" | od -An -v -tu1 | awk '{ for (i=1; i<=NF; i++) b[++n]=$i }
 	END {

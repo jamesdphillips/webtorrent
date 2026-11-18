@@ -6,8 +6,8 @@ SRC_DIR=$PWD/src
 . ./test/dht-helper.sh
 . ./lib/datagram.sh
 . ./lib/clock.sh
-. ./test/dht-token-prototype.sh
-. ./test/dht-worker-prototype.sh
+. ./src/dht-token.sh
+. ./src/dht-worker.sh
 udp_binary=$work/udp
 aria= worker=
 cleanup() {

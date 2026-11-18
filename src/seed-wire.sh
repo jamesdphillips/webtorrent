@@ -4,6 +4,12 @@ seed_connection() {
 	exec 3<>"$work/seed.out"
 	nc -w 30 -l :: "$listen_port" < "$work/seed.out" > "$work/seed.in" 3>&- & net=$!
 	exec 4<"$work/seed.in"
+	if [ "$dht_enabled" = yes ] && [ "$private" = 0 ]; then
+		while kill -0 "$net" 2>/dev/null; do
+			if /usr/sbin/lsof -nP -a -p "$net" -iTCP -t >/dev/null 2>&1; then dht_start "$listen_port" || :; break; fi
+			sleep .1
+		done
+	fi
 	if ! peer_read 68 "$work/handshake"; then
 		status=0; wait "$net" || status=$?
 		net=
@@ -23,9 +29,10 @@ seed_exchange() {
 	cmp -s "$work/protocol" "$work/expected-protocol" || return 1
 	dd if="$work/handshake" bs=1 skip=28 count=20 2>/dev/null > "$work/remote-sha"
 	cmp -s "$work/remote-sha" "$work/info-sha" || return 1
-	{ printf '\023BitTorrent protocol\000\000\000\000\000\020\000\000'
+	{ peer_header extended
 	  cat "$work/info-sha" "$work/peer-id"
 	} >&3
+	peer_dht || return 1
 	awk -v count="$num_pieces" '
 		BEGIN {
 			n=int((count+7)/8)+1; for(i=3;i>=0;i--) {b[i]=n%256;n=int(n/256)}
@@ -41,12 +48,7 @@ seed_exchange() {
 		peer_extended 0 "$work/extension" || return 1
 	fi
 	interested=no
-	while peer_read 4 "$work/length"; do
-		length=$(peer_number "$work/length")
-		[ "$length" -le 1048576 ] || return 1
-		[ "$length" -gt 0 ] || continue
-		peer_read "$length" "$work/message" || return 1
-		type=$(od -An -N1 -tu1 "$work/message" | tr -d ' ')
+	while peer_frame; do
 		case $type in
 			20) seed_metadata || return 1 ;;
 			2) [ "$length" -eq 1 ] || return 1; interested=yes; peer_send 1 || return 1 ;;
@@ -65,13 +67,7 @@ seed_block() {
 	[ "$index" -lt "$num_pieces" ] && [ "$size" -gt 0 ] && [ "$size" -le 16384 ] || return 1
 	position=$((index*piece_length+offset))
 	[ "$((offset+size))" -le "$piece_length" ] && [ "$((position+size))" -le "$total" ] || return 1
-	awk -v part="$index" -v offset="$offset" -v size="$size" '
-		function number(n,i,b) {
-			for(i=3;i>=0;i--) {b[i]=n%256;n=int(n/256)}
-			for(i=0;i<4;i++) printf "%c",b[i]
-		}
-		BEGIN {number(size+9);printf "%c",7;number(part);number(offset)}
-	' >&3
+	peer_send 7 "$index" "$offset" "$size" || return 1
 	dd if="$work/payload" bs=1 skip="$position" count="$size" 2>/dev/null >&3 || return 1
 	upload_total=$((upload_total+size))
 	printf '%s\n' "$upload_total" > "$work/uploaded-next"

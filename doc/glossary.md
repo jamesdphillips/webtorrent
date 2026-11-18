@@ -32,6 +32,10 @@ A distributed hash table: peers find each other through UDP nodes that store pee
 
 The bencoded UDP request/reply protocol used by the DHT.
 
+## HMAC
+
+A keyed message digest. DHT tokens use it to bind a sender's IP address to a short-lived secret.
+
 ## Info hash
 
 The SHA-1 digest of a torrent's encoded info section. It identifies the torrent.

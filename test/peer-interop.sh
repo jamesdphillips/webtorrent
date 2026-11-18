@@ -1,4 +1,5 @@
 # Optional independent peer check; aria2 is only a test seeder.
+export WEBTORRENT_DHT=no
 set -eu
 cd "$(dirname "$0")/.."
 command -v aria2c >/dev/null || { printf 'SKIP: no independent aria2 seeder installed\n'; exit 0; }

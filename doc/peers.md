@@ -13,6 +13,6 @@ done
 dash test/peer-interop.sh
 ```
 
-The last check uses an already-installed aria2 only as an independent test seeder; it skips if absent. No install occurs. Runtime uses OS nc, not aria2.
+The last check uses installed aria2 as an independent seeder and skips if absent. Runtime uses OS nc.
 
-Downloads lack parallel requests, resume across runs, DHT, v2-only metadata, and browser peers. Use [seed](../man/seed.md) for uploads and [sources](../man/sources.md) for magnets. [Trackers](trackers.md) · [Sources](../ref/SOURCES).
+Downloads lack parallel requests, resume across runs, v2-only metadata, and browser peers. [DHT](dht.md) supplies more peers when trackers fail. Use [seed](../man/seed.md) for uploads and [sources](../man/sources.md) for magnets. [Trackers](trackers.md) · [Sources](../ref/SOURCES).

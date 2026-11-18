@@ -1,15 +1,17 @@
 # Torrent sources
 
-Pass a local file, HTTP/HTTPS URL, or v1 [magnet](../doc/glossary.md#magnet) to `info`, `download`, or `seed`. Quote sources containing `&` or other shell characters:
+Pass a local file, HTTP/HTTPS URL, or v1 [magnet](../doc/glossary.md#magnet) to `info`, `download`, or `seed`. Quote sources containing `&`:
 
 ```sh
 webtorrent 'https://example.org/file.torrent' --out downloads
 ```
 
-URL metadata is fetched privately, then checked by the same reader as local files. Redirects may use only HTTP/HTTPS. The metadata fetch has a 60-second limit and a 16 MiB size limit. Invalid metadata produces no JSON or downloaded payload; temporary files are removed.
+URL metadata has a 60-second and 16 MiB limit; redirects stay on HTTP/HTTPS. Magnets accept hex or base32 info hashes. Tracker and `x.pe` hints are tried first, then [DHT](../doc/glossary.md#dht). Metadata must match its info hash.
 
-Magnets accept 40-digit hex or 32-character base32 info hashes. Metadata comes from `tr` HTTP/HTTPS/UDP trackers or `x.pe` peer hints, then is checked against the [info hash](../doc/glossary.md#info-hash). DHT and v2-only magnets are pending. Seeders also serve checked metadata.
+`--dht-node HOST:PORT` supplies a bootstrap instead of builtins; repeat it for more nodes. Bracket IPv6, for example `[::1]:6881`. Torrent `nodes` hints and saved routing contacts also work.
 
-UDP tracker URLs need an explicit port. Their path and query data are preserved.
+`--state DIR` selects the cache; default: `OUT/.webtorrent-state`. `--no-dht` disables DHT; `WEBTORRENT_DHT=no` disables it by default. Private torrents use tracker peers only.
 
-[Usage](README.md) · [Seed local data](seed.md)
+UDP tracker URLs require a port; paths and queries are preserved. V2-only magnets remain pending.
+
+[Usage](README.md) · [Seed files](seed.md)

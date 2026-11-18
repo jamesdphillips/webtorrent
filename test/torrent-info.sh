@@ -1,4 +1,5 @@
 set -eu
+export WEBTORRENT_DHT=no
 cd "$(dirname "$0")/.."
 root=$PWD
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-info-test.XXXXXXXX")

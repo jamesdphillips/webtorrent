@@ -1,4 +1,4 @@
-# A single outstanding 16 KiB request; binary bytes never enter shell variables.
+# Binary payloads stay in files.
 peer_read() {
 	dd bs=1 count="$1" <&4 > "$2" 2>/dev/null & read_child=$!
 	wait "$read_child" || return 1
@@ -15,9 +15,12 @@ peer_send() {
 			for(i=0;i<4;i++) printf "%c",b[i]
 		}
 		BEGIN {
-			u32(kind==6 ? 13 : (kind==4 ? 5 : 1)); printf "%c",kind
-			if(kind==6 || kind==4) u32(number)
-			if(kind==6) { u32(offset); u32(size) }
+			u32(kind==6 ? 13 : (kind==7 ? size+9 : (kind==20 ? size+2 : (kind==9 ? 3 : (kind==4 ? 5 : 1))))); printf "%c",kind
+			if(kind==6 || kind==7 || kind==4) u32(number)
+			if(kind==6 || kind==7) u32(offset)
+			if(kind==6) u32(size)
+			if(kind==9) printf "%c%c",int(number/256),number%256
+			if(kind==20) printf "%c",number
 		}
 	' >&3
 }
@@ -29,6 +32,11 @@ peer_frame() {
 	[ "$length" -ne 0 ] || return 0
 	peer_read "$length" "$work/message" || return 1
 	type=$(od -An -N1 -tu1 "$work/message" | tr -d ' ')
+	if [ "$type" -eq 9 ]; then
+		[ "$length" -eq 3 ] || return 1
+		dd if="$work/message" bs=1 skip=1 2>/dev/null > "$work/number"
+		dht_hint "$(peer_number "$work/number")"
+	fi
 }
 peer_message() {
 	peer_frame || return 1

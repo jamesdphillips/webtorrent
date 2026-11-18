@@ -6,6 +6,9 @@ stream=no
 listen_port=6881
 port_set=no
 source=
+state=
+dht_nodes=
+dht_enabled=${WEBTORRENT_DHT:-yes}
 case ${1-} in info|download|seed) mode=$1; shift ;; esac
 while [ "$#" -gt 0 ]; do
 	case $1 in
@@ -13,6 +16,14 @@ while [ "$#" -gt 0 ]; do
 		--port)
 			[ "$#" -ge 2 ] || fail '--port needs a number'
 			listen_port=$2; port_set=yes; shift ;;
+		--no-dht) dht_enabled=no ;;
+		--dht-node)
+			[ "$#" -ge 2 ] || fail '--dht-node needs HOST:PORT'
+			dht_nodes="$dht_nodes
+udp://$2"; shift ;;
+		--state)
+			[ "$#" -ge 2 ] && [ -n "$2" ] || fail '--state needs a directory'
+			state=$2; shift ;;
 		--stdout) [ "$out_set" = no ] || fail 'choose --out or --stdout'; stream=yes ;;
 		-o|--out)
 			[ "$#" -ge 2 ] || fail '--out needs a directory'
@@ -28,6 +39,8 @@ done
 [ -n "$source" ] || { usage >&2; exit 1; }
 [ -n "$out" ] || fail 'empty output directory'
 case $out in /*) ;; *) out=$PWD/$out ;; esac
+[ -n "$state" ] || state=$out/.webtorrent-state
+case $state in /*) ;; *) state=$PWD/$state ;; esac
 case $source in [Mm][Aa][Gg][Nn][Ee][Tt]:\?*) source=magnet:${source#*:} ;; esac
 case $source in magnet:\?*|http://*|https://*) ;; /*) ;; *) source=$PWD/$source ;; esac
 case $source in

@@ -35,6 +35,11 @@ END {
  now+=3001;expire();assert(pending("")==0 && count(2)+count(30)==total,"first ping failure retains contacts")
  maintain();assert(pending("")==6,"second stale-contact probes")
  now+=3001;expire();assert(count(2)+count(30)==total-6,"second ping failure removes bad contacts")
+ for(e in cid)if(failed[e]>=2 && heard[e]>0)break
+ id=cid[e];phase=4;now=heard[e]+899999;candidate(e,id)
+ assert(failed[e]>=2,"bad bootstrap waits fifteen minutes")
+ now++;candidate(e,id)
+ assert(!failed[e] && !seen[e] && !member[e] && phase==1,"retired bootstrap retries unverified")
  print "PASS: DHT buckets, verified contacts, IPv6 isolation, refresh, stale-node pings, peer bounds"
  exit
 }

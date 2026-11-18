@@ -1,7 +1,8 @@
 function clear_pending(t){delete pe[t];delete pm[t];delete pt[t];delete pd[t];delete pi[t]}
 function pending(e,    t,n){for(t in pe)if(e=="" || pe[t]==e)n++;return n}
-function expire(    t,e,k){
- for(t in pe)if(pd[t]<=now){e=pe[t];failed[e]++;asked[e]=2;if(failed[e]>=2)member[e]=0;clear_pending(t)}
+function fail_node(e){failed[e]++;asked[e]=2;if(failed[e]>=2){member[e]=0;heard[e]=now}}
+function expire(    t,k){
+ for(t in pe)if(pd[t]<=now){fail_node(pe[t]);clear_pending(t)}
  for(k in expires)if(expires[k]<=now){delete expires[k];delete store[k]}
 }
 function choose_queries(f,    e,i,count,eligible){
@@ -9,7 +10,7 @@ function choose_queries(f,    e,i,count,eligible){
  split("",chosen)
  for(i=0;i<8;i++){
   e=closest(f,search,"");if(e=="")break;chosen[e]=1
-  if(asked[e])continue
+  if(asked[e] || pending(e))continue
   eligible++
   if(count>=3)continue
   query(e,phase==2?"get_peers":"find_node",search,"");asked[e]=1;count++
@@ -33,12 +34,12 @@ function maintain(    e,k,oldest){
  }
  for(e in cid)if(!member[e] && good(e))promote(e,cid[e])
 }
-function schedule(    e,t,active,needed,i,f,b,k,a){
+function schedule(    e,active,needed,i,f,b){
  expire()
  if(!phase){phase=1;search=own;since=now;reset()}
  if(phase<4){
   needed=choose_queries(2)+choose_queries(30)
-  for(t in pe)if(pm[t]=="get_peers" || pm[t]=="find_node")active++
+  active=pending("")
   if(!needed && !active){
    if(phase==1){phase=2;search=target;reset()}
    else if(phase==2){
@@ -52,10 +53,10 @@ function schedule(    e,t,active,needed,i,f,b,k,a){
   }
  }
  if(phase==4){
+  if(now-since>=900000){phase=2;since=now;search=target;reset();for(e in cid)announced[e]=0;return}
   for(f=2;f<=30;f+=28)for(b=0;b<=depth[f];b++)if(now-changed[f,b]>=900000){
    phase=3;refresh_family=f;refresh_bucket=b;search=refresh_id(f,b);changed[f,b]=now;reset();return
   }
-  if(now-since>=900000){phase=2;since=now;search=target;reset();for(e in cid)announced[e]=0}
  }
  maintain()
 }
@@ -73,5 +74,13 @@ BEGIN {
  close(dir "/bootstrap")
  printf "%s","" > (dir "/send")
  printf "%s","" > (dir "/ready-next")
+ printf "%s","" > (dir "/probes-next")
+ while((getline e < (dir "/probes"))>0){
+  candidate(e,"-")
+  if(!(e in cid))continue
+  if(pending("")>=6 || pending(e))print e > (dir "/probes-next")
+  else query(e,"ping",own,"")
+ }
+ close(dir "/probes")
 }
 END {if(mode=="packet")handle();schedule();outputs();save()}

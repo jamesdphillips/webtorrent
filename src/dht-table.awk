@@ -1,4 +1,4 @@
-function load(    line,a,e,t,k){
+function load(    line,a,e){
  while((getline line < (dir "/state"))>0){
   split(line,a," ");e=a[2]
   if(a[1]=="M"){depth[2]=a[2];depth[30]=a[3];counter=a[4];phase=a[5];since=a[6];search=a[7];refresh_family=a[8];refresh_bucket=a[9]}
@@ -22,12 +22,13 @@ function last_seen(e){return seen[e]>heard[e]?seen[e]:heard[e]}
 function good(e){return seen[e]>0 && failed[e]<2 && now-last_seen(e)<900000}
 function metric(id){return id=="-"?"xffffffffffffffffffffffffffffffffffffffff":distance(id,target)}
 function candidate(e,id,    k,count,victim){
- if(!valid_endpoint(e) || (e in cid) || id==own)return
+ if((e in cid) && failed[e]>=2 && now-heard[e]>=900000){delete cid[e];delete token[e]}
+ if(!valid_endpoint(e) || (e in cid) || id==own || (id!="-" && (length(id)!=41 || id!~/^x[0-9a-f]+$/)))return
  for(k in cid){count++;if(!member[k] && !pending(k) && (failed[k]>=2 || (!seen[k] && metric(id)<metric(cid[k]))))if(victim=="" || metric(cid[k])>metric(cid[victim]))victim=k}
  if(count>=256 && victim!=""){
   delete cid[victim];delete seen[victim];delete heard[victim];delete failed[victim];delete member[victim];delete asked[victim];delete announced[victim];delete token[victim];count--
  }
- if(count<256){cid[e]=id;seen[e]=heard[e]=failed[e]=member[e]=asked[e]=announced[e]=0}
+ if(count<256){cid[e]=id;seen[e]=heard[e]=failed[e]=member[e]=asked[e]=announced[e]=0;if(phase==4){phase=1;search=own;since=now;reset()}}
 }
 function promote(e,id,    f,k,b,count,victim){
  if(id==own)return
@@ -43,7 +44,7 @@ function promote(e,id,    f,k,b,count,victim){
   depth[f]++
  }
 }
-function closest(f,target,kind,    e,d,n,best,best_d,k){
+function closest(f,target,kind,    e,d,best,best_d){
  best="";best_d=""
  for(e in cid){
   if(fam(e)!=f || (kind=="" && asked[e]==2) || failed[e]>=2)continue

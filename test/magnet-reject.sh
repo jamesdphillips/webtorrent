@@ -1,4 +1,5 @@
 set -eu
+export WEBTORRENT_DHT=no
 cd "$(dirname "$0")/.."
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-magnet-reject.XXXXXXXX")
 server=

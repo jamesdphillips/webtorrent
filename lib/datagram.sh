@@ -1,4 +1,5 @@
 # Private UDP socket with framed sender addresses and native poll deadlines.
+. "$SRC_DIR/../lib/children.sh"
 udp_open() {
 	udp_dir=$1; udp_pid= udp_reader=
 	case $2 in ''|*[!0-9]*|????????*) return 1 ;; esac
@@ -16,10 +17,7 @@ udp_open() {
 	cp "$udp_dir/from" "$udp_dir/local"
 }
 udp_close() {
-	for child in "$udp_reader" "$udp_pid"; do
-		[ -n "$child" ] || continue
-		kill "$child" 2>/dev/null || :; wait "$child" 2>/dev/null || :
-	done
+	stop_children "$udp_reader" "$udp_pid"
 	udp_reader= udp_pid=
 	exec 7>&- 8<&-
 }

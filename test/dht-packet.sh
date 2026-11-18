@@ -38,7 +38,7 @@ printf 'd1:a' | packet "$v4"
 if step 2> "$work/parse-error"; then exit 1; fi
 cmp "$work/before" "$node/state"
 # A pending query accepts only the expected source, transaction, and node ID.
-printf 'M 0 0 1 1 1000 %s 0 0\nC %s %s 0 0 0 0 1 - 0\nP x00000002 %s find_node %s 5000 %s\n' "$own" "$v4" "$target" "$v4" "$own" "$target" > "$node/state"
+printf 'M 0 0 1 1 1000 %s 0 0\nC %s %s 1000 0 0 1 1 - 0\nP x00000002 %s find_node %s 5000 %s\n' "$own" "$v4" "$target" "$v4" "$own" "$target" > "$node/state"
 for kind in wrong-source wrong-id wrong-transaction valid; do
  ep=$v4; id=mnopqrstuvwxyz123456; tx='\000\000\000\002'
  case $kind in wrong-source) ep=$v6 ;; wrong-id) id=0123456789abcdefghij ;; wrong-transaction) tx='\000\000\000\003' ;; esac
@@ -50,7 +50,7 @@ for kind in wrong-source wrong-id wrong-transaction valid; do
   if grep '^P ' "$node/state" >/dev/null; then exit 1; fi
  else
   grep '^P x00000002 ' "$node/state" >/dev/null
-  [ ! -s "$node/routes-next" ]
+  [ "$(wc -l < "$node/routes-next")" -eq 1 ]
  fi
 done
 # A timed-out query alone does not mark a previously good node bad.
@@ -58,4 +58,9 @@ mode=tick; : > "$work/input"; step
 [ "$(wc -l < "$node/send")" -eq 1 ]
 now=5000; step
 grep "C $v4 $target 1000 0 1 1" "$node/state" >/dev/null
+# An unverified cached endpoint may have restarted with a different node ID.
+printf 'M 0 0 1 1 1000 %s 0 0\nC %s %s 0 0 0 0 1 - 0\nP x00000002 %s find_node %s 5000 %s\n' "$own" "$v4" "$target" "$v4" "$own" "$target" > "$node/state"
+printf 'd1:rd2:id20:0123456789abcdefghij5:nodes0:e1:t4:\000\000\000\0021:y1:re' | packet "$v4"
+mode=packet;now=1000;step
+grep '^x303132333435363738396162636465666768696a ' "$node/routes-next" >/dev/null
 printf 'PASS: DHT ping, binary tokens, IPv4/IPv6 peers, implied ports, source/ID/transaction checks\n'

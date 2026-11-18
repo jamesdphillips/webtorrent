@@ -5,8 +5,8 @@ LC_ALL=C; export LC_ALL
 . ./test/dht-helper.sh
 . ./lib/datagram.sh
 . ./lib/clock.sh
-. ./test/dht-token-prototype.sh
-. ./test/dht-worker-prototype.sh
+. ./src/dht-token.sh
+. ./src/dht-worker.sh
 udp_binary=$work/udp
 bin/build-datagram "$udp_binary"
 worker_a= worker_b= udp_pid= udp_reader=
@@ -83,4 +83,5 @@ kill -KILL "$worker_b"; wait "$worker_b" 2>/dev/null || :; worker_b=
 tries=0
 until [ -f "$work/c/closed" ]; do tries=$((tries+1)); [ "$tries" -lt 50 ]; sleep .1; done
 closed_worker "$work/c"
+. ./test/dht-cache-restart.sh
 printf 'PASS: persistent DHT worker, IP-bound tokens, peer lookup, cache revalidation, clean shutdown\n'

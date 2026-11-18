@@ -1,8 +1,6 @@
 metadata_peer() (
 	net= read_child=
-	trap 'for child in "$read_child" "$net"; do
-		[ -z "$child" ] || { kill "$child" 2>/dev/null || :; wait "$child" 2>/dev/null || :; }
-	done' 0
+	trap 'stop_children "$read_child" "$net"' 0
 	trap 'exit 1' INT HUP TERM
 	peer_open && peer_hello extended || exit 1
 	flag=$(od -An -j25 -N1 -tu1 "$work/handshake")
@@ -55,11 +53,14 @@ magnet_resolve() {
 	. "$SRC_DIR/../lib/peer-wire.sh"
 	. "$SRC_DIR/../lib/peer-hello.sh"
 	. "$SRC_DIR/../lib/metadata.sh"
-	tracker_peers || fail 'no peers found for magnet metadata'
+	tracker_peers || :
 	acquired=no
+	while :; do
 	while read -r host port expected_id; do
 		if metadata_peer; then acquired=yes; break; fi
 	done < "$work/peers"
+	[ "$acquired" = no ] && dht_peers || break
+	done
 	[ "$acquired" = yes ] || fail 'no peer supplied hash-verified magnet metadata'
 	{ cat "$work/magnet-prefix" "$work/metadata"; printf e; } > "$work/source.torrent"
 	source=$work/source.torrent

@@ -1,7 +1,8 @@
 . "$SRC_DIR/../lib/work.sh"
 . "$SRC_DIR/../lib/http.sh"
+. "$SRC_DIR/dht.sh"
 fail() { printf 'webtorrent: %s\n' "$*" >&2; exit 1; }
-usage() { printf '%s\n' 'Usage: webtorrent [download] SOURCE [--out DIR | --stdout]' '       webtorrent info SOURCE' '       webtorrent seed SOURCE [--out DIR] [--port NUMBER]' 'SOURCE: torrent file, HTTP/HTTPS URL, or v1 magnet URI.'; }
+usage() { printf '%s\n' 'Usage: webtorrent [download] SOURCE [--out DIR | --stdout]' '       webtorrent info SOURCE' '       webtorrent seed SOURCE [--out DIR] [--port NUMBER]' 'Options: --dht-node HOST:PORT, --state DIR, --no-dht' 'SOURCE: torrent file, HTTP/HTTPS URL, or v1 magnet URI.'; }
 
 torrent_run() {
 	LC_ALL=C
@@ -19,6 +20,8 @@ torrent_run() {
 		-f "$SRC_DIR/tracker-plan.awk" -f "$SRC_DIR/torrent-plan.awk" -f "$SRC_DIR/torrent-info.awk" \
 		-v plan_dir="$work" -v download="$([ "$mode" != info ] && printf yes)" \
 		"$work/bytes" > "$work/json" || exit 1
+	private=$(cat "$work/private")
+	[ "$private" != 1 ] || dht_stop
 	if [ "$mode" != info ]; then
 		. "$SRC_DIR/download.sh"
 		if [ "$mode" = seed ]; then

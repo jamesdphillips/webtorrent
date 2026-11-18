@@ -1,5 +1,15 @@
+seed_select() {
+	[ "$private" = 1 ] || return 1
+	printf '%s\n' "$tracker" > "$work/private-tracker-next" && mv "$work/private-tracker-next" "$work/private-tracker" || exit 1
+}
 seed_announce() {
 	announce_delay=0
+	announce_list=$work/trackers
+	if [ "$private" = 1 ]; then
+		if [ -s "$work/private-tracker" ]; then announce_list=$work/private-tracker
+		else [ "$1" != stopped ] || return 0
+		fi
+	fi
 	while IFS= read -r tracker; do
 		case $tracker in *\?*) separator='&' ;; *) separator='?' ;; esac
 		uploaded=$(cat "$work/uploaded")
@@ -9,6 +19,7 @@ seed_announce() {
 				if udp_tracker "$tracker" "$event" 0 "$uploaded" "$listen_port" "$2" "$work/seed-interval" > /dev/null && [ "$1" != stopped ]; then
 					interval=$(cat "$work/seed-interval")
 					[ "$interval" -le "$announce_delay" ] || announce_delay=$interval
+					seed_select && break
 				fi
 				continue ;;
 		esac
@@ -22,8 +33,9 @@ seed_announce() {
 				"$work/seed-announce-bytes" > /dev/null; then
 				interval=$(cat "$work/seed-interval")
 				[ "$interval" -le "$announce_delay" ] || announce_delay=$interval
+				seed_select && break
 			fi
 		fi
-	done < "$work/trackers"
+	done < "$announce_list"
 	[ "$announce_delay" -gt 0 ] || announce_delay=1800
 }

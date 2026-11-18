@@ -11,10 +11,13 @@ bittorrent/bep_0023.rst: compact and original tracker peer lists used by src/tra
 bittorrent/bep_0019.rst: HTTP seed URLs and file layout used by src/download.sh. Public-domain text, pinned to the same bittorrent.org commit below.
 bittorrent/bep_0009.rst and bep_0010.rst: magnet topics, peer hints, extension negotiation, and hash-verified metadata blocks used by magnet resolution and metadata seeding. Public-domain texts, pinned to the same commit below.
 bittorrent/bep_0015.rst: UDP tracker connection, announce, IPv6, and retry formats used by src/udp-tracker.sh and its wire codec. Pinned to the same commit below; no license notice is embedded in this text.
-bittorrent/bep_0005.rst and bep_0032.rst: DHT node routing, peer lookup/announce, tokens, and IPv6 message formats for the packet-engine prototype in src/dht-*.awk and its tests. See doc/dht.md for caller responsibilities still pending. Public-domain texts pinned to the same commit below.
+bittorrent/bep_0005.rst and bep_0032.rst: CLI DHT routing, peer lookup/announce, PORT hints, tokens, and IPv6 messages. See doc/dht.md. Public-domain texts pinned to the same commit below.
+bittorrent/bep_0027.rst: private torrent discovery and tracker restrictions. Public-domain text at the same pinned commit; original CRLF bytes retained.
 bittorrent/bep_0041.rst: URLData options carrying tracker URL paths and queries. Public-domain text, pinned to the same commit below.
 https://github.com/bittorrent/bittorrent.org/tree/7b7b41f46d57ff1d1cb1e24ed6e9bacfbf958c06/beps
 Both documents retain their public-domain notices.
+
+transmission/tr-dht.cc: source of the three default DHT bootstrap hostnames and ports. Unmodified source from commit 89eb0c27de9ed20bc6262acda3fd2d002666fe24, https://github.com/transmission/transmission/blob/89eb0c27de9ed20bc6262acda3fd2d002666fe24/libtransmission/tr-dht.cc. Its SPDX MIT notice is retained with licenses/mit.txt saved as transmission/mit.txt; project COPYING is retained as context. This is reference data only; no Transmission code is compiled or used as an engine.
 
 posix-2024/: shell syntax, commands, definitions, and environment.
 https://pubs.opengroup.org/onlinepubs/9799919799/

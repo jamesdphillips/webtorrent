@@ -1,4 +1,5 @@
 set -eu
+export WEBTORRENT_DHT=no
 cd "$(dirname "$0")/.."
 command -v aria2c >/dev/null || { printf 'SKIP: no independent aria2 peer installed\n'; exit 0; }
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-magnet-interop.XXXXXXXX")
