@@ -1,5 +1,7 @@
 Saved sources. Keep upstream bytes and licenses intact.
 
+apple-netcat/netcat.c and nc.1: shared-port behavior and listener lifecycle reviewed for concurrent seeding. Unmodified Apple sources at commit 845f93c35a748cf75630eb7d352798accb1ae2f8, https://github.com/apple-oss-distributions/netcat/tree/845f93c35a748cf75630eb7d352798accb1ae2f8. Both embedded three-clause BSD notices are retained. No source is compiled or imported. The installed binary's exact source revision is unknown; shared-sockets-proof.txt is the raw local capability-probe output on macOS 27.2.1, not an upstream specification.
+
 aria2/aria2c.rst: CLI flags, metadata handling, piece checks, and engine limits.
 https://github.com/aria2/aria2/blob/02f2d0d8472b3c38c29b4dba8c75ebd5fdd2899a/doc/manual-src/en/aria2c.rst
 License: included in the manual and aria2/COPYING.

@@ -1,0 +1,4 @@
+OS: 27.2.1 arm64
+Shared nc 127.0.0.1: established_clients=2 receiving_servers=1 idle_listeners=3
+Shared nc ::1: established_clients=2 receiving_servers=1 idle_listeners=3
+Probe complete; all owned socket processes stopped.
