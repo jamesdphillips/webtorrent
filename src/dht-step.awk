@@ -42,12 +42,12 @@ function schedule(    e,t,active,needed,i,f,b,k,a){
   if(!needed && !active){
    if(phase==1){phase=2;search=target;reset()}
    else if(phase==2){
-    print "ready" > (dir "/ready-next")
-    if(listen>0)for(f=2;f<=30;f+=28){
-     split("",chosen)
-     for(i=0;i<8;i++){e=closest(f,target,"announce");if(e=="")break;chosen[e]=1;query(e,"announce_peer",target,token[e]);announced[e]=1}
-    }
-    phase=4
+	print "ready" > (dir "/ready-next")
+	if(listen>0)for(f=2;f<=30;f+=28){
+	 split("",chosen)
+	 for(i=0;i<8;i++){e=closest(f,target,"announce");if(e=="")break;chosen[e]=1;query(e,"announce_peer",target,token[e]);announced[e]=1}
+	}
+	phase=4
    }else{changed[refresh_family,refresh_bucket]=now;phase=4}
   }
  }

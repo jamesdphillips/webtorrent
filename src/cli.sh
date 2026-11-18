@@ -8,22 +8,22 @@ port_set=no
 source=
 case ${1-} in info|download|seed) mode=$1; shift ;; esac
 while [ "$#" -gt 0 ]; do
-    case $1 in
-        -h|--help) usage; exit 0 ;;
-        --port)
-            [ "$#" -ge 2 ] || fail '--port needs a number'
-            listen_port=$2; port_set=yes; shift ;;
-        --stdout) [ "$out_set" = no ] || fail 'choose --out or --stdout'; stream=yes ;;
-        -o|--out)
-            [ "$#" -ge 2 ] || fail '--out needs a directory'
-            [ "$stream" = no ] || fail 'choose --out or --stdout'
-            out=$2; out_set=yes; shift ;;
-        --out=*) [ "$stream" = no ] || fail 'choose --out or --stdout'; out=${1#*=}; out_set=yes ;;
-        --) shift; [ "$#" -eq 1 ] && [ -z "$source" ] || fail 'one source required'; source=$1; break ;;
-        -*) fail "unknown option: $1" ;;
-        *) [ -z "$source" ] || fail 'one source required'; source=$1 ;;
-    esac
-    shift
+	case $1 in
+		-h|--help) usage; exit 0 ;;
+		--port)
+			[ "$#" -ge 2 ] || fail '--port needs a number'
+			listen_port=$2; port_set=yes; shift ;;
+		--stdout) [ "$out_set" = no ] || fail 'choose --out or --stdout'; stream=yes ;;
+		-o|--out)
+			[ "$#" -ge 2 ] || fail '--out needs a directory'
+			[ "$stream" = no ] || fail 'choose --out or --stdout'
+			out=$2; out_set=yes; shift ;;
+		--out=*) [ "$stream" = no ] || fail 'choose --out or --stdout'; out=${1#*=}; out_set=yes ;;
+		--) shift; [ "$#" -eq 1 ] && [ -z "$source" ] || fail 'one source required'; source=$1; break ;;
+		-*) fail "unknown option: $1" ;;
+		*) [ -z "$source" ] || fail 'one source required'; source=$1 ;;
+	esac
+	shift
 done
 [ -n "$source" ] || { usage >&2; exit 1; }
 [ -n "$out" ] || fail 'empty output directory'
@@ -31,16 +31,16 @@ case $out in /*) ;; *) out=$PWD/$out ;; esac
 case $source in [Mm][Aa][Gg][Nn][Ee][Tt]:\?*) source=magnet:${source#*:} ;; esac
 case $source in magnet:\?*|http://*|https://*) ;; /*) ;; *) source=$PWD/$source ;; esac
 case $source in
-    magnet:\?*|http://*|https://*) ;;
-    *) [ -f "$source" ] && [ -r "$source" ] || fail 'needs a readable local torrent file' ;;
+	magnet:\?*|http://*|https://*) ;;
+	*) [ -f "$source" ] && [ -r "$source" ] || fail 'needs a readable local torrent file' ;;
 esac
 if [ "$mode" = info ]; then
-    [ "$stream" = no ] && [ "$out_set" = no ] || fail 'info takes no output option'
+	[ "$stream" = no ] && [ "$out_set" = no ] || fail 'info takes no output option'
 fi
 if [ "$mode" = seed ]; then
-    [ "$stream" = no ] || fail 'seed takes no --stdout option'
-    case $listen_port in ''|*[!0-9]*|????????*) fail 'invalid port' ;; esac
-    [ "$listen_port" -gt 0 ] && [ "$listen_port" -le 65535 ] || fail 'invalid port'
+	[ "$stream" = no ] || fail 'seed takes no --stdout option'
+	case $listen_port in ''|*[!0-9]*|????????*) fail 'invalid port' ;; esac
+	[ "$listen_port" -gt 0 ] && [ "$listen_port" -le 65535 ] || fail 'invalid port'
 else [ "$port_set" = no ] || fail '--port is only for seed'
 fi
 torrent_run
