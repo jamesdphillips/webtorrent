@@ -46,6 +46,18 @@ udp_send() {
       cat "$1" "$2"
     } >&7
 }
+udp_same_peer() {
+    od -An -v -tu1 "$1" "$2" | awk '
+        {for(i=1;i<=NF;i++) b[++n]=$i}
+        END {
+            if(n!=56 || b[2]!=b[30]) exit 1
+            for(i=1;i<=28;i++) {
+                if(b[2]==2 && i>8) continue
+                if(b[2]==30 && i>=5 && i<=8) continue
+                if(b[i]!=b[i+28]) exit 1
+            }
+        }'
+}
 udp_timeout() {
     awk -v n="$1" 'BEGIN {
         printf "%c%c%c%c",0,0,0,0

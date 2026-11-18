@@ -2,7 +2,7 @@
 
 The route is a small [DTLS](glossary.md#dtls) pipe using OS libraries, with protocol logic in shell/awk. A limited [WebRTC](glossary.md#webrtc) binary channel works with Safari; browser torrent transfers are pending. See [progress](transport.md).
 
-The Go adapter is removed. The downloader uses shell/awk, curl, nc, and OpenSSL for HTTP seeds and HTTP-tracker/TCP peers. Every piece is checked before publishing files. [Peer scope](peers.md).
+The Go adapter is removed. The downloader uses shell/awk, curl, nc, and OpenSSL for HTTP seeds and HTTP/UDP tracker discovery. TCP peers provide checked pieces. The raw UDP helper uses OS sockets via shcc. [Peer scope](peers.md).
 
 The [seed command](../man/seed.md) checks local data and serves a snapshot to incoming TCP peers. It uses the same OS tools.
 

@@ -1,3 +1,4 @@
+. "$SRC_DIR/udp-tracker.sh"
 percent_bytes() {
     od -An -v -tu1 "$1" | awk '{ for (i=1;i<=NF;i++) printf "%%%02X",$i }'
 }
@@ -12,6 +13,13 @@ tracker_peers() {
     : > "$work/peers"
     if [ -f "$work/magnet-peers" ]; then cat "$work/magnet-peers" >> "$work/peers" || return 1; fi
     while IFS= read -r tracker; do
+        case $tracker in
+            udp://*)
+                if udp_tracker "$tracker" 2 "$total" 0 6881 30 "$work/tracker-interval" > "$work/tracker-peers"; then
+                    cat "$work/tracker-peers" >> "$work/peers"
+                fi
+                continue ;;
+        esac
         case $tracker in *\?*) separator='&' ;; *) separator='?' ;; esac
         query="info_hash=$info_query&peer_id=$peer_query&port=6881&uploaded=0&downloaded=0&left=$total&compact=1&event=started"
         if fetch_file "$tracker$separator$query" 1048576 "$work/announce" 30; then

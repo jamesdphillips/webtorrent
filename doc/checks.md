@@ -15,3 +15,5 @@ C compiles only with shcc and must remain below 8 KiB. Size checks bound authore
 [Peer scope and rejection checks](peers.md) · [Torrent URL checks](../test/torrent-url.sh)
 
 [Optional independent magnet check](../test/magnet-interop.sh) uses an already-installed aria2 peer; it installs nothing.
+
+[UDP tracker checks](trackers.md) include packet loss, source validation, IPv6, and shutdown.

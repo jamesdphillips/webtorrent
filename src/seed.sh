@@ -50,7 +50,7 @@ torrent_seed() {
     (
         trap - 0
         sleeper=
-        trap 'for child in "$sleeper" "${fetch_child-}"; do
+        trap 'for child in "$sleeper" "${fetch_child-}" "${udp_request-}"; do
             [ -z "$child" ] || { kill "$child" 2>/dev/null || :; wait "$child" 2>/dev/null || :; }
         done; exit' TERM INT HUP
         : > "$work/seed-ready"

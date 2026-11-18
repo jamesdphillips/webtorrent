@@ -1,6 +1,7 @@
-function tracker_url(node,    url) {
+function tracker_url(node,    url,at) {
     b_quote(node); url=b_text(node)
-    if (url~/^https?:\/\// && url!~/[[:cntrl:][:space:]]/ && !tracker_seen[url]++)
+    at=index(url,":"); url=tolower(substr(url,1,at)) substr(url,at+1)
+    if (url~/^(https?|udp):\/\// && url!~/[[:cntrl:][:space:]]/ && !tracker_seen[url]++)
         print url > (plan_dir "/trackers")
 }
 function tracker_plan(    node,tier,i,j) {

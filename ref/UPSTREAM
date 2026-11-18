@@ -16,6 +16,10 @@ Datagram foundation, 2026-11-17: raw IPv4/IPv6 sockets, sender addresses, empty 
 
 UDP tracker source, 2026-11-17: bep_0015.rst copied unmodified from https://raw.githubusercontent.com/bittorrent/bittorrent.org/7b7b41f46d57ff1d1cb1e24ed6e9bacfbf958c06/beps/bep_0015.rst. No license notice is embedded in this text. Wayback CDX returned https://web.archive.org/web/20080219070937/http://bittorrent.org:80/beps/bep_0015.html, digest JQRWMWB5Y6AYOUIXCL2SUPPT4SH45YXV. The pinned raw source defines the planned connect/announce implementation.
 
+UDP URL source, 2026-11-17: BEP 41 copied unmodified from https://raw.githubusercontent.com/bittorrent/bittorrent.org/7b7b41f46d57ff1d1cb1e24ed6e9bacfbf958c06/beps/bep_0041.rst. Its public-domain notice is retained. Wayback CDX returned https://web.archive.org/web/20140309114518/http://bittorrent.org:80/beps/bep_0041.html, digest 6XRGBRLY75PHEMTWEULMQ2GXB3VPL24Q.
+
+UDP tracker check, 2026-11-17: IPv4/IPv6 connect/announce and peer discovery pass with local TCP download and magnet metadata transfers, seed start/stopped events, exact opaque cookies, 64-bit counters, shared dual-stack keys, and URLData chunks. Wrong sources and transaction IDs are ignored; a dropped announce retransmits after 15 seconds. Seeding stops promptly while a tracker is silent. Wire tests cover connection expiry and exponential retry limits. OpenTrackr's official https://opentrackr.org/ page published udp://tracker.opentrackr.org:1337/announce; a real stopped announce was accepted with interval 3513 seconds, without advertising a live peer. UDP tracker operations are caller-bounded, normally to 30 seconds and 3 for stopped events. No install, Go, JavaScript runtime, or new C changes beyond the datagram foundation.
+
 Sources checked 2026-11-15 unless dated otherwise below.
 
 New copies fetched by exact Git commit:

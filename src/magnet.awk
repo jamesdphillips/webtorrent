@@ -58,11 +58,12 @@ END {
     for(i=1;i<=n;i++) {
         at=index(parameters[i],"="); if(!at) continue
         key=decode(substr(parameters[i],1,at-1)); value=decode(substr(parameters[i],at+1))
+        if(key=="tr") { at=index(value,":"); value=tolower(substr(value,1,at)) substr(value,at+1) }
         if(key=="xt" && tolower(substr(value,1,9))=="urn:btih:") {
             hash=topic(substr(value,10))
             if(found!="" && hash!=found) fail("conflicting info hashes")
             found=hash
-        } else if(key=="tr" && value~/^https?:\/\// && value!~/[[:space:]]/) {
+        } else if(key=="tr" && value~/^(https?|udp):\/\// && value!~/[[:space:]]/) {
             if(!seen[value]++) { trackers[++count]=value; print value > (directory "/trackers") }
         } else if(key=="x.pe") peer(value)
     }

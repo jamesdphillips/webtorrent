@@ -2,7 +2,7 @@ seed_connection() {
     rm -f "$work/seed.in" "$work/seed.out"
     mkfifo "$work/seed.in" "$work/seed.out" || return 1
     exec 3<>"$work/seed.out"
-    nc -w 30 -l 0.0.0.0 "$listen_port" < "$work/seed.out" > "$work/seed.in" 3>&- & net=$!
+    nc -w 30 -l :: "$listen_port" < "$work/seed.out" > "$work/seed.in" 3>&- & net=$!
     exec 4<"$work/seed.in"
     if ! peer_read 68 "$work/handshake"; then
         status=0; wait "$net" || status=$?
