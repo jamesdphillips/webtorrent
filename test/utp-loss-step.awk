@@ -19,7 +19,7 @@ function save(a,prefix,    key,text){
 }
 FILENAME==ARGV[1]{
 	key=$2;gsub(/:/,SUBSEP,key)
-	if($1=="s")s[key]=$3;else if($1=="r")r[key]=$3;else t[key]=$3
+	if($1=="s")s[key]=$3;else if($1=="r")r[key]=$3;else if($1=="g")g[key]=$3;else t[key]=$3
 	next
 }
 {for(i=1;i<=NF;i++)packet[++n]=$i}
@@ -32,6 +32,7 @@ END{
 		if(role=="client"){
 			for(key in c)s[key]=c[key]
 			check(utp_tx_init(t,0,1024,1024,now),"sender init")
+			if(congestion=="yes")check(utp_cc_init(g,150,1024,now),"controller init")
 			t["stage"]="initial";for(i=0;i<4;i++)store(0,64)
 		}else{
 			for(key in a)s[key]=a[key]
@@ -39,8 +40,18 @@ END{
 		}
 	}else if(action=="poll"){
 		deadline=(("due",4) in t?t["due",4]:0)
-		seq=utp_tx_poll(t,now,256);check(seq!=-2,"sender poll")
+		budget=(congestion=="yes"?utp_cc_window(g,t["flight"],now):256)
+		seq=utp_tx_poll(t,now,budget);check(seq!=-2,"sender poll")
 		if(seq>=0){
+			if(congestion=="yes"){
+				before=g["window"]
+				if(t["loss"]){
+					check(utp_cc_loss(g,t["timeout"],now),"loss feedback")
+					check(t["timeout"]?g["window"]==150:g["window"]<before,"loss window reduction")
+					print g["window"] > (dir (t["timeout"]?"/cc-timeout":"/cc-fast"))
+				}
+				check(utp_cc_sent(g,t["len",seq],now,(t["srtt"]?t["srtt"]:100)),"send pacing feedback")
+			}
 			check(utp_header(s,h,t["type",seq],now*1000),"send header");h["seq"]=seq
 			size=0;path=dir "/payload-" seq
 			while((getline byte < path)>0)bytes[++size]=byte+0
@@ -60,7 +71,9 @@ END{
 	}else{
 		check(utp_decode(packet,n,h) && utp_control(s,h,now*1000)==1,"bound control packet")
 		if(role=="client"){
+			limited=(congestion=="yes" && t["used"]>=g["window"] && g["window"]<=t["window"])
 			check(h["type"]==2 && utp_tx_ack(t,h,packet,now),"ACK processing")
+			if(congestion=="yes")check(utp_cc_ack(g,h["delay"],t["acked"],limited,now),"delay/ACK feedback")
 			if(!t["count"]){
 				if(t["stage"]=="initial"){store(0,64);t["stage"]="tail"}
 				else if(t["stage"]=="tail"){store(1,0);t["stage"]="fin"}
@@ -77,5 +90,5 @@ END{
 			check(utp_rx_header(r,s,h,2,now*1000),"reply header");write_packet(h,bytes,0)
 		}
 	}
-	printf "%s","" > saved;save(s,"s");save(t,"t");save(r,"r");close(saved)
+	printf "%s","" > saved;save(s,"s");save(t,"t");save(r,"r");save(g,"g");close(saved)
 }

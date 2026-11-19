@@ -1,0 +1,33 @@
+function check(ok,label){if(!ok){print "FAIL: uTP congestion: " label > "/dev/stderr";exit 1}}
+BEGIN{
+	check(utp_cc_window(c,0,0)==-1 && !utp_cc_loss(c,0,0),"uninitialized")
+	check(utp_cc_init(c,1000,65536,0) && c["window"]==2000,"initial two-packet window")
+	check(utp_cc_ack(c,0,1000,1,0) && c["window"]==2000 && !("base" in c),"zero initially means no delay sample")
+	check(utp_cc_ack(c,50000,1000,1,1) && c["window"]==3500 && c["delay"]==0,"hand-calculated half-window gain")
+	check(utp_cc_ack(c,250000,0,1,2) && utp_cc_ack(c,250000,0,1,3),"delay noise filter")
+	check(utp_cc_ack(c,250000,3500,1,4) && c["delay"]==200000 && c["window"]==500,"over-target delay reduces window")
+	check(utp_cc_window(c,1,4)==0 && utp_cc_window(c,0,4)==1000,"sub-packet pacing needs empty flight")
+	check(utp_cc_sent(c,1000,4,100) && c["next"]==204,"pacing preserves average window")
+	check(utp_cc_window(c,0,203)==0 && utp_cc_window(c,0,204)==1000,"no early paced packet")
+	check(utp_cc_ack(c,250000,0,0,120001) && c["base"]==250000 && c["delay"]==0,"two-minute baseline expiry")
+	check(utp_cc_ack(c,250000,500,0,120002) && c["window"]==500,"application-limited ACK cannot grow window")
+	check(!utp_cc_ack(c,250000,500,1,120001) && c["window"]==500,"old clock cannot mutate window")
+	check(utp_cc_init(c,1000,65536,0) && utp_cc_ack(c,4294967200,0,0,0),"wrap baseline")
+	for(i=1;i<=3;i++)check(utp_cc_ack(c,99904,i==3?2000:0,1,i),"wrap samples")
+	check(c["base"]==4294967200 && c["delay"]==100000 && c["window"]==2000,"100 ms target across microsecond wrap")
+	for(i=4;i<=6;i++)check(utp_cc_ack(c,199904,i==6?2000:0,1,i),"high wrap samples")
+	check(c["window"]==10 && utp_cc_loss(c,0,6) && c["window"]==10,"minimum window under delay and loss")
+	check(utp_cc_size(c)==150 && utp_cc_loss(c,1,7) && c["window"]==150,"timeout restores minimum-size probe")
+	check(utp_cc_window(c,0,7)==1000 && utp_cc_sent(c,1000,7,100) && c["next"]>673,"retained large packet stays intact with paced credit")
+	check(utp_cc_init(c,1000,65536,0) && utp_cc_ack(c,100,0,0,0),"reverse wrap baseline")
+	check(utp_cc_ack(c,4294967200,0,0,1) && c["base"]==4294967200 && c["delay"]==0,"lower sample across zero updates baseline")
+	check(utp_cc_loss(c,0,1) && c["window"]==1000 && utp_cc_loss(c,0,100) && c["window"]==1000,"one halving per 100 ms")
+	check(utp_cc_loss(c,0,101) && c["window"]==500,"next loss interval halves again")
+	check(utp_cc_init(c,150,300,0),"capacity setup")
+	for(i=0;i<1200;i++)check(utp_cc_ack(c,50000,300,1,i*1000),"bounded history")
+	check(c["window"]==300,"capacity ceiling")
+	count=0;for(key in c)count++
+	check(count<260,"delay history storage stays bounded")
+	check(!utp_cc_ack(c,4294967296,0,0,1200000) && !utp_cc_sent(c,151,1200000,100),"invalid inputs")
+	print "PASS: uTP delay target, window gain/backoff, two-minute baseline, wrap, application limit, pacing, and bounded history"
+}

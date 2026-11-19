@@ -14,9 +14,9 @@ wait_for() {
 }
 step() {
     now=$(transport_now "$udp_binary")
-    awk -v role="$role" -v action="$1" -v now="$now" -v dir="$udp_dir" -v saved="$udp_dir/state-next" \
+    awk -v role="$role" -v action="$1" -v now="$now" -v dir="$udp_dir" -v saved="$udp_dir/state-next" -v congestion="${UTP_CONGESTION-no}" \
         -f "$LIB_DIR/core/bytes.awk" -f "$LIB_DIR/core/rto.awk" -f "$LIB_DIR/utp/wire.awk" \
-        -f "$LIB_DIR/utp/session.awk" -f "$LIB_DIR/utp/receive.awk" -f "$LIB_DIR/utp/send.awk" \
+        -f "$LIB_DIR/utp/session.awk" -f "$LIB_DIR/utp/receive.awk" -f "$LIB_DIR/utp/send.awk" -f "$LIB_DIR/utp/congestion.awk" \
         -f test/utp-loss-step.awk "$udp_dir/state" "$udp_dir/bytes"
     mv "$udp_dir/state-next" "$udp_dir/state"
 }
