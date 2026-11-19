@@ -1,7 +1,7 @@
-# uTP wire prototype
+# uTP connection prototype
 
-The [µTP](glossary.md#utp) codec follows saved [BEP 29 and primary libutp](../ref/SOURCES). `utp_encode` writes a byte array; `utp_decode` reads one and returns header fields, payload bounds, and selective-ACK offsets. Unknown extension headers are skipped; malformed bounds and known extension widths fail. `utp_sacked` checks the reverse-bit-order mask across 16-bit sequence wrap.
+The [µTP](glossary.md#utp) codec and connection state follow saved [BEP 29 and primary libutp](../ref/SOURCES). Headers preserve unsigned fields, binary payload bounds, extension chains, and selective-ACK bit order. Connection IDs and packet sequences wrap at 16 bits. STATE consumes no sequence number; the first responder DATA uses its STATE sequence.
 
-Run `dash test/utp-wire.sh`. Independent hex vectors cover SYN, STATE, binary DATA, selective ACKs, extension chains, unsigned field limits, and malformed packets. Load `lib/core/bytes.awk` before `lib/utp/wire.awk`.
+Run `dash test/utp-wire.sh`, `dash test/utp-session.sh`, and `dash test/utp-socket.sh`. The socket proof exchanges 1 KiB each way over IPv4/IPv6, drops the first STATE, manually replays SYN, and ignores a foreign-source replay. Checks cover initial ACKs, duplicate control packets, future-ACK rejection, timestamp wrap, and RESET IDs.
 
-This is a [prototype](glossary.md#prototype), not CLI µTP support. Connection state, loss recovery, byte buffering, congestion control, and torrent integration remain pending. [UDP boundary](datagram.md) · [Peer scope](peers.md).
+Callers must bind packets to the peer address and retain payload before `utp_received` advances the ACK. This [prototype](glossary.md#prototype) has no CLI µTP support. Automatic retries, queued/reordered bytes, congestion control, shutdown, and torrent integration remain pending. [UDP](datagram.md).
