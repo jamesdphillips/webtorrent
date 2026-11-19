@@ -1,5 +1,13 @@
 # Terms
 
+## Byte order
+
+Little endian puts the least significant byte first; big endian puts the most significant byte first.
+
+## Generation
+
+A counter that identifies a request or state version, so older results can be ignored.
+
 ## UDP
 
 A transport that carries separate packets with no guarantee of delivery or order.

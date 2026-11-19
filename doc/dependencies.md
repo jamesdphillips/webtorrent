@@ -6,7 +6,7 @@ Measured on macOS 27.2.1 arm64, SDK 27.2:
 | --- | --- |
 | Native DTLS pipe | 38,512 bytes |
 | UDP/TCP helper | 67,808 bytes; only libSystem imported |
-| Authored C | 8,188 bytes plus 3,645 header bytes; OS boundaries |
+| Authored C | 8,189 bytes plus 3,645 header bytes; OS boundaries |
 | DTLS imports | OS Security, Network, CoreFoundation, libSystem |
 | Keyed digest helper | Existing `/usr/bin/openssl`: LibreSSL 3.3.6, 1,704,416 bytes |
 | Peer address lookup | Existing OS lsof: 470,608 bytes |
