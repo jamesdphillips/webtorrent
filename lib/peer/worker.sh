@@ -1,6 +1,7 @@
 seed_peer_exec() {
 	set -eu
 	seed_root=$1
+	pex_root=$1;pex_fixed_port=
 	work=$seed_root/peers/$$
 	umask 077
 	mkdir "$work"
@@ -15,7 +16,7 @@ seed_peer_exec() {
 	. "$LIB_DIR/pex/forward.sh"
 	read_child=;peer_timer=;net=$$;upload_total=0;pex_due=0;pex_scan=0;peer_poll=yes
 	: > "$work/pex-sent"
-	trap 'stop_children "$read_child" "$peer_timer";rm -f "$work/contact"' 0
+	trap 'trap "" USR1;stop_children "$peer_timer" "$read_child";rm -f "$work/contact"' 0
 	trap 'exit 143' INT HUP TERM
 	trap ':' USR1
 	for file in info info-sha peer-id payload;do ln "$seed_root/$file" "$work/$file";done

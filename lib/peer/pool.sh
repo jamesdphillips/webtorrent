@@ -31,6 +31,7 @@ peer_pool_assign() {
 peer_pool_run() {
 	rm -rf "$work/downloads" "$work/owners"
 	mkdir -p "$work/downloads" "$work/owners"
+	: > "$work/pex-live"
 	awk '!seen[$1 SUBSEP $2]++' "$work/peers" > "$work/queue"
 	exec 5< "$work/queue"
 	pool_jobs=;peer_jobs=;pool_serial=0;pool_eof=no
@@ -51,6 +52,11 @@ peer_pool_run() {
 			fi
 		done
 		pool_jobs=$pool_alive;peer_jobs=$pool_pids
+		: > "$work/pex-live-next"
+		for pool_job in $pool_jobs;do
+			cat "$work/downloads/${pool_job%%:*}/contact" >> "$work/pex-live-next" 2>/dev/null || :
+		done
+		mv "$work/pex-live-next" "$work/pex-live"
 		for pool_owner in "$work"/owners/*;do
 			[ -f "$pool_owner" ] || continue
 			IFS= read -r pool_id < "$pool_owner"

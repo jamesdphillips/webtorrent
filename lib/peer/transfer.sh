@@ -1,5 +1,6 @@
 peer_transfer() {
 	peer_open && peer_hello extended || exit 1
+	pex_contact
 	flag=$(od -An -j25 -N1 -tu1 "$work/handshake")
 	if [ "$((flag/16%2))" -eq 1 ] && [ "$private" != 1 ]; then
 		printf 'd1:md6:ut_pexi2eee' > "$work/extension"
@@ -17,7 +18,9 @@ peer_transfer() {
 		else printf 'all\n' > "$work/offers-next";fi
 		mv "$work/offers-next" "$work/offers"
 		: > "$work/ready"
-		while [ ! -f "$work/task" ];do kill -0 "$net" 2>/dev/null || exit 1;sleep .1;done
+		while [ ! -f "$work/task" ];do
+			kill -0 "$net" 2>/dev/null && pex_flush || exit 1;sleep .1
+		done
 		read -r index expected remaining < "$work/task"
 		sent=0; received=0; messages=0
 		rm -rf "$work/blocks"; mkdir "$work/blocks" || exit 1

@@ -1,6 +1,8 @@
 pex_contact() {
-	[ -n "${seed_root-}" ] && [ -s "$work/pex-port" ] || return 0
-	IFS= read -r pex_port < "$work/pex-port"
+	[ "${private-0}" != 1 ] && [ -n "${pex_root-}" ] || return 0
+	if [ -n "${pex_fixed_port-}" ];then pex_port=$pex_fixed_port
+	elif [ -s "$work/pex-port" ];then IFS= read -r pex_port < "$work/pex-port"
+	else return 0;fi
 	[ "$pex_port" != "${pex_listen-0}" ] || return 0
 	if [ "$pex_port" -eq 0 ]; then rm -f "$work/contact";pex_listen=0;return;fi
 	rm -f "$work/contact"
@@ -8,7 +10,7 @@ pex_contact() {
 		sub(/^.*->/,"");if(substr($0,1,1)=="["){sub(/^\[/,"");sub(/\]:[0-9]+$/,"")}else sub(/:[0-9]+$/,"")
 		print;exit}')
 	case $pex_host in ''|*%*) return 0 ;; esac
-	"$seed_root/udp-pipe" resolve "$pex_host" "$pex_port" > "$work/pex-address" || return 0
+	"$pex_root/udp-pipe" resolve "$pex_host" "$pex_port" > "$work/pex-address" || return 0
 	pex_compact=$(od -An -v -tu1 "$work/pex-address" | awk -f "$LIB_DIR/pex/contact.awk") || return 0
 	printf '%s %s\n' "$$" "$pex_compact" > "$work/contact-next"
 	mv "$work/contact-next" "$work/contact"
@@ -19,14 +21,14 @@ pex_flush() {
 	IFS= read -r pex_now < "$peer_clock"
 	[ "$pex_now" -ge "$pex_due" ] || return 0
 	[ "$pex_now" -ge "${pex_scan-0}" ] || return 0
-	pex_now=$(transport_now "$seed_root/udp-pipe") || return 1
+	pex_now=$(transport_now "$pex_root/udp-pipe") || return 1
 	[ "$pex_now" -ge "$pex_due" ] || return 0
 	awk -v owner="$$" -v state="$work/pex-sent" -v next_state="$work/pex-sent-next" \
-		-f "$LIB_DIR/pex/update.awk" "$seed_root/pex-live" > "$work/pex-update" || return 1
+		-f "$LIB_DIR/pex/update.awk" "$pex_root/pex-live" > "$work/pex-update" || return 1
 	if [ ! -s "$work/pex-update" ]; then pex_scan=$((pex_now+1000));return 0;fi
 	peer_extended "$pex_id" "$work/pex-update" || return 1
 	mv "$work/pex-sent-next" "$work/pex-sent" || return 1
-	pex_now=$(transport_now "$seed_root/udp-pipe") || return 1
+	pex_now=$(transport_now "$pex_root/udp-pipe") || return 1
 	pex_due=$((pex_now+60000))
 }
 pex_timer() {

@@ -6,4 +6,4 @@ The decoder checks compact IPv4/IPv6 widths, flags, duplicates, added/dropped ov
 
 Run `dash test/pex.sh` and `dash test/pex-cli.sh`. CLI checks cover payload and metadata discovery, IPv6, withdrawals, IDs, and private policy. Installed aria2 metadata/payload checks also pass.
 
-[Forwarding](pex-forward.md) uses live seed connections. Downloads use up to four peers. [Peer scope](peers.md).
+[Forwarding](pex-forward.md) uses live download and seed connections. Downloads use up to four peers. [Peer scope](peers.md).

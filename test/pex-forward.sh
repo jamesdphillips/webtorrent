@@ -4,7 +4,7 @@ LIB_DIR=$PWD/lib
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-pex-forward.XXXXXXXX")
 trap 'rm -rf "$work"' 0
 . "$LIB_DIR/pex/forward.sh"
-seed_root=$work;peer_clock=$work/clock;private=0;pex_id=17;pex_due=0;sent=0
+pex_root=$work;peer_clock=$work/clock;private=0;pex_id=17;pex_due=0;sent=0
 : > "$work/pex-sent"
 transport_now() { cat "$work/actual-clock"; }
 peer_extended() {

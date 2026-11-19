@@ -1,9 +1,9 @@
 # Live PEX forwarding
 
-Public seed workers publish contacts only after a matching handshake and a declared TCP listen port. The address comes from the actual socket through OS lsof and the native address converter. Unspecified, multicast, and scoped/link-local IPv6 addresses are excluded. Private torrents publish no contacts.
+Public workers publish contacts after a matching handshake. Outgoing connections use the dialed port; incoming peers must declare a TCP listen port. The IP comes from the actual socket through OS lsof and native conversion. Unspecified, multicast, and scoped/link-local IPv6 addresses are excluded. Private torrents publish no contacts.
 
-Each [PEX](glossary.md#pex) recipient keeps its sent roster. Updates exclude itself and duplicate endpoints, add only live connections, and withdraw disconnected ones. Combined IPv4/IPv6 additions and drops are each bounded to 50. Remote IDs can change or disable sending without resetting the one-minute limit.
+Each [PEX](glossary.md#pex) recipient tracks its sent roster. Updates exclude itself and duplicate endpoints, add live connections, and withdraw disconnected ones. IPv4/IPv6 additions and drops are each bounded to 50. ID changes or disabling support do not reset the one-minute limit.
 
-A supervised timer wakes blocked reads with USR1; the peer worker remains the sole socket writer. Active frame processing also checks pending updates.
+A supervised timer wakes blocked reads with USR1; one worker owns socket writes. Active frames and idle download workers also check updates.
 
-Run `dash test/pex-live.sh` for real IPv4/IPv6 additions, minute-spaced idle withdrawals, changed IDs, and private exclusion. [Codec](../test/pex-update.sh) · [Deadline checks](../test/pex-forward.sh).
+Run `dash test/pex-live.sh` and `dash test/pex-outgoing.sh` for IPv4/IPv6, real minute-spaced withdrawals, dialed ports, and private exclusion. [Codec](../test/pex-update.sh) · [Deadline checks](../test/pex-forward.sh).
