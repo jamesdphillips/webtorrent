@@ -1,5 +1,7 @@
 Saved sources. Keep upstream bytes and licenses intact.
 
+bittorrent/bep_0011.rst: peer exchange negotiation, compact contacts, flags, updates, and limits. Public-domain source at bittorrent.org commit 7b7b41f46d57ff1d1cb1e24ed6e9bacfbf958c06, https://github.com/bittorrent/bittorrent.org/blob/7b7b41f46d57ff1d1cb1e24ed6e9bacfbf958c06/beps/bep_0011.rst.
+
 apple-netcat/netcat.c and nc.1: shared-port behavior and listener lifecycle reviewed for concurrent seeding. Unmodified Apple sources at commit 845f93c35a748cf75630eb7d352798accb1ae2f8, https://github.com/apple-oss-distributions/netcat/tree/845f93c35a748cf75630eb7d352798accb1ae2f8. Both embedded three-clause BSD notices are retained. No source is compiled or imported. The installed binary's exact source revision is unknown; shared-sockets-proof.txt is the raw local capability-probe output on macOS 27.2.1, not an upstream specification.
 
 aria2/aria2c.rst: CLI flags, metadata handling, piece checks, and engine limits.

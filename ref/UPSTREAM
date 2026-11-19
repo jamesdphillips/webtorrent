@@ -72,6 +72,8 @@ HTTP resume checks, 2026-11-18: actual CLI tests pass under dash and /bin/sh for
 
 HTTP resume regression, 2026-11-18: the full dash suite passes with the new HTTP checks, including ordinary downloads, TCP resume, library isolation, private tracker policy, DHT, native transports, and cancellation. Contributor/source-hash checks and shared/extension quotas pass. The separate /bin/sh HTTP-resume run passes too.
 
+PEX source, 2026-11-18: BEP 11 copied unmodified from https://raw.githubusercontent.com/bittorrent/bittorrent.org/7b7b41f46d57ff1d1cb1e24ed6e9bacfbf958c06/beps/bep_0011.rst with its public-domain notice retained. Wayback CDX returned https://web.archive.org/web/20151110051526/http://www.bittorrent.org:80/beps/bep_0011.html, digest LH7LFVEAKW72KKQ77YBYRUTXC7VSOLOA. The exact Git source is authoritative. It defines the planned negotiation, compact IPv4/IPv6 contacts, flags, update limits, and live-peer advertisement policy.
+
 Sources checked 2026-11-15 unless dated otherwise below.
 
 New copies fetched by exact Git commit:
