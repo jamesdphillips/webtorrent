@@ -12,4 +12,4 @@ Stream frames start with a four-byte little-endian length, then a 28-byte Darwin
 
 An input length of zero followed by a signed four-byte millisecond count sets the poll timeout; -1 cancels it. A zero-length output frame reports expiry, then disables the timer. Protocol code tracks absolute deadlines with the clock and handles retries.
 
-[Checks](checks.md) · [DTLS pipe contract](transport-io.md) · [Source records](../ref/SOURCES)
+[Arrival time](datagram-time.md) · [Checks](checks.md) · [DTLS framing](transport-io.md)

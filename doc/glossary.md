@@ -1,5 +1,9 @@
 # Terms
 
+## Monotonic clock
+
+A clock that measures elapsed time without following changes to calendar time.
+
 ## RTT
 
 Round-trip time: the elapsed time between sending a packet and receiving its acknowledgment.

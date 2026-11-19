@@ -34,7 +34,20 @@ udp_receive() {
 	[ "$udp_size" -ne 0 ] || return 2
 	[ "$udp_size" -ge 28 ] && [ "$udp_size" -le 65563 ] || return 1
 	udp_read "$udp_size" "$udp_dir/packet" || return 1
-	dd if="$udp_dir/packet" bs=1 count=28 2>/dev/null > "$udp_dir/from" || return 1
+	udp_packet
+}
+udp_packet() {
+	udp_received=$(od -An -v -N28 -tu1 "$udp_dir/packet" | LC_ALL=C awk -v address="$udp_dir/from" '
+		{for(i=1;i<=NF;i++)b[++n]=$i}
+		END{
+			if(n!=28)exit 1
+			at=(b[2]==2?9:5);value=0
+			for(i=3;i>=0;i--)value=value*256+b[at+i]
+			printf "%.0f\n",value
+			for(i=at;i<at+4;i++)b[i]=0
+			for(i=1;i<=28;i++)printf "%c",b[i] > address
+		}') || return 1
+	dd if="$udp_dir/from" of="$udp_dir/packet" bs=28 count=1 conv=notrunc 2>/dev/null || return 1
 	dd if="$udp_dir/packet" bs=1 skip=28 2>/dev/null > "$udp_dir/body"
 }
 udp_send() {
