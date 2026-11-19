@@ -35,16 +35,18 @@ udp_tracker() {
 udp_task() {
 	trap - 0
 	exec 3>&- 4<&-
-	udp_pid= udp_reader= directory=
+	udp_pid= udp_reader= directory= resolver=
 	. "$LIB_DIR/native/datagram.sh"
 	. "$LIB_DIR/core/clock.sh"
-	trap 'udp_close; [ -z "$directory" ] || rm -rf "$directory"' 0
+	trap 'stop_children "$resolver"; udp_close; [ -z "$directory" ] || rm -rf "$directory"' 0
 	trap 'exit 1' INT HUP TERM
 	udp_binary=$work/datagram
 	directory=$(mktemp -d "$work/udp-tracker.XXXXXXXX") || exit 1
 	printf '%s\n' "$1" | awk -v directory="$directory" -f "$LIB_DIR/core/udp-url.awk" || exit 1
 	udp_open "$directory/socket" 0 || exit 1
-	"$udp_binary" resolve "$(cat "$directory/host")" "$(cat "$directory/port")" > "$udp_dir/to" || exit 1
+	"$udp_binary" resolve "$(cat "$directory/host")" "$(cat "$directory/port")" > "$udp_dir/to" & resolver=$!
+	if ! wait "$resolver"; then resolver=;exit 1;fi
+	resolver=
 	family=$(od -An -j1 -N1 -tu1 "$udp_dir/to" | tr -d ' ')
 	[ -f "$work/tracker-key" ] || openssl rand 4 > "$work/tracker-key" || exit 1
 	openssl rand 4 > "$udp_dir/announce-id" || exit 1

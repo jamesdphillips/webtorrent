@@ -86,6 +86,8 @@ Shared TCP boundary, 2026-11-18: the shcc-built socket helper now supports liste
 
 Shared TCP proof, 2026-11-18: four actual IPv4/IPv6 peers remain connected simultaneously through one kernel listener before a release gate; each sends and receives all byte values. Worker PGIDs equal their PIDs. Busy ports and an invalid listener descriptor fail, and the port can be rebound afterward. An initial proof used an implicit background-reader stdin, which POSIX replaced with /dev/null; explicitly retaining the socket on fd 4 fixes it. UDP, DNS, mutual DTLS/rejection, and contributor checks pass. The combined socket helper is 67,808 bytes with only libSystem imported; DTLS stays 38,512 bytes. No install, engine, or protocol C code was added. CLI concurrent seeding integration remains pending.
 
+UDP resolver supervision, 2026-11-18: the tracker task now owns its DNS resolver as an asynchronous child and waits through the shell builtin. Cancellation can therefore run the task's trap while getaddrinfo is pending, then stop and reap the resolver before closing the datagram pipe. A deterministic test substitutes an exec'd sleep only for resolution, confirms the resolver started, cancels the tracker task, and verifies that resolver PID is gone without an announce. The existing system-shell silent-tracker cancellation check also passes. No native code, imports, packages, or saved reference bytes changed.
+
 Sources checked 2026-11-15 unless dated otherwise below.
 
 New copies fetched by exact Git commit:
