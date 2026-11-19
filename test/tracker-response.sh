@@ -14,6 +14,9 @@ parse
 printf 'd8:intervali60e5:peersld2:ip9:localhost7:peer id20:abcdefghijklmnopqrst4:porti6881eeee' > "$work/input"
 parse
 [ "$(cat "$work/result")" = 'localhost 6881 6162636465666768696a6b6c6d6e6f7071727374' ]
+printf 'd8:intervali60e5:peersld2:ip3:::14:porti6881eeee' > "$work/input"
+parse
+[ "$(cat "$work/result")" = '::1 6881 -' ]
 for encoded in \
     'd14:failure reason4:nopee' \
     'd8:intervali60e5:peers1:xe' \

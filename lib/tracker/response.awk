@@ -1,5 +1,5 @@
 function peer(host,port,id) {
-	if (host!~/^[A-Za-z0-9][A-Za-z0-9.:-]*$/ || length(host)>255 || port<1 || port>65535)
+	if (host!~/^[A-Za-z0-9:][A-Za-z0-9.:-]*$/ || length(host)>255 || port<1 || port>65535)
 		b_fail("invalid peer endpoint")
 	print host,port,(id=="" ? "-" : id)
 }
