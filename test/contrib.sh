@@ -6,7 +6,7 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-build.XXXXXXXX")
 trap 'rm -rf "$work"' 0
 . ./lib/native/c-source.sh
 c_bytes=0
-git ls-files --cached --others --exclude-standard -- bin src lib test > "$work/files"
+git ls-files --cached --others --exclude-standard -- bin src lib test extensions > "$work/files"
 while IFS= read -r file; do
     [ -f "$file" ] || continue
     case $file in

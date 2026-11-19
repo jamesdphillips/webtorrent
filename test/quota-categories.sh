@@ -5,6 +5,7 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-quotas.XXXXXXXX")
 trap 'rm -rf "$work"' 0
 mkdir -p "$work/src" "$work/lib" "$work/test" "$work/doc"
 cp "$quota_script" "$work/test/check-project-quotas.sh"
+cp test/check-extension-quotas.sh "$work/test/check-extension-quotas.sh"
 source_max=$(sed -n 's/^source_total_max=//p' "$quota_script")
 chunks=$(((source_max+4095)/4096))
 cd "$work"

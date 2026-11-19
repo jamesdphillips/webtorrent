@@ -6,6 +6,6 @@ Source and interfaces each have a separate 128 KiB limit. Interface files includ
 
 Run `dash test/check-project-quotas.sh` for current totals. The checker counts files recursively, so all internal modules contribute to the same pool. `dash test/quota-categories.sh` tests independent categories and overflow.
 
-Independently loaded extensions could receive separate quotas through an explicit future policy. Internal libraries are not extensions; no extension allowance exists now.
+Independently loaded [extensions](extensions.md) each receive 16 KiB for source and a separate 16 KiB for interfaces. Internal library directories remain in the shared pool.
 
 [Calls](library.md) · [Uses](module-dependencies.md)

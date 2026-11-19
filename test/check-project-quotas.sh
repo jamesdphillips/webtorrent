@@ -5,6 +5,7 @@ document_max=1024
 document_excluded=glossary.md
 agents_total_max=8192
 source_total_max=131072
+extension_total_max=16384
 test_source_ratio=4
 doc_source_ratio=2
 data_source_max_ratio=16
@@ -24,7 +25,7 @@ sizes() {
             shift 2
             for file do
                 case "$file" in
-                    */AGENTS.md|*/check-project-quotas.sh) continue ;;
+                    */AGENTS.md|*/check-project-quotas.sh|*/check-extension-quotas.sh) continue ;;
                 esac
                 kind=source
                 case "$file" in
@@ -82,8 +83,11 @@ interface_size=$((interface_src + $1))
 limit 'largest lib/ interface file' "$2" "$source_file_max"
 limit 'src/ + lib/ interfaces' "$interface_size" "$source_total_max"
 
+. ./test/check-extension-quotas.sh
+check_extensions
+implementation_size=$((source_size+extension_source))
 set -- $(sizes test)
-limit 'test/' "$1" "$((source_size * test_source_ratio))"
+limit 'test/' "$1" "$((implementation_size * test_source_ratio))"
 limit 'largest test/ source file' "$2" "$source_file_max"
 set -- $(sizes bin)
 limit 'bin/' "$1" "$src"
@@ -91,10 +95,10 @@ limit 'bin/' "$1" "$src"
 limit 'largest bin/ source file' "$2" "$source_file_max"
 
 set -- $(sizes doc "$document_excluded")
-limit 'doc/' "$1" "$((source_size * doc_source_ratio))"
+limit 'doc/' "$1" "$((implementation_size * doc_source_ratio))"
 limit 'largest doc/ document' "$2" "$document_max"
 set -- $(sizes man "$document_excluded")
-limit 'man/' "$1" "$source_size"
+limit 'man/' "$1" "$implementation_size"
 limit 'largest man/ document' "$2" "$document_max"
 set -- $(sizes data)
 limit 'data/' "$1" "$((source_total_max * data_source_max_ratio))"
