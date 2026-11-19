@@ -2,6 +2,8 @@
 set -eu
 port=$1
 mode=$2
+LIB_DIR=$PWD/lib
+sent=${3-/dev/null}
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-metadata-peer.XXXXXXXX")
 net=
 cleanup() {
@@ -25,6 +27,7 @@ size=$actual_size
 [ "$mode" != oversized ] || size=16777217
 printf 'd1:md11:ut_metadatai7ee13:metadata_sizei%see' "$size" > "$work/extension"
 peer_extended 0 "$work/extension"
+[ "$mode" != oversized ] || : > "$sent"
 while peer_frame; do
     [ "$type" -eq 20 ] || continue
     id=$(od -An -j1 -N1 -tu1 "$work/message" | tr -d ' ')
@@ -35,4 +38,5 @@ while peer_frame; do
       cat "$work/metadata"
     } > "$work/extension"
     peer_extended 1 "$work/extension"
+    : > "$sent"
 done
