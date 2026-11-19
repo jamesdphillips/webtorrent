@@ -1,7 +1,9 @@
-# uTP connection prototype
+# uTP transport prototype
 
-The [µTP](glossary.md#utp) codec and connection state follow saved [BEP 29 and primary libutp](../ref/SOURCES). Headers preserve unsigned fields, binary payload bounds, extension chains, and selective-ACK bit order. Connection IDs and packet sequences wrap at 16 bits. STATE consumes no sequence number; the first responder DATA uses its STATE sequence.
+The [µTP](glossary.md#utp) codec and connection state follow saved [BEP 29 and primary libutp](../ref/SOURCES). Headers preserve binary payloads, extension chains, and selective-ACK bit order. IDs and sequences wrap at 16 bits. STATE consumes no sequence; the first responder DATA uses its STATE sequence.
 
-Run `dash test/utp-wire.sh`, `dash test/utp-session.sh`, and `dash test/utp-socket.sh`. The socket proof exchanges 1 KiB each way over IPv4/IPv6, drops the first STATE, manually replays SYN, and ignores a foreign-source replay. Checks cover initial ACKs, duplicate control packets, future-ACK rejection, timestamp wrap, and RESET IDs.
+Run `dash test/utp-socket.sh` for a real IPv4/IPv6 connection and 1 KiB each way. The proof drops the first STATE, manually replays SYN, and ignores a foreign-source replay. [Wire vectors](../test/utp-wire.sh) and [session checks](../test/utp-session.sh) cover wrap, duplicates, future ACKs, and RESET IDs.
 
-Callers must bind packets to the peer address and retain payload before `utp_received` advances the ACK. This [prototype](glossary.md#prototype) has no CLI µTP support. Automatic retries, queued/reordered bytes, congestion control, shutdown, and torrent integration remain pending. [UDP](datagram.md).
+The [receive buffer](utp-receive.md) retains reordered bytes, publishes gap ACKs, and holds EOF behind earlier data. Callers must bind packet sources and validate control fields before retaining payload.
+
+This [prototype](glossary.md#prototype) has no CLI µTP support. Automatic retries, send queues, congestion control, full shutdown, and torrent integration remain pending.
