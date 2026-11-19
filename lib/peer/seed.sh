@@ -1,28 +1,3 @@
-seed_connection() {
-	rm -f "$work/seed.in" "$work/seed.out"
-	mkfifo "$work/seed.in" "$work/seed.out" || return 1
-	exec 3<>"$work/seed.out"
-	nc -w 30 -l :: "$listen_port" < "$work/seed.out" > "$work/seed.in" 3>&- & net=$!
-	exec 4<"$work/seed.in"
-	if [ "$dht_enabled" = yes ] && [ "$private" = 0 ]; then
-		while kill -0 "$net" 2>/dev/null; do
-			if /usr/sbin/lsof -nP -a -p "$net" -iTCP -t >/dev/null 2>&1; then dht_start "$listen_port" || :; break; fi
-			sleep .1
-		done
-	fi
-	if ! peer_read 68 "$work/handshake"; then
-		status=0; wait "$net" || status=$?
-		net=
-		exec 3>&- 4<&-
-		[ "$status" -eq 0 ]
-		return
-	fi
-	seed_exchange || :
-	kill "$net" 2>/dev/null || :
-	wait "$net" 2>/dev/null || :
-	net=
-	exec 3>&- 4<&-
-}
 seed_exchange() {
 	dd if="$work/handshake" bs=1 count=20 2>/dev/null > "$work/protocol"
 	printf '\023BitTorrent protocol' > "$work/expected-protocol"

@@ -1,7 +1,9 @@
-# Concurrent seed boundary
+# Concurrent seeding
 
-The CLI still serves one TCP peer at a time. A fixed pool of OS nc listeners does not solve this on macOS 27.2.1: four processes bind one port, two clients establish connections, but only one listener reads data while three remain idle. IPv4 and IPv6 show the same result.
+One TCP listener feeds 16 isolated peer workers. Each has its own wire state and shares hard links to one checked payload, metadata, and peer identity. One tracker loop and one [DHT](glossary.md#dht) node serve the seed; private policy still applies.
 
-Run `dash test/nc-shared.sh` to report current behavior and verify shutdown. This is an optional capability probe; a future OS may report two receiving servers. [Raw observation and pinned Apple source](../ref/SOURCES) explain the evidence. In that source, the listening descriptor stays open through the accepted connection's read/write loop. The installed binary's exact revision is unknown.
+The controller sums live and retired workers' upload counts. Each read phase has a 120-second deadline. It owns worker process groups and the tracker loop, and stops them when the launcher exits, even if killed. Normal shutdown also stops DHT, sends a stopped announce, and removes temporary data. Forced death can leave temporary data behind.
 
-A [shared native listener](tcp.md) now accepts four held binary streams through one kernel queue. Seeding still needs separate peer state, shared verified data, one tracker/DHT identity, summed upload counts, bounded workers, and supervised shutdown. CLI integration remains pending. [Seed scope](../man/seed.md).
+Run `dash test/seed-concurrent.sh`: two downloads finish while a valid peer stays connected. Checks cover shared identity/data, unchanged bytes after source edits, exact counts, deadlines, shutdown, and port reuse. `SEED_POOL_SHELL=/bin/sh` repeats the check with the system shell.
+
+[OS listener](tcp.md) · [Seed usage](../man/seed.md). Outgoing downloads still use one peer at a time.

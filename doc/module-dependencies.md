@@ -9,7 +9,7 @@
 | dht | core, native |
 | peer | core, pex, DHT hooks |
 | pex | core |
-| torrent | core, metainfo, tracker, dht, peer, resume |
+| torrent | core, metainfo, tracker, dht, peer, resume, native |
 | resume | OS commands, piece verification hook |
 | sctp | core |
 | ice | core |

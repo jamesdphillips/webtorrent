@@ -1,5 +1,8 @@
 # Binary payloads stay in files.
 peer_read() {
+	if [ -n "${peer_clock-}" ]; then
+		cp "$peer_clock" "$work/activity-next" && mv "$work/activity-next" "$work/activity" || return 1
+	fi
 	dd bs=1 count="$1" <&4 > "$2" 2>/dev/null & read_child=$!
 	wait "$read_child" || return 1
 	read_child=

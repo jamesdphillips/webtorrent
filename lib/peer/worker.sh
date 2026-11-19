@@ -1,0 +1,33 @@
+seed_peer_exec() {
+	set -eu
+	seed_root=$1
+	work=$seed_root/peers/$$
+	umask 077
+	mkdir "$work"
+	printf '0\n' > "$work/uploaded"
+	. "$LIB_DIR/core/children.sh"
+	. "$LIB_DIR/dht/client.sh"
+	. "$LIB_DIR/peer/wire.sh"
+	. "$LIB_DIR/peer/hello.sh"
+	. "$LIB_DIR/peer/metadata.sh"
+	. "$LIB_DIR/peer/metadata-seed.sh"
+	. "$LIB_DIR/peer/seed.sh"
+	read_child=;net=$$;upload_total=0
+	trap 'stop_children "$read_child"' 0
+	trap 'exit 143' INT HUP TERM
+	for file in info info-sha peer-id payload;do ln "$seed_root/$file" "$work/$file";done
+	piece_length=$(cat "$seed_root/piece-length")
+	num_pieces=$(wc -l < "$seed_root/hashes")
+	total=$(cat "$seed_root/total")
+	private=$(cat "$seed_root/private")
+	dht=$seed_root/dht
+	dht_port() {
+		[ "$private" != 1 ] && [ -s "$seed_root/dht-pid" ] || return 1
+		dht_pid=$(cat "$seed_root/dht-pid")
+		kill -0 "$dht_pid" 2>/dev/null || return 1
+		cat "$dht/port" 2>/dev/null
+	}
+	peer_clock=$seed_root/now
+	exec 3>&1 4<&0
+	if peer_read 68 "$work/handshake"; then seed_exchange || :;fi
+}

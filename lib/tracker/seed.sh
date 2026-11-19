@@ -1,3 +1,16 @@
+seed_tracker_loop() {
+	trap - 0
+	exec 3>&-
+	sleeper= fetch_child= udp_request=
+	trap 'stop_children "$sleeper" "$fetch_child" "$udp_request"' 0
+	trap 'exit 143' TERM INT HUP
+	: > "$work/seed-ready"
+	seed_announce started 30 || :
+	while :; do
+		sleep "$announce_delay" & sleeper=$!;wait "$sleeper" || exit;sleeper=
+		seed_announce '' 30 || :
+	done
+}
 seed_select() {
 	[ "$private" = 1 ] || return 1
 	printf '%s\n' "$tracker" > "$work/private-tracker-next" && mv "$work/private-tracker-next" "$work/private-tracker" || exit 1
