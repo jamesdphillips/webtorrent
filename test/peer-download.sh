@@ -83,4 +83,4 @@ if [ -n "$barrier" ];then
         awk '{seen[$1]=1}END{if(!seen[0] || !seen[1])exit 1}' "$barrier/$first"
     fi
 fi
-printf 'PASS: tracker-only torrent, two partial TCP peers, binary blocks, cross-file pieces\n'
+printf 'PASS: tracker-only torrent, two partial %s peers, binary blocks, cross-file pieces\n' "${PEER_TEST_TRANSPORT-TCP}"

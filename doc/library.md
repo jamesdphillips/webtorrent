@@ -12,4 +12,4 @@ torrent_run info "$PWD/file.torrent" "$PWD" no "$PWD/.webtorrent-state" 6881 no 
 
 Other entry points: `native/build-datagram.sh` → `build_datagram OUTPUT`; `native/build-transport.sh` → `build_transport OUTPUT`; `ice/reply.sh` → `stun_reply USER PASS IP PORT`; `ice/route.sh` → `udp_route` with the [router arguments](udp-route.md).
 
-Torrent helpers share private execution state inside `torrent_run`. Codecs remain callable through awk. `dash test/library.sh` tests a library-only copy, isolated calls, and native builds. [Budgets](modules.md).
+Torrent helpers share state inside `torrent_run`. Call codecs with awk. [µTP streams](utp-stream.md). `dash test/library.sh` checks library-only use, isolated calls, and native builds. [Budgets](modules.md).

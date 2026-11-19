@@ -12,7 +12,7 @@
 | torrent | core, metainfo, tracker, dht, peer, resume, native |
 | resume | OS commands, piece verification hook |
 | sctp | core |
-| utp | core |
+| utp | core, native |
 | ice | core |
 | cli | torrent, native, ice entry points |
 
