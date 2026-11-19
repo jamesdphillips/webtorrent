@@ -1,7 +1,4 @@
-peer_transfer() (
-	net=
-	trap 'stop_children "$net"' 0
-	trap 'exit 1' INT HUP TERM
+peer_transfer() {
 	peer_open && peer_hello extended || exit 1
 	flag=$(od -An -j25 -N1 -tu1 "$work/handshake")
 	if [ "$((flag/16%2))" -eq 1 ] && [ "$private" != 1 ]; then
@@ -15,13 +12,13 @@ peer_transfer() (
 	while [ "$choked" = yes ]; do
 		peer_message || exit 1
 	done
-	index=0
-	while IFS= read -r expected; do
-		if [ -f "$work/pieces/$index" ] || { [ "$known" = yes ] && ! grep -Fx "$index" "$work/available" >/dev/null; }; then
-			index=$((index+1)); continue
-		fi
-		remaining=$((total-index*piece_length))
-		[ "$remaining" -le "$piece_length" ] || remaining=$piece_length
+	while :;do
+		if [ "$known" = yes ];then cp "$work/available" "$work/offers-next"
+		else printf 'all\n' > "$work/offers-next";fi
+		mv "$work/offers-next" "$work/offers"
+		: > "$work/ready"
+		while [ ! -f "$work/task" ];do kill -0 "$net" 2>/dev/null || exit 1;sleep .1;done
+		read -r index expected remaining < "$work/task"
 		sent=0; received=0; messages=0
 		rm -rf "$work/blocks"; mkdir "$work/blocks" || exit 1
 		: > "$work/piece"
@@ -36,7 +33,7 @@ peer_transfer() (
 			[ "$type" -eq 7 ] || continue
 			[ "$length" -ge 9 ] || exit 1
 			set -- $(peer_values "$work/message" 2)
-			if [ "$1" -lt "$index" ] && [ -f "$work/pieces/$1" ]; then continue; fi
+			if [ "$1" -ne "$index" ] && [ -f "$piece_store/$1" ]; then continue; fi
 			offset=$2
 			[ "$1" -eq "$index" ] && [ "$offset" -lt "$sent" ] && [ "$((offset%16384))" -eq 0 ] || exit 1
 			size=$((remaining-offset)); [ "$size" -le 16384 ] || size=16384
@@ -49,8 +46,8 @@ peer_transfer() (
 		actual=$(openssl dgst -sha1 "$work/piece") || exit 1
 		[ "${actual##* }" = "$expected" ] || exit 1
 		if [ "$resume" = yes ]; then resume_save "$work/piece" "$expected" "$remaining" || exit 1; fi
-		mv "$work/piece" "$work/pieces/$index" || exit 1
+		mv "$work/piece" "$piece_store/$index" || exit 1
 		peer_send 4 "$index" || exit 1
-		index=$((index+1))
-	done < "$work/hashes"
-)
+		rm "$work/task"
+	done
+}

@@ -29,27 +29,28 @@ peer_pool_assign() {
 	return 1
 }
 peer_pool_run() {
+	rm -rf "$work/downloads" "$work/owners"
 	mkdir -p "$work/downloads" "$work/owners"
 	awk '!seen[$1 SUBSEP $2]++' "$work/peers" > "$work/queue"
 	exec 5< "$work/queue"
 	pool_jobs=;peer_jobs=;pool_serial=0;pool_eof=no
 	while :;do
-		pool_now=$(transport_now "$work/udp-pipe") || return 1
+		pool_now=$(transport_now "$work/udp-pipe") || { peer_pool_stop;exec 5<&-;return 1; }
 		printf '%s\n' "$pool_now" > "$work/now-next";mv "$work/now-next" "$work/now"
-		pool_alive=;pool_ids=;peer_jobs=;pool_count=0
+		pool_alive=;pool_ids=;pool_pids=;pool_count=0
 		for pool_job in $pool_jobs;do
 			pool_id=${pool_job%%:*};pool_pid=${pool_job#*:};pool_dir=$work/downloads/$pool_id
 			pool_activity=$(cat "$pool_dir/activity" 2>/dev/null || cat "$pool_dir/since")
 			if [ "$((pool_now-pool_activity))" -ge 120000 ];then kill "$pool_pid" 2>/dev/null || :;fi
 			if kill -0 "$pool_pid" 2>/dev/null;then
 				pool_alive="$pool_alive $pool_job";pool_ids="$pool_ids $pool_id"
-				peer_jobs="$peer_jobs $pool_pid";pool_count=$((pool_count+1))
+				pool_pids="$pool_pids $pool_pid";pool_count=$((pool_count+1))
 			else
 				wait "$pool_pid" 2>/dev/null || :
 				peer_pool_collect "$pool_dir";rm -rf "$pool_dir"
 			fi
 		done
-		pool_jobs=$pool_alive
+		pool_jobs=$pool_alive;peer_jobs=$pool_pids
 		for pool_owner in "$work"/owners/*;do
 			[ -f "$pool_owner" ] || continue
 			IFS= read -r pool_id < "$pool_owner"
@@ -63,6 +64,7 @@ peer_pool_run() {
 			mkdir "$pool_dir";printf '%s\n' "$pool_now" > "$pool_dir/since"
 			peer_pool_launch "$pool_serial"
 			pool_jobs="$pool_jobs $pool_serial:$pool_pid";peer_jobs="$peer_jobs $pool_pid"
+			printf '%s\n' "$pool_pid" > "$pool_dir/pid";: > "$pool_dir/launched"
 			pool_count=$((pool_count+1))
 		done
 		pool_busy=no

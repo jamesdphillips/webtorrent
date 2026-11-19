@@ -5,9 +5,11 @@ payload=$2
 piece_length=$3
 subset=$4
 mode=${5-good}
+barrier=${6-}
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-peer-server.XXXXXXXX")
-net=
+net= read_child=
 cleanup() {
+    [ -z "$read_child" ] || { kill "$read_child" 2>/dev/null || :;wait "$read_child" 2>/dev/null || :; }
     [ -z "$net" ] || { kill "$net" 2>/dev/null || :; wait "$net" 2>/dev/null || :; }
     rm -rf "$work"
 }
@@ -45,6 +47,16 @@ while peer_read 4 "$work/length"; do
         {for(i=1;i<=NF;i++) b[++n]=$i}
         END {for(i=2;i<=13;i++) {v=v*256+b[i]; if((i-1)%4==0) {printf "%.0f ",v;v=0}}}')
     index=$1; offset=$2; size=$3
+    if [ -n "$barrier" ];then
+        printf '%s %s\n' "$index" "$offset" >> "$barrier/$port"
+        tries=0
+        while :;do
+            set -- "$barrier"/*
+            [ "$#" -lt 2 ] || break
+            tries=$((tries+1));[ "$tries" -lt 500 ] || exit 1;sleep .01
+        done
+    fi
+    [ "$mode" != stall ] || continue
     [ "$size" -gt 0 ] && [ "$size" -le 16384 ] || exit 1
     case $subset:$index in first:0|last:1|both:0|both:1) ;; *) exit 1 ;; esac
     response_index=$index

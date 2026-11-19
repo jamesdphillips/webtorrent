@@ -13,6 +13,6 @@ done
 dash test/peer-interop.sh
 ```
 
-The last check uses installed aria2 as an independent seeder and skips if absent. Runtime uses OS nc.
+The last check uses installed aria2 as an independent seeder and skips if absent.
 
-Peers are tried in turn. [TCP/HTTP resume](resume.md) works across runs; v2-only metadata and browser peers are pending. [PEX](pex.md) and [DHT](dht.md) supply more peers. [Seed](../man/seed.md) · [Magnets](../man/sources.md) · [Trackers](trackers.md) · [Sources](../ref/SOURCES).
+[Four peers](peer-pool.md) can transfer distinct pieces at once. [TCP/HTTP resume](resume.md) works across runs; v2-only metadata and browser peers are pending. [PEX](pex.md) and [DHT](dht.md) supply more peers. [Seed](../man/seed.md) · [Magnets](../man/sources.md) · [Trackers](trackers.md) · [Sources](../ref/SOURCES).

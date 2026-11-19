@@ -1,11 +1,14 @@
 . "$LIB_DIR/core/children.sh"
 work_close() {
+	trap '' INT HUP TERM
+	stop_children ${peer_jobs-}
 	stop_children "${udp_request-}" "${fetch_child-}" "${dht_pid-}"
 	[ -z "${http_pending-}" ] || resume_http_close || :
 	[ -z "${stage-}" ] || rm -rf "$stage"
 	rm -rf "$work"
 }
 work_open() {
+	peer_jobs=
 	stage=
 	fetch_child=
 	http_pending=

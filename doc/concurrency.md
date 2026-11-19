@@ -6,4 +6,4 @@ The controller sums live and retired workers' upload counts. Each read phase has
 
 Run `dash test/seed-concurrent.sh`: two downloads finish while a valid peer stays connected. Checks cover shared identity/data, unchanged bytes after source edits, exact counts, deadlines, shutdown, and port reuse. `SEED_POOL_SHELL=/bin/sh` repeats the check with the system shell.
 
-[OS listener](tcp.md) · [Seed usage](../man/seed.md). Outgoing downloads still use one peer at a time.
+[OS listener](tcp.md) · [Seed usage](../man/seed.md). [Downloads](peer-pool.md) use up to four peers.
