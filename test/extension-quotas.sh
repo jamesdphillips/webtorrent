@@ -4,6 +4,7 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-extension-quotas.XXXXXXXX")
 trap 'rm -rf "$work"' 0
 mkdir -p "$work/src" "$work/lib/core" "$work/test" "$work/extensions/alpha" "$work/extensions/beta"
 cp test/check-project-quotas.sh test/check-extension-quotas.sh "$work/test/"
+source_max=$(sed -n 's/^source_total_max=//p' test/check-project-quotas.sh)
 cd "$work"
 git init -q
 bytes() { awk -v size="$1" 'BEGIN{for(i=0;i<size;i++)printf "x"}'; }
@@ -38,8 +39,12 @@ rejects 'unowned extension file' 'FAIL: extension files must belong'
 rm extensions/unowned.sh
 # Core libraries share one quota regardless of their directory names.
 rm extensions/beta/*
-i=0
-while [ "$i" -lt 31 ]; do bytes 4096 > "lib/core/file$i.sh"; i=$((i+1)); done
+i=0;remaining=$((source_max-4096))
+while [ "$remaining" -gt 0 ]; do
+    size=$remaining; [ "$size" -le 4096 ] || size=4096
+    bytes "$size" > "lib/core/file$i.sh"
+    i=$((i+1));remaining=$((remaining-size))
+done
 passes
 mkdir lib/another-module
 bytes 1 > lib/another-module/extra.sh
