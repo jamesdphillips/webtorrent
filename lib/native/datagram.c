@@ -17,7 +17,7 @@ void map(char *a) {
  }
 }
 void unmap(char *a) {
- if(a[1]==30 && !memcmp(a+8,"\000\000\000\000\000\000\000\000\000\000\377\377",12)) {
+ if(a[1]==30&&!memcmp(a+8,"\000\000\000\000\000\000\000\000\000\000\377\377",12)) {
   memcpy(a+4,a+20,4); memset(a+8,0,20); a[0]=16; a[1]=2;
  }
 }
@@ -28,12 +28,12 @@ int main(int argc,char **argv) {
  int fd,zero,size,port,timeout; unsigned len; long n;
  if(argc==1) { n=clock_gettime_nsec_np(4); return io(1,(char *)&n,8,1)!=8; }
  packet=malloc(65564); if(!packet) return 1;
- if((argc==4 || (argc==5 && !strcmp(argv[4],"all"))) && !strcmp(argv[1],"resolve")) {
+ if((argc==4||(argc==5&&!strcmp(argv[4],"all")))&&!strcmp(argv[1],"resolve")) {
   memset(&hints,0,sizeof(hints)); hints.type=2;
   if(getaddrinfo(argv[2],argv[3],&hints,&list)) return 1;
   n=0;
   for(p=list;p;p=p->next) {
-   if((p->family!=2 && p->family!=30) || p->length>28) continue;
+   if((p->family!=2&&p->family!=30)||p->length>28) continue;
    memset(packet,0,28); memcpy(packet,p->address,p->length); unmap(packet);
    if(io(1,packet,28,1)!=28) return 1;
    n++; if(argc==4) break;
@@ -41,16 +41,16 @@ int main(int argc,char **argv) {
   return !n;
  }
  if(argc!=2) return 1;
- port=atoi(argv[1]); if(port<0 || port>65535) return 1;
+ port=atoi(argv[1]); if(port<0||port>65535) return 1;
  fd=socket(30,2,0); if(fd<0) return 2;
  size=131072;
- if(setsockopt(fd,65535,4097,&size,4) || setsockopt(fd,65535,4098,&size,4)) return 2;
+ if(setsockopt(fd,65535,4097,&size,4)||setsockopt(fd,65535,4098,&size,4)) return 2;
  zero=0; if(setsockopt(fd,41,27,&zero,4)) return 2;
  memset(packet,0,28); packet[0]=28; packet[1]=30;
  packet[2]=port/256; packet[3]=port%256;
  if(bind(fd,packet,28)) return 2;
  len=28; if(getsockname(fd,packet,&len)) return 2;
- size=28; if(io(1,(char *)&size,4,1)!=4 || io(1,packet,28,1)!=28) return 3;
+ size=28; if(io(1,(char *)&size,4,1)!=4||io(1,packet,28,1)!=28) return 3;
  fds[0].fd=0; fds[0].events=1; fds[1].fd=fd; fds[1].events=1;
  timeout=-1;
  for(;;) {
@@ -59,16 +59,16 @@ int main(int argc,char **argv) {
   if(fds[0].returned) {
    n=io(0,(char *)&size,4,0); if(!n) return 0;
    if(n!=4) return 4;
-   if(!size) { if(io(0,(char *)&timeout,4,0)!=4 || timeout< -1) return 4; continue; }
-   if(size<28 || size>65563 || io(0,packet,size,0)!=size) return 4;
-   if((packet[1]!=2 && packet[1]!=30) || packet[0]!=(packet[1]==2 ? 16 : 28)) return 4;
+   if(!size) { if(io(0,(char *)&timeout,4,0)!=4||timeout< -1) return 4; continue; }
+   if(size<28||size>65563||io(0,packet,size,0)!=size) return 4;
+   if((packet[1]!=2&&packet[1]!=30)||packet[0]!=(packet[1]==2 ? 16 : 28)) return 4;
    map(packet); if(sendto(fd,packet+28,size-28,0,packet,28)!=size-28) continue;
   }
   if(fds[1].returned) {
    memset(packet,0,28); len=28;
    n=recvfrom(fd,packet+28,65535,0,packet,&len); if(n<0) continue;
    unmap(packet); size=n+28;
-   if(io(1,(char *)&size,4,1)!=4 || io(1,packet,size,1)!=size) return 3;
+   if(io(1,(char *)&size,4,1)!=4||io(1,packet,size,1)!=size) return 3;
   }
  }
 }

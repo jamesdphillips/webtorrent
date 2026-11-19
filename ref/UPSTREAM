@@ -80,6 +80,8 @@ PEX checks, 2026-11-18: a standalone wire proof preceded CLI integration. Packet
 
 PEX regression, 2026-11-18: the full dash suite passes with PEX packet/discovery checks, TCP/HTTP resume, private tracker policy, DHT, and native transports. The separate /bin/sh PEX discovery run passes, as does independent installed aria2 metadata/payload interoperability in both directions. Contributor/source-hash checks and quotas pass. The decoder/queue remains a discovery implementation; live-contact forwarding is not yet implemented.
 
+Native boundary repack, 2026-11-19: consistent compact punctuation leaves the C token stream unchanged. The block completion uses the same typed function pointer directly instead of a local typedef and variable; an isolated shcc compile and mutual DTLS/rejection tests pass. Raw UDP binary/address/deadline checks and contributor compilation checks also pass. All authored C now totals 7,787 bytes, freeing 379 bytes under the unchanged 8,192-byte ceiling before TCP accept work. Headers remain 3,445 bytes. The DTLS binary remains 38,512 bytes with the same OS imports. No package, protocol logic, or raw reference changed.
+
 Sources checked 2026-11-15 unless dated otherwise below.
 
 New copies fetched by exact Git commit:
