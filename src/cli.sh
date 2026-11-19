@@ -1,12 +1,13 @@
 LIB_DIR=$SRC_DIR/../lib
 . "$LIB_DIR/torrent/api.sh"
 fail() { printf 'webtorrent: %s\n' "$*" >&2; exit 1; }
-usage() { printf '%s\n' 'Usage: webtorrent [download] SOURCE [--out DIR | --stdout]' '       webtorrent info SOURCE' '       webtorrent seed SOURCE [--out DIR] [--port NUMBER]' 'Options: --dht-node HOST:PORT, --state DIR, --no-dht, --resume' 'SOURCE: torrent file, HTTP/HTTPS URL, or v1 magnet URI.'; }
+usage() { printf '%s\n' 'Usage: webtorrent [download] SOURCE [--out DIR | --stdout]' '       webtorrent info SOURCE' '       webtorrent seed SOURCE [--out DIR] [--port NUMBER]' 'Options: --dht-node HOST:PORT, --state DIR, --no-dht, --resume' '         --transport auto|tcp|utp (outgoing peers)' 'SOURCE: torrent file, HTTP/HTTPS URL, or v1 magnet URI.'; }
 mode=download
 out=$PWD
 out_set=no
 stream=no
 resume=no
+peer_transport=auto
 listen_port=6881
 port_set=no
 source=
@@ -22,6 +23,10 @@ while [ "$#" -gt 0 ]; do
 			listen_port=$2; port_set=yes; shift ;;
 		--no-dht) dht_enabled=no ;;
 		--resume) resume=yes ;;
+		--transport)
+			[ "$#" -ge 2 ] || fail '--transport needs auto, tcp, or utp'
+			peer_transport=$2;shift ;;
+		--transport=*) peer_transport=${1#*=} ;;
 		--dht-node)
 			[ "$#" -ge 2 ] || fail '--dht-node needs HOST:PORT'
 			dht_nodes="$dht_nodes
@@ -61,4 +66,4 @@ if [ "$mode" = seed ]; then
 	[ "$listen_port" -gt 0 ] && [ "$listen_port" -le 65535 ] || fail 'invalid port'
 else [ "$port_set" = no ] || fail '--port is only for seed'
 fi
-torrent_exec "$mode" "$source" "$out" "$stream" "$state" "$listen_port" "$dht_enabled" "$dht_nodes" "$resume"
+torrent_exec "$mode" "$source" "$out" "$stream" "$state" "$listen_port" "$dht_enabled" "$dht_nodes" "$resume" "$peer_transport"

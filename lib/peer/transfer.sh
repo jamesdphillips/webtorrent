@@ -1,5 +1,5 @@
 peer_transfer() {
-	peer_open && peer_hello extended || exit 1
+	peer_connect extended || exit 1
 	pex_contact
 	flag=$(od -An -j25 -N1 -tu1 "$work/handshake")
 	if [ "$((flag/16%2))" -eq 1 ] && [ "$private" != 1 ]; then

@@ -29,5 +29,5 @@ peer_download() {
 peer_pool_launch() {
 	printf 'webtorrent: contacting peer %s:%s\n' "$host" "$port" >&2
 	LIB_DIR=$LIB_DIR /bin/sh -c '. "$LIB_DIR/peer/fetch.sh";peer_fetch_exec "$@"' peer-fetch \
-		"$work" "$1" "$host" "$port" "$expected_id" "$resume" "$state" 5<&- & pool_pid=$!
+		"$work" "$1" "$host" "$port" "$expected_id" "$resume" "$state" "$peer_transport" 5<&- & pool_pid=$!
 }

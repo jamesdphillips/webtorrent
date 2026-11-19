@@ -3,19 +3,10 @@ peer_fetch_close() {
 	stop_children "$peer_timer" "$read_child" "$net" "$watcher"
 	rm -f "$work/contact"
 }
-peer_fetch_watch() {
-	trap - 0
-	sleeper=
-	trap 'stop_children "$sleeper"' 0
-	trap 'exit 143' INT HUP TERM
-	while kill -0 "$1" 2>/dev/null;do
-		sleep .25 & sleeper=$!;wait "$sleeper" || exit;sleeper=
-	done
-	kill -TERM "$2" 2>/dev/null || :
-}
 peer_fetch_exec() {
 	set -eu
 	pool_root=$1;work=$1/downloads/$2;host=$3;port=$4;expected_id=$5;resume=$6;state=$7
+	peer_transport=${8-auto}
 	. "$LIB_DIR/core/children.sh"
 	read_child=;net=;watcher=;peer_timer=;peer_poll=yes
 	pex_root=$pool_root;pex_fixed_port=$port;pex_due=0;pex_scan=0;pex_listen=0
@@ -29,7 +20,7 @@ peer_fetch_exec() {
 		[ -d "$work" ] && kill -0 "$launcher" 2>/dev/null || exit 1
 		sleep .01
 	done
-	peer_fetch_watch "$launcher" "$$" & watcher=$!
+	watch_parent "$launcher" "$$" & watcher=$!
 	. "$LIB_DIR/dht/client.sh"
 	. "$LIB_DIR/peer/wire.sh"
 	. "$LIB_DIR/peer/hello.sh"

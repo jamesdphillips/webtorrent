@@ -6,11 +6,15 @@ pex_contact() {
 	[ "$pex_port" != "${pex_listen-0}" ] || return 0
 	if [ "$pex_port" -eq 0 ]; then rm -f "$work/contact";pex_listen=0;return;fi
 	rm -f "$work/contact"
+	if [ "${peer_dial-tcp}" = utp ];then
+		cp "$work/utp/socket/to" "$work/pex-address" || return 0
+	else
 	pex_host=$(/usr/sbin/lsof -nP -a -p "$net" -iTCP -Fn 2>/dev/null | awk '/^n.*->/{
 		sub(/^.*->/,"");if(substr($0,1,1)=="["){sub(/^\[/,"");sub(/\]:[0-9]+$/,"")}else sub(/:[0-9]+$/,"")
 		print;exit}')
 	case $pex_host in ''|*%*) return 0 ;; esac
 	"$pex_root/udp-pipe" resolve "$pex_host" "$pex_port" > "$work/pex-address" || return 0
+	fi
 	pex_compact=$(od -An -v -tu1 "$work/pex-address" | awk -f "$LIB_DIR/pex/contact.awk") || return 0
 	printf '%s %s\n' "$$" "$pex_compact" > "$work/contact-next"
 	mv "$work/contact-next" "$work/contact"

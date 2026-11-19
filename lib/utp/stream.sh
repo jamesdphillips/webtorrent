@@ -16,7 +16,7 @@ utp_stream_exec() {
 	[ "$utp_port" -le 65535 ] || exit 1
 	if [ "$utp_role" = connect ];then [ "$utp_port" -gt 0 ] || exit 1;fi
 	mkdir "$utp_root"
-	utp_reader=;utp_writer=;udp_reader=;udp_pid=;utp_linger=
+	utp_reader=;utp_writer=;utp_watcher=;udp_reader=;udp_pid=;utp_linger=
 	utp_have_input=0;utp_want_finish=0;utp_can_drain=0
 	trap utp_stream_close 0
 	trap 'exit 143' INT HUP TERM
@@ -34,7 +34,8 @@ utp_stream_exec() {
 	utp_input <&6 & utp_reader=$!
 	utp_output 6<&- & utp_writer=$!
 	exec 6<&- 0<&- 1>&-
-	printf '%s\n' "$udp_pid" "$utp_reader" "$utp_writer" > "$utp_root/children"
+	watch_parent "$$" "$utp_reader" "$utp_writer" "$udp_pid" & utp_watcher=$!
+	printf '%s\n' "$udp_pid" "$utp_reader" "$utp_writer" "$utp_watcher" > "$utp_root/children"
 	: > "$utp_root/ready"
 	while :;do
 		utp_have_input=0;utp_want_finish=0;utp_can_drain=0
@@ -56,6 +57,7 @@ utp_stream_exec() {
 		case $utp_phase in listen|syn-sent) [ "$((utp_now-utp_started))" -lt 30000 ] ;; esac
 		kill -0 "$utp_reader" 2>/dev/null || [ -f "$utp_root/input-eof" ]
 		kill -0 "$utp_writer" 2>/dev/null || [ -f "$utp_root/output-done" ]
+		kill -0 "$utp_watcher" 2>/dev/null
 		if [ "$utp_eof" -eq 1 ] && [ "$utp_ready" -eq 0 ] && [ ! -f "$utp_root/delivery" ];then
 			if [ ! -f "$utp_root/remote-eof" ];then : > "$utp_root/remote-eof";printf '\n' >&9;fi
 			if [ "$utp_fin" -eq 1 ] && [ "$utp_pending" -eq 0 ];then

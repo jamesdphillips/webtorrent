@@ -51,6 +51,11 @@ for family in 2 30;do
     awk -f lib/pex/contact.awk "$work/address" > "$work/compact"
     if [ "$family" -eq 2 ];then expected=7f0000011ae1;else expected=000000000000000000000000000000011ae1;fi
     [ "$(cat "$work/compact")" = "$expected" ]
+    mkdir -p "$work/utp/socket"
+    awk '{for(i=1;i<=NF;i++)printf "%c",$i}' "$work/address" > "$work/utp/socket/to"
+    peer_dial=utp;pex_fixed_port=6881;pex_listen=0;private=0
+    pex_contact
+    [ "$(cat "$work/contact")" = "$$ $expected" ]
 done
 for bad in unspecified multicast scoped link-local no-port short;do
     awk -v bad="$bad" 'BEGIN{

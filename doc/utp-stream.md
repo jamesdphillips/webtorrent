@@ -6,4 +6,4 @@ The loop joins the [µTP](glossary.md#utp) session, queue, receive buffer, and c
 
 FIN closes one direction; the reverse stays usable. Both FINs and payload delivery precede linger and cleanup. Child readers/writers are supervised. Source addresses bind before state changes; retries keep immutable payloads.
 
-Run [the checks](utp-checks.md). CLI integration remains pending.
+Run [the checks](utp-checks.md). [CLI selection](../man/transport.md).

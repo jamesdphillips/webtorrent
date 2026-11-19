@@ -56,18 +56,20 @@ announce=http://127.0.0.1:$port/announce
     fi
 } > "$work/tracker"
 dash test/webseed-server.sh "$port" "$work/tracker" & tracker_server=$!;children="$children $tracker_server"
-# Do not probe peer listening sockets: each seeder accepts a single real client.
+# Each peer accepts one real client; probes would consume it.
 dash "$peer_server" "$first" "$work/payload" 20000 "$first_subset" "$first_mode" "$barrier" "$last" 127.0.0.1 & first_server=$!;children="$children $first_server"
 dash "$peer_server" "$last" "$work/payload" 20000 "$last_subset" "$last_mode" "$barrier" "$first" "$last_host" & last_server=$!;children="$children $last_server"
 sleep 1
+set --
+[ -z "${PEER_TEST_OPTION-}" ] || set -- "$PEER_TEST_OPTION"
 if [ "$scenario" = cancel ];then . ./test/peer-cancel.sh;exit;fi
 if [ "$mode" != good ]; then
-    if dash bin/webtorrent "$work/file.torrent" --out "$work/destination" > "$work/out" 2> "$work/error"; then exit 1; fi
+    if dash bin/webtorrent "$work/file.torrent" --out "$work/destination" "$@" > "$work/out" 2> "$work/error"; then exit 1; fi
     [ ! -s "$work/out" ] && [ ! -e "$work/destination" ]
     printf 'PASS: rejected peer %s without publishing data\n' "$mode"
     exit 0
 fi
-dash bin/webtorrent "$work/file.torrent" --out "$work/destination" > "$work/out" 2> "$work/error" || { cat "$work/error"; exit 1; }
+dash bin/webtorrent "$work/file.torrent" --out "$work/destination" "$@" > "$work/out" 2> "$work/error" || { cat "$work/error"; exit 1; }
 [ ! -s "$work/out" ]
 cat "$work/destination/bundle/a" "$work/destination/bundle/b" > "$work/result"
 cmp "$work/payload" "$work/result"

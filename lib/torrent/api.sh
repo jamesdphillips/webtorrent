@@ -4,8 +4,10 @@
 torrent_run() ( torrent_exec "$@"; )
 torrent_exec() {
 	fail() { printf 'webtorrent: %s\n' "$*" >&2; exit 1; }
-	[ "$#" -eq 8 ] || [ "$#" -eq 9 ] || fail 'torrent_run needs MODE SOURCE OUT STREAM STATE PORT DHT NODES [RESUME]'
+	[ "$#" -ge 8 ] && [ "$#" -le 10 ] || fail 'torrent_run needs MODE SOURCE OUT STREAM STATE PORT DHT NODES [RESUME [TRANSPORT]]'
 	resume=${9-no}
+	peer_transport=${10-auto}
+	case $peer_transport in auto|tcp|utp) ;; *) fail 'invalid peer transport' ;; esac
 	peer_clock=
 	peer_poll=no
 	case $resume in yes|no) ;; *) fail 'invalid resume setting' ;; esac

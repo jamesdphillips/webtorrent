@@ -11,6 +11,7 @@ mkdir "$UTP_TEST_ROOT/bin"
 printf '%s\n' '#!/bin/sh' 'exec /bin/sh "$UTP_TEST_SOURCE/test/utp-nc.sh" "$@"' > "$UTP_TEST_ROOT/bin/nc"
 chmod +x "$UTP_TEST_ROOT/bin/nc"
 PATH=$UTP_TEST_ROOT/bin:$PATH;export PATH
-PEER_TEST_TRANSPORT=uTP;export PEER_TEST_TRANSPORT
+PEER_TEST_TRANSPORT=uTP;PEER_TEST_OPTION=--transport=${1-auto}
+export PEER_TEST_TRANSPORT PEER_TEST_OPTION
 dash test/peer-download.sh
-printf 'PASS: CLI torrent workflow over a uTP test adapter, concurrent partial peers, verified bytes, cross-file output\n'
+printf 'PASS: CLI %s uTP download, concurrent partial peers, verified bytes, cross-file output\n' "${1-auto}"

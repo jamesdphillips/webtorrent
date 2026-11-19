@@ -1,11 +1,5 @@
 . "$LIB_DIR/pex/client.sh"
-peer_open() {
-	rm -f "$work/peer.in" "$work/peer.out"
-	mkfifo "$work/peer.in" "$work/peer.out" || return 1
-	exec 3<>"$work/peer.in"
-	nc -w 30 "$host" "$port" < "$work/peer.in" > "$work/peer.out" 3>&- & net=$!
-	exec 4<"$work/peer.out"
-}
+. "$LIB_DIR/peer/connect.sh"
 peer_header() {
 	pex_id=0; pex_messages=0; pex_source=peer-$net; pex_ready=yes
 	local_dht=$(dht_port) || local_dht=0
@@ -24,6 +18,7 @@ peer_hello() {
 	  cat "$work/info-sha" "$work/peer-id"
 	} >&3
 	peer_read 68 "$work/handshake" || return 1
+	peer_got_hello=yes
 	dd if="$work/handshake" bs=1 count=20 2>/dev/null > "$work/protocol"
 	printf '\023BitTorrent protocol' > "$work/expected-protocol"
 	cmp -s "$work/protocol" "$work/expected-protocol" || return 1

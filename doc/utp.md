@@ -6,4 +6,4 @@ Run `dash test/utp-socket.sh` for a real IPv4/IPv6 connection and 1 KiB each way
 
 The [receive buffer](utp-receive.md) retains reordered bytes, publishes gap ACKs, and holds EOF behind earlier data. Callers must bind packet sources and validate control fields before retaining payload.
 
-The [sender](utp-send.md), [controller](utp-congestion.md), and [stream loop](utp-stream.md) cover queues, retries, congestion, and half-close. CLI use remains pending.
+[Sender](utp-send.md), [controller](utp-congestion.md), and [stream loop](utp-stream.md): queues, retries, congestion, and half-close. [CLI use](../man/transport.md).

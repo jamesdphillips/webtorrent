@@ -30,7 +30,7 @@ utp_output() {
 	done
 }
 utp_stream_close() {
-	stop_children "$utp_reader" "$utp_writer"
+	stop_children "$utp_watcher" "$utp_reader" "$utp_writer"
 	exec 5>&- 9>&-
 	udp_close
 }

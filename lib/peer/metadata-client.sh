@@ -2,7 +2,7 @@ metadata_peer() (
 	net= read_child=
 	trap 'stop_children "$read_child" "$net"' 0
 	trap 'exit 1' INT HUP TERM
-	peer_open && peer_hello extended || exit 1
+	peer_connect extended || exit 1
 	flag=$(od -An -j25 -N1 -tu1 "$work/handshake")
 	[ "$((flag/16%2))" -eq 1 ] || exit 1
 	peer_metadata_map > "$work/extension"
