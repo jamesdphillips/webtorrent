@@ -10,7 +10,7 @@ The archive is a reading aid; the pinned source copy is authoritative here.
 
 bittorrent/bep_0003.rst: metadata, HTTP announces, TCP peer framing, and request pipelining used by the downloader, seed command, and their tests.
 bittorrent/bep_0023.rst: compact and original tracker peer lists used by lib/tracker/response.awk.
-bittorrent/bep_0019.rst: HTTP seed URLs and file layout used by lib/torrent/download.sh. Public-domain text, pinned to the same bittorrent.org commit below.
+bittorrent/bep_0019.rst: HTTP seed URLs, file layout, and byte-range resume used by lib/torrent/download.sh and lib/resume/http.sh. Public-domain text, pinned to the same bittorrent.org commit below.
 bittorrent/bep_0009.rst and bep_0010.rst: magnet topics, peer hints, extension negotiation, and hash-verified metadata blocks used by magnet resolution and metadata seeding. Public-domain texts, pinned to the same commit below.
 bittorrent/bep_0015.rst: UDP tracker connection, announce, IPv6, and retry formats used by lib/tracker/udp.sh and its wire codec. Pinned to the same commit below; no license notice is embedded in this text.
 bittorrent/bep_0005.rst and bep_0032.rst: CLI DHT routing, peer lookup/announce, PORT hints, tokens, and IPv6 messages. See doc/dht.md. Public-domain texts pinned to the same commit below.

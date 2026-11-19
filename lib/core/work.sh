@@ -1,12 +1,14 @@
 . "$LIB_DIR/core/children.sh"
 work_close() {
 	stop_children "${udp_request-}" "${fetch_child-}" "${dht_pid-}"
+	[ -z "${http_pending-}" ] || resume_http_close || :
 	[ -z "${stage-}" ] || rm -rf "$stage"
 	rm -rf "$work"
 }
 work_open() {
 	stage=
 	fetch_child=
+	http_pending=
 	udp_request=
 	dht_pid=
 	work=$(mktemp -d "${TMPDIR:-/tmp}/$1.XXXXXXXX") || exit 1

@@ -15,4 +15,4 @@ dash test/peer-interop.sh
 
 The last check uses installed aria2 as an independent seeder and skips if absent. Runtime uses OS nc.
 
-Peers are tried in turn. [TCP resume](resume.md) works across runs; HTTP resume, v2-only metadata, and browser peers are pending. [DHT](dht.md) supplies more peers. [Seed](../man/seed.md) · [Magnets](../man/sources.md) · [Trackers](trackers.md) · [Sources](../ref/SOURCES).
+Peers are tried in turn. [TCP/HTTP resume](resume.md) works across runs; v2-only metadata and browser peers are pending. [DHT](dht.md) supplies more peers. [Seed](../man/seed.md) · [Magnets](../man/sources.md) · [Trackers](trackers.md) · [Sources](../ref/SOURCES).

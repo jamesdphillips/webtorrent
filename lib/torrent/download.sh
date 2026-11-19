@@ -8,6 +8,12 @@ verify_pieces() {
 	done < "$work/hashes"
 }
 seed_download() {
+	if [ "$resume" = yes ]; then resume_http_open || return 1; fi
+	seed_attempt && return 0
+	[ "$resume" = yes ] && [ "$http_retry" = yes ] || return 1
+	seed_attempt
+}
+seed_attempt() {
 	: > "$work/payload"
 	while IFS="$tab" read -r index size path suffix; do
 		case $seed in
@@ -16,12 +22,19 @@ seed_download() {
 		esac
 		printf 'webtorrent: fetching %s\n' "$path" >&2
 		if [ "$size" -eq 0 ]; then : > "$work/data/$index"
+		elif [ "$resume" = yes ]; then resume_http_fetch "$url" "$size" "$work/data/$index" || return 1
 		else fetch_file "$url" "$size" "$work/data/$index" || return 1
 		fi
 		[ "$(wc -c < "$work/data/$index")" -eq "$size" ] || return 1
 		cat "$work/data/$index" >> "$work/payload" || return 1
 	done < "$work/files"
-	verify_pieces
+	if verify_pieces; then return 0; fi
+	if [ "$resume" = yes ]; then
+		http_retry=$http_reused
+		rm -f "$http_directory/"*.part
+		http_reused=no
+	fi
+	return 1
 }
 torrent_download() {
 	mkdir "$work/data" || exit 1
@@ -36,6 +49,7 @@ torrent_download() {
 	if [ "$resume" = yes ]; then
 		. "$LIB_DIR/resume/store.sh"
 		. "$LIB_DIR/resume/pieces.sh"
+		. "$LIB_DIR/resume/http.sh"
 		resume_prepare || fail 'cannot prepare resume cache'
 		if resume_complete; then downloaded=yes; from_cache=yes; fi
 	fi
