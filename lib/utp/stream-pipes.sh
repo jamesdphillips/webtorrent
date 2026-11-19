@@ -29,6 +29,23 @@ utp_output() {
 		fi
 	done
 }
+utp_stage() {
+	utp_have_input=0;utp_want_finish=0;utp_can_drain=0
+	if [ -f "$utp_root/input" ];then
+		od -An -v -tu1 "$utp_root/input" > "$utp_root/bytes" || return 1
+		utp_have_input=1
+	elif [ -f "$utp_root/input-eof" ] && [ "$utp_fin" -eq 0 ];then utp_want_finish=1
+	fi
+	[ -f "$utp_root/delivery" ] || utp_can_drain=1
+	utp_step tick || return 1
+	if [ -s "$utp_root/queued" ];then
+		if [ -s "$utp_root/remaining" ];then mv "$utp_root/remaining" "$utp_root/input" || return 1
+		else rm "$utp_root/input" && printf '\n' >&5 || return 1;fi
+	fi
+	if [ -f "$utp_root/delivery-next" ];then
+		mv "$utp_root/delivery-next" "$utp_root/delivery" && printf '\n' >&9 || return 1
+	fi
+}
 utp_stream_close() {
 	stop_children "$utp_watcher" "$utp_reader" "$utp_writer"
 	exec 5>&- 9>&-

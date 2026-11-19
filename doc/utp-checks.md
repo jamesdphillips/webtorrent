@@ -10,4 +10,4 @@ Run each with dash:
 - `test/utp-peer.sh` and `utp-peer-force.sh`: CLI fallback/forced [µTP](glossary.md#utp); two partial peers, 40,000 checked bytes, cross-file output. Only listeners use a test adapter. HTTP tracking uses TCP.
 - `test/utp-metadata.sh`: CLI fallback/forced multi-block magnet lookup.
 
-These use our endpoints; independent interoperability is pending. [Stream contract](utp-stream.md).
+These use our endpoints; independent interoperability is pending. [Streams](utp-stream.md) · [Listener](utp-listener.md).

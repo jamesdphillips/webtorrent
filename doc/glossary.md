@@ -1,5 +1,9 @@
 # Terms
 
+## UDP
+
+A transport that carries separate packets with no guarantee of delivery or order.
+
 ## Monotonic clock
 
 A clock that measures elapsed time without following changes to calendar time.
