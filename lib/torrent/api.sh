@@ -7,6 +7,7 @@ torrent_exec() {
 	[ "$#" -eq 8 ] || [ "$#" -eq 9 ] || fail 'torrent_run needs MODE SOURCE OUT STREAM STATE PORT DHT NODES [RESUME]'
 	resume=${9-no}
 	peer_clock=
+	peer_poll=no
 	case $resume in yes|no) ;; *) fail 'invalid resume setting' ;; esac
 	mode=$1; source=$2; out=$3; stream=$4; state=$5; listen_port=$6; dht_enabled=$7; dht_nodes=$8
 	case $mode in info|download|seed) ;; *) fail 'invalid torrent mode' ;; esac

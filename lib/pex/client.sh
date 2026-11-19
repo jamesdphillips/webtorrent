@@ -6,12 +6,14 @@ pex_event() {
 	[ "$length" -le 32768 ] || return 1
 	od -An -v -tu1 "$work/message" > "$work/pex-bytes"
 	pex_id=$(awk -v old_id="$pex_id" -v initial="$((pex_messages==0))" -v source="$pex_source" \
+		-v port_file="$work/pex-port" \
 		-v state="$work/pex-state" -v next_state="$work/pex-next" \
 		-f "$LIB_DIR/core/bencode.awk" -f "$LIB_DIR/pex/wire.awk" "$work/pex-bytes") || return 1
 	if [ "$extension" -eq 2 ] && [ "$pex_id" -gt 0 ]; then
 		mv "$work/pex-next" "$work/pex-state" || return 1
 		pex_messages=$((pex_messages+1))
 	fi
+	if [ "$extension" -eq 0 ] && [ "${peer_poll-no}" = yes ]; then pex_contact;fi
 }
 pex_next() {
 	[ "${private-0}" != 1 ] && [ -s "$work/pex-state" ] || return 1

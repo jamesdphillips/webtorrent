@@ -12,9 +12,12 @@ seed_peer_exec() {
 	. "$LIB_DIR/peer/metadata.sh"
 	. "$LIB_DIR/peer/metadata-seed.sh"
 	. "$LIB_DIR/peer/seed.sh"
-	read_child=;net=$$;upload_total=0
-	trap 'stop_children "$read_child"' 0
+	. "$LIB_DIR/pex/forward.sh"
+	read_child=;peer_timer=;net=$$;upload_total=0;pex_due=0;pex_scan=0;peer_poll=yes
+	: > "$work/pex-sent"
+	trap 'stop_children "$read_child" "$peer_timer";rm -f "$work/contact"' 0
 	trap 'exit 143' INT HUP TERM
+	trap ':' USR1
 	for file in info info-sha peer-id payload;do ln "$seed_root/$file" "$work/$file";done
 	piece_length=$(cat "$seed_root/piece-length")
 	num_pieces=$(wc -l < "$seed_root/hashes")
@@ -29,5 +32,6 @@ seed_peer_exec() {
 	}
 	peer_clock=$seed_root/now
 	exec 3>&1 4<&0
+	pex_timer "$$" & peer_timer=$!
 	if peer_read 68 "$work/handshake"; then seed_exchange || :;fi
 }

@@ -39,6 +39,8 @@ END{
   for(i=1;i<=b_count[m];i++){
    id=b_uint(b_item[m,i]);if(id>255 || (id && ids[id]++))b_fail("invalid extension ID")
   }
+  node=b_field[root,"p"]
+  if(node){port=b_uint(node);if(port>65535)b_fail("invalid peer listen port");if(port_file!=""){print port > port_file;close(port_file)}}
   node=b_field[m,"ut_pex"];print node?b_uint(node):old_id+0;exit
  }
  field("added",6,1);field("added6",18,1);field("dropped",6,0);field("dropped6",18,0)

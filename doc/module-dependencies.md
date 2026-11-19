@@ -8,7 +8,7 @@
 | tracker | core, native |
 | dht | core, native |
 | peer | core, pex, DHT hooks |
-| pex | core |
+| pex | core, native |
 | torrent | core, metainfo, tracker, dht, peer, resume, native |
 | resume | OS commands, piece verification hook |
 | sctp | core |

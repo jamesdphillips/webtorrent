@@ -7,6 +7,7 @@ source=A; initial=1; old=7
 decode() {
     od -An -v -tu1 "$work/frame" > "$work/bytes"
     awk -v old_id="$old" -v initial="$initial" -v source="$source" \
+        -v port_file="$work/port" \
         -v state="$work/state" -v next_state="$work/next" \
         -f lib/core/bencode.awk -f lib/pex/wire.awk "$work/bytes" > "$work/id"
 }
@@ -19,6 +20,12 @@ printf '\024\000d1:md6:ut_pexi0eee' > "$work/frame"
 decode; [ "$(cat "$work/id")" = 0 ]
 printf '\024\000d1:mdee' > "$work/frame"
 decode; [ "$(cat "$work/id")" = 7 ]
+printf '\024\000d1:pi6881ee' > "$work/frame"
+decode;[ "$(cat "$work/port")" -eq 6881 ]
+printf '\024\000d1:mdee' > "$work/frame"
+decode;[ "$(cat "$work/port")" -eq 6881 ]
+printf '\024\000d1:pi0ee' > "$work/frame"
+decode;[ "$(cat "$work/port")" -eq 0 ]
 { packet; printf d5:added6:; v4; printf '7:added.f1:'; printf '\022'; printf '6:added618:'; v6; printf e; } > "$work/frame"
 decode; mv "$work/next" "$work/state"
 grep '^A 127.0.0.1 6881 18$' "$work/state" >/dev/null
@@ -31,11 +38,14 @@ decode; mv "$work/next" "$work/state"
 if grep '^A 127.0.0.1 ' "$work/state" >/dev/null; then exit 1; fi
 grep '^B 127.0.0.1 ' "$work/state" >/dev/null
 cp "$work/state" "$work/before"
-for bad in flags orphan width duplicate overlap missing map-id map-collision trailing count; do
+for bad in flags orphan width duplicate overlap missing map-id map-collision port-range port-type port-negative trailing count; do
     {
         case $bad in
             map-id) printf '\024\000d1:md6:ut_pexi256eee' ;;
             map-collision) printf '\024\000d1:md11:ut_metadatai3e6:ut_pexi3eee' ;;
+            port-range) printf '\024\000d1:pi65536ee' ;;
+            port-type) printf '\024\000d1:p1:xe' ;;
+            port-negative) printf '\024\000d1:pi-1ee' ;;
             flags) packet; printf d5:added6:;v4;printf '7:added.f0:e' ;;
             orphan) packet;printf 'd7:added.f1:x7:dropped0:e' ;;
             width) packet;printf d5:added1:xe ;;

@@ -1,4 +1,4 @@
-# Peer exchange discovery
+# Peer exchange
 
 [PEX](glossary.md#pex) uses saved [BEP 10/11](../ref/SOURCES). Local extension 2 receives updates; remote IDs are negotiated independently. Zero disables support; partial maps retain the previous ID. Known private torrents neither advertise PEX nor consume contacts.
 
@@ -6,4 +6,4 @@ The decoder checks compact IPv4/IPv6 widths, flags, duplicates, added/dropped ov
 
 Run `dash test/pex.sh` and `dash test/pex-cli.sh`. CLI checks cover payload and metadata discovery, IPv6, withdrawals, IDs, and private policy. Installed aria2 metadata/payload checks also pass.
 
-Downloads use one peer at a time; seeds serve peers concurrently. Live forwarding remains pending. [Peer scope](peers.md).
+[Forwarding](pex-forward.md) uses live seed connections. Downloads use one peer at a time. [Peer scope](peers.md).

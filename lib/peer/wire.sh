@@ -4,7 +4,13 @@ peer_read() {
 		cp "$peer_clock" "$work/activity-next" && mv "$work/activity-next" "$work/activity" || return 1
 	fi
 	dd bs=1 count="$1" <&4 > "$2" 2>/dev/null & read_child=$!
-	wait "$read_child" || return 1
+	while :; do
+		peer_wait_status=0;wait "$read_child" || peer_wait_status=$?
+		[ "$peer_wait_status" -ne 0 ] || break
+		[ "${peer_poll-no}" = yes ] && [ "$peer_wait_status" -gt 128 ] || return 1
+		if ! kill -0 "$read_child" 2>/dev/null; then wait "$read_child" || return 1;break;fi
+		pex_flush || return 1
+	done
 	read_child=
 	[ "$(wc -c < "$2")" -eq "$1" ]
 }
@@ -32,6 +38,7 @@ peer_send() {
 	' >&3
 }
 peer_frame() {
+	if [ "${peer_poll-no}" = yes ]; then pex_flush || return 1;fi
 	peer_read 4 "$work/length" || return 1
 	length=$(peer_number "$work/length")
 	[ "$length" -le 1048576 ] || return 1

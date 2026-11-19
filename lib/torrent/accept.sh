@@ -1,5 +1,10 @@
 seed_accept_publish() {
 	sum=$retired
+	: > "$root/pex-live-next"
+	for worker in $workers; do
+		[ ! -s "$root/peers/$worker/contact" ] || cat "$root/peers/$worker/contact" >> "$root/pex-live-next" 2>/dev/null || :
+	done
+	mv "$root/pex-live-next" "$root/pex-live"
 	for counter in "$root"/peers/*/uploaded; do
 		[ -f "$counter" ] || continue
 		IFS= read -r value < "$counter"
@@ -30,6 +35,7 @@ seed_accept_exec() {
 	listen_port=$(cat "$root/listen-port")
 	tracker_identity
 	mkdir "$root/peers"
+	: > "$root/pex-live"
 	while [ "$stopping" = no ] && kill -0 "$launcher" 2>/dev/null; do
 		now=$(transport_now "$binary") || exit 1
 		printf '%s\n' "$now" > "$root/now-next";mv "$root/now-next" "$root/now"
