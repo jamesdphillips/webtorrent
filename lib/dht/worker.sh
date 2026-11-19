@@ -28,6 +28,8 @@ dht_worker() {
 	[ "${#own}" -eq 41 ] || exit 1
 	cd "$1" || exit 1
 	udp_pid= udp_reader= resolver=
+	shared_root=${7-}
+	[ -z "$shared_root" ] || . "$LIB_DIR/dht/shared-worker.sh"
 	trap 'stop_children "$resolver"; dht_persist || :; udp_close; : > closed' 0
 	trap 'exit 143' HUP INT TERM
 	if [ -n "$cache" ] && [ -f "$cache" ]; then cat "$cache" >> bootstrap; fi

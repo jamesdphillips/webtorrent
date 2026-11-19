@@ -39,7 +39,7 @@ until grep 'seeding TCP' "$work/seed.error" >/dev/null;do tries=$((tries+1));[ "
 root=$(dirname "$(find "$work/temp" -name tcp-ready)")
 controller=$(cat "$root/tcp-ready")
 [ "$(wc -w < "$root/workers")" -eq 16 ]
-dash test/seed-hold-client.sh "$port" "$work/info" "$work/held.ready" "$work/hello" > "$work/held.log" 2>&1 & held=$!
+dash test/seed-hold-client.sh "$port" "$work/info" "$work/held.ready" "$work/hello" "${SEED_SECOND_TRANSPORT-auto}" > "$work/held.log" 2>&1 & held=$!
 tries=0
 until [ -f "$work/held.ready" ];do tries=$((tries+1));[ "$tries" -lt 100 ];sleep .1;done
 for peer_dir in "$root"/peers/*;do [ ! -f "$peer_dir/activity" ] || held_dir=$peer_dir;done
@@ -49,22 +49,27 @@ cmp "$root/peer-id" "$work/peer-id"
 # Editing the original cannot alter the verified shared snapshot.
 printf X | dd of="$work/seed/tiny" bs=1 seek=123 conv=notrunc 2>/dev/null
 "$seed_shell" bin/webtorrent "$magnet" --out "$work/a" > "$work/a.out" 2> "$work/a.error" & first=$!
-"$seed_shell" bin/webtorrent "$magnet" --out "$work/b" > "$work/b.out" 2> "$work/b.error" & second=$!
+"$seed_shell" bin/webtorrent "$magnet" "--transport=${SEED_SECOND_TRANSPORT-auto}" --out "$work/b" > "$work/b.out" 2> "$work/b.error" & second=$!
 wait "$first" || { cat "$work/a.error" "$work/seed.error";exit 1; };first=
 wait "$second" || { cat "$work/b.error" "$work/seed.error";exit 1; };second=
 cmp "$work/payload" "$work/a/tiny";cmp "$work/payload" "$work/b/tiny"
 kill -0 "$held"
 tries=0
 until [ "$(cat "$root/uploaded")" -eq 80000 ];do tries=$((tries+1));[ "$tries" -lt 50 ];sleep .1;done
+# The mixed transfer may outlast the idle limit; that peer sends keepalives.
+if [ "${SEED_SECOND_TRANSPORT-auto}" = utp ];then
+    kill "$held";wait "$held" || :;held=
+else
 # Expire the real blocked read without waiting two minutes.
 printf '1\n' > "$held_dir/activity-next";mv "$held_dir/activity-next" "$held_dir/activity"
 tries=0
 while kill -0 "$held" 2>/dev/null;do tries=$((tries+1));[ "$tries" -lt 100 ];sleep .1;done
 wait "$held" || :;held=
+fi
 kill "$seeder";wait "$seeder" || :;seeder=
 if kill -0 "$controller" 2>/dev/null;then exit 1;fi
 grep event=stopped "$work/tracker.log" | grep uploaded=80000 >/dev/null
 [ ! -s "$work/seed.out" ]
 [ "$(find "$work/temp" -type d | wc -l)" -eq 1 ]
 . ./test/seed-supervision.sh
-printf 'PASS: concurrent seed peers, held connection, shared snapshot/identity, summed uploads, read deadline\n'
+printf 'PASS: concurrent seed peers, shared snapshot/identity, summed uploads and supervision\n'

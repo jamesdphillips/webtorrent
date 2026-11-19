@@ -21,4 +21,9 @@ dd if="$hello" bs=1 skip=28 count=20 2>/dev/null > "$work/hash"
 openssl dgst -sha1 -binary "$info" > "$work/expected"
 cmp "$work/hash" "$work/expected"
 : > "$ready"
-while kill -0 "$net" 2>/dev/null; do sleep .1 & sleeper=$!;wait "$sleeper";sleeper=;done
+ticks=0
+while kill -0 "$net" 2>/dev/null;do
+    if [ "${5-auto}" = utp ] && [ "$((ticks%100))" -eq 0 ];then printf '\000\000\000\000' >&3;fi
+    ticks=$((ticks+1))
+    sleep .1 & sleeper=$!;wait "$sleeper";sleeper=
+done

@@ -1,5 +1,6 @@
 set -eu
 export WEBTORRENT_DHT=yes
+transport=--transport=${DHT_TEST_TRANSPORT-auto}
 cd "$(dirname "$0")/.."
 LIB_DIR=$PWD/lib
 LIB_DIR=$PWD/lib
@@ -9,8 +10,9 @@ LIB_DIR=$PWD/lib
 . ./lib/dht/token.sh
 . ./lib/dht/worker.sh
 . ./lib/peer/wire.sh
-router= seeder= probe_router= probe_tcp=
+router= seeder= probe_router= probe_tcp= held_dht=
 cleanup() {
+    [ -z "$held_dht" ] || kill -CONT "$held_dht" 2>/dev/null || :
     stop_children "${read_child-}" "$probe_tcp" "$probe_router" "$seeder" "$router"
     exec 3>&- 4<&-
     rm -rf "$work"
@@ -43,14 +45,14 @@ until grep "127.0.0.1 $port -" "$node/peers" > /dev/null 2>&1; do
     tries=$((tries+1));[ "$tries" -lt 150 ] || { cat "$work/seed.error";exit 1; };sleep .1
 done
 uri=magnet:?xt=urn:btih:$hash
-bin/webtorrent info "$uri" --dht-node "127.0.0.1:$router_port" --state "$work/client-state" > "$work/json" 2> "$work/error" || { cat "$work/error";exit 1; }
+bin/webtorrent info "$uri" "$transport" --dht-node "127.0.0.1:$router_port" --state "$work/client-state" > "$work/json" 2> "$work/error" || { cat "$work/error";exit 1; }
 jq -e --arg h "$hash" '.InfoHash==$h and .Name=="tiny"' "$work/json" > /dev/null
 [ -s "$work/client-state/dht-routes" ]
-dash bin/webtorrent "$uri" --dht-node "127.0.0.1:$router_port" --state "$work/client-state" --out "$work/download" > "$work/out" 2> "$work/error" || { cat "$work/error";exit 1; }
+dash bin/webtorrent "$uri" "$transport" --dht-node "127.0.0.1:$router_port" --state "$work/client-state" --out "$work/download" > "$work/out" 2> "$work/error" || { cat "$work/error";exit 1; }
 cmp "$work/seed/tiny" "$work/download/tiny"
-bin/webtorrent "$work/file.torrent" --out "$work/local" --state "$work/local-state" > "$work/out" 2> "$work/error" || { cat "$work/error";exit 1; }
+bin/webtorrent "$work/file.torrent" "$transport" --out "$work/local" --state "$work/local-state" > "$work/out" 2> "$work/error" || { cat "$work/error";exit 1; }
 cmp "$work/seed/tiny" "$work/local/tiny"
-bin/webtorrent info "$uri" --dht-node "[::1]:$router_port" --state "$work/v6-state" > "$work/json" 2> "$work/error" || { cat "$work/error";exit 1; }
+bin/webtorrent info "$uri" "$transport" --dht-node "[::1]:$router_port" --state "$work/v6-state" > "$work/json" 2> "$work/error" || { cat "$work/error";exit 1; }
 jq -e --arg h "$hash" '.InfoHash==$h' "$work/json" > /dev/null
 if bin/webtorrent info "$uri" --no-dht --dht-node "127.0.0.1:$router_port" --state "$work/disabled-state" > "$work/out" 2> "$work/error"; then exit 1; fi
 [ ! -e "$work/disabled-state" ] && [ ! -s "$work/out" ]
@@ -67,6 +69,7 @@ set -- $(find "$work/temp" -name native-pid)
 native=$(cat "$1")
 seed_dir=${1%/dht/native-pid}
 . ./test/dht-port-client.sh
+[ "${DHT_TEST_TRANSPORT-auto}" != utp ] || . ./test/dht-stall-client.sh
 kill "$seeder";wait "$seeder" || :;seeder=
 if kill -0 "$native" 2>/dev/null; then exit 1; fi
 [ -s "$work/seed-state/dht-routes" ]

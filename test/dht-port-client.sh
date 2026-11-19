@@ -7,7 +7,12 @@ until [ -s "$work/probe/port" ]; do tries=$((tries+1));[ "$tries" -lt 50 ];sleep
 probe_port=$(cat "$work/probe/port")
 mkfifo "$work/probe.in" "$work/probe.out"
 exec 3<>"$work/probe.in"
-nc -w 10 127.0.0.1 "$port" < "$work/probe.in" > "$work/probe.out" 3>&- & probe_tcp=$!
+if [ "${DHT_TEST_TRANSPORT-auto}" = utp ];then
+    LIB_DIR=$LIB_DIR /bin/sh -c '. "$LIB_DIR/utp/stream.sh";utp_stream_exec "$@"' utp-stream \
+        "$work/probe-stream" connect 127.0.0.1 "$port" "$udp_binary" < "$work/probe.in" > "$work/probe.out" 3>&- & probe_tcp=$!
+else
+    nc -w 10 127.0.0.1 "$port" < "$work/probe.in" > "$work/probe.out" 3>&- & probe_tcp=$!
+fi
 exec 4<"$work/probe.out"
 {
     printf '\023BitTorrent protocol\000\000\000\000\000\000\000\001'
@@ -21,6 +26,7 @@ flag=$(od -An -j27 -N1 -tu1 "$work/handshake")
 dht_hint() { received_port=$1; }
 peer_frame
 [ "$type" -eq 9 ] && [ "$received_port" -eq "$(cat "$seed_dir/dht/port")" ]
+[ "$received_port" -eq "$port" ]
 peer_send 9 "$probe_port"
 tries=0
 until grep "^$probe_own " "$seed_dir/dht/routes" > /dev/null; do

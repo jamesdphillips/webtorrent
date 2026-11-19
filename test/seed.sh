@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."
 LIB_DIR=$PWD/lib
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-seed-test.XXXXXXXX")
 children= seeder=
+peer_option=--transport=${2-auto}
 cleanup() {
     for child in $children "$seeder"; do
         [ -n "$child" ] || continue
@@ -44,12 +45,12 @@ until grep 'seeding TCP' "$work/seed.error" >/dev/null; do
     tries=$((tries+1)); [ "$tries" -lt 10 ] || { cat "$work/seed.error"; exit 1; }; sleep 1
 done
 sleep 1
-if ! dash bin/webtorrent "$work/file.torrent" --out "$work/download" > "$work/out" 2> "$work/error"; then
+if ! dash bin/webtorrent "$work/file.torrent" "$peer_option" --out "$work/download" > "$work/out" 2> "$work/error"; then
     cat "$work/error" "$work/seed.error"; exit 1
 fi
 cat "$work/download/bundle/a" "$work/download/bundle/b" > "$work/result"
 cmp "$work/payload" "$work/result"
-dash bin/webtorrent "$work/file.torrent" --stdout > "$work/largest" 2> "$work/error"
+dash bin/webtorrent "$work/file.torrent" "$peer_option" --stdout > "$work/largest" 2> "$work/error" || { cat "$work/error" "$work/seed.error";exit 1; }
 cmp "$work/seed/bundle/a" "$work/largest"
 if command -v aria2c >/dev/null; then
     if ! aria2c --no-conf --enable-dht=false --enable-dht6=false --enable-peer-exchange=false \
@@ -72,4 +73,4 @@ rm "$work/seed/bundle/a"
 ln -s "$work/payload" "$work/seed/bundle/a"
 if dash bin/webtorrent seed "$work/file.torrent" --out "$work/seed" --port "$port" > "$work/out" 2> "$work/error"; then exit 1; fi
 grep 'symbolic links' "$work/error" >/dev/null
-printf 'PASS: verified seeding, TCP transfer, stopped announce, corrupt data rejected\n'
+printf 'PASS: verified seeding (%s), cross-file output, stopped announce, corrupt data rejected\n' "$peer_option"

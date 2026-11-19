@@ -40,7 +40,8 @@ seed_block() {
 	position=$((index*piece_length+offset))
 	[ "$((offset+size))" -le "$piece_length" ] && [ "$((position+size))" -le "$total" ] || return 1
 	peer_send 7 "$index" "$offset" "$size" || return 1
-	dd if="$work/payload" bs=1 skip="$position" count="$size" 2>/dev/null >&3 || return 1
+	dd if="$work/payload" bs=1 skip="$position" count="$size" 2>/dev/null > "$work/seed-block" || return 1
+	cat "$work/seed-block" >&3 || return 1
 	upload_total=$((upload_total+size))
 	printf '%s\n' "$upload_total" > "$work/uploaded-next"
 	mv "$work/uploaded-next" "$work/uploaded"

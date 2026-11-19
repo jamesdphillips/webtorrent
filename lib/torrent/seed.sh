@@ -57,14 +57,14 @@ torrent_seed() {
 		kill -0 "$net" 2>/dev/null || fail 'cannot listen on seed port'
 		sleep .1
 	done
-	dht_start "$listen_port" || :
+	dht_start "$listen_port" "$work/dht-shared" || :
 	printf '%s\n' "$dht_pid" > "$work/dht-pid"
 	: > "$work/announce-ready"
 	while [ ! -f "$work/seed-ready" ]; do
 		kill -0 "$net" 2>/dev/null || fail 'seed tracker worker failed'
 		sleep 1
 	done
-	printf 'webtorrent: verified %s; seeding TCP port %s (Ctrl-C to stop)\n' "$name" "$listen_port" >&2
+	printf 'webtorrent: verified %s; seeding TCP/uTP port %s (Ctrl-C to stop)\n' "$name" "$listen_port" >&2
 	wait "$net" || :
 	fail 'seed listener stopped'
 }

@@ -1,6 +1,8 @@
 peer_fetch_close() {
 	trap '' INT HUP TERM USR1
-	stop_children "$peer_timer" "$read_child" "$net" "$watcher"
+	stop_children "$peer_timer"
+	peer_disconnect
+	stop_children "$watcher"
 	rm -f "$work/contact"
 }
 peer_fetch_exec() {
@@ -8,6 +10,7 @@ peer_fetch_exec() {
 	pool_root=$1;work=$1/downloads/$2;host=$3;port=$4;expected_id=$5;resume=$6;state=$7
 	peer_transport=${8-auto}
 	. "$LIB_DIR/core/children.sh"
+	. "$LIB_DIR/peer/connect.sh"
 	read_child=;net=;watcher=;peer_timer=;peer_poll=yes
 	pex_root=$pool_root;pex_fixed_port=$port;pex_due=0;pex_scan=0;pex_listen=0
 	: > "$work/pex-sent"

@@ -51,6 +51,10 @@ for family in 2 30;do
     awk -f lib/pex/contact.awk "$work/address" > "$work/compact"
     if [ "$family" -eq 2 ];then expected=7f0000011ae1;else expected=000000000000000000000000000000011ae1;fi
     [ "$(cat "$work/compact")" = "$expected" ]
+    if [ "$family" -eq 2 ];then host=127.0.0.1;else host='[0:0:0:0:0:0:0:1]';fi
+    [ "$(awk -v format=host -f lib/pex/contact.awk "$work/address")" = "$host" ]
+    changed=$(awk -v port=6999 -f lib/pex/contact.awk "$work/address")
+    [ "$changed" = "${expected%1ae1}1b57" ]
     mkdir -p "$work/utp/socket"
     awk '{for(i=1;i<=NF;i++)printf "%c",$i}' "$work/address" > "$work/utp/socket/to"
     peer_dial=utp;pex_fixed_port=6881;pex_listen=0;private=0

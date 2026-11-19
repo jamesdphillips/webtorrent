@@ -6,4 +6,4 @@ Call `utp_pool_poll` for application bytes and timers. After `udp_receive`, call
 
 At most 16 [µTP](glossary.md#utp) sessions share the socket. Sources and connection IDs select separate state, queues, application pipes and EOFs. Each session controller supervises its actors and notices parent death. Idle sessions expire after 120 seconds; incomplete handshakes after 30.
 
-`dash test/utp-pool.sh` proves simultaneous IPv4/IPv6 streams. `dash test/utp-route.sh` checks routing and admission. CLI seeding and DHT sharing remain pending.
+`dash test/utp-pool.sh` proves simultaneous IPv4/IPv6 streams. `dash test/utp-route.sh` checks routing and admission. [CLI seeding and DHT sharing](shared-seed.md).

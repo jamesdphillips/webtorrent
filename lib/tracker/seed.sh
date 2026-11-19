@@ -1,6 +1,6 @@
 seed_tracker_loop() {
 	trap - 0
-	exec 3>&-
+	exec 3>&- 7>&- 8<&-
 	sleeper= fetch_child= udp_request=
 	trap 'stop_children "$sleeper" "$fetch_child" "$udp_request"' 0
 	trap 'exit 143' TERM INT HUP

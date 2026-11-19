@@ -1,3 +1,24 @@
+peer_disconnect() {
+	trap '' INT HUP TERM USR1
+	stop_children "$read_child"
+	read_child=
+	if [ "${peer_dial-tcp}" = utp ] && [ -n "$net" ];then
+		exec 3>&-
+		(
+			trap - 0
+			peer_sleeper=
+			trap 'stop_children "$peer_sleeper"' 0
+			trap 'exit 143' INT HUP TERM
+			sleep 3 & peer_sleeper=$!
+			wait "$peer_sleeper" || exit
+			kill -TERM "$net" 2>/dev/null || :
+		) & peer_close_guard=$!
+		wait "$net" || :
+		stop_children "$peer_close_guard"
+	else stop_children "$net"
+	fi
+	net=
+}
 peer_connect() {
 	peer_dial=${peer_transport-auto}
 	[ "$peer_dial" != auto ] || peer_dial=tcp

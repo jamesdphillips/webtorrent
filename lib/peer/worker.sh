@@ -5,6 +5,11 @@ seed_peer_exec() {
 	work=$seed_root/peers/$$
 	umask 077
 	mkdir "$work"
+	peer_dial=tcp;peer_address=
+	if [ "$#" -eq 2 ];then
+		peer_dial=utp;peer_address=$2
+		: > "$seed_root/utp-peers/$$"
+	fi
 	printf '0\n' > "$work/uploaded"
 	. "$LIB_DIR/core/children.sh"
 	. "$LIB_DIR/dht/client.sh"

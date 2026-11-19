@@ -1,8 +1,8 @@
 seed_accept_publish() {
-	sum=$retired
+	sum=$((retired+utp_retired))
 	: > "$root/pex-live-next"
-	for worker in $workers; do
-		[ ! -s "$root/peers/$worker/contact" ] || cat "$root/peers/$worker/contact" >> "$root/pex-live-next" 2>/dev/null || :
+	for contact in "$root"/peers/*/contact; do
+		[ ! -s "$contact" ] || cat "$contact" >> "$root/pex-live-next" 2>/dev/null || :
 	done
 	mv "$root/pex-live-next" "$root/pex-live"
 	for counter in "$root"/peers/*/uploaded; do
@@ -14,6 +14,7 @@ seed_accept_publish() {
 }
 seed_accept_close() {
 	stop_children "$sleeper" "$ticker"
+	seed_udp_close
 	for worker in $workers; do seed_group_stop "$worker";done
 	seed_accept_publish || :
 	rm -f "$root/workers" "$root/ticker-pid"
@@ -27,6 +28,8 @@ seed_accept_exec() {
 	. "$LIB_DIR/core/http.sh"
 	. "$LIB_DIR/tracker/client.sh"
 	. "$LIB_DIR/tracker/seed.sh"
+	. "$LIB_DIR/torrent/udp-seed.sh"
+	seed_udp_guard=;utp_retired=0;udp_pid=;udp_reader=
 	trap seed_accept_close 0
 	trap 'stopping=yes' INT TERM HUP
 	launcher=$(ps -o ppid= -p "$$" | tr -d '[:space:]')
@@ -36,6 +39,7 @@ seed_accept_exec() {
 	tracker_identity
 	mkdir "$root/peers"
 	: > "$root/pex-live"
+	seed_udp_open || exit 1
 	while [ "$stopping" = no ] && kill -0 "$launcher" 2>/dev/null; do
 		now=$(transport_now "$binary") || exit 1
 		printf '%s\n' "$now" > "$root/now-next";mv "$root/now-next" "$root/now"
@@ -57,7 +61,7 @@ seed_accept_exec() {
 		done
 		workers=$alive
 		while [ "$count" -lt 16 ] && [ "$stopping" = no ]; do
-			"$binary" accept /bin/sh -c '. "$LIB_DIR/peer/worker.sh";seed_peer_exec "$SEED_ROOT"' &
+			"$binary" accept /bin/sh -c '. "$LIB_DIR/peer/worker.sh";seed_peer_exec "$SEED_ROOT"' 7>&- 8<&- &
 			workers="$workers $!";count=$((count+1))
 		done
 		printf '%s\n' "$workers" > "$root/workers-next";mv "$root/workers-next" "$root/workers"
@@ -68,6 +72,6 @@ seed_accept_exec() {
 			printf '%s\n' "$ticker" > "$root/ticker-pid"
 		fi
 		[ -z "$ticker" ] || kill -0 "$ticker" 2>/dev/null || exit 1
-		sleep .25 & sleeper=$!;wait "$sleeper" || :;sleeper=
+		seed_udp_step || exit 1
 	done
 }
