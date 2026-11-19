@@ -14,7 +14,7 @@ clean() {
 trap clean 0
 trap 'exit 130' INT
 trap 'exit 143' TERM HUP
-bin/build-transport "$work/pipe"
+bin/webtorrent-build-transport "$work/pipe"
 port=$((40000 + $$ % 10000))
 other=$((port + 1))
 mkfifo "$work/left.in" "$work/right.in"

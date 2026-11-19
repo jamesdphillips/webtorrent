@@ -19,7 +19,7 @@ cleanup() {
 }
 trap cleanup 0
 trap 'exit 1' 1 2 15
-bin/build-datagram "$udp_binary"
+bin/webtorrent-build-datagram "$udp_binary"
 port=$(awk -v seed="$$" 'BEGIN{srand(seed);print 30000+int(rand()*30000)}')
 "$aria2" --no-conf --console-log-level=warn --summary-interval=0 --dir="$work" --dht-file-path="$work/dht" \
     --enable-dht=true --enable-dht6=false --disable-ipv6=true --dht-listen-port="$port" --listen-port="$port" \

@@ -1,9 +1,9 @@
 # Datagram helper
 
-Build the OS socket adapter with shcc:
+Build with shcc:
 
 ```sh
-bin/build-datagram /tmp/webtorrent-udp
+bin/webtorrent-build-datagram /tmp/webtorrent-udp
 ```
 
 `/tmp/webtorrent-udp PORT` binds a dual IPv4/IPv6 socket; port 0 lets the OS choose. It first emits its local address. `resolve HOST PORT` writes one resolved address; append `all` for every address, each 28 bytes. With no arguments it emits an eight-byte monotonic nanosecond clock.

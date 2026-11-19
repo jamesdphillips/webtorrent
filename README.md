@@ -1,7 +1,7 @@
 Download v1 torrents using shell/awk and OS commands. A separate small WebRTC transport uses under 8 KiB of C compiled with `shcc`; its limited binary data channel works with Safari. Browser torrent transfers are pending.
 
 ```sh
-bin/build-transport /tmp/webtorrent-dtls
+bin/webtorrent-build-transport /tmp/webtorrent-dtls
 ```
 
 Read a local torrent without an engine:

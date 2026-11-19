@@ -15,7 +15,7 @@ trap 'exit 143' TERM HUP
 . lib/native/datagram.sh
 . lib/core/clock.sh
 udp_binary=$work/datagram
-bin/build-datagram "$udp_binary"
+bin/webtorrent-build-datagram "$udp_binary"
 (
     trap udp_close 0
     udp_open "$work/echo" 0

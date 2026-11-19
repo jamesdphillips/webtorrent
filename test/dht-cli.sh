@@ -29,7 +29,7 @@ printf hi > "$work/seed/tiny"
 hash=$(openssl dgst -sha1 "$work/info");hash=${hash##* }
 target=x$hash
 udp_binary=$work/udp
-bin/build-datagram "$udp_binary"
+bin/webtorrent-build-datagram "$udp_binary"
 dht_worker "$node" '' "x$(openssl rand -hex 20)" "$target" 0 & router=$!
 tries=0
 until [ -s "$node/port" ]; do tries=$((tries+1));[ "$tries" -lt 50 ];sleep .1;done

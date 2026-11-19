@@ -8,7 +8,7 @@ cleanup() {
 }
 trap cleanup 0
 trap 'exit 143' INT TERM HUP
-dash bin/build-datagram "$work/pipe"
+dash bin/webtorrent-build-datagram "$work/pipe"
 printf '%s\n' "$work/pipe" > "$work/binary"
 awk 'BEGIN{for(i=0;i<256;i++)printf "%c",i}' > "$work/payload"
 port=$((42000+$$%10000))

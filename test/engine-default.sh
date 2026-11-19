@@ -12,12 +12,12 @@ if WEBTORRENT_ENGINE=/usr/bin/true dash bin/webtorrent download "$work/missing.t
 grep 'readable local torrent' "$work/error" >/dev/null
 dash bin/webtorrent --help >"$work/help"
 grep 'webtorrent info' "$work/help" >/dev/null
-if dash bin/build-transport >"$work/out" 2>"$work/error"; then exit 1; fi
+if dash bin/webtorrent-build-transport >"$work/out" 2>"$work/error"; then exit 1; fi
 grep Usage "$work/error" >/dev/null
 for builder in build-transport build-datagram; do
-    if dash "bin/$builder" '' > "$work/out" 2> "$work/error"; then exit 1; fi
+    if dash "bin/webtorrent-$builder" '' > "$work/out" 2> "$work/error"; then exit 1; fi
     grep Usage "$work/error" >/dev/null
 done
-if dash bin/build-transport "$work" >"$work/out" 2>"$work/error"; then exit 1; fi
+if dash bin/webtorrent-build-transport "$work" >"$work/out" 2>"$work/error"; then exit 1; fi
 [ ! -e "$work/transport" ]
 printf 'PASS: no engine adapter; build needs a file target\n'

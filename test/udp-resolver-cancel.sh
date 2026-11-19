@@ -5,7 +5,7 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-udp-resolver.XXXXXXXX")
 worker=
 trap '[ -z "$worker" ] || { kill "$worker" 2>/dev/null || :;wait "$worker" 2>/dev/null || :; };rm -rf "$work"' 0
 trap 'exit 143' INT HUP TERM
-dash bin/build-datagram "$work/real"
+dash bin/webtorrent-build-datagram "$work/real"
 REAL_DATAGRAM=$work/real;RESOLVER_MARK=$work/resolver
 export REAL_DATAGRAM RESOLVER_MARK
 {

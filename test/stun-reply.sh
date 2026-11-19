@@ -1,7 +1,7 @@
 . "$(dirname "$0")/stun-fixture.sh"
 password=VOkJxbRl1RmTxUk/WvJxBt
 sed -n '1p' "$work/vectors" | awk '{ for (i=2; i<=NF; i++) printf "%c",$i }' >"$work/request"
-reply() { dash bin/stun-reply "$1" "$2" "$3" "$4" <"$work/request"; }
+reply() { dash bin/webtorrent-stun-reply "$1" "$2" "$3" "$4" <"$work/request"; }
 reply evtj:h6vY "$password" 192.0.2.1 32853 >"$work/response"
 od -An -v -tu1 "$work/response" >"$work/response.bytes"
 awk -v expected="$work/expected" -f lib/core/bytes.awk -f lib/ice/stun.awk \
