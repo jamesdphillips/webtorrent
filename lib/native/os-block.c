@@ -1,4 +1,3 @@
-/* Process-lifetime OS blocks. */
 #include "os-block.h"
 #include "os-block-runtime.h"
 
@@ -18,8 +17,6 @@ void *os_block(char *name) {
 	*(void **)(block+24)=descriptor;
 	return block;
 }
-
-/* Boolean completion. */
 int os_complete(char *block,int ok) {
 	((void (*)(void *,unsigned char))*(void **)(block+16))(block,ok);
 	return 0;

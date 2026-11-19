@@ -8,6 +8,12 @@ struct addrinfo {
 struct pollfd { int fd; short events, returned; };
 int getaddrinfo(char *,char *,struct addrinfo *,struct addrinfo **);
 int socket(int,int,int);
+int accept(int,void *,unsigned *);
+int listen(int,int);
+int close(int);
+int dup2(int,int);
+int execv(char *,char **);
+int setpgid(int,int);
 int setsockopt(int,int,int,void *,unsigned);
 int bind(int,void *,unsigned);
 int getsockname(int,void *,unsigned *);

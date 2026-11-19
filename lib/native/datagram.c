@@ -25,8 +25,15 @@ int main(int argc,char **argv) {
  struct addrinfo hints,*list,*p;
  struct pollfd fds[2];
  char *packet;
- int fd,zero,size,port,timeout; unsigned len; long n;
+ int fd,zero,size,port,timeout,tcp; unsigned len; long n;
  if(argc==1) { n=clock_gettime_nsec_np(4); return io(1,(char *)&n,8,1)!=8; }
+ if(argc==5 && !strcmp(argv[1],"accept")) {
+  if(setpgid(0,0))return 2;
+  fd=accept(3,0,0);if(fd<0)return 2;close(3);
+  if(dup2(fd,0)<0 || dup2(fd,1)<0)return 2;
+  if(fd>1)close(fd);return execv(argv[2],argv+2);
+ }
+ tcp=argc==6 && !strcmp(argv[1],"listen");if(tcp)argv++;
  packet=malloc(65564); if(!packet) return 1;
  if((argc==4||(argc==5&&!strcmp(argv[4],"all")))&&!strcmp(argv[1],"resolve")) {
   memset(&hints,0,sizeof(hints)); hints.type=2;
@@ -40,15 +47,20 @@ int main(int argc,char **argv) {
   }
   return !n;
  }
- if(argc!=2) return 1;
+ if(argc!=2 && !tcp) return 1;
  port=atoi(argv[1]); if(port<0||port>65535) return 1;
- fd=socket(30,2,0); if(fd<0) return 2;
+ fd=socket(30,tcp?1:2,0); if(fd<0) return 2;
+ size=1;if(tcp && setsockopt(fd,65535,4,&size,4))return 2;
  size=131072;
  if(setsockopt(fd,65535,4097,&size,4)||setsockopt(fd,65535,4098,&size,4)) return 2;
  zero=0; if(setsockopt(fd,41,27,&zero,4)) return 2;
  memset(packet,0,28); packet[0]=28; packet[1]=30;
  packet[2]=port/256; packet[3]=port%256;
  if(bind(fd,packet,28)) return 2;
+ if(tcp) {
+  if(listen(fd,32) || dup2(fd,3)<0)return 2;
+  if(fd!=3)close(fd);return execv(argv[2],argv+2);
+ }
  len=28; if(getsockname(fd,packet,&len)) return 2;
  size=28; if(io(1,(char *)&size,4,1)!=4||io(1,packet,28,1)!=28) return 3;
  fds[0].fd=0; fds[0].events=1; fds[1].fd=fd; fds[1].events=1;
