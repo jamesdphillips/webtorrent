@@ -85,5 +85,6 @@ peer_pool_run() {
 		sleep .1
 	done
 	exec 5<&-
-	return 1
+	set -- "$work"/pieces/*
+	[ "$#" -eq "$num_pieces" ] && [ -f "$1" ]
 }

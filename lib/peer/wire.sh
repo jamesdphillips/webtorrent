@@ -1,14 +1,23 @@
 # Binary payloads stay in files.
-peer_read() {
+peer_activity() {
 	if [ -n "${peer_clock-}" ]; then
 		cp "$peer_clock" "$work/activity-next" && mv "$work/activity-next" "$work/activity" || return 1
 	fi
+}
+peer_read() {
+	peer_activity || return 1
+	peer_progress=0
 	dd bs=1 count="$1" <&4 > "$2" 2>/dev/null & read_child=$!
 	while :; do
 		peer_wait_status=0;wait "$read_child" || peer_wait_status=$?
 		[ "$peer_wait_status" -ne 0 ] || break
 		[ "${peer_poll-no}" = yes ] && [ "$peer_wait_status" -gt 128 ] || return 1
 		if ! kill -0 "$read_child" 2>/dev/null; then wait "$read_child" || return 1;break;fi
+		peer_size=$(wc -c < "$2") || return 1
+		if [ "$peer_size" -gt "$peer_progress" ];then
+			peer_progress=$peer_size
+			peer_activity || return 1
+		fi
 		pex_flush || return 1
 	done
 	read_child=
