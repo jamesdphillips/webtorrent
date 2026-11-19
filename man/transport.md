@@ -4,4 +4,4 @@
 
 `auto` is the default: try TCP first, with a two-second connection timeout. If no handshake bytes arrive, retry using [µTP](../doc/glossary.md#utp) over UDP. A partial or invalid handshake fails that peer without a transport retry. `tcp` and `utp` force one transport.
 
-HTTP seeds and trackers retain their own transports. Seeds accept TCP and µTP on the same port number; DHT shares the UDP socket. The option controls outgoing peers. Independent µTP interoperability checks remain pending. No alternate engine is used.
+HTTP seeds and trackers retain their own transports. Seeds accept TCP and µTP on the same port number; DHT shares the UDP socket. The option controls outgoing peers. Plain transfers pass against Transmission; peers that require encrypted handshakes are unsupported. No alternate engine is used.
