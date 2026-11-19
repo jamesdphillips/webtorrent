@@ -9,7 +9,7 @@ base=1000000000000
 event() {
     awk -v event="$1" -v now="$((base + $2))" -v state_file="$work/state" \
         -v packet_file="$work/saved.frame" -f lib/core/bytes.awk -f lib/sctp/packet.awk \
-        -f lib/sctp/tx.awk -f test/browser-tx.awk "$3"
+        -f lib/core/rto.awk -f lib/sctp/tx.awk -f test/browser-tx.awk "$3"
 }
 data() {
     awk -v tsn="$1" -f lib/core/bytes.awk -f lib/sctp/packet.awk -f lib/sctp/message.awk -f - <<'AWK'

@@ -15,18 +15,7 @@ function sctp_tx_start(s,tsn,bytes,now) {
 	s["due"]=now+s["rto"]
 	return 1
 }
-function sctp_tx_sample(s,rtt,    error) {
-	if (!("srtt" in s)) { s["srtt"]=rtt; s["var"]=rtt/2 }
-	else {
-		error=s["srtt"]-rtt; if (error<0) error=-error
-		s["var"]=0.75*s["var"]+0.25*error
-		s["srtt"]=0.875*s["srtt"]+0.125*rtt
-	}
-	if (s["var"]==0) s["var"]=1
-	s["rto"]=s["srtt"]+4*s["var"]
-	if (s["rto"]<1000) s["rto"]=1000
-	if (s["rto"]>60000) s["rto"]=60000
-}
+function sctp_tx_sample(s,rtt) { return rto_sample(s,rtt,1000,60000,1) }
 # 0: stale/invalid, 1: window update, 2: current DATA acknowledged.
 function sctp_tx_ack(s,cum,window,now,    delta,left,rtt) {
 	if (s["failed"] || now<s["clock"] || now!=int(now) || cum<0 || cum>4294967295 || cum!=int(cum) || window<0 || window>4294967295 || window!=int(window)) return 0

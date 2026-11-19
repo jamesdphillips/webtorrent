@@ -1,5 +1,9 @@
 # Terms
 
+## RTT
+
+Round-trip time: the elapsed time between sending a packet and receiving its acknowledgment.
+
 ## uTP
 
 A byte-stream transport over UDP that uses delay to control congestion. [Current prototype](utp.md).
