@@ -6,4 +6,4 @@ Run `dash test/utp-socket.sh` for a real IPv4/IPv6 connection and 1 KiB each way
 
 The [receive buffer](utp-receive.md) retains reordered bytes, publishes gap ACKs, and holds EOF behind earlier data. Callers must bind packet sources and validate control fields before retaining payload.
 
-This [prototype](glossary.md#prototype) has no CLI µTP support. Automatic retries, send queues, congestion control, full shutdown, and torrent integration remain pending.
+The [sender](utp-send.md) queues packets and retries loss. This [prototype](glossary.md#prototype) still lacks CLI integration, congestion control, and full shutdown.
