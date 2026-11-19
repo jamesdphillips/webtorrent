@@ -3,7 +3,7 @@ cd "$(dirname "$0")/.."
 LIB_DIR=$PWD/lib
 for check in contrib check-project-quotas quota-categories extension-quotas library engine-default bencode-binary torrent-info \
     torrent-url magnet magnet-reject download tracker-response udp-tracker-wire udp-tracker udp-resolver-cancel peer-pool peer-download peer-concurrent peer-failover peer-supervision pipeline pex pex-update pex-forward pex-live pex-outgoing pex-cli resume-store resume-cli resume-http seed seed-concurrent clock datagram datagram-dns tcp-accept \
-    dht-packet dht-routing dht-lookup dht-datagram dht-token dht-worker dht-worker-sh dht-cli private-tracker dtls-handshake udp \
+    utp-wire dht-packet dht-routing dht-lookup dht-datagram dht-token dht-worker dht-worker-sh dht-cli private-tracker dtls-handshake udp \
     udp-route dtls-relay sctp sctp-session sctp-tx sctp-retry sctp-rx \
     browser-receive dcep stun stun-reply; do
     dash "test/$check.sh"

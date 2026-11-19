@@ -1,5 +1,9 @@
 # Terms
 
+## uTP
+
+A byte-stream transport over UDP that uses delay to control congestion. [Current prototype](utp.md).
+
 ## aria2
 
 An earlier download tool, no longer used by this project. See the [saved manual and source records](../ref/SOURCES).
