@@ -9,6 +9,7 @@ BEGIN{
 	check(utp_cc_window(c,1,4)==0 && utp_cc_window(c,0,4)==1000,"sub-packet pacing needs empty flight")
 	check(utp_cc_sent(c,1000,4,100) && c["next"]==204,"pacing preserves average window")
 	check(utp_cc_window(c,0,203)==0 && utp_cc_window(c,0,204)==1000,"no early paced packet")
+	check(utp_cc_window(c,0,204,10)==1000 && c["next"]==24,"fresh RTT reconciles the pacing deadline")
 	check(utp_cc_ack(c,250000,0,0,120001) && c["base"]==250000 && c["delay"]==0,"two-minute baseline expiry")
 	check(utp_cc_ack(c,250000,500,0,120002) && c["window"]==500,"application-limited ACK cannot grow window")
 	check(!utp_cc_ack(c,250000,500,1,120001) && c["window"]==500,"old clock cannot mutate window")
@@ -17,8 +18,11 @@ BEGIN{
 	check(c["base"]==4294967200 && c["delay"]==100000 && c["window"]==2000,"100 ms target across microsecond wrap")
 	for(i=4;i<=6;i++)check(utp_cc_ack(c,199904,i==6?2000:0,1,i),"high wrap samples")
 	check(c["window"]==10 && utp_cc_loss(c,0,6) && c["window"]==10,"minimum window under delay and loss")
-	check(utp_cc_size(c)==150 && utp_cc_loss(c,1,7) && c["window"]==150,"timeout restores minimum-size probe")
-	check(utp_cc_window(c,0,7)==1000 && utp_cc_sent(c,1000,7,100) && c["next"]>673,"retained large packet stays intact with paced credit")
+	check(utp_cc_window(c,0,6)==1000 && utp_cc_sent(c,1000,6,1000) && c["next"]==100006,"small-window long pacing deadline")
+	check(utp_cc_ack(c,4294967200,1000,1,7) && c["window"]==40,"ACK restores some credit")
+	check(utp_cc_window(c,0,505,20)==0 && c["next"]==506 && utp_cc_window(c,0,506,20)==1000,"new window and RTT release retained data promptly")
+	check(utp_cc_size(c)==150 && utp_cc_loss(c,1,507) && c["window"]==150,"timeout restores minimum-size probe")
+	check(utp_cc_window(c,0,507)==1000 && utp_cc_sent(c,1000,507,100) && c["next"]>1173,"retained large packet stays intact with paced credit")
 	check(utp_cc_init(c,1000,65536,0) && utp_cc_ack(c,100,0,0,0),"reverse wrap baseline")
 	check(utp_cc_ack(c,4294967200,0,0,1) && c["base"]==4294967200 && c["delay"]==0,"lower sample across zero updates baseline")
 	check(utp_cc_loss(c,0,1) && c["window"]==1000 && utp_cc_loss(c,0,100) && c["window"]==1000,"one halving per 100 ms")
@@ -29,5 +33,8 @@ BEGIN{
 	count=0;for(key in c)count++
 	check(count<260,"delay history storage stays bounded")
 	check(!utp_cc_ack(c,4294967296,0,0,1200000) && !utp_cc_sent(c,151,1200000,100),"invalid inputs")
+	check(utp_cc_init(c,1000,65536,0) && utp_cc_ack(c,50000,0,0,0),"RTT-bound setup")
+	check(utp_cc_ack(c,250000,0,0,1) && utp_cc_ack(c,250000,0,0,2),"RTT-bound filter")
+	check(utp_cc_ack(c,250000,1000,1,3,50) && c["delay"]==50000 && c["window"]==2750,"queue delay cannot exceed acknowledged-packet RTT")
 	print "PASS: uTP delay target, window gain/backoff, two-minute baseline, wrap, application limit, pacing, and bounded history"
 }

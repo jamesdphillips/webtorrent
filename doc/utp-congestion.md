@@ -4,6 +4,6 @@ The [µTP](glossary.md#utp) controller follows saved [BEP 29 and primary libutp]
 
 Delay feedback uses wrap-safe microseconds, 120 one-second minimum buckets, and a three-sample noise filter. New ACKed bytes drive changes; duplicate ACKs cannot inflate the window. Growth requires a window-limited sender. History and byte credit are bounded.
 
-`utp_cc_window` gives the sender byte credit. Below one packet it permits only an empty-flight paced send; `utp_cc_sent` sets the next deadline from RTT and window size. `utp_cc_size` suggests sizes for fresh payloads. Retained packets keep their original bytes and size.
+`utp_cc_window` gives byte credit and reconciles pacing with current RTT/window values. Below one packet it permits only an empty-flight paced send. `utp_cc_sent` records sends; `utp_cc_size` chooses fresh payload sizes. Retained packets stay intact. [ACK timing and RTT bounds](utp-time.md).
 
-Run `dash test/utp-congestion.sh` and `dash test/utp-congestion-socket.sh` for vectors and UDP feedback. Callers supply checked delay/ACK, loss, and pacing events. No CLI support yet. [Scope](utp.md).
+Run `dash test/utp-congestion.sh` and `dash test/utp-congestion-socket.sh`. Callers supply checked ACK/delay, loss, and pacing events. [Scope](utp.md).

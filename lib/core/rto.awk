@@ -8,8 +8,10 @@ function rto_sample(s,rtt,low,high,granularity,    error){
 		s["srtt"]=0.875*s["srtt"]+0.125*rtt
 	}
 	if(!s["var"])s["var"]=granularity
-	s["rto"]=s["srtt"]+4*s["var"]
-	if(s["rto"]<low)s["rto"]=low
-	if(s["rto"]>high)s["rto"]=high
+	s["rto"]=rto_value(s,low,high)
 	return 1
+}
+function rto_value(s,low,high,    value){
+	value=s["srtt"]+4*s["var"]
+	return value<low?low:(value>high?high:value)
 }
