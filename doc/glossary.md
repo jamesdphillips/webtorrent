@@ -22,7 +22,7 @@ Sending more requests before earlier replies arrive, with a bound on pending wor
 
 ## Module
 
-A group of code with one responsibility, declared dependencies, and its own size budget.
+A group of code with one responsibility and declared dependencies.
 
 ## Subshell
 

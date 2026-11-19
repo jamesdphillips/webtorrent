@@ -58,6 +58,8 @@ Module budgets, 2026-11-18: ten disjoint roots have source quotas from 4 to 20 K
 
 Module verification, 2026-11-18: the full dash suite and independent installed aria2 TCP, two-way magnet, and DHT checks pass. A library-only copy without src/ or bin/ reads metadata and downloads checked HTTP data from a path containing spaces. Repeated calls preserve caller state and traps. Failed conditional native builds preserve the destination, and conditional STUN calls reject corrupt authentication. Existing seed, route, private tracker, and DHT shutdown checks pass after the execution-boundary split. Native DTLS/UDP, SCTP, Safari fixture replay, source hashes, and quotas pass. Main and .og/ remain unchanged. No package, engine, OS API, compiler, or raw saved source was added or changed.
 
+Shared quota policy, 2026-11-18: at the owner's request, restored the pre-module quota checker and category regression tests. Internal lib/ modules again share the existing src/ + lib/ pool rather than receiving individual allowances. The owner approved raising the shared source ceiling to 131,072 bytes (128 KiB); interfaces retain their own equal ceiling. Source remains 99,756 bytes and interfaces 3,445 bytes. The 4 KiB file limit, source-derived test/doc ratios, thin bindings, and global C limit below 8 KiB remain unchanged. The per-module budget registry was removed. Independently loaded extensions may receive an explicit future policy; no extension allowance or loader was added. Dash quota/category checks and contributor checks pass; raw saved sources are unchanged.
+
 Sources checked 2026-11-15 unless dated otherwise below.
 
 New copies fetched by exact Git commit:
