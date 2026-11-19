@@ -8,7 +8,7 @@ peer_download() {
 	num_pieces=$(wc -l < "$work/hashes")
 	[ "$piece_length" -le 4294967295 ] && [ "$num_pieces" -le 4294967295 ] || return 1
 	mkdir -p "$work/pieces" || return 1
-	rm -f "$work/dht-seen"
+	rm -f "$work/dht-seen" "$work/pex-seen"
 	while :; do
 	while read -r host port expected_id; do
 		printf 'webtorrent: contacting peer %s:%s\n' "$host" "$port" >&2
@@ -23,7 +23,7 @@ peer_download() {
 			return 0
 		fi
 	done < "$work/peers"
-	dht_peers || break
+	pex_next || dht_peers || break
 	done
 	return 1
 }

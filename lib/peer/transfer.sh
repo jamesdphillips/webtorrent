@@ -2,7 +2,12 @@ peer_transfer() (
 	net=
 	trap 'stop_children "$net"' 0
 	trap 'exit 1' INT HUP TERM
-	peer_open && peer_hello || exit 1
+	peer_open && peer_hello extended || exit 1
+	flag=$(od -An -j25 -N1 -tu1 "$work/handshake")
+	if [ "$((flag/16%2))" -eq 1 ] && [ "$private" != 1 ]; then
+		printf 'd1:md6:ut_pexi2eee' > "$work/extension"
+		peer_extended 0 "$work/extension" || exit 1
+	fi
 	peer_send 2 || exit 1
 	choked=yes; known=no
 	: > "$work/available"

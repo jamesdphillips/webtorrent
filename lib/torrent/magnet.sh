@@ -11,7 +11,7 @@ magnet_resolve() {
 	while read -r host port expected_id; do
 		if metadata_peer; then acquired=yes; break; fi
 	done < "$work/peers"
-	[ "$acquired" = no ] && dht_peers || break
+	[ "$acquired" = no ] && { pex_next || dht_peers; } || break
 	done
 	[ "$acquired" = yes ] || fail 'no peer supplied hash-verified magnet metadata'
 	{ cat "$work/magnet-prefix" "$work/metadata"; printf e; } > "$work/source.torrent"

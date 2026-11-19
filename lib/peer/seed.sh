@@ -44,7 +44,7 @@ seed_exchange() {
 	remote_id=0; metadata_size=0; part=0
 	flag=$(od -An -j25 -N1 -tu1 "$work/handshake")
 	if [ "$((flag/16%2))" -eq 1 ]; then
-		printf 'd1:md11:ut_metadatai1ee13:metadata_sizei%see' "$(wc -c < "$work/info" | tr -d ' ')" > "$work/extension"
+		peer_metadata_map "$(wc -c < "$work/info" | tr -d ' ')" > "$work/extension"
 		peer_extended 0 "$work/extension" || return 1
 	fi
 	interested=no

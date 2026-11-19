@@ -36,6 +36,7 @@ peer_frame() {
 	[ "$length" -ne 0 ] || return 0
 	peer_read "$length" "$work/message" || return 1
 	type=$(od -An -N1 -tu1 "$work/message" | tr -d ' ')
+	if [ "$type" -eq 20 ] && [ "${pex_ready-no}" = yes ]; then pex_event || return 1; fi
 	if [ "$type" -eq 9 ]; then
 		[ "$length" -eq 3 ] || return 1
 		dd if="$work/message" bs=1 skip=1 2>/dev/null > "$work/number"

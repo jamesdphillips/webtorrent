@@ -1,3 +1,4 @@
+. "$LIB_DIR/pex/client.sh"
 peer_open() {
 	rm -f "$work/peer.in" "$work/peer.out"
 	mkfifo "$work/peer.in" "$work/peer.out" || return 1
@@ -6,6 +7,7 @@ peer_open() {
 	exec 4<"$work/peer.out"
 }
 peer_header() {
+	pex_id=0; pex_messages=0; pex_source=peer-$net; pex_ready=yes
 	local_dht=$(dht_port) || local_dht=0
 	dht_hinted=no
 	printf '\023BitTorrent protocol\000\000\000\000\000'

@@ -36,6 +36,10 @@ A separate Git checkout with its own working files and branch, sharing the repos
 
 BitTorrent's byte encoding for strings, integers, lists, and dictionaries. Defined in saved [BEP 3](../ref/bittorrent/bep_0003.rst).
 
+## PEX
+
+Peer exchange: connected torrent peers report added and dropped contacts. Defined in saved [BEP 11](../ref/bittorrent/bep_0011.rst).
+
 ## Torrent
 
 A file that names shared files and contains the data needed to fetch and check them. See [BEP 3](../ref/bittorrent/bep_0003.rst).

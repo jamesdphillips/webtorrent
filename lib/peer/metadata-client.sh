@@ -5,7 +5,7 @@ metadata_peer() (
 	peer_open && peer_hello extended || exit 1
 	flag=$(od -An -j25 -N1 -tu1 "$work/handshake")
 	[ "$((flag/16%2))" -eq 1 ] || exit 1
-	printf 'd1:md11:ut_metadatai1eee' > "$work/extension"
+	peer_metadata_map > "$work/extension"
 	peer_extended 0 "$work/extension" || exit 1
 	remote_id=0; metadata_size=0; part=0; messages=0
 	: > "$work/metadata"
