@@ -2,9 +2,9 @@
 set -eu
 port=$1; payload=$2; piece_length=$3; mode=$4; record=$5
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-pipeline-server.XXXXXXXX")
-net= probe=
+net= probe= writer=
 cleanup() {
-    for child in "$probe" "$net"; do
+    for child in "$writer" "$probe" "$net"; do
         [ -z "$child" ] || { kill "$child" 2>/dev/null || :; wait "$child" 2>/dev/null || :; }
     done
     rm -rf "$work"
@@ -16,6 +16,12 @@ exec 3<>"$work/out"
 nc -l 127.0.0.1 "$port" < "$work/out" > "$work/in" 3>&- & net=$!
 exec 4<"$work/in"
 . ./lib/peer/wire.sh
+send_block() {
+    peer_send 7 "$part" "$offset" "$size" 3> "$work/reply"
+    cat "$work/block" >> "$work/reply"
+    cat "$work/reply" >&3 & writer=$!
+    wait "$writer";writer=
+}
 peer_read 68 "$work/hello"
 cat "$work/hello" >&3
 printf '\000\000\000\001\001' >&3
@@ -51,9 +57,9 @@ while [ "$((index*piece_length))" -lt "$total" ]; do
         printf '%s %s\n' "$index" "$count" >> "$record"
         printf '\000\000\000\000' >&3
         case $mode in
-            short) printf '\000\000\000\002\007\000' >&3; printf 'sent short\n' >> "$record" ;;
-            oversized) printf '\000\020\000\001' >&3; printf 'sent oversized\n' >> "$record" ;;
-            flood) awk 'BEGIN{for(i=0;i<1028;i++)printf "%c",0}' >&3; printf 'sent flood\n' >> "$record" ;;
+            short) printf '\000\000\000\002\007\000' >&3; printf 'sent short\n' >> "$record";exit ;;
+            oversized) printf '\000\020\000\001' >&3; printf 'sent oversized\n' >> "$record";exit ;;
+            flood) awk 'BEGIN{for(i=0;i<1028;i++)printf "%c",0}' >&3; printf 'sent flood\n' >> "$record";exit ;;
         esac
         while [ "$received" -gt 0 ]; do
             received=$((received-1)); read -r part offset size < "$work/$received"
@@ -63,10 +69,10 @@ while [ "$((index*piece_length))" -lt "$total" ]; do
             dd if="$payload" bs=1 skip="$((index*piece_length+offset))" count="$size" 2>/dev/null > "$work/block"
             if [ "$mode" = corrupt ]; then printf X | dd of="$work/block" bs=1 count=1 conv=notrunc 2>/dev/null; fi
             if [ "$mode" = wrong-size ]; then size=$((size+1)); printf X >> "$work/block"; fi
-            peer_send 7 "$part" "$offset" "$size"
-            cat "$work/block" >&3
+            send_block
             printf 'sent %s\n' "$mode" >> "$record"
-            if [ "$mode" = duplicate ]; then peer_send 7 "$part" "$offset" "$size"; cat "$work/block" >&3; fi
+            case $mode in wrong-index|unsolicited|unaligned|wrong-size) exit ;; esac
+            if [ "$mode" = duplicate ]; then send_block;fi
         done
     done
     index=$((index+1))
