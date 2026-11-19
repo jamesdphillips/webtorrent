@@ -10,7 +10,7 @@ cleanup() {
 trap cleanup 0
 trap 'exit 130' INT
 trap 'exit 143' TERM HUP
-. ./test/resume-store-prototype.sh
+. ./lib/resume/store.sh
 awk 'BEGIN{for(i=0;i<40001;i++)printf "%c",i%256}' > "$work/source"
 hash=$(openssl dgst -sha1 "$work/source"); hash=${hash##* }
 resume_open "$work/state"

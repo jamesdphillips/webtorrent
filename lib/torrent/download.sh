@@ -32,14 +32,24 @@ torrent_download() {
 	multi=$(cat "$work/multi")
 	tab=$(printf '\t')
 	downloaded=no
+	from_cache=no
+	if [ "$resume" = yes ]; then
+		. "$LIB_DIR/resume/store.sh"
+		. "$LIB_DIR/resume/pieces.sh"
+		resume_prepare || fail 'cannot prepare resume cache'
+		if resume_complete; then downloaded=yes; from_cache=yes; fi
+	fi
 	while IFS= read -r seed; do
+		[ "$downloaded" = no ] || break
 		if seed_download; then downloaded=yes; break; fi
 		printf 'webtorrent: seed failed length or piece checks; trying next\n' >&2
 	done < "$work/seeds"
-	if [ "$downloaded" = no ]; then
+	if [ "$downloaded" = no ] || [ "$from_cache" = yes ]; then
 		. "$LIB_DIR/torrent/peers.sh"
-		if [ "$(cat "$work/total")" -eq 0 ]; then : > "$work/payload"
-		else peer_download || fail 'no source supplied verified torrent data'
+		if [ "$from_cache" = no ]; then
+			if [ "$(cat "$work/total")" -eq 0 ]; then : > "$work/payload"
+			else peer_download || fail 'no source supplied verified torrent data'
+			fi
 		fi
 		position=0
 		while IFS="$tab" read -r index size path suffix; do

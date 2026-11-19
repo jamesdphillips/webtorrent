@@ -10,4 +10,4 @@ JSON includes names, lengths, path arrays, tracker fields, and the [info hash](.
 
 `webtorrent FILE.torrent [--out DIR | --stdout]` uses HTTP seeds, then HTTP/UDP trackers and TCP peers. Output defaults to the current directory. Every piece is checked before files appear; existing output is left alone. `--stdout` emits the largest file after verification. Temporary storage needs two copies of the payload. Shell/awk, curl, nc, and OpenSSL do the work.
 
-Use [seed](seed.md) to serve checked files. Browser peers and v2-only torrents are pending. [Peer scope](../doc/peers.md) · [Build](../doc/setup.md)
+Use [seed](seed.md) to serve checked files. Browser peers and v2-only torrents are pending. [Peers](../doc/peers.md) · [Resume](resume.md) · [Build](../doc/setup.md)

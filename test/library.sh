@@ -34,6 +34,13 @@ torrent_run info "$work/file.torrent" "$work" no "$work/state" 6881 no '' > "$wo
 jq -e '.Name=="tiny" and .Files[0].Length==2' "$work/info.json" >/dev/null
 torrent_run download "$work/file.torrent" "$work/output" no "$work/state" 6881 no '' > "$work/out"
 [ ! -s "$work/out" ]; cmp "$work/payload" "$work/output/tiny"
+. "$LIB_DIR/resume/store.sh"
+resume_open "$work/state"
+digest=$(openssl dgst -sha1 "$work/payload"); digest=${digest##* }
+resume_save "$work/payload" "$digest" 2
+kill "$server"; wait "$server" 2>/dev/null || :; server=
+torrent_run download "$work/file.torrent" "$work" yes "$work/state" 6881 no '' yes > "$work/resumed"
+cmp "$work/payload" "$work/resumed"
 [ "$source:$mode" = outer_source:outer_mode ]
 trap > "$work/traps-after"; cmp "$work/traps-before" "$work/traps-after"
 if torrent_run wrong "$work/file.torrent" "$work" no "$work/state" 6881 no '' > "$work/out" 2> "$work/error"; then exit 1; fi

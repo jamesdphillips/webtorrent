@@ -4,9 +4,12 @@
 torrent_run() ( torrent_exec "$@"; )
 torrent_exec() {
 	fail() { printf 'webtorrent: %s\n' "$*" >&2; exit 1; }
-	[ "$#" -eq 8 ] || fail 'torrent_run needs MODE SOURCE OUT STREAM STATE PORT DHT NODES'
+	[ "$#" -eq 8 ] || [ "$#" -eq 9 ] || fail 'torrent_run needs MODE SOURCE OUT STREAM STATE PORT DHT NODES [RESUME]'
+	resume=${9-no}
+	case $resume in yes|no) ;; *) fail 'invalid resume setting' ;; esac
 	mode=$1; source=$2; out=$3; stream=$4; state=$5; listen_port=$6; dht_enabled=$7; dht_nodes=$8
 	case $mode in info|download|seed) ;; *) fail 'invalid torrent mode' ;; esac
+	case $mode:$resume in download:*|*:no) ;; *) fail '--resume requires download mode' ;; esac
 	LC_ALL=C
 	export LC_ALL
 	work_open webtorrent-info

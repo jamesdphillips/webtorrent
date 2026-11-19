@@ -43,6 +43,7 @@ peer_transfer() (
 		done
 		actual=$(openssl dgst -sha1 "$work/piece") || exit 1
 		[ "${actual##* }" = "$expected" ] || exit 1
+		if [ "$resume" = yes ]; then resume_save "$work/piece" "$expected" "$remaining" || exit 1; fi
 		mv "$work/piece" "$work/pieces/$index" || exit 1
 		peer_send 4 "$index" || exit 1
 		index=$((index+1))

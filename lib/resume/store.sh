@@ -1,4 +1,4 @@
-# Storage proof; not yet loaded by the CLI.
+# Validated atomic piece snapshots.
 resume_open() {
     resume_root=$1/pieces
     [ ! -L "$resume_root" ] && (umask 077; mkdir -p "$resume_root")

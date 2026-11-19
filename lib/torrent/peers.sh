@@ -7,7 +7,7 @@ peer_download() {
 	piece_length=$(cat "$work/piece-length")
 	num_pieces=$(wc -l < "$work/hashes")
 	[ "$piece_length" -le 4294967295 ] && [ "$num_pieces" -le 4294967295 ] || return 1
-	mkdir "$work/pieces" || return 1
+	mkdir -p "$work/pieces" || return 1
 	rm -f "$work/dht-seen"
 	while :; do
 	while read -r host port expected_id; do
