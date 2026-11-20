@@ -6,7 +6,12 @@ LIB_DIR=$PWD/lib
 . "$LIB_DIR/native/build-datagram.sh"
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-utp-metadata.XXXXXXXX")
 server=
-trap 'stop_children "$server";rm -rf "$work"' 0
+cleanup() {
+    stop_children "$server"
+    if [ "${UTP_METADATA_KEEP_WORK-no}" = yes ];then printf 'uTP metadata test files: %s\n' "$work"
+    else rm -rf "$work";fi
+}
+trap cleanup 0
 trap 'exit 143' INT HUP TERM
 build_datagram "$work/udp"
 {
