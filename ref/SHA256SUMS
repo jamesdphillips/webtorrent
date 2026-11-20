@@ -120,3 +120,4 @@ cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ref/os-transpo
 3cb4e89cb7d54b866b60d08aa0d72e8c0553f9b3f254fa0d0db1a65e135e12ed  ref/os-transport/safari-mdns-probe.json
 44441cb68500846d8867361b143cf879e5727741bc39b31a04367af170d6d498  ref/os-transport/safari-ice-incremental-proof.json
 2424da9e37e936bb8ef9859c2ba327c684657435518a09fdec9541c35a23fa95  ref/os-transport/safari-torrent-channel-proof.json
+de9ca582c0892077ff070c646645d3afe01e35734b2557f364f7157af13e3a6c  ref/os-transport/safari-torrent-channel-v6-proof.json

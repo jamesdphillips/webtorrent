@@ -1,0 +1,46 @@
+{
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+  "ice": "connected",
+  "connection": "connected",
+  "channel": "open",
+  "ordered": true,
+  "stream": 1,
+  "uploadedBytes": 40000,
+  "requests": 3,
+  "haves": [
+    0,
+    1
+  ],
+  "bufferedBytes": 0,
+  "pendingPeerBytes": 0,
+  "events": [
+    "ice:checking",
+    "pc:connecting",
+    "ice:connected",
+    "pc:connected",
+    "channel:open"
+  ],
+  "error": null,
+  "path": {
+    "addressFamily": 6,
+    "endpointPortsMatch": true
+  },
+  "bytesSent": 40118,
+  "bytesReceived": 142,
+  "testCondition": "Regular Safari RPC activity, with polling loops typically 4–6 seconds apart; screen locked",
+  "native": {
+    "verifiedPieces": 2,
+    "verifiedPayloadBytes": 40000,
+    "queuedSendMessages": 0,
+    "pendingDeliveryMessages": 0,
+    "receiveStoredBytes": 0,
+    "exitStatus": 0,
+    "recordedActorsRetired": true,
+    "noRecordedSelectedQueueDrops": true
+  },
+  "consent": {
+    "endState": "active",
+    "authenticatedResponseObservations": 16,
+    "observationSpanMs": 77565
+  }
+}
