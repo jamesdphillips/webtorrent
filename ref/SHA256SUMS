@@ -97,3 +97,4 @@ f1a2a436c118632b6f629cc3917b5b10249169973b3667e0cd1572c4ac91f1c6  ref/transmissi
 f9c4c77baa3828004ee54b8a4f2db2e88ed44a6237a493965bf551fac0fcb62d  ref/transmission/macos-4.1.4/mit.txt
 080d715e698589fdccc886cc35209f129763d3dc60e0c83a77617226853c2810  ref/transmission/macos-4.1.4/net.cc
 baa86d516c9dcee10c0c12a9f642bbd545c1859b708286eb6ffe4fabc6f7a0cd  ref/transmission/macos-4.1.4/platform.cc
+90a568d9c513bd6929c5b54b5a40965014cc7d0401976e12645ac87f8372f5a2  ref/transmission/macos-4.1.4/torrent-metainfo.cc
