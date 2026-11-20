@@ -47,6 +47,7 @@ utp_stage() {
 	fi
 }
 utp_stream_close() {
+	trap '' INT HUP TERM
 	stop_children "$utp_watcher" "$utp_reader" "$utp_writer"
 	exec 5>&- 9>&-
 	udp_close

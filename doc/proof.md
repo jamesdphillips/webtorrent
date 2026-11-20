@@ -9,4 +9,4 @@ The four transport-proof requirements have evidence:
 | Reuse OS facilities and measure dependencies | [Measured costs](dependencies.md): 38,512-byte DTLS pipe, four direct OS imports, OS tools |
 | Ask before installs; no large default engine | No proof-phase installs; build fetches nothing; `test/engine-default.sh` passes |
 
-All documented [checks](checks.md) pass. This establishes the limited transport proof. General ICE, browser torrent transfers, and remaining association work are listed in [progress](browser.md).
+These prove limited transport. A later broad run needed uTP shutdown intervention; [records](../ref/UPSTREAM) describe the cleanup repair. General ICE, browser torrent transfers and association work remain: [progress](browser.md).
