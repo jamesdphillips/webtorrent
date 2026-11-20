@@ -1,0 +1,110 @@
+{
+  "ipv4": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "ice": "connected",
+    "connection": "connected",
+    "channel": "open",
+    "ordered": false,
+    "stream": 1,
+    "receivedMessages": 3,
+    "verifiedBytes": 65536,
+    "verifiedHash": "faf89327921beb26105837e3348b36b9c9130a5a",
+    "textVerified": true,
+    "emptyVerified": true,
+    "secureContext": true,
+    "hashAPI": "Web Crypto SHA-1",
+    "bufferedBytes": 0,
+    "pendingPeerBytes": 0,
+    "events": [
+      "ice:checking",
+      "pc:connecting",
+      "ice:connected",
+      "pc:connected",
+      "channel:open",
+      "ice:disconnected",
+      "pc:disconnected",
+      "ice:connected",
+      "pc:connected"
+    ],
+    "error": null,
+    "path": {
+      "addressFamily": 4,
+      "endpointPortsMatch": true
+    },
+    "bytesSent": 40005,
+    "bytesReceived": 65547,
+    "postVerification": {
+      "bufferedBytes": 0,
+      "connection": "connected"
+    },
+    "testCondition": "Secure local file page; continuous Safari RPC polling; host socket access",
+    "native": {
+      "verifiedBrowserPayloadBytes": 40005,
+      "verifiedBrowserMessages": 3,
+      "binaryPayloadBytesSent": 65536,
+      "queuedSendMessages": 0,
+      "pendingDeliveryMessages": 0,
+      "receiveStoredBytes": 0,
+      "retainedChunks": 0,
+      "exitStatus": 0,
+      "finalCongestionWindowBytes": 11440,
+      "peakRetainedChunks": 12,
+      "fastRecoveryEvents": 0,
+      "timeoutEvents": 4,
+      "recordedActorsRetired": true,
+      "shell": "/bin/sh"
+    }
+  },
+  "ipv6": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "ice": "connected",
+    "connection": "connected",
+    "channel": "open",
+    "ordered": false,
+    "stream": 1,
+    "receivedMessages": 3,
+    "verifiedBytes": 65536,
+    "verifiedHash": "faf89327921beb26105837e3348b36b9c9130a5a",
+    "textVerified": true,
+    "emptyVerified": true,
+    "secureContext": true,
+    "hashAPI": "Web Crypto SHA-1",
+    "bufferedBytes": 0,
+    "pendingPeerBytes": 0,
+    "events": [
+      "ice:checking",
+      "pc:connecting",
+      "ice:connected",
+      "pc:connected",
+      "channel:open"
+    ],
+    "error": null,
+    "path": {
+      "addressFamily": 6,
+      "endpointPortsMatch": true
+    },
+    "bytesSent": 40005,
+    "bytesReceived": 65547,
+    "postVerification": {
+      "bufferedBytes": 0,
+      "connection": "connected"
+    },
+    "testCondition": "Secure local file page; continuous Safari RPC polling; host socket access",
+    "native": {
+      "verifiedBrowserPayloadBytes": 40005,
+      "verifiedBrowserMessages": 3,
+      "binaryPayloadBytesSent": 65536,
+      "queuedSendMessages": 0,
+      "pendingDeliveryMessages": 0,
+      "receiveStoredBytes": 0,
+      "retainedChunks": 0,
+      "exitStatus": 0,
+      "finalCongestionWindowBytes": 11440,
+      "peakRetainedChunks": 12,
+      "fastRecoveryEvents": 0,
+      "timeoutEvents": 4,
+      "recordedActorsRetired": true,
+      "shell": "dash"
+    }
+  }
+}

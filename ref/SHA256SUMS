@@ -126,3 +126,4 @@ c4327cb7db33777782c638de632033b2474c8263a33a7f8d36961a23b45eda74  ref/os-transpo
 af61ea6b31d6b9a6c52890bc6679c3aa0255f058036c94ad4af6721adefa3d95  ref/os-transport/safari-sctp-window-v6-proof.json
 4441419d5a0faf5d1b7560b23d151d820469ccdd7bf7f4e8ab218e87c82abba9  ref/os-transport/rfc3758.txt
 22422bcaed0a57caf1587065f0d088de25c1635fbfbe70befcb353fd1a4388a3  ref/os-transport/rfc7496.txt
+412be7e7affab8b4abd44800d871daeae005f28eb777ff295dcf4907c9e278cd  ref/os-transport/safari-unordered-proof.json
