@@ -147,3 +147,7 @@ Data Channel Establishment Protocol: OPEN and ACK messages that set up a WebRTC 
 ## SHA-1
 
 A 160-bit hash used by v1 BitTorrent and STUN message integrity. See [BEP 3](../ref/bittorrent/bep_0003.rst) and [RFC 8489](../ref/os-transport/rfc8489.txt).
+
+## Web Crypto
+
+Browser cryptographic API. The [browser seed fixture](browser-seed.md) calls `crypto.subtle.digest` to check SHA-1 piece hashes before sending HAVE.

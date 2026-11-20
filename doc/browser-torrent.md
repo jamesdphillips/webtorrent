@@ -7,3 +7,5 @@ The private prototype downloads 40000 binary bytes in two hash-checked pieces fr
 The IPv6 run polls Safari RPC regularly and renews consent beyond 77 seconds. Idle locked runs batch replies 21–29 seconds late, with no recorded ring drops, then expire consent. Polling correlates with success; the pause's cause is unproven. Consent rules stay intact.
 
 CLI discovery, full WebTorrent peers, sender/congestion, reset and partial reliability remain pending. [Run records](../ref/UPSTREAM).
+
+[Native seeding](browser-seed.md).

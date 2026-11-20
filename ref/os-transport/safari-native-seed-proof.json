@@ -1,0 +1,116 @@
+{
+  "direction": "native seed worker to Safari downloader fixture",
+  "ipv4": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "ice": "connected",
+    "connection": "connected",
+    "channel": "open",
+    "ordered": true,
+    "stream": 1,
+    "downloadedBytes": 40000,
+    "verifiedBytes": 40000,
+    "verifiedPieces": 2,
+    "verifiedHashes": [
+      "1edf14b9f91477ed8071b1f66e2d4c2849501b91",
+      "cc2552b533b903c84270ad287d52337dbb82700d"
+    ],
+    "requests": 3,
+    "sentHaves": [
+      0,
+      1
+    ],
+    "secureContext": true,
+    "hashAPI": "Web Crypto SHA-1",
+    "bufferedBytes": 9,
+    "pendingPeerBytes": 0,
+    "events": [
+      "ice:checking",
+      "pc:connecting",
+      "ice:connected",
+      "pc:connected",
+      "channel:open"
+    ],
+    "error": null,
+    "path": {
+      "addressFamily": 4,
+      "endpointPortsMatch": true
+    },
+    "bytesSent": 142,
+    "bytesReceived": 40118,
+    "postVerification": {
+      "bufferedBytes": 0,
+      "connection": "connected"
+    },
+    "testCondition": "Secure local file page; continuous Safari RPC polling; screen locked",
+    "native": {
+      "uploadedPayloadBytes": 40000,
+      "queuedSendMessages": 0,
+      "pendingDeliveryMessages": 0,
+      "receiveStoredBytes": 0,
+      "exitStatus": 0,
+      "recordedActorsRetired": true
+    }
+  },
+  "ipv6": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "ice": "connected",
+    "connection": "connected",
+    "channel": "open",
+    "ordered": true,
+    "stream": 1,
+    "downloadedBytes": 40000,
+    "verifiedBytes": 40000,
+    "verifiedPieces": 2,
+    "verifiedHashes": [
+      "1edf14b9f91477ed8071b1f66e2d4c2849501b91",
+      "cc2552b533b903c84270ad287d52337dbb82700d"
+    ],
+    "requests": 3,
+    "sentHaves": [
+      0,
+      1
+    ],
+    "secureContext": true,
+    "hashAPI": "Web Crypto SHA-1",
+    "bufferedBytes": 9,
+    "pendingPeerBytes": 0,
+    "events": [
+      "ice:checking",
+      "pc:connecting",
+      "ice:connected",
+      "pc:connected",
+      "channel:open"
+    ],
+    "error": null,
+    "path": {
+      "addressFamily": 6,
+      "endpointPortsMatch": true
+    },
+    "bytesSent": 142,
+    "bytesReceived": 40118,
+    "postVerification": {
+      "bufferedBytes": 0,
+      "connection": "connected"
+    },
+    "testCondition": "Secure local file page; continuous Safari RPC polling; screen locked",
+    "native": {
+      "uploadedPayloadBytes": 40000,
+      "queuedSendMessages": 0,
+      "pendingDeliveryMessages": 0,
+      "receiveStoredBytes": 0,
+      "exitStatus": 0,
+      "recordedActorsRetired": true
+    }
+  },
+  "alteredByteRejection": {
+    "received": 32768,
+    "verified": 0,
+    "haves": [],
+    "completed": false,
+    "error": "Error: piece hash",
+    "expectedHash": "1edf14b9f91477ed8071b1f66e2d4c2849501b91",
+    "rejectedHash": "d8d2761b32477e607b20fae479f0419cf973a3a4",
+    "hashMatchesIndependentNativeDigest": true,
+    "nativeFixtureExitStatus": 0
+  }
+}
