@@ -1,5 +1,5 @@
 function sctp_send_idle(s,now,    periods){
-    if(!s["sent-any"]||s["flight"]||s["marked"])return
+    if(!s["sent-any"]||s["flight"]||s["marked"]||s["cwnd"]<=4160)return
     periods=int((now-s["last-send"])/s["rto"])-s["idle-periods"]
     if(periods<=0)return
     if(!s["idle-periods"])s["ssthresh"]=s["cwnd"]

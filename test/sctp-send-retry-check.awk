@@ -30,5 +30,9 @@ BEGIN{
     check(sctp_send_tick(s,1000)==0&&s["cwnd"]==8320&&s["ssthresh"]==16640,"first idle decay")
     check(sctp_send_tick(s,2000)==0&&s["cwnd"]==4160,"second idle decay")
     check(sctp_send_tick(s,1000000000000)==0&&s["cwnd"]==4160,"large idle jump is bounded")
+    check(init(0,65536)&&sctp_send_start(s,1,0,0)==0,"post-timeout idle session")
+    check(sctp_send_tick(s,1000)==1&&sctp_send_retry(s,0,1000)&&s["cwnd"]==1040,"timeout lowers congestion window")
+    check(sctp_send_ack(s,0,65536,g,0,1010)==2&&s["cwnd"]==1040,"retry ACK grants no new congestion credit")
+    check(sctp_send_start(s,1,100000,0)==1&&s["cwnd"]==1040,"idle cannot increase a reduced window")
     print "PASS: SCTP T3, bounded retries, congestion restart, responsive probes, Karn and idle decay ("checks" checks)"
 }
