@@ -1,8 +1,8 @@
 # Peer downloads
 
-Local v1 [torrents](glossary.md#torrent) use HTTP seeds, then HTTP/HTTPS/UDP trackers and outgoing TCP peers. Trackers may return compact endpoints or lists of hosts, ports, and peer IDs. Each connection [pipelines](pipeline.md) up to eight 16 KiB blocks. Checked pieces survive peer failure; partial pieces are discarded. Existing output is preserved.
+Local v1 [torrents](glossary.md#torrent) use HTTP seeds, then HTTP/HTTPS/UDP trackers and outgoing TCP peers. Trackers return compact endpoints or host, port and peer ID lists. Each connection [pipelines](pipeline.md) up to eight 16 KiB blocks. Checked pieces survive peer failure; partial pieces are discarded. Existing output is preserved. Binary data stays in private files.
 
-Checks use two partial seeders and pieces spanning files:
+Checks span files and use two partial seeders:
 
 ```sh
 dash test/tracker-response.sh
@@ -13,6 +13,6 @@ done
 dash test/peer-interop.sh
 ```
 
-The last check uses installed aria2 as an independent seeder and skips if absent.
+Installed aria2 supplies an independent seeder, when present.
 
-[Four peers](peer-pool.md) can transfer distinct pieces at once. [TCP/HTTP resume](resume.md) works across runs; v2-only metadata and browser peers are pending. [PEX](pex.md) and [DHT](dht.md) supply more peers. [Seed](../man/seed.md) · [Magnets](../man/sources.md) · [Trackers](trackers.md) · [Sources](../ref/SOURCES).
+[Four peers](peer-pool.md) can transfer distinct pieces at once. [TCP/HTTP resume](resume.md) works across runs; v2 payloads and browser peers remain unfinished. [PEX](pex.md) and [DHT](dht.md) supply more peers. [Seed](../man/seed.md) · [Magnets](../man/sources.md) · [Trackers](trackers.md) · [Sources](../ref/SOURCES).

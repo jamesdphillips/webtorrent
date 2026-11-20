@@ -33,7 +33,10 @@ for bytes in 0 1 31 33 63;do
 done
 for fault in cat dd openssl;do
     (
-        case $fault in cat) cat(){ return 1; } ;; dd) dd(){ return 1; } ;; openssl) openssl(){ return 1; } ;; esac
+        mkdir "$work/fault-$fault"
+        printf '#!/bin/sh\nexit 1\n' > "$work/fault-$fault/$fault"
+        chmod +x "$work/fault-$fault/$fault"
+        PATH=$work/fault-$fault:$PATH;export PATH
         if merkle_root 2 < "$layer" > "$work/root";then exit 1;fi
         [ ! -s "$work/root" ]
     )

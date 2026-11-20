@@ -1,4 +1,3 @@
-# Binary payloads stay in files.
 peer_activity() {
 	if [ -n "${peer_clock-}" ]; then
 		cp "$peer_clock" "$work/activity-next" && mv "$work/activity-next" "$work/activity" || return 1
