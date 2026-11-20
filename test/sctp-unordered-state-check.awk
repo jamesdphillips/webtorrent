@@ -1,0 +1,46 @@
+function check(ok,label){checks++;if(!ok){print "FAIL: unordered state "label>"/dev/stderr";exit 1}}
+function put(tsn,sid,ssn,flags,size,expected,    b,i,n){
+    for(i=1;i<=size;i++)b[i]=i
+    n=sctp_data(p,5000,5001,101,tsn,sid,ssn,53,b,size);p[14]=flags;sctp_checksum(p,n)
+    check(sctp_valid(p,n,101),"wire CRC")
+    check(sctp_rx_put(rx,p,13,n)==expected,"receipt result")
+}
+function init(first,capacity){check(sctp_rx_init(rx,first,2,capacity),"initialize");rx["unordered"]=1}
+BEGIN{
+    init(0,32)
+    put(0,0,0,7,1,1);put(1,0,0,7,1,1);put(2,0,0,7,1,1)
+    check(rx["u-head",0]==2&&rx["u-next",2]==1&&rx["u-next",1]==0&&rx["u-prev",0]==1,"three-node list including TSN zero")
+    sctp_rx_forget(rx,1,0)
+    check(rx["u-next",2]==0&&rx["u-prev",0]==2&&!(("u-next",1) in rx)&&!(("u-prev",1) in rx),"unlink middle")
+    check(sctp_rx_take_unordered(rx,0,out)==1&&rx["u-head",0]==0&&!(("u-prev",0) in rx),"unlink head")
+    check(sctp_rx_take_unordered(rx,0,out)==1&&!(("u-head",0) in rx)&&!rx["used"],"unlink last")
+    init(100,32)
+    put(100,0,0,7,1,1);put(101,0,0,7,1,1);sctp_rx_forget(rx,100,0)
+    check(rx["u-head",0]==101&&!(("u-next",101) in rx),"unlink tail")
+    check(sctp_rx_take_unordered(rx,0,out)==1&&!rx["used"],"tail removal preserves successor")
+    init(10,3)
+    put(12,0,0,7,2,1);put(10,1,0,3,2,1)
+    check(rx["used"]==2&&!(("u-head",0) in rx)&&!(("seen",12) in rx),"reneging unlinks discarded gap begin")
+    check(!sctp_rx_take_unordered(rx,0,out)&&sctp_rx_take(rx,1,out)==2,"reclaim leaves no phantom unordered message")
+    put(12,0,65535,7,2,1)
+    check(sctp_rx_take_unordered(rx,0,out)==2&&rx["next",0]==0,"retransmitted gap ignores old-looking SSN")
+    init(99,32)
+    put(100,0,7,5,1,1);check(!sctp_rx_take_unordered(rx,0,out),"orphan end waits")
+    put(99,0,8,6,1,1);check(sctp_rx_take_unordered(rx,0,out)==2,"end-first fragments reassemble")
+    init(1,32)
+    put(1,0,0,6,1,1);put(2,1,0,5,1,1)
+    check(sctp_rx_take_unordered(rx,0,out)==-1&&rx["failed"]&&rx["used"]==2,"conflicting stream fails before consuming bytes")
+    init(1,32)
+    put(1,0,0,6,1,1);put(2,0,0,1,1,1)
+    check(sctp_rx_take_unordered(rx,0,out)==-1&&rx["failed"],"conflicting ordered fragment fails")
+    init(1,32)
+    put(1,0,0,6,1,1);put(2,0,0,7,1,1)
+    check(sctp_rx_take_unordered(rx,0,out)==1,"complete message bypasses unfinished begin")
+    check(sctp_rx_take_unordered(rx,0,out)==-1&&rx["failed"],"missing E cannot consume next message")
+    init(0,32)
+    check(sctp_rx_take_unordered(rx,-1,out)==-1&&sctp_rx_take_unordered(rx,2,out)==-1,"stream range")
+    check(!rx["failed"]&&!(("u-head",0) in rx),"invalid query is atomic")
+    check(sctp_rx_init(rx,0,2,32),"reset state")
+    put(0,0,0,7,1,-1);check(!rx["used"],"unordered remains opt-in")
+    print "PASS: unordered list retirement, reneging, fragment conflicts, bounds and default compatibility ("checks" checks)"
+}

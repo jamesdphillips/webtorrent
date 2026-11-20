@@ -11,11 +11,12 @@ function sctp_send_init(s,first,window,now,    key){
     return 1
 }
 function sctp_send_oldest(s,    i,id){
-    for(i=0;i<s["count"];i++){id=(s["head"]+i)%64;if(!s[id,"gap"])return id}
+    for(i=0;i<s["count"];i++){id=(s["head"]+i)%64;if(!s[id,"gap"]&&!s[id,"abandoned"])return id}
     return -1
 }
 function sctp_send_forget(s,id,    keys,n,i){
-    n=split("tsn size wire gap marked inflight credited miss fast resent sent probe",keys," ")
+    pr_send_slot_free(s,id)
+    n=split("tsn size wire gap marked inflight credited miss fast resent sent probe abandoned virtual attempts bound message",keys," ")
     for(i=1;i<=n;i++)delete s[id,keys[i]]
 }
 # Returns slot 0..63, or -1 if new DATA must wait. Caller retains immutable bytes.

@@ -11,7 +11,7 @@ function sctp_send_packet(s,p,n,at,now,    len,ng,nd,g,i,start,last,cum,span,dup
     }
     for(i=1;i<=nd;i++){
         dup=sctp_send_delta(be_get(p,at+12+4*ng+4*i,4),cum)
-        if(dup<2147483648&&dup>span){s["failed"]=1;s["violation"]="unsent";return -2}
+        if((dup<2147483648&&dup>span)||!pr_send_tsn_safe(s,be_get(p,at+12+4*ng+4*i,4))){s["failed"]=1;s["violation"]="unsent";return -2}
     }
     return sctp_send_ack(s,cum,be_get(p,at+8,4),g,ng,now)
 }
@@ -25,6 +25,7 @@ function sctp_send_ack(s,cum,window,g,ng,now,    delta,span,i,start,last){
         if(!sctp_send_uint(start,65535)||!start||!sctp_send_uint(last,65535)||last<start||(i>1&&start<=g[i-1,"end"]))return 0
         if(last>span){s["failed"]=1;s["violation"]="unsent";return -2}
     }
+    if(!pr_send_ack_safe(s,cum,g,ng)){s["failed"]=1;s["violation"]="unsent";return -2}
     return sctp_send_receipt(s,cum,window,g,ng,now,delta)
 }
 function sctp_send_gapped(g,ng,offset,    i){

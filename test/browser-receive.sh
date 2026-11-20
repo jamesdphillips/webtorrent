@@ -17,7 +17,7 @@ replay() {
     awk -v phase=ack -v reply_bytes="$1" -v ack_after="$2" \
         -v complete_file="$work/complete" -v offset_file="$work/offset" \
         -f lib/core/bytes.awk -f lib/sctp/packet.awk -f lib/sctp/cookie.awk -f lib/sctp/message.awk \
-        -f lib/sctp/rx.awk -f lib/sctp/reassemble.awk -f lib/sctp/sack.awk \
+        -f lib/sctp/rx.awk -f lib/sctp/rx-unordered.awk -f lib/sctp/reassemble.awk -f lib/sctp/sack.awk \
         -f lib/core/utf8.awk -f lib/sctp/dcep.awk -f test/browser-sctp.awk "$work/bytes"
 }
 replay 16384 0 >"$work/sack"

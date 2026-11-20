@@ -8,4 +8,4 @@ Load `core/bytes.awk`, `core/rto.awk`, `sctp/packet.awk` and `sctp/send-*.awk` f
 
 `sctp_send_tick(s,NOW)` returns -1 on failure, 0 to wait, 1 after marking retries. Emit `sctp_send_retry_slot(s)` first; `sctp_send_retry(s,SLOT,NOW)` returns 1 when allowed. Caller limits bursts to four packets and handles small-credit pacing.
 
-Run `dash test/sctp-send.sh`. [Design and limits](sctp-window.md).
+`dash test/sctp-send.sh` · [Limits](sctp-window.md) · [Partial](sctp-partial-api.md).

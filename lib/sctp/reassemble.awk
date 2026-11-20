@@ -1,6 +1,7 @@
 # Free payload separately from receipt markers: delivered gaps stay acknowledged.
 function sctp_rx_forget(s,t,revoke,    i,sid,seq) {
 	sid=s["sid",t]; seq=s["ssn",t]
+	if(s["flags",t]>=6)sctp_rx_unordered_remove(s,sid,t)
 	for (i=1; i<=s["len",t]; i++) delete s["b",t,i]
 	s["used"]-=s["len",t]
 	if ((("begin",sid,seq) in s) && s["begin",sid,seq]==t) delete s["begin",sid,seq]

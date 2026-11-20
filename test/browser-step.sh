@@ -9,7 +9,7 @@ browser_step() {
     awk -v phase="$phase" -v reply_bytes="${BROWSER_REPLY_BYTES:-4}" -v ack_after="$ack_after" \
         -v complete_file="$work/reply.complete" -v offset_file="$work/ack.offset" \
         -f lib/core/bytes.awk -f lib/sctp/packet.awk -f lib/sctp/cookie.awk -f lib/sctp/message.awk \
-        -f lib/sctp/rx.awk -f lib/sctp/reassemble.awk -f lib/sctp/sack.awk \
+        -f lib/sctp/rx.awk -f lib/sctp/rx-unordered.awk -f lib/sctp/reassemble.awk -f lib/sctp/sack.awk \
         -f lib/core/utf8.awk -f lib/sctp/dcep.awk -f test/browser-sctp.awk "$work/bytes" >"$work/$phase"
     [ -s "$work/$phase" ] || return 0
     case $phase in open|data) browser_track ;; esac
