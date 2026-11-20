@@ -1,7 +1,7 @@
 LIB_DIR=$SRC_DIR/../lib
 . "$LIB_DIR/torrent/api.sh"
 fail() { printf 'webtorrent: %s\n' "$*" >&2; exit 1; }
-usage() { printf '%s\n' 'Usage: webtorrent [download] SOURCE [--out DIR | --stdout]' '       webtorrent info SOURCE' '       webtorrent seed SOURCE [--out DIR] [--port NUMBER]' 'Options: --dht-node HOST:PORT, --state DIR, --no-dht, --resume' '         --transport auto|tcp|utp (outgoing peers)' 'SOURCE: torrent file, HTTP/HTTPS URL, or v1 magnet URI.'; }
+usage() { printf '%s\n' 'Usage: webtorrent [download] SOURCE [--out DIR | --stdout]' '       webtorrent info SOURCE' '       webtorrent seed SOURCE [--out DIR] [--port NUMBER]' 'Options: --dht-node HOST:PORT, --state DIR, --no-dht, --resume' '         --transport auto|tcp|utp (outgoing peers)' 'SOURCE: torrent file, HTTP/HTTPS URL, or v1/v2 magnet URI.'; }
 mode=download
 out=$PWD
 out_set=no

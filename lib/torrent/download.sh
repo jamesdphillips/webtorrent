@@ -1,9 +1,12 @@
+. "$LIB_DIR/merkle/piece.sh"
 verify_pieces() {
 	piece=0
 	piece_length=$(cat "$work/piece-length")
+	total=$(cat "$work/total")
 	while IFS= read -r expected; do
-		actual=$(dd if="$work/payload" bs="$piece_length" skip="$piece" count=1 2>/dev/null | openssl dgst -sha1) || return 1
-		[ "${actual##* }" = "$expected" ] || return 1
+		piece_geometry "$piece" || return 1
+		dd if="$work/payload" of="$work/check-piece" bs=1 skip="$position" count="$remaining" 2>/dev/null || return 1
+		piece_verify "$work/check-piece" "$expected" "$height" || return 1
 		piece=$((piece + 1))
 	done < "$work/hashes"
 }

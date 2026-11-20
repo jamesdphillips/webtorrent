@@ -3,10 +3,18 @@ peer_activity() {
 		cp "$peer_clock" "$work/activity-next" && mv "$work/activity-next" "$work/activity" || return 1
 	fi
 }
+peer_prefix() {
+	: > "$work/length" || return 1
+	dd bs=1 count=4 <&4 > "$work/length" 2>/dev/null & read_child=$!
+	peer_pending=yes
+}
 peer_read() {
 	peer_activity || return 1
 	peer_progress=0
-	dd bs=1 count="$1" <&4 > "$2" 2>/dev/null & read_child=$!
+	if [ "${peer_pending-no}" = yes ];then
+		[ "$1" -eq 4 ] && [ "$2" = "$work/length" ] || return 1
+		peer_pending=no
+	else dd bs=1 count="$1" <&4 > "$2" 2>/dev/null & read_child=$!;fi
 	while :; do
 		peer_wait_status=0;wait "$read_child" || peer_wait_status=$?
 		[ "$peer_wait_status" -ne 0 ] || break
@@ -36,7 +44,7 @@ peer_send() {
 			for(i=0;i<4;i++) printf "%c",b[i]
 		}
 		BEGIN {
-			u32(kind==6 ? 13 : (kind==7 ? size+9 : (kind==20 ? size+2 : (kind==9 ? 3 : (kind==4 ? 5 : 1))))); printf "%c",kind
+			u32(kind>=21 && kind<=23 ? number+1 : kind==6 ? 13 : (kind==7 ? size+9 : (kind==20 ? size+2 : (kind==9 ? 3 : (kind==4 ? 5 : 1))))); printf "%c",kind
 			if(kind==6 || kind==7 || kind==4) u32(number)
 			if(kind==6 || kind==7) u32(offset)
 			if(kind==6) u32(size)
@@ -65,6 +73,7 @@ peer_message() {
 	messages=$((messages+1)); [ "$messages" -le 256 ] || return 1
 	peer_frame || return 1
 	case $type in
+		21) peer_hashes || return 1 ;;
 		0|1)
 			[ "$length" -eq 1 ] || return 1
 			if [ "$type" -eq 0 ]; then choked=yes; else choked=no; fi ;;

@@ -1,6 +1,6 @@
 # Torrent sources
 
-Pass a local file, HTTP/HTTPS URL, or v1 [magnet](../doc/glossary.md#magnet) to `info`, `download`, or `seed`. Quote sources containing `&`:
+Pass a local file, HTTP/HTTPS URL, or v1/v2 [magnet](../doc/glossary.md#magnet) to `info`, `download`, or `seed`. Quote sources containing `&`:
 
 ```sh
 webtorrent 'https://example.org/file.torrent' --out downloads

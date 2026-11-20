@@ -1,3 +1,5 @@
+. "$LIB_DIR/merkle/piece.sh"
+. "$LIB_DIR/peer/hashes.sh"
 seed_exchange() {
 	dd if="$work/handshake" bs=1 count=20 2>/dev/null > "$work/protocol"
 	printf '\023BitTorrent protocol' > "$work/expected-protocol"
@@ -25,6 +27,7 @@ seed_exchange() {
 	interested=no
 	while peer_frame; do
 		case $type in
+			21) peer_hashes || return 1 ;;
 			20) seed_metadata || return 1 ;;
 			2) [ "$length" -eq 1 ] || return 1; interested=yes; peer_send 1 || return 1 ;;
 			3) [ "$length" -eq 1 ] || return 1; interested=no; peer_send 0 || return 1 ;;
@@ -37,8 +40,9 @@ seed_block() {
 	set -- $(peer_values "$work/message" 3)
 	index=$1; offset=$2; size=$3
 	[ "$index" -lt "$num_pieces" ] && [ "$size" -gt 0 ] && [ "$size" -le 16384 ] || return 1
-	position=$((index*piece_length+offset))
-	[ "$((offset+size))" -le "$piece_length" ] && [ "$((position+size))" -le "$total" ] || return 1
+	piece_geometry "$index" || return 1
+	[ "$((offset+size))" -le "$remaining" ] || return 1
+	position=$((position+offset))
 	peer_send 7 "$index" "$offset" "$size" || return 1
 	dd if="$work/payload" bs=1 skip="$position" count="$size" 2>/dev/null > "$work/seed-block" || return 1
 	cat "$work/seed-block" >&3 || return 1

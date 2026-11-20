@@ -14,6 +14,19 @@ magnet_resolve() {
 	[ "$acquired" = no ] && { pex_next || dht_peers; } || break
 	done
 	[ "$acquired" = yes ] || fail 'no peer supplied hash-verified magnet metadata'
-	{ cat "$work/magnet-prefix" "$work/metadata"; printf e; } > "$work/source.torrent"
+	{
+		cat "$work/magnet-prefix" "$work/metadata" || exit 1
+		if [ -f "$work/magnet-v2" ];then
+			LC_ALL=C sort "$work/fetch/v2-requests" > "$work/fetch/ordered" || exit 1
+			printf '12:piece layersd'
+			while read -r root base top count;do
+				printf '32:';cat "$work/fetch/root-$root" || exit 1
+				printf '%s:' "$((count*32))";cat "$work/fetch/layer-$root" || exit 1
+			done < "$work/fetch/ordered"
+			printf e
+		fi
+		printf e
+	} > "$work/source.torrent"
+	[ "$(wc -c < "$work/source.torrent")" -le 16777216 ] || fail 'resolved metadata exceeds budget'
 	source=$work/source.torrent
 }

@@ -26,9 +26,12 @@ END {
 	if (!piece_length) b_fail("zero piece length")
 	pieces=b_field[info,"pieces"]
 	files="[";total=num_files=num_pieces=0
-	if(!pieces && meta){
-		if(download=="yes")b_fail("v2 transfers are not implemented yet")
+	if(version2=="yes" && !meta)b_fail("missing v2 meta version")
+	if(meta && (!pieces || version2=="yes")){
+		pieces=0
+		v2=1
 		v2_info()
+		if(download=="yes")v2_prepare()
 	}else{
 		if (b_type[pieces]!="s" || b_length[pieces]%20) b_fail("expected v1 piece hashes")
 		files_node=b_field[info,"files"]; length_node=b_field[info,"length"]
@@ -51,7 +54,7 @@ END {
 	nodes=(b_field[root,"nodes"] ? ",\"Nodes\":" b_json(b_field[root,"nodes"]) : "")
 	for (i=b_start[info]; i<=b_end[info]; i++) printf "%c",b_bytes[i] > info_file
 	close(info_file)
-	if (download=="yes") download_plan()
+	if (download=="yes") {download_plan();if(v2)v2_map()}
 	printf "\"Name\":%s,\"Name.Utf8\":%s,\"PieceLength\":%.0f,\"NumPieces\":%.0f,\"NumFiles\":%.0f,\"TotalLength\":%.0f,\"Announce\":%s,\"AnnounceList\":%s,\"UrlList\":%s",name_json,(b_field[info,"name.utf-8"] ? b_quote(b_field[info,"name.utf-8"]) : "\"\""),piece_length,num_pieces,num_files,total,(b_field[root,"announce"] ? b_quote(b_field[root,"announce"]) : "\"\""),b_json(b_field[root,"announce-list"]),b_json(b_field[root,"url-list"])
 	print nodes ",\"Files\":" files "}"
 }

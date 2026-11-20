@@ -26,8 +26,11 @@ peer_fetch_exec() {
 	watch_parent "$launcher" "$$" & watcher=$!
 	. "$LIB_DIR/peer/wire.sh"
 	. "$LIB_DIR/peer/transfer.sh"
+	. "$LIB_DIR/peer/hashes.sh"
+	seed_root=$pool_root
 	. "$LIB_DIR/pex/forward.sh"
 	for file in info-sha peer-id;do ln "$pool_root/$file" "$work/$file";done
+	[ ! -f "$pool_root/map" ] || ln "$pool_root/map" "$work/map"
 	piece_length=$(cat "$pool_root/piece-length")
 	num_pieces=$(wc -l < "$pool_root/hashes")
 	total=$(cat "$pool_root/total")

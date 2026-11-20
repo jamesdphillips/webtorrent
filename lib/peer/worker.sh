@@ -24,6 +24,7 @@ seed_peer_exec() {
 	trap 'exit 143' INT HUP TERM
 	trap ':' USR1
 	for file in info info-sha peer-id payload;do ln "$seed_root/$file" "$work/$file";done
+	[ ! -f "$seed_root/map" ] || ln "$seed_root/map" "$work/map"
 	piece_length=$(cat "$seed_root/piece-length")
 	num_pieces=$(wc -l < "$seed_root/hashes")
 	total=$(cat "$seed_root/total")

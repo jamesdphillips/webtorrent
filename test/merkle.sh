@@ -31,7 +31,7 @@ for bytes in 0 1 31 33 63;do
     if merkle_root 0 < "$work/short" > "$work/root";then exit 1;fi
     [ ! -s "$work/root" ]
 done
-for fault in cat dd openssl;do
+for fault in cat split openssl;do
     (
         mkdir "$work/fault-$fault"
         printf '#!/bin/sh\nexit 1\n' > "$work/fault-$fault/$fault"

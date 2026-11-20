@@ -7,7 +7,10 @@ peer_header() {
 	printf '\023BitTorrent protocol\000\000\000\000\000'
 	  if [ "${1-}" = extended ]; then printf '\020'; else printf '\000'; fi
 	  printf '\000'
-	  if [ "$local_dht" -gt 0 ]; then printf '\001'; else printf '\000'; fi
+	header_flags=0
+	[ "$local_dht" -le 0 ] || header_flags=1
+	if [ -f "$work/map" ] || [ -f "$work/magnet-v2" ];then header_flags=$((header_flags+16));fi
+	awk -v byte="$header_flags" 'BEGIN{printf "%c",byte}'
 }
 peer_dht() {
 	flag=$(od -An -j27 -N1 -tu1 "$work/handshake")

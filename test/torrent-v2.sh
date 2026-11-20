@@ -40,11 +40,6 @@ od -An -v -tu1 "$fixtures/v2_only.torrent" | awk -v action=corrupt -f "$LIB_DIR/
 v2_bad "$work/bad.torrent"
 grep 'piece layer root mismatch' "$work/error" >/dev/null
 . ./test/torrent-v2-shapes.sh
-for mode in download seed;do
-    if bin/webtorrent "$mode" "$fixtures/v2_only.torrent" --out "$work/output" > "$work/out" 2> "$work/error";then exit 1;fi
-    [ ! -s "$work/out" ] && [ ! -e "$work/output" ]
-    grep 'v2 transfers are not implemented yet' "$work/error" >/dev/null
-done
 port=$((42000+$$%10000))
 cp "$fixtures/v2_only.torrent" "$work/body"
 dash test/webseed-server.sh "$port" "$work/body" & server=$!

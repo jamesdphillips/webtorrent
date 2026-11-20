@@ -1,3 +1,4 @@
+. "$LIB_DIR/merkle/piece.sh"
 peer_pool_collect() {
 	[ -s "$1/pex-state" ] || return 0
 	[ -f "$work/pex-state" ] || : > "$work/pex-state"
@@ -16,11 +17,11 @@ peer_pool_assign() {
 	while IFS= read -r pool_hash;do
 		if [ ! -f "$work/pieces/$pool_index" ] && [ ! -f "$work/owners/$pool_index" ] &&
 			{ [ "$pool_offer" = all ] || grep -Fx "$pool_index" "$pool_dir/offers" >/dev/null; };then
-			pool_size=$((total-pool_index*piece_length))
-			[ "$pool_size" -le "$piece_length" ] || pool_size=$piece_length
+			piece_geometry "$pool_index" || return 1
+			pool_size=$remaining
 			rm "$pool_dir/ready"
 			printf '%s\n' "$pool_id" > "$work/owners/$pool_index"
-			printf '%s %s %s\n' "$pool_index" "$pool_hash" "$pool_size" > "$pool_dir/task-next"
+			printf '%s %s %s %s\n' "$pool_index" "$pool_hash" "$pool_size" "$height" > "$pool_dir/task-next"
 			mv "$pool_dir/task-next" "$pool_dir/task"
 			return 0
 		fi

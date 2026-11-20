@@ -1,3 +1,4 @@
+. "$LIB_DIR/merkle/piece.sh"
 peer_transfer() {
 	peer_connect extended || exit 1
 	pex_contact
@@ -19,9 +20,13 @@ peer_transfer() {
 		mv "$work/offers-next" "$work/offers"
 		: > "$work/ready"
 		while [ ! -f "$work/task" ];do
+			if [ -f "$work/map" ];then
+				[ "${peer_pending-no}" = yes ] || peer_prefix
+				if [ "$(wc -c < "$work/length")" -eq 4 ];then peer_message || exit 1;continue;fi
+			fi
 			kill -0 "$net" 2>/dev/null && pex_flush || exit 1;sleep .1
 		done
-		read -r index expected remaining < "$work/task"
+		read -r index expected remaining height < "$work/task"
 		sent=0; received=0; messages=0
 		rm -rf "$work/blocks"; mkdir "$work/blocks" || exit 1
 		: > "$work/piece"
@@ -46,9 +51,8 @@ peer_transfer() {
 			: > "$work/blocks/$offset"
 			received=$((received+size)); messages=0
 		done
-		actual=$(openssl dgst -sha1 "$work/piece") || exit 1
-		[ "${actual##* }" = "$expected" ] || exit 1
-		if [ "$resume" = yes ]; then resume_save "$work/piece" "$expected" "$remaining" || exit 1; fi
+		piece_verify "$work/piece" "$expected" "$height" || exit 1
+		if [ "$resume" = yes ]; then resume_save "$work/piece" "$expected" "$remaining" "$height" || exit 1; fi
 		mv "$work/piece" "$piece_store/$index" || exit 1
 		peer_send 4 "$index" || exit 1
 		rm "$work/task"

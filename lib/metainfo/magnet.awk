@@ -64,11 +64,19 @@ END {
 			hash=topic(substr(value,10))
 			if(found!="" && hash!=found) fail("conflicting info hashes")
 			found=hash
+		} else if(key=="xt" && tolower(substr(value,1,9))=="urn:btmh:") {
+			hash=tolower(substr(value,10))
+			if(length(hash)!=68 || substr(hash,1,4)!="1220" || hash!~/^[0-9a-f]+$/)fail("expected SHA-256 multihash")
+			hash=substr(hash,5)
+			if(v2_found!="" && hash!=v2_found)fail("conflicting v2 info hashes")
+			v2_found=hash
 		} else if(key=="tr" && value~/^(https?|udp):\/\// && value!~/[[:space:]]/) {
 			if(!seen[value]++) { trackers[++count]=value; print value > (directory "/trackers") }
 		} else if(key=="x.pe") peer(value)
 	}
-	if(found=="") fail("missing v1 info hash")
+	if(found=="" && v2_found=="") fail("missing info hash")
+	if(v2_found!="")for(i=1;i<=64;i+=2)printf "%c",hex(substr(v2_found,i,2)) > (directory "/info-full")
+	if(found==""){found=v2_found;print "yes" > (directory "/magnet-v2")}
 	for(i=1;i<=40;i+=2) printf "%c",hex(substr(found,i,2)) > (directory "/info-sha")
 	printf "d" > (directory "/magnet-prefix")
 	if(count) {

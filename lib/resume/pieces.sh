@@ -5,9 +5,8 @@ resume_prepare() {
 	total=$(cat "$work/total")
 	mkdir "$work/pieces" || return 1
 	while IFS= read -r expected; do
-		remaining=$((total-index*piece_length))
-		[ "$remaining" -le "$piece_length" ] || remaining=$piece_length
-		resume_load "$expected" "$remaining" "$work/pieces/$index" || :
+		piece_geometry "$index" || return 1
+		resume_load "$expected" "$remaining" "$work/pieces/$index" "$height" || :
 		index=$((index+1))
 	done < "$work/hashes"
 }

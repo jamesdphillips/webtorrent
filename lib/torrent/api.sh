@@ -1,6 +1,7 @@
 . "$LIB_DIR/core/work.sh"
 . "$LIB_DIR/core/http.sh"
 . "$LIB_DIR/dht/client.sh"
+. "$LIB_DIR/metainfo/read.sh"
 torrent_run() ( torrent_exec "$@"; )
 torrent_exec() {
 	fail() { printf 'webtorrent: %s\n' "$*" >&2; exit 1; }
@@ -24,23 +25,9 @@ torrent_exec() {
 			source=$work/source.torrent ;;
 	esac
 	od -An -v -tu1 "$source" > "$work/bytes" || fail 'cannot read torrent'
-	awk -v info_file="$work/info" -f "$LIB_DIR/core/utf8.awk" \
-		-f "$LIB_DIR/core/bencode.awk" -f "$LIB_DIR/core/json.awk" \
-		-f "$LIB_DIR/metainfo/discovery.awk" -f "$LIB_DIR/metainfo/files.awk" -f "$LIB_DIR/metainfo/v2.awk" -f "$LIB_DIR/metainfo/info.awk" \
-		-v plan_dir="$work" -v download="$([ "$mode" != info ] && printf yes)" \
-		"$work/bytes" > "$work/json" || exit 1
+	metainfo_read "$work" "$([ "$mode" != info ] && printf yes)" "$([ -f "$work/magnet-v2" ] && printf yes)" > "$work/json" || exit 1
 	private=$(cat "$work/private")
 	[ "$private" != 1 ] || dht_stop
-	if [ "$mode" != info ]; then
-		. "$LIB_DIR/torrent/download.sh"
-		if [ "$mode" = seed ]; then
-			. "$LIB_DIR/torrent/seed.sh"
-			torrent_seed
-			return
-		fi
-		torrent_download
-		return
-	fi
 	digest=sha1;hash_size=40
 	if [ -f "$work/v2" ];then
 		export LIB_DIR
@@ -51,6 +38,18 @@ torrent_exec() {
 			peer_jobs=
 			[ "$(od -An -v -tx1 "$work/root-hash" | tr -d ' \n')" = "$root" ] || fail 'piece layer root mismatch'
 		done < "$work/v2-layers"
+		openssl dgst -sha256 -binary "$work/info" > "$work/info-full" || exit 1
+		dd if="$work/info-full" of="$work/info-sha" bs=20 count=1 2>/dev/null || exit 1
+	fi
+	if [ "$mode" != info ]; then
+		. "$LIB_DIR/torrent/download.sh"
+		if [ "$mode" = seed ]; then
+			. "$LIB_DIR/torrent/seed.sh"
+			torrent_seed
+			return
+		fi
+		torrent_download
+		return
 	fi
 	hash=$(openssl dgst -"$digest" "$work/info") || fail 'cannot hash torrent info'
 	hash=${hash##* }
