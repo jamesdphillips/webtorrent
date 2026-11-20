@@ -2,8 +2,10 @@
 
 [WebRTC](glossary.md#webrtc) closes channels through [SCTP](glossary.md#sctp) stream reset. [RFC 6525](../ref/os-transport/rfc6525.txt) defines RE-CONFIG; [RFC 5061](../ref/os-transport/rfc5061.txt) defines its startup support parameter.
 
-The private codec checks parameter lengths, legal pairs, unknown actions and padding. Its sender retains one immutable request, blocks affected streams and uses bounded retry backoff. In-progress replies suppress timeout error increments. Completion stays blocked until the caller applies successful reset or handles denial.
+The private codec checks parameter shapes and padding. Its sender retains immutable requests and blocks affected streams until the caller handles reset or denial. In-progress replies suppress timeout error increments.
 
-Dash and system-shell checks pass 158 assertions, including actual packets, lost controls, wrap and denial. [Run record](../ref/UPSTREAM).
+Receiver state defers reset across missing data, replays replies and handles crossed requests. The caller must bound held DATA, drain old messages and apply incoming sequence reset before committing success.
 
-No reactor loads or advertises this yet. Deferred receive processing, duplicate request replies, startup negotiation, close notices, native pairs and Safari close/reuse proof remain open. [Partial reliability](sctp-partial.md) is separate.
+Both shells pass 626 assertions with real packets, loss, wrap, collisions and bounded cache reuse. [Runs](../ref/UPSTREAM).
+
+No reactor loads or advertises this. Startup negotiation, DATA holding, close notices, native pairs and Safari close/reuse proof remain open. [Partial reliability](sctp-partial.md).
