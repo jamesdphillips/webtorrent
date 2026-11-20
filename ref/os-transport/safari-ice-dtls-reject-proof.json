@@ -1,0 +1,18 @@
+{
+  "ice": "failed",
+  "connection": "failed",
+  "channel": "connecting",
+  "messages": [],
+  "error": null,
+  "events": [
+    "ice:checking",
+    "pc:connecting",
+    "ice:connected",
+    "ice:disconnected",
+    "pc:disconnected",
+    "ice:failed",
+    "pc:failed"
+  ],
+  "nativeClientStatus": 3,
+  "plaintextBytes": 0
+}

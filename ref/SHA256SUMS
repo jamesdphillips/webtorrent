@@ -109,3 +109,6 @@ e78241fdb4a7e2dbec5992763dd0fd755d4b6c85b4242adb7a9291f5967fb2da  ref/macos-ifco
 b8e44622877646b4908a041ad4454b29806305845d1deb304f9b8d776ecf3e1d  ref/macos-ifconfig/installed-ifconfig.8
 425046c25f13ba49e48bde16415eabee28317d35a3b923bd21b5ee745f5259b6  ref/os-transport/rfc8421.txt
 27c631d5720f0d9a453dd1cb338b6fc5b7491980545e4d1ec65f00c20041d844  ref/os-transport/safari-checklist-proof.json
+0475ad9124addd951dd93975e17041822618a4860c83e7764056df1b3d24f0df  ref/os-transport/safari-ice-dtls-proof.json
+6147055ed07db7e63c3493628cf4e7b50a2cf2f7d17dd137957888e50b8101d0  ref/os-transport/safari-ice-dtls-v6-proof.json
+f1d785c490aedee733422a0a34a3be78ac3f332ca54265e7d822cdb14bf9cd63  ref/os-transport/safari-ice-dtls-reject-proof.json

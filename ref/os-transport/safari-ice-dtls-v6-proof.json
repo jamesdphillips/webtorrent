@@ -1,0 +1,25 @@
+{
+  "ice": "connected",
+  "connection": "connected",
+  "channel": "open",
+  "messages": [
+    [
+      0,
+      255,
+      10,
+      13
+    ]
+  ],
+  "dataStats": [
+    {
+      "type": "data-channel",
+      "state": "open",
+      "messagesSent": 1,
+      "messagesReceived": 1,
+      "bytesSent": 16384,
+      "bytesReceived": 4
+    }
+  ],
+  "nativeReplyBytes": 16384,
+  "addressFamily": 6
+}
