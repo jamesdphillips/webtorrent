@@ -112,3 +112,9 @@ b8e44622877646b4908a041ad4454b29806305845d1deb304f9b8d776ecf3e1d  ref/macos-ifco
 0475ad9124addd951dd93975e17041822618a4860c83e7764056df1b3d24f0df  ref/os-transport/safari-ice-dtls-proof.json
 6147055ed07db7e63c3493628cf4e7b50a2cf2f7d17dd137957888e50b8101d0  ref/os-transport/safari-ice-dtls-v6-proof.json
 f1d785c490aedee733422a0a34a3be78ac3f332ca54265e7d822cdb14bf9cd63  ref/os-transport/safari-ice-dtls-reject-proof.json
+9f96ba6cf146c2a6c5a4ceb2f6a916a92e2f0ca9cb593107f8460df6d058ce1e  ref/os-transport/draft-ietf-mmusic-mdns-ice-candidates-03.txt
+90e127bc6024239438de685d446c1422729635bacbe0b10a30c480e1d6607ad4  ref/os-transport/installed-dns-sd.1
+28bd87019ab3d02274493e80d2a5362f463e7b77fde79d30aefae99242c48b87  ref/os-transport/installed-dns-sd-help.txt
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ref/os-transport/APACHE-2.0.txt
+3cb4e89cb7d54b866b60d08aa0d72e8c0553f9b3f254fa0d0db1a65e135e12ed  ref/os-transport/safari-mdns-probe.json
+44441cb68500846d8867361b143cf879e5727741bc39b31a04367af170d6d498  ref/os-transport/safari-ice-incremental-proof.json

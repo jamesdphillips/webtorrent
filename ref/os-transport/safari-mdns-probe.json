@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-20",
+  "browser": "Safari 27.2",
+  "phase": "local offer only; no remote description applied",
+  "requestedDeadlineSeconds": 3,
+  "candidates": [
+    {
+      "priority": 2113939711,
+      "authenticatedAddressFamilyLater": 6,
+      "queries": [
+        {
+          "mode": "default",
+          "rrtype": "AAAA",
+          "positiveRecords": 0,
+          "negativeRecords": 0
+        },
+        {
+          "mode": "default",
+          "rrtype": "A",
+          "positiveRecords": 0,
+          "negativeRecords": 0
+        },
+        {
+          "mode": "local-only",
+          "rrtype": "AAAA",
+          "positiveRecords": 0,
+          "negativeRecords": 1
+        },
+        {
+          "mode": "include-AWDL",
+          "rrtype": "AAAA",
+          "positiveRecords": 0,
+          "negativeRecords": 0
+        },
+        {
+          "mode": "include-P2P",
+          "rrtype": "AAAA",
+          "positiveRecords": 0,
+          "negativeRecords": 0
+        },
+        {
+          "mode": "unicast-response",
+          "rrtype": "AAAA",
+          "positiveRecords": 0,
+          "negativeRecords": 0
+        }
+      ]
+    },
+    {
+      "priority": 2113937151,
+      "authenticatedAddressFamilyLater": 4,
+      "queries": [
+        {
+          "mode": "default",
+          "rrtype": "AAAA",
+          "positiveRecords": 0,
+          "negativeRecords": 2
+        },
+        {
+          "mode": "default",
+          "rrtype": "A",
+          "positiveRecords": 2,
+          "negativeRecords": 0,
+          "uniquePositiveAddresses": 1
+        }
+      ]
+    }
+  ],
+  "allQueryExitStatuses": 0,
+  "observationScope": "Bounded local observations; not a claim that IPv6 mDNS is unsupported."
+}
