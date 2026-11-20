@@ -6,7 +6,7 @@ trap 'rm -rf "$work"' 0
 dir=$work
 . ./lib/dht/token.sh
 native=$work/udp
-bin/webtorrent-build-datagram "$native"
+script/build-datagram "$native"
 cd "$work"
 "$native" resolve 127.0.0.1 6881 > "$work/from"
 "$native" resolve 127.0.0.1 6882 > "$work/new-port"

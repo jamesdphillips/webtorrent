@@ -4,5 +4,7 @@ native_build_open() {
 	[ ! -d "$output" ] || { printf 'Output must be a file.\n' >&2; exit 1; }
 	. "$LIB_DIR/core/work.sh"
 	work_open webtorrent-native-build
+	native_output_stage=
+	trap '[ -z "$native_output_stage" ] || rm -f "$native_output_stage";work_close' 0
 	. "$LIB_DIR/native/c-source.sh"
 }

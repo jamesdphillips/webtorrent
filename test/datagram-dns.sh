@@ -3,7 +3,7 @@ cd "$(dirname "$0")/.."
 LIB_DIR=$PWD/lib
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-dns-test.XXXXXXXX")
 trap 'rm -rf "$work"' 0
-bin/webtorrent-build-datagram "$work/udp"
+script/build-datagram "$work/udp"
 for host in 127.0.0.1 ::1; do
     "$work/udp" resolve "$host" 6881 > "$work/first"
     "$work/udp" resolve "$host" 6881 all > "$work/all"

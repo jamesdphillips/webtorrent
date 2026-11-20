@@ -19,10 +19,10 @@ trap probe_clean 0
 . "$(dirname "$0")/browser-step.sh"
 mkfifo "$work/app.in" "$work/inside.in" "$work/outside.in" "$work/from-peer" "$work/from-dtls"
 exec 6<>"$work/app.in" 7<>"$work/inside.in" 8<>"$work/outside.in"
-dash bin/webtorrent-udp-route in "$work/outside.in" "$work/send.lock" "$work/inside.in" \
+dash script/route-udp in "$work/outside.in" "$work/send.lock" "$work/inside.in" \
     "wtlocal:$browser_ufrag" VOkJxbRl1RmTxUk/WvJxBt "$peer_ip" "$peer_port" \
     <"$work/from-peer" 6>&- 7>&- 8>&- 2>"$probe_signal/in.err" & incoming=$!
-dash bin/webtorrent-udp-route out "$work/outside.in" "$work/send.lock" <"$work/from-dtls" \
+dash script/route-udp out "$work/outside.in" "$work/send.lock" <"$work/from-dtls" \
     6>&- 7>&- 8>&- 2>"$probe_signal/out.err" & outgoing=$!
 "$work/client" "$peer_ip" "$peer_port" - dtls_verify dtls_state dtls_receive - \
     "$local_ip" "$port" <"$work/outside.in" >"$work/from-peer" 6>&- 7>&- 8>&- & outside=$!

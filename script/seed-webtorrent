@@ -1,0 +1,3 @@
+#!/bin/sh
+SRC_DIR=$(CDPATH= cd -P -- "$(dirname -- "$0")/../src" && pwd) || exit 1
+. "$SRC_DIR/seed-webtorrent.sh"

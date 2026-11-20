@@ -23,10 +23,10 @@ exec 6<>"$work/client.in" 7<>"$work/inside.in" 8<>"$work/outside.in" 9<>"$work/s
     -quiet <"$work/server.in" >"$work/server.out" 2>"$work/server.err" \
     6>&- 7>&- 8>&- 9>&- & server=$!
 # Each plain UDP pipe has one fixed peer. FIFO frames retain datagram boundaries.
-dash bin/webtorrent-udp-route in "$work/outside.in" "$work/send.lock" "$work/inside.in" \
+dash script/route-udp in "$work/outside.in" "$work/send.lock" "$work/inside.in" \
     local:remote VOkJxbRl1RmTxUk/WvJxBt 127.0.0.1 "$port" <"$work/from-peer" \
     6>&- 7>&- 8>&- 9>&- & incoming=$!
-dash bin/webtorrent-udp-route out "$work/outside.in" "$work/send.lock" <"$work/from-dtls" \
+dash script/route-udp out "$work/outside.in" "$work/send.lock" <"$work/from-dtls" \
     6>&- 7>&- 8>&- 9>&- & outgoing=$!
 "$work/client" 127.0.0.1 "$port" - dtls_verify dtls_state dtls_receive - \
     127.0.0.1 "$local_port" <"$work/outside.in" >"$work/from-peer" \

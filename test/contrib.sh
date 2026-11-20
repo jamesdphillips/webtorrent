@@ -6,12 +6,12 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-build.XXXXXXXX")
 trap 'rm -rf "$work"' 0
 . ./lib/native/c-source.sh
 c_bytes=0
-git ls-files --cached --others --exclude-standard -- bin src lib test extensions > "$work/files"
+git ls-files --cached --others --exclude-standard -- bin script src lib test extensions > "$work/files"
 while IFS= read -r file; do
     [ -f "$file" ] || continue
     case $file in
         */AGENTS.md) continue ;;
-        bin/*)
+        bin/*|script/*)
             [ -x "$file" ] || fail "$file is not executable"
             [ "$(head -n 1 "$file")" = '#!/bin/sh' ] || fail "$file needs #!/bin/sh"
             case ${file##*/} in *.*) fail "$file has an extension" ;; esac

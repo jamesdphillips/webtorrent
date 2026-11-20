@@ -1,18 +1,14 @@
-Download v1 torrents using shell/awk and OS commands. A separate small WebRTC transport uses under 8 KiB of C compiled with `shcc`; its limited binary data channel works with Safari. Browser torrent transfers are pending.
+Download torrents using shell/awk and OS commands. Native helpers build on demand into your user cache. A separate small WebRTC transport uses under 8 KiB of C compiled with `shcc`; its limited binary data channel works with Safari. Browser torrent transfers are pending.
+
+Read a local torrent:
 
 ```sh
-bin/webtorrent-build-transport /tmp/webtorrent-dtls
+webtorrent info FILE.torrent | jq '.Files[].Path'
 ```
 
-Read a local torrent without an engine:
+Download with `webtorrent FILE.torrent`, an HTTP/HTTPS torrent URL, or a magnet link. Every piece is checked before files appear. [Usage](man/README.md) · [Sources](man/sources.md)
 
-```sh
-bin/webtorrent info FILE.torrent | jq '.Files[].Path'
-```
-
-Download with `bin/webtorrent FILE.torrent`, an HTTP/HTTPS torrent URL, or a v1 magnet link. HTTP seeds and TCP peers from HTTP/UDP trackers are supported. Every piece is checked before files appear. [Usage](man/README.md) · [Sources](man/sources.md)
-
-Serve downloaded files with `bin/webtorrent seed FILE.torrent`. [Seeding](man/seed.md)
+Serve downloaded files with `webtorrent seed FILE.torrent`. [Seeding](man/seed.md)
 
 [Progress](doc/transport.md) · [Setup](doc/setup.md) · [Checks](doc/checks.md) · [Contributing](doc/contrib.md)
 

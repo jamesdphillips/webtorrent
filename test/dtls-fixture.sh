@@ -16,7 +16,7 @@ clean() {
 trap clean 0
 trap 'exit 130' INT
 trap 'exit 143' TERM HUP
-bin/webtorrent-build-transport "$work/client"
+script/build-transport "$work/client"
 for role in server client; do
     "$dtls_openssl" ecparam -name prime256v1 -genkey -noout -out "$work/$role.key"
     "$dtls_openssl" req -new -x509 -key "$work/$role.key" -subj "/CN=webtorrent-$role" \

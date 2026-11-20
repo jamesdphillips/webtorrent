@@ -5,7 +5,7 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-clock.XXXXXXXX")
 trap 'rm -rf "$work"' 0
 trap 'exit 130' INT
 trap 'exit 143' TERM HUP
-bin/webtorrent-build-transport "$work/pipe"
+script/build-transport "$work/pipe"
 . lib/core/clock.sh
 first_ms=$(transport_now "$work/pipe")
 "$work/pipe" >"$work/first"

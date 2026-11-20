@@ -9,7 +9,7 @@ LC_ALL=C; export LC_ALL
 . ./lib/dht/token.sh
 . ./lib/dht/worker.sh
 udp_binary=$work/udp
-bin/webtorrent-build-datagram "$udp_binary"
+script/build-datagram "$udp_binary"
 worker_a= worker_b= udp_pid= udp_reader=
 cleanup() {
     for child in "$worker_a" "$worker_b"; do

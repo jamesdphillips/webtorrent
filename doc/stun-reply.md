@@ -1,6 +1,6 @@
 # STUN reply
 
-Internal prototype: `bin/webtorrent-stun-reply USERNAME PASSWORD PEER_IPV4 PEER_PORT` reads one [STUN](glossary.md#stun) packet from stdin, up to 4096 bytes. It emits a 64-byte Binding success response only after the expected username, keyed digest, and fingerprint pass. Failure emits no response.
+Internal prototype: `script/reply-stun USERNAME PASSWORD PEER_IPV4 PEER_PORT` reads one [STUN](glossary.md#stun) packet from stdin, up to 4096 bytes. It emits a 64-byte Binding success response only after the expected username, keyed digest, and fingerprint pass. Failure emits no response.
 
 The caller supplies the actual UDP peer address. Username and password use the ASCII [ICE](glossary.md#ice) alphabet; username also permits `:`. Replies encode IPv4 only. Required attributes outside this subset are rejected. This does not handle ICE roles, nomination, timers, or errors.
 

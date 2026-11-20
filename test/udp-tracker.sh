@@ -26,7 +26,7 @@ printf hi > "$work/seed/tiny"
 openssl dgst -sha1 -binary "$work/info" > "$work/hash"
 url="UDP://127.0.0.1:$port/announce?auth=a%2Fb"
 { printf 'd8:announce%s:%s4:info' "${#url}" "$url"; cat "$work/info"; printf e; } > "$work/file.torrent"
-bin/webtorrent-build-datagram "$work/datagram"
+script/build-datagram "$work/datagram"
 dash test/udp-tracker-server.sh "$work/datagram" "$port" "$peer_port" "$work/hash" "$work/tracker.log" "$mode" & tracker=$!
 sleep 1
 if [ "$mode" = quiet ]; then

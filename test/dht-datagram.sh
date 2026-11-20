@@ -14,7 +14,7 @@ cleanup() {
 }
 trap cleanup 0
 trap 'exit 1' 1 2 15
-bin/webtorrent-build-datagram "$udp_binary"
+script/build-datagram "$udp_binary"
 printf 'M 0 0 1 4 1000 %s 0 0\n' "$target" > "$node/state"
 (
     trap 'udp_close' 0

@@ -4,7 +4,7 @@ password=VOkJxbRl1RmTxUk/WvJxBt
 sed -n '1p' "$work/vectors" | awk '{ for (i=2; i<=NF; i++) printf "%c",$i }' >"$work/payload"
 frame_wrap "$work"
 cat "$work/header" "$work/payload" >"$work/input"
-dash bin/webtorrent-stun-reply evtj:h6vY "$password" 192.0.2.1 32853 <"$work/payload" >"$work/reply"
+dash script/reply-stun evtj:h6vY "$password" 192.0.2.1 32853 <"$work/payload" >"$work/reply"
 printf '\100\000\000\000' >"$work/network.expected"
 cat "$work/reply" >>"$work/network.expected"
 # Invalid STUN, an unused class, and two DTLS-class datagrams in one stream.
@@ -24,7 +24,7 @@ route_clean() {
     rm -rf "$work"
 }
 trap route_clean 0
-dash bin/webtorrent-udp-route in "$work/network.in" "$work/send.lock" "$work/dtls.in" \
+dash script/route-udp in "$work/network.in" "$work/send.lock" "$work/dtls.in" \
     evtj:h6vY "$password" 192.0.2.1 32853 <"$work/input" 8>&- 9>&-
 exec 8>&- 9>&-
 wait "$network"
@@ -35,7 +35,7 @@ cmp "$work/dtls.expected" "$work/dtls.out"
 # The outbound router uses the same complete-frame lock.
 exec 8<>"$work/network.in"
 cat <"$work/network.in" >"$work/forwarded" 8>&- & network=$!
-dash bin/webtorrent-udp-route out "$work/network.in" "$work/send.lock" <"$work/dtls.out" 8>&-
+dash script/route-udp out "$work/network.in" "$work/send.lock" <"$work/dtls.out" 8>&-
 exec 8>&-
 wait "$network"; network=
 cmp "$work/dtls.expected" "$work/forwarded"
@@ -48,8 +48,8 @@ for tag in 21 22; do
 done
 exec 8<>"$work/network.in"
 cat <"$work/network.in" >"$work/concurrent" 8>&- & network=$!
-dash bin/webtorrent-udp-route out "$work/network.in" "$work/send.lock" <"$work/large.21" 8>&- & first=$!
-dash bin/webtorrent-udp-route out "$work/network.in" "$work/send.lock" <"$work/large.22" 8>&- & second=$!
+dash script/route-udp out "$work/network.in" "$work/send.lock" <"$work/large.21" 8>&- & first=$!
+dash script/route-udp out "$work/network.in" "$work/send.lock" <"$work/large.22" 8>&- & second=$!
 wait "$first"
 wait "$second"
 exec 8>&-
@@ -59,7 +59,7 @@ cat "$work/large.22" "$work/large.21" >"$work/order2"
 cmp -s "$work/order1" "$work/concurrent" || cmp "$work/order2" "$work/concurrent"
 for bytes in '\000\000\000\000' '\004\000' '\004\000\000\000abc' '\001\020\000\000'; do
     status=0
-    printf '%b' "$bytes" | dash bin/webtorrent-udp-route out "$work/bad.out" "$work/send.lock" || status=$?
+    printf '%b' "$bytes" | dash script/route-udp out "$work/bad.out" "$work/send.lock" || status=$?
     [ "$status" -eq 2 ] || exit 1
 done
 printf 'PASS: mixed STUN/DTLS routing, authenticated reply, binary framing, bad input\n'

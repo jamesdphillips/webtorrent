@@ -93,6 +93,9 @@ set -- $(sizes bin)
 limit 'bin/' "$1" "$src"
 
 limit 'largest bin/ source file' "$2" "$source_file_max"
+set -- $(sizes script)
+limit 'script/' "$1" "$src"
+limit 'largest script/ source file' "$2" "$source_file_max"
 
 set -- $(sizes doc "$document_excluded")
 limit 'doc/' "$1" "$((implementation_size * doc_source_ratio))"

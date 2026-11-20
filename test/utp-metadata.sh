@@ -24,7 +24,7 @@ for transport in auto utp;do
         tries=$((tries+1));[ "$tries" -lt 100 ] && kill -0 "$server" 2>/dev/null || { cat "$work/server.error";exit 1; }
         sleep .1
     done
-    dash bin/webtorrent info "magnet:?xt=urn:btih:$hash&x.pe=127.0.0.1:$port" --transport "$transport" \
+    "${UTP_METADATA_SHELL-dash}" bin/webtorrent info "magnet:?xt=urn:btih:$hash&x.pe=127.0.0.1:$port" --transport "$transport" \
         > "$work/result" 2> "$work/error" || { cat "$work/error" "$work/server.error";exit 1; }
     jq -e --arg hash "$hash" '.InfoHash==$hash and .Name=="tiny"' "$work/result" >/dev/null
     stop_children "$server";server=
