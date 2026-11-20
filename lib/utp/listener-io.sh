@@ -1,4 +1,4 @@
-utp_pool_actors() (
+utp_pool_actors() {
     set -eu
     pool_app=;pool_reader=;pool_writer=;pool_guard=
     trap 'stop_children "$pool_guard" "$pool_app" "$pool_reader" "$pool_writer"' 0
@@ -16,7 +16,7 @@ utp_pool_actors() (
     printf '%s\n' "$pool_guard" >> "$utp_root/actors"
     : > "$utp_root/actors-ready"
     wait "$pool_guard"
-)
+}
 utp_pool_remove() {
     if [ -f "$utp_root/controller" ];then stop_children "$(cat "$utp_root/controller")";fi
     exec 5>&- 9>&-
