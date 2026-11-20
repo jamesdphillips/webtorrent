@@ -1,9 +1,9 @@
 # DATA retries
 
-`lib/sctp/tx.awk` (load `lib/core/rto.awk` first) tracks one [SCTP](glossary.md#sctp) DATA chunk, at most 1024 payload bytes. The caller supplies [monotonic milliseconds](clock.md), saves the packet, and resends it on a retry event. Delay starts at one second, doubles on expiry, and caps at 60 seconds. Ten retries may precede failure.
+`lib/sctp/tx.awk` (load `lib/core/rto.awk` first) tracks one [SCTP](glossary.md#sctp) DATA chunk of at most 1024 bytes. The caller supplies [monotonic milliseconds](clock.md), saves the packet and resends on retry events. Delay starts at one second, doubles to 60 seconds, and allows ten retries.
 
-Cumulative ACKs stop retries. Old/future ACKs are ignored; zero window credit blocks new DATA. Round-trip samples exclude retransmitted chunks. Samples use [shared RTT weights](rto.md). Tests cover saved bytes, precise deadlines, duplicate ACK fields, malformed SACKs, window credit, and sequence wrap.
+Cumulative ACKs stop retries. Old/future ACKs are ignored. [RTT samples](rto.md) exclude retransmitted chunks.
 
-Set `DROP_DATA_ONCE=yes` for the [Safari probe](browser-check.md). It withholds the first binary DATA before encryption. The loss test passed with two retries, one browser delivery, and a checked reply.
+Zero credit blocks ordinary DATA. The optional fifth `sctp_tx_start` argument permits one probe only at zero credit; callers wait one RTO first. Responsive SACKs reset its error count while delay keeps backing off. Unanswered probes still fail. `dash test/sctp-probe.sh` checks both paths and resumed credit. See RFC 9260 §6.1 in [saved sources](../ref/SOURCES).
 
-This is a conservative sender. Gap ACKs, handshake timers, congestion growth, zero-window probes, and full receive/fragment logic remain pending.
+The [Safari probe](browser-check.md) supports `DROP_DATA_ONCE=yes`; loss recovery delivered once and verified the reply. Gap ACKs, congestion growth and pipelining remain pending.

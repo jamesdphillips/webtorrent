@@ -7,11 +7,13 @@ function sctp_tx_init(s,first,window,now,    key) {
 	s["window"]=window; s["clock"]=now; s["rto"]=1000
 	return 1
 }
-function sctp_tx_start(s,tsn,bytes,now) {
+function sctp_tx_start(s,tsn,bytes,now,probe) {
 	if (s["active"] || s["failed"] || now<s["clock"] || now!=int(now)) return 0
-	if (tsn!=(s["ack"]+1)%4294967296 || bytes<1 || bytes>1024 || bytes!=int(bytes) || bytes>s["window"]) return 0
+	if ((probe!=0 && probe!=1) || (probe && s["window"]!=0)) return 0
+	if (tsn!=(s["ack"]+1)%4294967296 || bytes<1 || bytes>1024 || bytes!=int(bytes) || (bytes>s["window"] && !probe)) return 0
 	s["clock"]=now; s["tsn"]=tsn; s["bytes"]=bytes; s["sent"]=now
-	s["window"]-=bytes; s["active"]=1; s["retries"]=0
+	s["window"]=(s["window"]>bytes?s["window"]-bytes:0)
+	s["active"]=1; s["retries"]=0; s["probe"]=probe+0; s["resent"]=0
 	s["due"]=now+s["rto"]
 	return 1
 }
@@ -22,10 +24,12 @@ function sctp_tx_ack(s,cum,window,now,    delta,left,rtt) {
 	delta=(cum-s["ack"]+4294967296)%4294967296
 	if (delta>1 || (delta==1 && !s["active"])) return 0
 	s["clock"]=now
+	if (s["probe"] && delta==0) s["retries"]=0
+	if (window>0) s["probe"]=0
 	if (delta==1) {
 		rtt=now-s["sent"]
-		if (!s["retries"] && rtt>0) sctp_tx_sample(s,rtt)
-		s["ack"]=cum; s["active"]=0; s["due"]=0
+		if (!s["resent"] && !s["retries"] && rtt>0) sctp_tx_sample(s,rtt)
+		s["ack"]=cum; s["active"]=0; s["due"]=0; s["probe"]=0
 	}
 	left=s["active"] ? s["bytes"] : 0
 	s["window"]=(window>left) ? window-left : 0
@@ -37,7 +41,7 @@ function sctp_tx_tick(s,now) {
 	s["clock"]=now
 	if (!s["active"] || now<s["due"]) return 0
 	if (s["retries"]>=10) { s["failed"]=1; return -1 }
-	s["retries"]++
+	s["retries"]++; s["resent"]=1
 	s["rto"]*=2; if (s["rto"]>60000) s["rto"]=60000
 	s["due"]=now+s["rto"]
 	return 1
