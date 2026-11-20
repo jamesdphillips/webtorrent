@@ -6,4 +6,4 @@ The reactor sends at most four packets per pump, retries first, and delays small
 
 Both shells pass two-loss, duplicate, full-buffer, lost-credit, cookie and cancellation checks. [Safari IPv4 proof](../ref/os-transport/safari-sctp-window-proof.json) verifies 40000 bytes with a peak of 19 retained chunks. This count includes gap ACKs, not just network flight.
 
-IPv6 opens a channel but stream attachment does not become ready; zero payload bytes are uploaded. That failure remains open. Route/MTU changes and full SCTP/CLI integration remain pending. [Run records](../ref/UPSTREAM).
+An IPv6 run fails before stream readiness; a traced retry [verifies 40000 bytes](../ref/os-transport/safari-sctp-window-v6-proof.json). That stall is unexplained. SCTP/CLI integration remains open. [Runs](../ref/UPSTREAM).
