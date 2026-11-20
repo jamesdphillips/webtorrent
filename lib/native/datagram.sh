@@ -3,6 +3,8 @@
 . "$LIB_DIR/native/build-datagram.sh"
 udp_open() {
 	udp_dir=$1; udp_pid= udp_reader=;udp_generation=0
+	[ "$#" -lt 3 ] || [ "$(wc -c < "$3")" -eq 28 ] || return 1
+	udp_port=${3:+bind}
 	case $2 in ''|*[!0-9]*|????????*) return 1 ;; esac
 	[ "$2" -le 65535 ] || return 1
 	mkdir -p "$udp_dir" || return 1
@@ -11,7 +13,8 @@ udp_open() {
 	fi
 	mkfifo "$udp_dir/in" "$udp_dir/out" || return 1
 	exec 7<>"$udp_dir/in"
-	"$udp_binary" "$2" < "$udp_dir/in" > "$udp_dir/out" 3>&- 4<&- 7>&- 8<&- & udp_pid=$!
+	"$udp_binary" "${udp_port:-$2}" < "$udp_dir/in" > "$udp_dir/out" 3>&- 4<&- 7>&- 8<&- & udp_pid=$!
+	[ "$#" -lt 3 ] || cat "$3" >&7
 	exec 8<"$udp_dir/out"
 	udp_receive || return 1
 	[ ! -s "$udp_dir/body" ] || return 1

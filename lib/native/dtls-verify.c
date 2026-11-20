@@ -1,4 +1,3 @@
-/* OS certificate and identity calls. */
 #include "os-block.h"
 #include "dtls.h"
 #include "os-security.h"
@@ -43,19 +42,19 @@ int read_identity(char *password) {
 	void *values[2];
 	void *items,*options,*data,*identity;
 	size=read(3,blob,8192);
-	if (size<1||size==8192) return 1;
+	if (size<1||size==8192)return 1;
 	data=CFDataCreate(0,blob,size);
 	keys[0]=kSecImportExportPassphrase;
 	keys[1]=kSecImportToMemoryOnly;
 	values[0]=CFStringCreateWithCString(0,password,134217984);
 	values[1]=kCFBooleanTrue;
-	if (!data||!values[0]) return 1;
+	if (!data||!values[0])return 1;
 	options=CFDictionaryCreate(0,keys,values,2,0,0);
-	if (!options) return 1;
-	if (SecPKCS12Import(data,options,&items)) return 1;
-	if (CFArrayGetCount(items)==0) return 1;
+	if (!options)return 1;
+	if (SecPKCS12Import(data,options,&items))return 1;
+	if (CFArrayGetCount(items)==0)return 1;
 	identity=CFDictionaryGetValue(CFArrayGetValueAtIndex(items,0),kSecImportItemIdentity);
-	if (identity==0) return 1;
+	if (identity==0)return 1;
 	local_identity=sec_identity_create(identity);
 	return local_identity==0;
 }

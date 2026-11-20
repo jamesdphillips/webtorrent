@@ -13,3 +13,5 @@ Stream frames start with a four-byte little-endian length, then a 28-byte Darwin
 [Poll controls](datagram-poll.md) set one-shot deadlines or cancel them. Tagged notifications let the shell discard stale expirations. Protocol code tracks absolute deadlines with the clock and handles retries.
 
 [Arrival time](datagram-time.md) · [Checks](checks.md) · [DTLS framing](transport-io.md)
+
+[Specific local binds](datagram-bind.md).
