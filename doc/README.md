@@ -10,6 +10,6 @@ See the [rule audit](audit.md) for the gaps found and fixed.
 
 [Engine choice](engines.md) · [Build setup](setup.md)
 
-[Small OS transport progress](transport.md) · [ICE host addresses](ice-hosts.md)
+[Small OS transport progress](transport.md) · [ICE host addresses](ice-hosts.md) · [Checklists](ice-check.md) · [ICE evidence](ice-proof.md)
 
 [Transport proof audit](proof.md) · [Dependency cost](dependencies.md)

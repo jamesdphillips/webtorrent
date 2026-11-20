@@ -1,0 +1,65 @@
+{
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+  "ice": "connected",
+  "connection": "connecting",
+  "answerApplied": true,
+  "error": null,
+  "stats": [
+    {
+      "type": "candidate-pair",
+      "state": "succeeded",
+      "nominated": false,
+      "selected": null,
+      "iceRole": null,
+      "selectedPair": false,
+      "requestsSent": 2,
+      "responsesReceived": 1
+    },
+    {
+      "type": "candidate-pair",
+      "state": "succeeded",
+      "nominated": true,
+      "selected": null,
+      "iceRole": null,
+      "selectedPair": false,
+      "requestsSent": 8,
+      "responsesReceived": 8
+    },
+    {
+      "type": "candidate-pair",
+      "state": "in-progress",
+      "nominated": false,
+      "selected": null,
+      "iceRole": null,
+      "selectedPair": false,
+      "requestsSent": 12,
+      "responsesReceived": 0
+    },
+    {
+      "type": "candidate-pair",
+      "state": "in-progress",
+      "nominated": false,
+      "selected": null,
+      "iceRole": null,
+      "selectedPair": false,
+      "requestsSent": 11,
+      "responsesReceived": 0
+    },
+    {
+      "type": "transport",
+      "state": null,
+      "nominated": null,
+      "selected": null,
+      "iceRole": "controlling",
+      "selectedPair": true,
+      "requestsSent": null,
+      "responsesReceived": null
+    }
+  ],
+  "events": [
+    "ice:checking",
+    "pc:connecting",
+    "ice:connected"
+  ],
+  "nativeSelected": true
+}

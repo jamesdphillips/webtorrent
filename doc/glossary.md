@@ -130,6 +130,8 @@ Interactive Connectivity Establishment: testing and selecting a network path bet
 
 A candidate gives an address and port for one stream component. Its foundation groups candidates of the same type, base IP, transport protocol and discovery server. See [RFC 8445 §5.1](../ref/os-transport/rfc8445.txt).
 
+A checklist holds candidate pairs in priority order for connectivity checks. A component is one independently transported part of a stream; WebRTC data channels use one component.
+
 ## STUN
 
 A protocol for checking reachability and finding a peer's public address. ICE uses it to check paths. See [RFC 8489](../ref/os-transport/rfc8489.txt).
