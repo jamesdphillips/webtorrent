@@ -1,0 +1,368 @@
+{
+  "cases": [
+    {
+      "case": "rexmit4_retry",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "ice": "connected",
+      "connection": "connected",
+      "channel": "open",
+      "ordered": true,
+      "stream": 1,
+      "receivedMessages": 1,
+      "nativeLaterVerified": true,
+      "maxRetransmits": 0,
+      "maxPacketLifeTime": null,
+      "sentFirst": true,
+      "sentNext": true,
+      "bufferedBytes": 0,
+      "pendingPeerBytes": 0,
+      "events": [
+        "ice:checking",
+        "pc:connecting",
+        "ice:connected",
+        "pc:connected",
+        "channel:open"
+      ],
+      "error": null,
+      "path": {
+        "addressFamily": 4,
+        "endpointPortsMatch": true
+      },
+      "bytesSent": 5003,
+      "bytesReceived": 3,
+      "postVerification": {
+        "bufferedBytes": 0,
+        "connection": "connected"
+      },
+      "native": {
+        "exitStatus": 0,
+        "negotiatedPR": true,
+        "abandonedMessages": 1,
+        "forwardEmissions": 2,
+        "forwardReceipts": 2,
+        "discardedInboundPackets": 2,
+        "discardedOutboundPackets": 4,
+        "queuedMessages": 0,
+        "pendingDeliveries": 0,
+        "receiveStoredBytes": 0,
+        "retainedChunks": 0,
+        "flightBytes": 0,
+        "timeoutEvents": 1,
+        "recordedActorsRetired": true
+      },
+      "test": {
+        "nativeFirstMessageBytes": 5000,
+        "browserFirstMessageBytes": 5000,
+        "laterMessageBytesEachWay": 3,
+        "lossMode": "drop",
+        "shell": "dash",
+        "continuousSafariRPC": true,
+        "lossBoundary": "Whole SCTP packets at the native DTLS boundary"
+      }
+    },
+    {
+      "case": "rexmit6",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "ice": "connected",
+      "connection": "connected",
+      "channel": "open",
+      "ordered": false,
+      "stream": 1,
+      "receivedMessages": 1,
+      "nativeLaterVerified": true,
+      "maxRetransmits": 0,
+      "maxPacketLifeTime": null,
+      "sentFirst": true,
+      "sentNext": true,
+      "bufferedBytes": 0,
+      "pendingPeerBytes": 0,
+      "events": [
+        "ice:checking",
+        "pc:connecting",
+        "ice:connected",
+        "pc:connected",
+        "channel:open"
+      ],
+      "error": null,
+      "path": {
+        "addressFamily": 6,
+        "endpointPortsMatch": true
+      },
+      "bytesSent": 5003,
+      "bytesReceived": 3,
+      "postVerification": {
+        "bufferedBytes": 0,
+        "connection": "connected"
+      },
+      "native": {
+        "exitStatus": 0,
+        "negotiatedPR": true,
+        "abandonedMessages": 1,
+        "forwardEmissions": 2,
+        "forwardReceipts": 3,
+        "discardedInboundPackets": 2,
+        "discardedOutboundPackets": 4,
+        "queuedMessages": 0,
+        "pendingDeliveries": 0,
+        "receiveStoredBytes": 0,
+        "retainedChunks": 0,
+        "flightBytes": 0,
+        "timeoutEvents": 1,
+        "recordedActorsRetired": true
+      },
+      "test": {
+        "nativeFirstMessageBytes": 5000,
+        "browserFirstMessageBytes": 5000,
+        "laterMessageBytesEachWay": 3,
+        "lossMode": "drop",
+        "shell": "/bin/sh",
+        "continuousSafariRPC": true,
+        "lossBoundary": "Whole SCTP packets at the native DTLS boundary"
+      }
+    },
+    {
+      "case": "timed4",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "ice": "connected",
+      "connection": "connected",
+      "channel": "open",
+      "ordered": true,
+      "stream": 1,
+      "receivedMessages": 1,
+      "nativeLaterVerified": true,
+      "maxRetransmits": null,
+      "maxPacketLifeTime": 800,
+      "sentFirst": true,
+      "sentNext": true,
+      "bufferedBytes": 0,
+      "pendingPeerBytes": 0,
+      "events": [
+        "ice:checking",
+        "pc:connecting",
+        "ice:connected",
+        "pc:connected",
+        "channel:open"
+      ],
+      "error": null,
+      "path": {
+        "addressFamily": 4,
+        "endpointPortsMatch": true
+      },
+      "bytesSent": 5003,
+      "bytesReceived": 3,
+      "postVerification": {
+        "bufferedBytes": 0,
+        "connection": "connected"
+      },
+      "native": {
+        "exitStatus": 0,
+        "negotiatedPR": true,
+        "abandonedMessages": 1,
+        "forwardEmissions": 2,
+        "forwardReceipts": 1,
+        "discardedInboundPackets": 3,
+        "discardedOutboundPackets": 4,
+        "queuedMessages": 0,
+        "pendingDeliveries": 0,
+        "receiveStoredBytes": 0,
+        "retainedChunks": 0,
+        "flightBytes": 0,
+        "timeoutEvents": 1,
+        "recordedActorsRetired": true
+      },
+      "test": {
+        "nativeFirstMessageBytes": 5000,
+        "browserFirstMessageBytes": 5000,
+        "laterMessageBytesEachWay": 3,
+        "lossMode": "drop",
+        "shell": "dash",
+        "continuousSafariRPC": true,
+        "lossBoundary": "Whole SCTP packets at the native DTLS boundary"
+      }
+    },
+    {
+      "case": "timed6",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "ice": "connected",
+      "connection": "connected",
+      "channel": "open",
+      "ordered": false,
+      "stream": 1,
+      "receivedMessages": 1,
+      "nativeLaterVerified": true,
+      "maxRetransmits": null,
+      "maxPacketLifeTime": 800,
+      "sentFirst": true,
+      "sentNext": true,
+      "bufferedBytes": 0,
+      "pendingPeerBytes": 0,
+      "events": [
+        "ice:checking",
+        "pc:connecting",
+        "ice:connected",
+        "pc:connected",
+        "channel:open"
+      ],
+      "error": null,
+      "path": {
+        "addressFamily": 6,
+        "endpointPortsMatch": true
+      },
+      "bytesSent": 5003,
+      "bytesReceived": 3,
+      "postVerification": {
+        "bufferedBytes": 0,
+        "connection": "connected"
+      },
+      "native": {
+        "exitStatus": 0,
+        "negotiatedPR": true,
+        "abandonedMessages": 1,
+        "forwardEmissions": 2,
+        "forwardReceipts": 1,
+        "discardedInboundPackets": 3,
+        "discardedOutboundPackets": 4,
+        "queuedMessages": 0,
+        "pendingDeliveries": 0,
+        "receiveStoredBytes": 0,
+        "retainedChunks": 0,
+        "flightBytes": 0,
+        "timeoutEvents": 1,
+        "recordedActorsRetired": true
+      },
+      "test": {
+        "nativeFirstMessageBytes": 5000,
+        "browserFirstMessageBytes": 5000,
+        "laterMessageBytesEachWay": 3,
+        "lossMode": "drop",
+        "shell": "/bin/sh",
+        "continuousSafariRPC": true,
+        "lossBoundary": "Whole SCTP packets at the native DTLS boundary"
+      }
+    },
+    {
+      "case": "rexmit1_4_prefix",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "ice": "connected",
+      "connection": "connected",
+      "channel": "open",
+      "ordered": true,
+      "stream": 1,
+      "receivedMessages": 1,
+      "nativeLaterVerified": true,
+      "maxRetransmits": 1,
+      "maxPacketLifeTime": null,
+      "sentFirst": true,
+      "sentNext": true,
+      "bufferedBytes": 0,
+      "pendingPeerBytes": 0,
+      "events": [
+        "ice:checking",
+        "pc:connecting",
+        "ice:connected",
+        "pc:connected",
+        "channel:open"
+      ],
+      "error": null,
+      "path": {
+        "addressFamily": 4,
+        "endpointPortsMatch": true
+      },
+      "bytesSent": 5003,
+      "bytesReceived": 3,
+      "postVerification": {
+        "bufferedBytes": 0,
+        "connection": "connected"
+      },
+      "native": {
+        "exitStatus": 0,
+        "negotiatedPR": true,
+        "abandonedMessages": 1,
+        "forwardEmissions": 1,
+        "forwardReceipts": 1,
+        "discardedInboundPackets": 5,
+        "discardedOutboundPackets": 5,
+        "queuedMessages": 0,
+        "pendingDeliveries": 0,
+        "receiveStoredBytes": 0,
+        "retainedChunks": 0,
+        "flightBytes": 0,
+        "timeoutEvents": 2,
+        "recordedActorsRetired": true,
+        "acknowledgedPrefixBytesAtAbandonment": 1024,
+        "receiveBytesFreedByForward": 1160
+      },
+      "test": {
+        "nativeFirstMessageBytes": 40000,
+        "browserFirstMessageBytes": 5000,
+        "laterMessageBytesEachWay": 3,
+        "lossMode": "tail",
+        "shell": "dash",
+        "continuousSafariRPC": true,
+        "lossBoundary": "Whole SCTP packets at the native DTLS boundary"
+      }
+    },
+    {
+      "case": "timed5000_6_prefix",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "ice": "connected",
+      "connection": "connected",
+      "channel": "open",
+      "ordered": false,
+      "stream": 1,
+      "receivedMessages": 1,
+      "nativeLaterVerified": true,
+      "maxRetransmits": null,
+      "maxPacketLifeTime": 5000,
+      "sentFirst": true,
+      "sentNext": true,
+      "bufferedBytes": 0,
+      "pendingPeerBytes": 0,
+      "events": [
+        "ice:checking",
+        "pc:connecting",
+        "ice:connected",
+        "pc:connected",
+        "channel:open"
+      ],
+      "error": null,
+      "path": {
+        "addressFamily": 6,
+        "endpointPortsMatch": true
+      },
+      "bytesSent": 5003,
+      "bytesReceived": 3,
+      "postVerification": {
+        "bufferedBytes": 0,
+        "connection": "connected"
+      },
+      "native": {
+        "exitStatus": 0,
+        "negotiatedPR": true,
+        "abandonedMessages": 1,
+        "forwardEmissions": 2,
+        "forwardReceipts": 1,
+        "discardedInboundPackets": 4,
+        "discardedOutboundPackets": 5,
+        "queuedMessages": 0,
+        "pendingDeliveries": 0,
+        "receiveStoredBytes": 0,
+        "retainedChunks": 0,
+        "flightBytes": 0,
+        "timeoutEvents": 3,
+        "recordedActorsRetired": true,
+        "acknowledgedPrefixBytesAtAbandonment": 1024,
+        "receiveBytesFreedByForward": 1160
+      },
+      "test": {
+        "nativeFirstMessageBytes": 40000,
+        "browserFirstMessageBytes": 5000,
+        "laterMessageBytesEachWay": 3,
+        "lossMode": "tail",
+        "shell": "/bin/sh",
+        "continuousSafariRPC": true,
+        "lossBoundary": "Whole SCTP packets at the native DTLS boundary"
+      }
+    }
+  ]
+}
