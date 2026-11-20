@@ -1,0 +1,36 @@
+{
+  "observation": "Filtered Safari RPC observations at transfer completion, with native file checks",
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "ice": "connected",
+    "connection": "connected",
+    "channel": "open",
+    "ordered": true,
+    "stream": 1,
+    "uploadedBytes": 40000,
+    "requests": 3,
+    "haves": [0, 1],
+    "bufferedBytes": 0,
+    "pendingPeerBytes": 0,
+    "bytesSent": 40118,
+    "bytesReceived": 142,
+    "error": null
+  },
+  "path": {
+    "nativeAddressFamily": 4,
+    "endpointPortsMatch": true
+  },
+  "native": {
+    "verifiedPieces": 2,
+    "verifiedPayloadBytes": 40000,
+    "queuedSendMessages": 0,
+    "pendingDeliveryMessages": 0,
+    "receiveStoredBytes": 0,
+    "exitStatus": 0,
+    "recordedActorsRetired": true
+  },
+  "afterNativeStop": {
+    "ice": "failed",
+    "connection": "failed"
+  }
+}
