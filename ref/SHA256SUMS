@@ -122,3 +122,4 @@ cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ref/os-transpo
 2424da9e37e936bb8ef9859c2ba327c684657435518a09fdec9541c35a23fa95  ref/os-transport/safari-torrent-channel-proof.json
 de9ca582c0892077ff070c646645d3afe01e35734b2557f364f7157af13e3a6c  ref/os-transport/safari-torrent-channel-v6-proof.json
 c4327cb7db33777782c638de632033b2474c8263a33a7f8d36961a23b45eda74  ref/os-transport/safari-native-seed-proof.json
+78aa5168338fd789e7ef4e5eeb6e4e7d818b07a8d5652ca1c6357a7d16248761  ref/os-transport/safari-sctp-window-proof.json
