@@ -143,3 +143,7 @@ Stream Control Transmission Protocol: the reliable message transport used inside
 ## DCEP
 
 Data Channel Establishment Protocol: OPEN and ACK messages that set up a WebRTC channel on SCTP streams. See [RFC 8832](../ref/os-transport/rfc8832.txt) and [codec scope](dcep.md).
+
+## SHA-1
+
+A 160-bit hash used by v1 BitTorrent and STUN message integrity. See [BEP 3](../ref/bittorrent/bep_0003.rst) and [RFC 8489](../ref/os-transport/rfc8489.txt).

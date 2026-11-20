@@ -5,7 +5,7 @@ for check in contrib check-project-quotas quota-categories extension-quotas bind
     torrent-url magnet magnet-reject utp-metadata download tracker-response udp-tracker-wire udp-tracker udp-resolver-cancel peer-pool peer-pool-finish peer-progress peer-connect peer-close peer-download peer-concurrent peer-failover peer-supervision pipeline pex pex-update pex-forward pex-live pex-outgoing pex-cli resume-store resume-cli resume-http seed seed-concurrent utp-seed utp-interop seed-tiny seed-mixed seed-utp-cancel clock datagram datagram-bind datagram-deadline datagram-time datagram-dns tcp-accept \
     utp-wire utp-session utp-socket utp-receive utp-reorder utp-send utp-send-stream utp-loss utp-congestion utp-congestion-socket utp-stream utp-stream-loss utp-stream-half utp-stream-window utp-stream-cancel utp-route utp-pool utp-controller utp-pool-cancel utp-peer utp-peer-force dht-shared-queue dht-packet dht-routing dht-lookup dht-datagram dht-token dht-worker dht-worker-sh dht-cli dht-utp private-tracker dtls-handshake udp \
     udp-route dtls-relay sctp sctp-session rto sctp-tx sctp-retry sctp-rx \
-    browser-receive dcep stun stun-reply ice-hosts ice-host-record ice-host-bind ice-check; do
+    browser-receive dcep stun stun-reply ice-packet ice-packet-reject ice-packet-owner ice-packet-job ice-hosts ice-host-record ice-host-bind ice-check; do
     dash "test/$check.sh"
 done
 for mode in duplicate unsolicited unaligned wrong-index wrong-size corrupt short oversized flood; do
