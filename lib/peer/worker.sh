@@ -11,7 +11,6 @@ seed_peer_exec() {
 		: > "$seed_root/utp-peers/$$"
 	fi
 	printf '0\n' > "$work/uploaded"
-	. "$LIB_DIR/core/children.sh"
 	. "$LIB_DIR/dht/client.sh"
 	. "$LIB_DIR/peer/wire.sh"
 	. "$LIB_DIR/peer/hello.sh"

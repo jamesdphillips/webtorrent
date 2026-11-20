@@ -22,8 +22,6 @@ seed_accept_close() {
 seed_accept_exec() {
 	set -eu
 	root=$1;work=$1;workers=;sleeper=;ticker=;retired=0;stopping=no
-	. "$LIB_DIR/core/children.sh"
-	. "$LIB_DIR/core/clock.sh"
 	. "$LIB_DIR/peer/jobs.sh"
 	. "$LIB_DIR/core/http.sh"
 	. "$LIB_DIR/tracker/client.sh"

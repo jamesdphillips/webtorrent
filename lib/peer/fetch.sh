@@ -9,8 +9,8 @@ peer_fetch_exec() {
 	set -eu
 	pool_root=$1;work=$1/downloads/$2;host=$3;port=$4;expected_id=$5;resume=$6;state=$7
 	peer_transport=${8-auto}
-	. "$LIB_DIR/core/children.sh"
-	. "$LIB_DIR/peer/connect.sh"
+	. "$LIB_DIR/dht/client.sh"
+	. "$LIB_DIR/peer/hello.sh"
 	read_child=;net=;watcher=;peer_timer=;peer_poll=yes
 	pex_root=$pool_root;pex_fixed_port=$port;pex_due=0;pex_scan=0;pex_listen=0
 	: > "$work/pex-sent"
@@ -24,9 +24,7 @@ peer_fetch_exec() {
 		sleep .01
 	done
 	watch_parent "$launcher" "$$" & watcher=$!
-	. "$LIB_DIR/dht/client.sh"
 	. "$LIB_DIR/peer/wire.sh"
-	. "$LIB_DIR/peer/hello.sh"
 	. "$LIB_DIR/peer/transfer.sh"
 	. "$LIB_DIR/pex/forward.sh"
 	for file in info-sha peer-id;do ln "$pool_root/$file" "$work/$file";done

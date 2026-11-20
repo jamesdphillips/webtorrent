@@ -27,7 +27,6 @@ function download_plan(    j,k,node,part,path,suffix,seed,seeds,n,old) {
 		printf "%02x",b_bytes[b_at[pieces]+j] > (plan_dir "/hashes")
 		if (j%20==19) printf "\n" > (plan_dir "/hashes")
 	}
-	# Create an empty hash list for empty torrents too.
 	printf "%s","" > (plan_dir "/hashes")
 	for (j=1;j<=num_files;j++) {
 		path=""; suffix=url_part(name)

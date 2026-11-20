@@ -86,7 +86,11 @@ A keyed message digest. DHT tokens use it to bind a sender's IP address to a sho
 
 ## Info hash
 
-The SHA-1 digest of a torrent's encoded info section. It identifies the torrent.
+The digest of a torrent's encoded info section. V1 uses SHA-1; v2 uses SHA-256 and truncates it to 20 bytes for some peer-discovery uses. It identifies the torrent.
+
+## Merkle tree
+
+A binary tree of hashes. Each parent hashes its two children. A known root can authenticate lower layers or data blocks. [BEP 52](../ref/bittorrent/bep_0052.rst) uses SHA-256 and zero hashes for missing leaves.
 
 ## Streams
 

@@ -12,4 +12,4 @@ torrent_run info "$PWD/file.torrent" "$PWD" no "$PWD/.webtorrent-state" 6881 no 
 
 Other entry points: `native/build-datagram.sh` → `build_datagram OUTPUT`; `native/build-transport.sh` → `build_transport OUTPUT`; `ice/reply.sh` → `stun_reply USER PASS IP PORT`; `ice/route.sh` → `udp_route` with the [router arguments](udp-route.md).
 
-Helpers share state inside `torrent_run`. Call codecs with awk. [µTP streams](utp-stream.md). `dash test/library.sh` checks isolated calls and native builds. [Budgets](modules.md).
+Helpers share state; call codecs with awk. [µTP streams](utp-stream.md) · [Merkle roots](v2.md). `dash test/library.sh` checks isolated calls and native builds. [Budgets](modules.md).

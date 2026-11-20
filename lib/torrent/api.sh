@@ -26,7 +26,7 @@ torrent_exec() {
 	od -An -v -tu1 "$source" > "$work/bytes" || fail 'cannot read torrent'
 	awk -v info_file="$work/info" -f "$LIB_DIR/core/utf8.awk" \
 		-f "$LIB_DIR/core/bencode.awk" -f "$LIB_DIR/core/json.awk" \
-		-f "$LIB_DIR/metainfo/discovery.awk" -f "$LIB_DIR/metainfo/files.awk" -f "$LIB_DIR/metainfo/info.awk" \
+		-f "$LIB_DIR/metainfo/discovery.awk" -f "$LIB_DIR/metainfo/files.awk" -f "$LIB_DIR/metainfo/v2.awk" -f "$LIB_DIR/metainfo/info.awk" \
 		-v plan_dir="$work" -v download="$([ "$mode" != info ] && printf yes)" \
 		"$work/bytes" > "$work/json" || exit 1
 	private=$(cat "$work/private")
@@ -41,10 +41,21 @@ torrent_exec() {
 		torrent_download
 		return
 	fi
-	hash=$(openssl dgst -sha1 "$work/info") || fail 'cannot hash torrent info'
+	digest=sha1;hash_size=40
+	if [ -f "$work/v2" ];then
+		export LIB_DIR
+		base=$(cat "$work/v2");digest=sha256;hash_size=64
+		while IFS= read -r root;do
+			/bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec "$@"' merkle "$base" < "$work/layer-$root" > "$work/root-hash" & peer_jobs=$!
+			wait "$peer_jobs" || fail 'invalid piece layer'
+			peer_jobs=
+			[ "$(od -An -v -tx1 "$work/root-hash" | tr -d ' \n')" = "$root" ] || fail 'piece layer root mismatch'
+		done < "$work/v2-layers"
+	fi
+	hash=$(openssl dgst -"$digest" "$work/info") || fail 'cannot hash torrent info'
 	hash=${hash##* }
-	[ "${#hash}" -eq 40 ] || fail 'invalid SHA-1 result'
-	case $hash in *[!0123456789abcdef]*) fail 'invalid SHA-1 result' ;; esac
+	[ "${#hash}" -eq "$hash_size" ] || fail 'invalid info hash'
+	case $hash in *[!0123456789abcdef]*) fail 'invalid info hash' ;; esac
 	printf '{"InfoHash":"%s",' "$hash"
 	cat "$work/json"
 }

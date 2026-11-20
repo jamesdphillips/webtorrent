@@ -31,13 +31,7 @@ torrent_seed() {
 	seed_snapshot
 	. "$LIB_DIR/tracker/client.sh"
 	. "$LIB_DIR/tracker/seed.sh"
-	. "$LIB_DIR/peer/seed.sh"
-	. "$LIB_DIR/peer/wire.sh"
-	. "$LIB_DIR/peer/hello.sh"
-	. "$LIB_DIR/peer/metadata.sh"
-	. "$LIB_DIR/peer/metadata-seed.sh"
 	. "$LIB_DIR/peer/jobs.sh"
-	. "$LIB_DIR/native/build-datagram.sh"
 	tracker_identity || exit 1
 	piece_length=$(cat "$work/piece-length")
 	num_pieces=$(wc -l < "$work/hashes")
