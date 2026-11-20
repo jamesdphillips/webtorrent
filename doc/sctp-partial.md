@@ -2,8 +2,8 @@
 
 [WebRTC](glossary.md#webrtc) requires timed and retry-limited message delivery. The [saved specification](../ref/os-transport/rfc3758.txt) defines FORWARD TSN: the sender tells a receiver which missing data it has abandoned. Complete stranded messages still need delivery.
 
-The private receiver parses this control only after negotiation. It advances receipt through stored gaps, drops incomplete messages crossed by the skip and preserves complete ordered/unordered messages. It handles stream sequence wrap and stale controls without regressing state.
+The private sender expires queued messages, counts fast/timer retries and abandons whole messages without granting congestion credit. An unfinished acknowledged prefix reserves a skipped terminal TSN. FORWARD and DATA share a retry timer. The receiver drops partial messages while preserving complete stranded messages.
 
-Both shells pass 151 assertions, including malformed-control rejection, TSN/stream wrap, a large serial jump and a full-cache fragmented discard that preserves another stream's message and restores credit. [Run records](../ref/UPSTREAM).
+Both shells pass 386 sender and 151 receiver assertions, plus reliable-sender regressions. Cases cover lost control, a full sender ring, prefix expiration, wrap, malformed ACKs and full-cache discard. [Runs](../ref/UPSTREAM).
 
-This receive primitive is isolated. Negotiation and sender abandonment are not yet connected to the reactor. Timed/retry-limited policies, stream reset and full integration remain open.
+These primitives remain isolated. Peer negotiation, channel/browser policy integration, stream reset and full CLI integration remain open.
