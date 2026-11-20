@@ -29,12 +29,22 @@ function ice_status(s,p,    i,id,list,component,pending,valid,required,nominated
 	}
 	s["state"]=(failed?"Failed":lists&&lists==complete?"Completed":"Running")
 }
-function ice_select(s,p,q,t,id,    list,component,i,token,check) {
+function ice_select(s,p,q,t,id,    list,component,i,token,check,previous,best,valid) {
 	if(p[id,"generation"]!=s["generation"]||p[id,"invalid"])return 0
 	list=p[id,"list"];component=p[id,"component"]
 	if(s["list-forced",list])return 0
-	if(s["selected",list,component]!="")return s["selected",list,component]==id
-	s["selected",list,component]=id;p[id,"nominated"]=1
+	previous=s["selected",list,component]
+	if(previous!=""&&s["role"]!="controlled")return previous==id
+	p[id,"nominated"]=1;best=id
+	if(s["role"]=="controlled"){
+		for(i=1;i<=p["valid-n"];i++){
+			valid=p["valid-list",i]
+			if(p[valid,"list"]==list&&p[valid,"component"]==component&&p[valid,"nominated"]&&!p[valid,"invalid"]&&ice_better(p,valid,best))best=valid
+		}
+		# Accepted higher nominations must finish their triggered validation first.
+		for(i=1;i<=p["n"];i++)if(p[i,"list"]==list&&p[i,"component"]==component&&p[i,"remote-nominate"]&&p[i,"state"]!~/^(Failed|Removed|Discarded)$/&&!p[p[i,"valid"],"nominated"]&&ice_better(p,i,best))return 1
+	}
+	s["selected",list,component]=best
 	delete s["nominating",list,component]
 	for(i=1;i<=p["n"];i++)if(p[i,"list"]==list&&p[i,"component"]==component){p[i,"state"]="Removed";p[i,"nominate"]="";p[i,"remote-nominate"]=""}
 	ice_queue_remove(p,q,list,component)

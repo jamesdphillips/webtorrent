@@ -1,7 +1,7 @@
 # Authenticated inbound checks queue work. Canceled transactions remain correlatable.
 function ice_trigger(s,p,q,t,id,nominate,    token,list) {
 	if(id<1||id>p["n"]||id!=int(id)||p[id,"state"]=="Discarded"||(nominate!=0&&nominate!=1))return 0
-	if(p[id,"state"]=="Removed")return !nominate||(s["role"]=="controlled"&&s["selected",p[id,"list"],p[id,"component"]]==p[id,"valid"])
+	if(p[id,"state"]=="Removed")return !nominate||(s["role"]=="controlled"&&p[id,"valid"]!=""&&ice_select(s,p,q,t,p[id,"valid"]))
 	if(nominate){
 		if(s["role"]!="controlled")return 0
 		p[id,"remote-nominate"]=1
