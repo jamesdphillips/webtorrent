@@ -1,12 +1,8 @@
 build_transport() ( build_transport_exec "$@"; )
 build_transport_exec() {
 	set -eu
-	[ "$#" -eq 1 ] && [ -n "$1" ] || exit 1
-	case $1 in /*) output=$1 ;; *) output=$PWD/$1 ;; esac
-	[ ! -d "$output" ] || { printf 'Output must be a file.\n' >&2; exit 1; }
-	. "$LIB_DIR/core/work.sh"
-	work_open webtorrent-build
-	. "$LIB_DIR/native/c-source.sh"
+	. "$LIB_DIR/native/build.sh"
+	native_build_open "$@"
 	for file in "$LIB_DIR/native/os-block.c" "$LIB_DIR/native/dtls-verify.c" "$LIB_DIR/native/dtls-client.c"; do
 		c_source "$file" > "$work/${file##*/}" || exit 1
 	done
