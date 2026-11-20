@@ -88,3 +88,12 @@ cea95db1eaf8708e03b1573348856d44b7436a6c29d7bc06a70d8fc4e78b6e40  ref/libtorrent
 926f0ed06bb2b2bdf9cf24bb10733bd5005e1da51bc82450819b396e85284ca9  ref/libtorrent/v2-tests/v2_unordered_files.torrent
 7b56392fe9b67e3ea733b9fd9dac923868fb634a430201ba4acb182592e6579f  ref/libtorrent/v2-tests/v2_zero_root.torrent
 e5dfe3b5e0c6b4100b621d435e161ff2b716769ec4dd088a7b11e05078224f49  ref/libtorrent/v2-tests/v2_zero_root_small.torrent
+9715b55d11caa499d34a6e23498c766fe1ece4ace57777553313e27d688dee78  ref/transmission/macos-4.1.4/COPYING
+e2f0a01456484a4d0a292019636e848df7750847208570befada0d355aa5b0e5  ref/transmission/macos-4.1.4/Controller.mm
+f1a2a436c118632b6f629cc3917b5b10249169973b3667e0cd1572c4ac91f1c6  ref/transmission/macos-4.1.4/Defaults.plist
+78176499683c1e601241d901486dfdebcd0d511826e67905dd54881f5dc1d7e3  ref/transmission/macos-4.1.4/bsd-3-clause.txt
+8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643  ref/transmission/macos-4.1.4/gpl-2.0.txt
+3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  ref/transmission/macos-4.1.4/gpl-3.0.txt
+f9c4c77baa3828004ee54b8a4f2db2e88ed44a6237a493965bf551fac0fcb62d  ref/transmission/macos-4.1.4/mit.txt
+080d715e698589fdccc886cc35209f129763d3dc60e0c83a77617226853c2810  ref/transmission/macos-4.1.4/net.cc
+baa86d516c9dcee10c0c12a9f642bbd545c1859b708286eb6ffe4fabc6f7a0cd  ref/transmission/macos-4.1.4/platform.cc

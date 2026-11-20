@@ -1,4 +1,5 @@
 interop_start() {
+    [ "$(plutil -extract CFBundleGetInfoString raw -o - "$app/Contents/Info.plist")" = "$expected_version" ] || return 1
     mkdir "$app_root/$1"
     TRANSMISSION_HOME="$app_root/$1" "$app_binary" \
         -RPC NO -AutoImport NO -DHTGlobal NO -PEXGlobal NO -LocalPeerDiscoveryGlobal NO -NatTraversal NO \
@@ -18,9 +19,11 @@ interop_start() {
     done
     # Socket readiness precedes Launch Services registration.
     sleep 3
+    kill -0 "$app_pid" 2>/dev/null || return 1
     tries=0
     until open -a "$app" "$4";do
         tries=$((tries+1));[ "$tries" -lt 3 ] && kill -0 "$app_pid" 2>/dev/null || return 1;sleep 1
     done
     sleep 3
+    kill -0 "$app_pid" 2>/dev/null
 }

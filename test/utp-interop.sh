@@ -7,6 +7,7 @@ app_binary=$app/Contents/MacOS/Transmission
 if ps -axo comm= | awk -v app="$app_binary" '$0==app{found=1}END{exit !found}';then
     printf 'SKIP: quit Transmission before its isolated interoperability check\n';exit 0
 fi
+expected_version=$(plutil -extract CFBundleGetInfoString raw -o - "$app/Contents/Info.plist")
 interop_interface=$(/sbin/route -n get default | awk '/interface:/{print $2;exit}')
 interop_host=$(/usr/sbin/ipconfig getifaddr "$interop_interface")
 [ -n "$interop_host" ] || exit 1
@@ -43,4 +44,5 @@ cmp "$app_root/payload" "$app_root/result"
 stop_children "$app_pid";app_pid=
 . ./test/utp-interop-reverse.sh
 version=$(plutil -extract CFBundleGetInfoString raw -o - "$app/Contents/Info.plist")
+[ "$version" = "$expected_version" ] || { printf 'App version changed during the test\n' >&2;exit 1; }
 printf 'PASS: Transmission %s, IPv4/IPv6 metadata, binary cross-file uTP in both directions, TCP acceptors stopped\n' "$version"
