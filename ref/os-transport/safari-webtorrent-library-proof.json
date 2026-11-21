@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-20",
+  "browser": "Safari",
+  "browserClient": {
+    "name": "WebTorrent",
+    "version": "3.0.21",
+    "publishedGitHead": "e75f75c7ac6b755c2eb36842c51806da8ff560ff",
+    "moduleUnmodified": true
+  },
+  "direction": "native seed to browser download",
+  "signaling": "local in-memory WebSocket shim and local callbacks",
+  "externalIceServers": false,
+  "uncachedStart": true,
+  "initialDownloadedBytes": 0,
+  "initialComplete": false,
+  "nativeUploadedBytes": 40000,
+  "browserDownloadedBytes": 40000,
+  "browserComplete": true,
+  "browserExactBytePatternVerified": true,
+  "bitTorrentWires": 1,
+  "browserErrors": null,
+  "browserWarnings": [],
+  "pairedIce": "connected",
+  "pairedConnection": "connected",
+  "unusedOffersClosed": 4,
+  "streamExit": 0,
+  "transportExit": 0,
+  "controllerExit": 0,
+  "browserClientDestroyed": true,
+  "tabClosed": true,
+  "actorsRetired": true,
+  "conditions": [
+    "same computer",
+    "forced native IPv4",
+    "fresh synthetic torrent identity",
+    "local file page",
+    "continuous Safari RPC through teardown",
+    "unchanged production seed_peer_exec with private connected-stream adapter"
+  ],
+  "limits": [
+    "One direction and one peer",
+    "Tracker signaling uses a local shim; no public tracker tested",
+    "Not public NAT traversal or throughput proof",
+    "Not a reverse common-library payload transfer",
+    "Native final SCTP stats retain one active outgoing control; full association shutdown unproven",
+    "Public CLI browser wiring unproven"
+  ]
+}
