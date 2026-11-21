@@ -1,0 +1,61 @@
+{
+  "signaling": "public",
+  "signalEvents": [
+    "ws:open",
+    "offer:sent",
+    "answer:received"
+  ],
+  "answered": true,
+  "localMessages": 0,
+  "ice": "connected",
+  "connection": "connected",
+  "channel": "open",
+  "uploadedBytes": 40000,
+  "requests": 3,
+  "haves": [
+    0,
+    1
+  ],
+  "bufferedBytes": 0,
+  "pendingPeerBytes": 0,
+  "stream": 1,
+  "bytesSent": 40118,
+  "bytesReceived": 142,
+  "error": null,
+  "date": "2026-11-20",
+  "browser": "Safari",
+  "tracker": "wss://tracker.openwebtorrent.com/",
+  "nativeVerifiedBytes": 40000,
+  "nativePayloadCmp": true,
+  "dtlsReadyObserved": true,
+  "selectedPortsReversed": true,
+  "peerIdentityLearnedFromOffer": true,
+  "trackerPeerIdChecked": true,
+  "productionPeerPool": true,
+  "suppliedDownloadTasks": false,
+  "borrowedStreamSurvivedWorkerCleanup": true,
+  "transportExit": 0,
+  "sessionExit": 0,
+  "controllerExit": 0,
+  "unassistedShutdown": true,
+  "actorsRetired": true,
+  "tabClosed": true,
+  "explicitUserApproval": true,
+  "conditions": [
+    "same computer",
+    "forced IPv4 native candidates",
+    "local file page",
+    "continuous Safari RPC",
+    "private discovery controller and transport launch hook; public CLI not used"
+  ],
+  "limits": [
+    "Not raw RTCStats",
+    "Candidate address equality not checked",
+    "Not public NAT traversal or throughput proof",
+    "Not common WebTorrent-library interoperability",
+    "One incoming browser tested; four-slot bound tested separately",
+    "Session slot retirement/retry, periodic announce and native-originated offers remain unfinished",
+    "Browser adapter retains the fixture's 180-second lifetime",
+    "Public CLI browser discovery remains unfinished"
+  ]
+}
