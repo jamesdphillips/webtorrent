@@ -41,18 +41,14 @@ ln "$base/clock" "$base/tracker/clock"
     <"$base/tracker/bind" >"$base/tracker/listener.log" 2>"$base/tracker/error" &server=$!
 port=$(test_wait_port "$server" "$base/tracker/port")
 seed_root=$base/seed
-awk 'BEGIN{for(i=0;i<40000;i++)printf "%c",i%256}' >"$seed_root/payload"
-{
-    printf 'd6:lengthi40000e4:name4:tiny7:padding20000:'
-    awk 'BEGIN{for(i=0;i<20000;i++)printf "%c",i%256}'
-    printf '12:piece lengthi32768e6:pieces40:'
-    for piece in 0 1;do dd if="$seed_root/payload" bs=32768 skip="$piece" count=1 2>/dev/null | openssl dgst -sha1 -binary;done
-    printf '7:privatei1ee'
-} >"$seed_root/info"
-openssl dgst -sha1 -binary "$seed_root/info" >"$seed_root/info-sha"
+case $rtc_format in
+    v1) . "$project/test/rtc-magnet-v1.sh" ;;
+    *) . "$project/test/rtc-magnet-tree.sh" ;;
+esac
 printf abcdefghijklmnopqrst >"$seed_root/peer-id"
 printf '32768\n' >"$seed_root/piece-length";printf '40000\n' >"$seed_root/total"
 printf '1\n' >"$seed_root/private";printf '0\n' >"$seed_root/now"
-for piece in 0 1;do dd if="$seed_root/payload" bs=32768 skip="$piece" count=1 2>/dev/null | openssl dgst -sha1 | sed 's/.*= //';done >"$seed_root/hashes"
 hash=$(od -An -v -tx1 "$seed_root/info-sha" | tr -d ' \n')
-uri="magnet:?xt=urn:btih:$hash&tr=ws%3A%2F%2F127.0.0.1%3A$port%2Fannounce"
+hash=${expected_hash-$hash}
+topics=${topics-xt=urn:btih:$hash}
+uri="magnet:?$topics&tr=ws%3A%2F%2F127.0.0.1%3A$port%2Fannounce"

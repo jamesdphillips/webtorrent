@@ -1,9 +1,9 @@
 # Remaining data-channel work
 
-Local branch `prototype/rtc` preserves the private prototype, fixtures and evidence. Its tools expect `/tmp/webtorrent-ice-prototype`. Edit the shipped runtime under `lib/rtc`.
+Edit shipped code under `lib/rtc`. Branch `prototype/rtc` preserves private work; its tools expect `/tmp/webtorrent-ice-prototype`.
 
-Complete [SCTP](glossary.md#sctp) message interleaving: couple fragment storage to acknowledgements and receive credit, add sender support and weighted channel scheduling, and coordinate reset, partial reliability and capability binding. Live I-DATA remains disabled.
+Complete [SCTP](glossary.md#sctp) interleaving: couple fragment storage to acknowledgements and receive credit, add sender support and weighted scheduling, and coordinate reset, partial reliability and capability binding. Live I-DATA remains disabled.
 
-Verify v2/dual-topic [WebRTC](glossary.md#webrtc) magnets. V1 metadata-to-pieces downloads pass in both shells. Finish TCP candidates for [ICE](glossary.md#ice). Trusted [TLS](glossary.md#tls) redirects and independent Safari, [NAT](glossary.md#nat) and [TURN](glossary.md#turn) checks remain open. External-traffic approvals are still pending.
+V1 [WebRTC](glossary.md#webrtc) downloads pass both shells; v2/hybrid pass dash. Final shell checks remain open after concurrent failures. [Evidence](../ref/os-transport/rtc-magnet-tree-proof.json). Finish TCP candidates for [ICE](glossary.md#ice). Trusted [TLS](glossary.md#tls) redirects and independent Safari, [NAT](glossary.md#nat) and [TURN](glossary.md#turn) checks remain open. External-traffic approvals are pending.
 
-The source/interface cap is 512 KiB. Current source uses 508986 bytes, leaving 15302 bytes. C uses 8168 bytes and must stay strictly below 8192. [Current runtime](rtc.md).
+Source uses 508986 of 524288 bytes; 15302 remain. Interfaces use 4389 bytes. C uses 8168 bytes and must stay below 8192. [Runtime](rtc.md).
