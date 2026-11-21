@@ -153,3 +153,4 @@ aebd5b92823c855eb66a3de0d6b6172d355e1b43b00217894ea114479a369af1  ref/os-transpo
 5a799bd05ca0af483e8f3dfbd4e1645968aed365529187f57ea8c98e6c5592a7  ref/os-transport/safari-webtorrent-library-proof.json
 15f4cf35663328629e1f1ae26dcc2b6e30359365a85afab5d7754b2fb460c95e  ref/os-transport/safari-webtorrent-reverse-proof.json
 1fbd6603fdee204de1a2d928ee10327be6a969c309c6d9f3e5ccdefc117056c1  ref/os-transport/native-sctp-shutdown-proof.json
+95a1d631f16641d243dad29114a12907841b12ab3deebd3942204939f2c029e5  ref/os-transport/apple-tls-server-name.md

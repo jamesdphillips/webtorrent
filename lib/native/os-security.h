@@ -22,3 +22,4 @@ int SecPKCS12Import(void *, void *, void **);
 void *sec_identity_create(void *);
 extern void *kSecImportExportPassphrase, *kSecImportToMemoryOnly;
 extern void *kSecImportItemIdentity, *kCFBooleanTrue;
+void sec_protocol_options_set_tls_server_name(void *, char *);

@@ -2,8 +2,15 @@
 #include "dtls.h"
 #include "os-network.h"
 #include "os-io.h"
+#include "os-security.h"
 void *queue,*conn,*verify_block,*rx,*done,*state;
 int failed,ready,tcp,notify;
+char *name;
+void tls_name(void *s,void *o){
+ o=nw_tls_copy_sec_protocol_options(o);
+ sec_protocol_options_set_tls_server_name(o,name);
+ sec_release(o);
+}
 void receive(void){
 	if(tcp)nw_connection_receive(conn,1,4096,rx);
 	else nw_connection_receive_message(conn,rx);
@@ -46,15 +53,15 @@ int main(int argc,char **argv){
 	notify=argc==9||argc==11;
 	if(notify){if(strcmp(argv[argc-1],"+"))return 1;argc--;}
 	if(argc!=8&&argc!=10)return 1;
-	tcp=!strcmp(argv[3],"tls")||!strcmp(argv[3],"tcp");
-	secure=!tcp&&strcmp(argv[3],"-");
+	tcp=!strcmp(argv[3],"tcp")+2*!strcmp(argv[3],"tls")+3*!strcmp(argv[3],"tls-name");
+	secure=!tcp&&strcmp(argv[3],"-");name=argv[7];
 	srv=!strcmp(argv[1],"-");
 	if(srv&&(!secure||argc!=10))return 1;
-	if(secure&&(read_fingerprint()||read_identity(argv[7])))return 1;
+	if(secure&&load_auth(argv[7]))return 1;
 	queue=dispatch_queue_create(argv[1],0);
 	done=dispatch_semaphore_create(0);
 	def=_nw_parameters_configure_protocol_default_configuration;
-	cfg=tcp?(!strcmp(argv[3],"tls")?def:_nw_parameters_configure_protocol_disable):(secure?os_block(argv[3]):_nw_parameters_configure_protocol_disable);
+	cfg=secure?os_block(argv[3]):tcp==3?os_block("tls_name"):tcp==2?def:_nw_parameters_configure_protocol_disable;
 	verify_block=os_block(argv[4]);
 	state=os_block(argv[5]);
 	rx=os_block(argv[6]);

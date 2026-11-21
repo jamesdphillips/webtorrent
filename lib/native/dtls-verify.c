@@ -12,9 +12,6 @@ void dtls_configure(void *self,void *opts){
 	sec_protocol_options_set_verify_block(opts,verify_block,queue);
 	sec_release(opts);
 }
-int read_fingerprint(void){
-	return read(4,pin,33)!=32;
-}
 void dtls_verify(void *self,void *meta,void *trust,char *reply){
 	void *ref,*chain,*der;
 	char sum[32];
@@ -33,11 +30,12 @@ void dtls_verify(void *self,void *meta,void *trust,char *reply){
 	if(ref) CFRelease(ref);
 }
 
-int read_identity(char *pass){
+int load_auth(char *pass){
 	char buf[8192];
 	int size;
 	void *k[2],*v[2];
 	void *list,*opts,*data,*ref;
+	if(read(4,pin,33)!=32)return 1;
 	size=read(3,buf,8192);
 	if(size<1||size==8192)return 1;
 	data=CFDataCreate(0,buf,size);

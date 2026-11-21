@@ -4,7 +4,6 @@
 /* Framed DTLS pipe, certificate and identity calls. */
 extern void *queue, *verify_block;
 extern int verified;
-int read_fingerprint(void);
-int read_identity(char *);
+int load_auth(char *);
 
 #endif

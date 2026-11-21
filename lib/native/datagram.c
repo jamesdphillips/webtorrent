@@ -1,11 +1,10 @@
 #include "os-datagram.h"
 #include "os-io.h"
 int map(char *a){
- char ip[4];
  if((a[1]!=2&&a[1]!=30)||a[0]!=(a[1]==2?16:28))return 0;
  if(a[1]==2){
-  memcpy(ip,a+4,4);memset(a+4,0,24);
-  a[0]=28;a[1]=30;a[18]=-1;a[19]=-1;memcpy(a+20,ip,4);
+  memcpy(a+20,a+4,4);memset(a+4,0,16);memset(a+24,0,4);
+  a[0]=28;a[1]=30;a[18]=-1;a[19]=-1;
  }
  return 1;
 }

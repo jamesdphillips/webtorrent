@@ -3,7 +3,7 @@ int io(int fd,void *data,int sz,int out){
  char *buf;int at;long n;
  buf=data;at=0;
  while(at<sz){
-  if(out)n=write(fd,buf+at,sz-at);else n=read(fd,buf+at,sz-at);
+  n=out?write(fd,buf+at,sz-at):read(fd,buf+at,sz-at);
   if(n<=0)return at?-1:n;
   at+=n;
  }
