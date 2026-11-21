@@ -11,8 +11,10 @@ child=
 trap 'kill "$child" 2>/dev/null || :; wait "$child" 2>/dev/null || :; exit' TERM INT HUP
 exec 3<>"$body.replies"
 nc -k -l 127.0.0.1 "$port" <"$body.replies" >"$body.requests" & child=$!
+exec 4<"$body.requests"
+if [ -n "${4-}" ];then . ./test/listen-port.sh;test_listen_port "$child" "$4";fi
 cr=$(printf '\r')
 while IFS= read -r line; do
     case $line in GET\ *) printf '%s\n' "$line" >> "$body.log" ;; esac
     case $line in "$cr") cat "$body.response" >&3 ;; esac
-done <"$body.requests"
+done <&4

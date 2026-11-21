@@ -23,7 +23,7 @@ deadline() {
     printf 'FAIL: pipeline deadline expired\n' >&2
     kill "$client" 2>/dev/null || :
 }
-port=$((42000+$$%10000)); announce=$((port+1))
+. ./test/listen-port.sh
 mkdir "$work/temp"
 awk 'BEGIN{for(i=0;i<300001;i++)printf "%c",i%256}' > "$work/payload"
 {
@@ -32,16 +32,17 @@ awk 'BEGIN{for(i=0;i<300001;i++)printf "%c",i%256}' > "$work/payload"
     dd if="$work/payload" bs=262144 skip=1 count=1 2>/dev/null | openssl dgst -sha1 -binary
     printf e
 } > "$work/info"
-url=http://127.0.0.1:$announce/announce
-{ printf 'd8:announce%s:%s4:info' "${#url}" "$url"; cat "$work/info"; printf e; } > "$work/file.torrent"
+dash test/pipeline-server.sh 0 "$work/payload" 262144 "$mode" "$work/windows" "$work/peer-port" 2> "$work/server.error" & server=$!
+port=$(test_wait_port "$server" "$work/peer-port") || { cat "$work/server.error";exit 1; }
 {
     printf 'd8:intervali60e5:peers6:'
     awk -v port="$port" 'BEGIN{printf "%c%c%c%c%c%c",127,0,0,1,int(port/256),port%256}'
     printf e
 } > "$work/tracker"
-dash test/webseed-server.sh "$announce" "$work/tracker" & tracker=$!
-dash test/pipeline-server.sh "$port" "$work/payload" 262144 "$mode" "$work/windows" 2> "$work/server.error" & server=$!
-sleep 1
+dash test/webseed-server.sh 0 "$work/tracker" '200 OK' "$work/tracker-port" & tracker=$!
+announce=$(test_wait_port "$tracker" "$work/tracker-port")
+url=http://127.0.0.1:$announce/announce
+{ printf 'd8:announce%s:%s4:info' "${#url}" "$url"; cat "$work/info"; printf e; } > "$work/file.torrent"
 TMPDIR=$work/temp
 export TMPDIR
 if [ "$shell" = system ]; then

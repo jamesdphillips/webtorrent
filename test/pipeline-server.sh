@@ -15,6 +15,7 @@ mkfifo "$work/in" "$work/out"
 exec 3<>"$work/out"
 nc -l 127.0.0.1 "$port" < "$work/out" > "$work/in" 3>&- & net=$!
 exec 4<"$work/in"
+if [ -n "${6-}" ];then . ./test/listen-port.sh;test_listen_port "$net" "$6";fi
 . ./lib/peer/wire.sh
 send_block() {
     peer_send 7 "$part" "$offset" "$size" 3> "$work/reply"
