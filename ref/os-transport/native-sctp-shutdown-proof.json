@@ -28,9 +28,25 @@
     "commands_and_responses_cleared": true,
     "owned_workers_and_controllers_retired": true
   },
+  "transport_owner": {
+    "prototype_commit": "d73fcec19f57dcb6750f84811807bea7fa3db220",
+    "original_session": 56732,
+    "exit_status": 0,
+    "shells": ["dash", "/bin/sh"],
+    "cases_per_shell": ["one-sided", "simultaneous", "idle-writer", "late-pending-input", "close-timeout"],
+    "generated_payload_bytes": [40000, 70001],
+    "exact_binary_comparison": true,
+    "idle_remote_writer_receives_eof": true,
+    "unaccepted_late_input_reports_failure": true,
+    "close_timeout_reports_failure_and_cleans_up": true,
+    "timeout_marker_regression_session": 77711,
+    "byte_stream_regression_session": 64853,
+    "owned_actors_retired": true
+  },
   "limits": [
     "Private prototype is not shipped in the CLI",
-    "Automatic remote EOF and browser-owner release integration remain open",
+    "File-only owner tests do not verify actual ICE/DTLS browser teardown",
+    "The staged setup-deadline correction has offline coverage only",
     "This is not browser, ICE, DTLS or public network interoperability proof"
   ]
 }
