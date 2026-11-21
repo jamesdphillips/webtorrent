@@ -1,20 +1,9 @@
-. "$LIB_DIR/core/children.sh"
+. "$LIB_DIR/core/crypto-job.sh"
 ice_auth() ( ice_filter auth "$@"; )
 ice_seal() ( ice_filter seal "$@"; )
 ice_filter() {
 	ICE_OWNER=$$;export ICE_OWNER LIB_DIR
 	exec /bin/sh -c '. "$LIB_DIR/ice/packet.sh";ice_crypto_exec "$@"' ice-crypto "$@"
-}
-ice_stop() {
-	[ -z "$1" ] || { kill -KILL "$1" 2>/dev/null || :;wait "$1" 2>/dev/null || :; }
-}
-ice_io() {
-	"$@" <&6 & job=$!
-	echo "$job" > job || return 1
-	code=0;wait "$job" || code=$?
-	: > job || return 1
-	job=
-	return "$code"
 }
 ice_crypto_exec() {
 	trap - 0
@@ -23,19 +12,7 @@ ice_crypto_exec() {
 	case $1 in auth|seal) ;; *) exit 1 ;; esac
 	case $2 in ''|*[!A-Za-z0-9+/]*) exit 1 ;; esac
 	[ "${#2}" -ge 22 ] && [ "${#2}" -le 256 ] || exit 1
-	tree=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-ice-crypto.XXXXXXXX") || exit 1
-	job=;guard=;parent_guard=;keeper=
-	trap 'stop_children "$keeper" "$guard" "$parent_guard";ice_stop "$job";rm -rf "$tree"' 0
-	trap 'exit 143' INT HUP TERM
-	owner=${ICE_OWNER-$PPID}
-	[ "$owner" -gt 1 ] && [ "$PPID" -gt 1 ] || exit 1
-	watch_parent "$owner" "$$" & guard=$!
-	if [ "$owner" != "$PPID" ];then watch_parent "$PPID" "$$" & parent_guard=$!;fi
-	CDPATH= cd "$tree" || exit 1
-	tree=$PWD
-	exec 6<&0
-	: > job || exit 1
-	(watch_parent "$$" "$guard" "$parent_guard";ice_stop "$(cat job)";rm -rf "$tree") & keeper=$!
+	crypto_open "${ICE_OWNER-$PPID}" ice-crypto
 	ice_io dd bs=1 count=65553 > packet 2>/dev/null || exit 1
 	[ "$(wc -c < packet)" -le 65552 ] || exit 1
 	ice_io od -An -v -tu1 packet > bytes || exit 1
