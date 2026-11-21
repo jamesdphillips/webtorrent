@@ -35,8 +35,9 @@ for signal in TERM KILL;do
     children=$tracker_server
     rm -rf "$root";rm "$barrier"/*
     [ "$signal" = TERM ] || break
-    dash test/peer-server.sh "$first" "$work/payload" 20000 first stall "$barrier" & first_server=$!;children="$children $first_server"
-    dash test/peer-server.sh "$last" "$work/payload" 20000 last stall "$barrier" & last_server=$!;children="$children $last_server"
-    sleep 1
+    kill "$tracker_server" 2>/dev/null || :;wait "$tracker_server" 2>/dev/null || :
+    children=
+    rm "$work"/*-port "$work/tracker.requests" "$work/tracker.replies"
+    . ./test/peer-listeners.sh
 done
 printf 'PASS: outgoing TCP workers, readers, sockets, and watchers stop after TERM and launcher death\n'

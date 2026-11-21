@@ -24,8 +24,6 @@ cleanup() {
 trap cleanup 0
 trap 'exit 130' INT
 trap 'exit 143' TERM HUP
-port=$((42000 + $$ % 10000))
-first=$((port+1)); last=$((port+2))
 awk 'BEGIN {for(i=0;i<40000;i++) printf "%c",i%256}' > "$work/payload"
 {
     printf 'd5:filesld6:lengthi27000e4:pathl1:aeed6:lengthi13000e4:pathl1:beee4:name6:bundle12:piece lengthi20000e6:pieces40:'
@@ -37,29 +35,7 @@ if [ "$scenario" = private-exchange ];then
     dd if="$work/info" bs=1 count="$(($(wc -c < "$work/info")-1))" 2>/dev/null > "$work/private"
     printf '7:privatei1ee' >> "$work/private";mv "$work/private" "$work/info"
 fi
-announce=http://127.0.0.1:$port/announce
-{
-    printf 'd8:announce%s:%s4:info' "${#announce}" "$announce"
-    cat "$work/info"
-    printf e
-} > "$work/file.torrent"
-{
-    if [ "$last_host" = ::1 ];then
-        printf 'd8:intervali60e5:peersld2:ip9:127.0.0.14:porti%seed2:ip3:::14:porti%seeee' "$first" "$last"
-    else
-    printf 'd8:intervali60e5:peers12:'
-    awk -v first="$first" -v last="$last" 'BEGIN {
-        printf "%c%c%c%c%c%c",127,0,0,1,int(first/256),first%256
-        printf "%c%c%c%c%c%c",127,0,0,1,int(last/256),last%256
-    }'
-    printf e
-    fi
-} > "$work/tracker"
-dash test/webseed-server.sh "$port" "$work/tracker" & tracker_server=$!;children="$children $tracker_server"
-# Each peer accepts one real client; probes would consume it.
-dash "$peer_server" "$first" "$work/payload" 20000 "$first_subset" "$first_mode" "$barrier" "$last" 127.0.0.1 & first_server=$!;children="$children $first_server"
-dash "$peer_server" "$last" "$work/payload" 20000 "$last_subset" "$last_mode" "$barrier" "$first" "$last_host" & last_server=$!;children="$children $last_server"
-sleep 1
+. ./test/peer-listeners.sh
 set --
 [ -z "${PEER_TEST_OPTION-}" ] || set -- "$PEER_TEST_OPTION"
 if [ "$scenario" = cancel ];then . ./test/peer-cancel.sh;exit;fi

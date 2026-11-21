@@ -18,6 +18,12 @@ mkfifo "$work/in" "$work/out"
 exec 3<>"$work/out"
 nc -l "$host" "$port" < "$work/out" > "$work/in" 3>&- & net=$!
 exec 4<"$work/in"
+if [ -n "${9-}" ];then
+    . ./test/listen-port.sh
+    test_listen_port "$net" "$9"
+    read -r port <"$9"
+    target=$(test_wait_port "$net" "$target")
+fi
 peer_read 68 "$work/hello"
 cat "$work/hello" >&3
 # Neither the false address nor the declared port may replace the dialed socket.

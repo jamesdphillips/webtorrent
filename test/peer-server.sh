@@ -19,6 +19,11 @@ mkfifo "$work/in" "$work/out"
 exec 3<>"$work/out"
 nc -l 127.0.0.1 "$port" < "$work/out" > "$work/in" 3>&- & net=$!
 exec 4<"$work/in"
+if [ -n "${9-}" ];then
+    . ./test/listen-port.sh
+    test_listen_port "$net" "$9"
+    read -r port <"$9"
+fi
 . ./lib/peer/wire.sh
 peer_read 68 "$work/hello" || exit 1
 if [ "$mode" = wrong-hash ]; then
