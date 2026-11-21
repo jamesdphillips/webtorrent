@@ -1,0 +1,190 @@
+{
+  "cases": [
+    {
+      "case": "close4_checked",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "ice": "connected",
+      "connection": "connected",
+      "channel": "closed",
+      "ordered": false,
+      "stream": 1,
+      "firstInitiator": "browser",
+      "generations": [
+        {
+          "generation": 1,
+          "stream": 1,
+          "label": "old",
+          "ordered": true,
+          "opened": true,
+          "closed": true,
+          "sent": true,
+          "received": 1,
+          "verified": true,
+          "browserClose": true,
+          "readyState": "closed",
+          "buffered": 0
+        },
+        {
+          "generation": 2,
+          "stream": 1,
+          "label": "new",
+          "ordered": false,
+          "opened": true,
+          "closed": true,
+          "sent": true,
+          "received": 1,
+          "verified": true,
+          "readyState": "closed",
+          "buffered": 0
+        }
+      ],
+      "channelStats": [],
+      "bufferedBytes": 0,
+      "pendingPeerBytes": 0,
+      "events": [
+        "ice:checking",
+        "pc:connecting",
+        "ice:connected",
+        "pc:connected",
+        "open:1",
+        "verified:1",
+        "closed:1",
+        "open:2",
+        "verified:2",
+        "closing:2",
+        "closed:2"
+      ],
+      "error": null,
+      "bytesSent": null,
+      "bytesReceived": null,
+      "path": {
+        "nativeAddressFamily": 4,
+        "endpointPortsMatch": true,
+        "addressesCompared": false
+      },
+      "native": {
+        "exitStatus": 0,
+        "negotiatedReset": true,
+        "closedChannels": 2,
+        "nativeInitiatedGeneration": 2,
+        "verifiedIncomingMessages": 2,
+        "verifiedIncomingBytes": 6,
+        "channels": 0,
+        "queuedMessages": 0,
+        "queuedBytes": 0,
+        "pendingDeliveries": 0,
+        "pendingDeliveryBytes": 0,
+        "receiveStoredBytes": 0,
+        "retainedDataChunks": 0,
+        "flightBytes": 0,
+        "pendingReset": 0,
+        "pendingIncomingReset": 0,
+        "pendingReciprocalReset": 0,
+        "timeoutEvents": 1,
+        "recordedActorsRetired": true
+      },
+      "test": {
+        "peerShell": "dash",
+        "peerConnections": 1,
+        "streamReused": 1,
+        "verifiedBytesEachWay": 6,
+        "continuousSafariRPC": true,
+        "capturePhase": "Both channels closed, before native stop and peer connection close",
+        "ownedTabClosed": true
+      }
+    },
+    {
+      "case": "close6_retry",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "ice": "connected",
+      "connection": "connected",
+      "channel": "closed",
+      "ordered": false,
+      "stream": 1,
+      "firstInitiator": "native",
+      "generations": [
+        {
+          "generation": 1,
+          "stream": 1,
+          "label": "old",
+          "ordered": true,
+          "opened": true,
+          "closed": true,
+          "sent": true,
+          "received": 1,
+          "verified": true,
+          "readyState": "closed",
+          "buffered": 0
+        },
+        {
+          "generation": 2,
+          "stream": 1,
+          "label": "new",
+          "ordered": false,
+          "opened": true,
+          "closed": true,
+          "sent": true,
+          "received": 1,
+          "verified": true,
+          "browserClose": true,
+          "readyState": "closed",
+          "buffered": 0
+        }
+      ],
+      "channelStats": [],
+      "bufferedBytes": 0,
+      "pendingPeerBytes": 0,
+      "events": [
+        "ice:checking",
+        "pc:connecting",
+        "ice:connected",
+        "pc:connected",
+        "open:1",
+        "verified:1",
+        "closing:1",
+        "closed:1",
+        "open:2",
+        "verified:2",
+        "closed:2"
+      ],
+      "error": null,
+      "bytesSent": null,
+      "bytesReceived": null,
+      "path": {
+        "nativeAddressFamily": 6,
+        "endpointPortsMatch": true,
+        "addressesCompared": false
+      },
+      "native": {
+        "exitStatus": 0,
+        "negotiatedReset": true,
+        "closedChannels": 2,
+        "nativeInitiatedGeneration": 1,
+        "verifiedIncomingMessages": 2,
+        "verifiedIncomingBytes": 6,
+        "channels": 0,
+        "queuedMessages": 0,
+        "queuedBytes": 0,
+        "pendingDeliveries": 0,
+        "pendingDeliveryBytes": 0,
+        "receiveStoredBytes": 0,
+        "retainedDataChunks": 0,
+        "flightBytes": 0,
+        "pendingReset": 0,
+        "pendingIncomingReset": 0,
+        "pendingReciprocalReset": 0,
+        "timeoutEvents": 1,
+        "recordedActorsRetired": true
+      },
+      "test": {
+        "peerShell": "/bin/sh",
+        "peerConnections": 1,
+        "streamReused": 1,
+        "verifiedBytesEachWay": 6,
+        "continuousSafariRPC": true,
+        "capturePhase": "Both channels closed, before native stop and peer connection close",
+        "ownedTabClosed": true
+      }
+    }
+  ]
+}
