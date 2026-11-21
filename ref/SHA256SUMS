@@ -142,3 +142,4 @@ c6b1a5461922038671c9dfd01e6fc14a2702c83b65b6cb55eb6d072cb8ec03bc  ref/webtorrent
 14271749d935144029e204d4412ced7ddaca286432bab7a046a9851d4afaa7dc  ref/webtorrent-tracker/lib/common.js
 a31f8b36d2b52de86f399b54381c58ac248341fc1fed6733302a5ddb03135718  ref/webtorrent-tracker/lib/client/websocket-tracker.js
 7b0caaec758cb9b454079e5e0fbe7616213d04a49c8a35caeca857869e3ca27e  ref/webtorrent-tracker/lib/server/parse-websocket.js
+d8b2a9a7b807d4f11d4c458429a25ea7dff14c8a278b56033c8e6705a1cd74ee  ref/os-transport/websocket-close-code.csv

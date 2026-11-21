@@ -1,0 +1,31 @@
+Status Code,Meaning,Contact,Reference,Change Controller
+1000,Normal Closure,[IESG_HYBI],[RFC 6455],
+1001,Going Away,[IESG_HYBI],[RFC 6455],
+1002,Protocol error,[IESG_HYBI],[RFC 6455],
+1003,Unsupported Data,[IESG_HYBI],[RFC 6455],
+1004,Reserved,[IESG_HYBI],[RFC 6455],
+1005,No Status Rcvd,[IESG_HYBI],[RFC 6455],
+1006,Abnormal Closure,[IESG_HYBI],[RFC 6455],
+1007,Invalid frame payload data,[IESG_HYBI],[RFC 6455],
+1008,Policy Violation,[IESG_HYBI],[RFC 6455],
+1009,Message Too Big,[IESG_HYBI],[RFC 6455],
+1010,Mandatory Ext.,[IESG_HYBI],[RFC 6455],
+1011,Internal Error,[IESG_HYBI],[RFC 6455]; [RFC Errata 3227],
+1012,Service Restart,[Alexey_Melnikov],[https://mailarchive.ietf.org/arch/msg/hybi/P_1vbD9uyHl63nbIIbFxKMfSwcM/],
+1013,Try Again Later,[Alexey_Melnikov],[https://mailarchive.ietf.org/arch/msg/hybi/P_1vbD9uyHl63nbIIbFxKMfSwcM/],
+1014,"The server was acting as a gateway or proxy and received an
+        invalid response from the upstream server. This is similar to 502 HTTP
+        Status Code.",[Alexey_Melnikov],[https://mailarchive.ietf.org/arch/msg/hybi/l1lK4ZImO70jmcYorRa1lsLdvzY/],
+1015,TLS handshake,[IESG_HYBI],[RFC 6455],
+1016-2999,Unassigned,,,
+3000,Unauthorized,[Leo_Tietz],,
+3001-3002,Unassigned,,,
+3003,Forbidden,[Ada_Young],,
+3004-3007,Unassigned,,,
+3008,Timeout,[Morgan_Jones],,
+3009-3101,Unassigned,,,
+3102,"Connect-over-WebSocket client error. A Connect-over-WebSocket client sends this 
+code when it ends an RPC because of a protocol error or another unexpected condition. The close 
+reason carries the details. An application in a browser cannot send a 1002 (Protocol Error).",[Jon_Bodner],[https://github.com/connectrpc/connectrpc.com/pull/452],
+3103-3999,Unassigned,,,
+4000-4999,Reserved for Private Use,,[RFC 6455],
