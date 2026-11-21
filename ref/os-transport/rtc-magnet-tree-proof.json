@@ -79,6 +79,52 @@
       "observation": "Native DTLS helper status 3 before channel readiness. Timeout versus connection failure is undetermined; later cases in that invocation did not run."
     }
   },
-  "pending": "Sequential final assertions and system-shell cases are still running in session 61055. No result claimed.",
-  "scope": "Owned loopback tracker and native peers only. Independent browser, NAT and TURN interoperability remain unproved."
+  "pending": "Session 61055 continues final dash v2 assertions, v1 info and system-shell metadata contracts. Its v2/hybrid system-shell cases have completed; the whole invocation is not yet terminal.",
+  "scope": "Owned loopback tracker and native peers only. Independent browser, NAT and TURN interoperability remain unproved.",
+  "system_shell_downloads": {
+    "v2": {
+      "invocation_session": 61055,
+      "case_status": 0,
+      "root": "/tmp/webtorrent-rtc-magnet.EE5is5cV",
+      "metadata_bytes": 20172,
+      "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "phases": {
+        "1": {
+          "handler": 0,
+          "client_owner": 0,
+          "answer_owner": 0,
+          "uploaded": 0
+        },
+        "2": {
+          "handler": 0,
+          "client_owner": 0,
+          "answer_owner": 0,
+          "uploaded": 40000
+        }
+      },
+      "log_sha256": "22e70113bc10e1557a6beb53a63c903ced3801c3cce8379d0445c7fb2f98dc17"
+    },
+    "hybrid": {
+      "invocation_session": 61055,
+      "case_status": 0,
+      "root": "/tmp/webtorrent-rtc-magnet.A4I9eCI9",
+      "metadata_bytes": 20238,
+      "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "phases": {
+        "1": {
+          "handler": 0,
+          "client_owner": 0,
+          "answer_owner": 0,
+          "uploaded": 0
+        },
+        "2": {
+          "handler": 0,
+          "client_owner": 0,
+          "answer_owner": 0,
+          "uploaded": 40000
+        }
+      },
+      "log_sha256": "b2236ddfdd20dab39618edcb98902a35763cf7a08346dde177ca10b416df6d73"
+    }
+  }
 }
