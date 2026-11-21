@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-21",
+  "scope": "Private native SCTP prototype; file-routed packets, no sockets or browser",
+  "reactor": {
+    "prototype_commit": "433f0f6672e0564c9060d3da45990b44adb86c03",
+    "original_session": 18726,
+    "exit_status": 0,
+    "shells": ["dash", "/bin/sh"],
+    "cases_per_shell": ["normal", "drain", "lostshutdown", "lostack", "lostcomplete", "crossed"],
+    "generated_payload_bytes": [65536, 8193],
+    "exact_binary_comparison": true,
+    "both_associations_closed": true,
+    "transmit_queues_and_receive_inboxes_drained": true,
+    "new_upper_layer_sends_rejected": true,
+    "state_checks_per_shell": 60,
+    "cumulative_ack_checks_per_shell": 17
+  },
+  "byte_stream": {
+    "prototype_commit": "510eeba1da97f11abec4bf12885d2a07a0c10f0c",
+    "original_session": 47479,
+    "exit_status": 0,
+    "shells": ["dash", "/bin/sh"],
+    "close_requests_per_shell": ["one-sided", "simultaneous"],
+    "generated_payload_bytes": [40000, 70001],
+    "exact_binary_comparison": true,
+    "forced_data_loss_and_duplication": true,
+    "both_associations_closed": true,
+    "commands_and_responses_cleared": true,
+    "owned_workers_and_controllers_retired": true
+  },
+  "limits": [
+    "Private prototype is not shipped in the CLI",
+    "Automatic remote EOF and browser-owner release integration remain open",
+    "This is not browser, ICE, DTLS or public network interoperability proof"
+  ]
+}
