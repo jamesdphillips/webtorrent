@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-20",
+  "browser": "Safari",
+  "conditions": [
+    "same computer",
+    "forced IPv4 native candidates",
+    "local file page",
+    "continuous Safari RPC",
+    "private stream adapter and supplied download tasks; public CLI not used"
+  ],
+  "local": {
+    "signaling": "local callbacks; no network relay",
+    "ice": "connected",
+    "connection": "connected",
+    "channel": "open",
+    "uploadedBytes": 40000,
+    "requests": 3,
+    "haves": [
+      0,
+      1
+    ],
+    "bufferedBytes": 0,
+    "pendingPeerBytes": 0,
+    "stream": 1,
+    "dataChannelBytesSent": 40118,
+    "dataChannelBytesReceived": 142,
+    "answered": true,
+    "error": null,
+    "nativeVerifiedBytes": 40000,
+    "nativePayloadCmp": true,
+    "dtlsReadyObserved": true,
+    "selectedPortsReversed": true,
+    "nativeExit": 0,
+    "actorsRetired": true,
+    "tabClosed": true
+  },
+  "public": {
+    "signaling": "public",
+    "ice": "connected",
+    "connection": "connected",
+    "channel": "open",
+    "uploadedBytes": 40000,
+    "requests": 3,
+    "haves": [
+      0,
+      1
+    ],
+    "bufferedBytes": 0,
+    "pendingPeerBytes": 0,
+    "stream": 1,
+    "dataChannelBytesSent": 40118,
+    "dataChannelBytesReceived": 142,
+    "answered": true,
+    "error": null,
+    "tracker": "wss://tracker.openwebtorrent.com/",
+    "signalEvents": [
+      "ws:open",
+      "offer:sent",
+      "answer:received"
+    ],
+    "offerToAnswerCallbackMs": 6481,
+    "localMessageQueueLength": 0,
+    "nativeVerifiedBytes": 40000,
+    "nativePayloadCmp": true,
+    "dtlsReadyObserved": true,
+    "selectedPortsReversed": true,
+    "nativeExit": 0,
+    "actorsRetired": true,
+    "tabClosed": true,
+    "explicitUserApproval": true
+  },
+  "limits": [
+    "Not raw RTCStats",
+    "Candidate address equality not checked",
+    "Not public NAT traversal or throughput proof",
+    "Not common WebTorrent-library interoperability",
+    "Native local-offer/DTLS-server role and public CLI integration remain unproven"
+  ]
+}

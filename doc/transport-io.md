@@ -1,10 +1,10 @@
 # Transport pipe
 
-The probe takes host, port, callback names, and a test password. See `test/dtls-handshake.sh` for the full invocation.
+Arguments: host, port, callbacks, test password. See `test/dtls-handshake.sh`.
 
 [UDP and local bind modes](udp.md).
 
-[Retry clock mode](clock.md).
+[Clock](clock.md) · [Ready notice](transport-ready.md).
 
 File descriptors:
 

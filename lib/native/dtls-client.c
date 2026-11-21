@@ -2,18 +2,18 @@
 #include "dtls.h"
 #include "os-network.h"
 void *queue,*conn,*verify_block,*receiver,*done;
-int failed,ready,tcp;
-int frame(void *bytes,int size) {
+int failed,ready,tcp,notify;
+int frame(void *bytes,int size){
 	return fwrite(&size,4,1,__stdoutp)!=1||fwrite(bytes,1,size,__stdoutp)!=size;
 }
-void receive(void) {
+void receive(void){
 	if(tcp)nw_connection_receive(conn,1,4096,receiver);
 	else nw_connection_receive_message(conn,receiver);
 }
-void dtls_receive(void *self,void *data,void *context,int complete,void *error) {
+void dtls_receive(void *self,void *data,void *context,int complete,void *error){
 	void *map,*bytes;
 	long size;
-	if(data) {
+	if(data){
 		map=dispatch_data_create_map(data,&bytes,&size);
 		if(frame(bytes,size))failed=1;
 		dispatch_release(map);
@@ -21,22 +21,27 @@ void dtls_receive(void *self,void *data,void *context,int complete,void *error) 
 	if(error||!data||(tcp&&complete))failed=1;
 	if(failed)frame(0,0);else receive();
 }
-void dtls_state(void *self,int state,void *error) {
-	if(state==3||state==4) {
-		if(state==3) { ready=1;receive(); }
-		else { failed=1;if(ready)frame(0,0); }
+void dtls_state(void *self,int state,void *error){
+	if(state==3||state==4){
+		if(state==3){
+			if(notify){ready=-1;fwrite(&ready,4,1,__stdoutp);}
+			ready=1;receive();
+		}
+		else { failed=1;if(ready)frame(0,0);}
 		dispatch_semaphore_signal(done);
 	}
 }
-int main(int argc,char **argv) {
+int main(int argc,char **argv){
 	void *endpoint,*params,*configure,*state,*data,*defaults;
 	char packet[4096];
 	int size,got,secure;
 	long now;
-	if(argc==1) {
+	if(argc==1){
 		now=clock_gettime_nsec_np(4);
 		return fwrite(&now,8,1,__stdoutp)!=1;
 	}
+	notify=argc==9||argc==11;
+	if(notify){if(strcmp(argv[argc-1],"+"))return 1;argc--;}
 	if(argc!=8&&argc!=10)return 1;
 	tcp=!strcmp(argv[3],"tls");
 	secure=!tcp&&(*argv[3]!='-'||argv[3][1]);
@@ -58,7 +63,7 @@ int main(int argc,char **argv) {
 	nw_connection_set_state_changed_handler(conn,state);
 	nw_connection_start(conn);
 	if(dispatch_semaphore_wait(done,dispatch_time(0,10000000000L))||failed||(secure&&!verified))return 3;
-	while(!failed&&(got=fread(&size,1,4,__stdinp))!=0) {
+	while(!failed&&(got=fread(&size,1,4,__stdinp))!=0){
 		if(got!=4||size<1||size>4096||fread(packet,1,size,__stdinp)!=size)return 4;
 		data=dispatch_data_create(packet,size,queue,0);
 		nw_connection_send(conn,data,_nw_content_context_default_message,1,_nw_connection_send_idempotent_content);

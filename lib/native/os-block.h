@@ -4,6 +4,6 @@
 /* Process-lifetime OS blocks. */
 void *os_block(char *);
 /* Boolean completion. */
-int os_complete(char *, int);
+void os_complete(char *, int);
 
 #endif
