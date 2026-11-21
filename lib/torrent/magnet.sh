@@ -13,6 +13,10 @@ magnet_resolve() {
 	done < "$work/peers"
 	[ "$acquired" = no ] && { pex_next || dht_peers; } || break
 	done
+	if [ "$acquired" != yes ] && [ -r "$LIB_DIR/rtc/metadata.sh" ];then
+		. "$LIB_DIR/rtc/metadata.sh"
+		if rtc_metadata_resolve;then acquired=yes;fi
+	fi
 	[ "$acquired" = yes ] || fail 'no peer supplied hash-verified magnet metadata'
 	{
 		cat "$work/magnet-prefix" "$work/metadata" || exit 1

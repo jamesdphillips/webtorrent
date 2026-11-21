@@ -163,3 +163,5 @@ b108121d42e09ea16973f23dd0d6ad395d43d4bbc2f4490ecc14b34cae50aa88  ref/os-transpo
 fc7345af5beafa61a0c46341987c3073bb17cee7acde000c90bfba595349af68  ref/os-transport/rfc8260.txt
 1da25a6ab5a0810776942a9612e44f227134f81d43b234f5486bbcdf98d64383  ref/os-transport/space-reduction-proof.json
 39f05ba9cec72c27e5b7ed307622fd5312382c653331b1678866c3ca8bf702d4  ref/os-transport/space-reduction-runtime.sha256
+ccf7ff811f5559298be486eef5c44b71a3852aa2a5c51bd1ef8187bd39f05ba1  ref/os-transport/rtc-metadata-runtime.sha256
+52e59c803fd33b035baf2ad7907e70cce57945d842f6da2adbcb752734c5996e  ref/os-transport/rtc-metadata-proof.json

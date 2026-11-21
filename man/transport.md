@@ -8,4 +8,4 @@ HTTP seeds and trackers retain their own transports. Seeds accept TCP and µTP o
 
 Peers found through ws/wss trackers use [WebRTC](../doc/glossary.md#webrtc) byte streams. The transport option selects native TCP/µTP peers. See [current scope](../doc/rtc.md).
 
-Native TCP/µTP peers supply magnet metadata.
+Magnet metadata can also come through WebRTC trackers.

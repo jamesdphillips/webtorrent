@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-21",
+  "base": "8696b62",
+  "runtime_manifest": "rtc-metadata-runtime.sha256",
+  "manifest_sha256": "ccf7ff811f5559298be486eef5c44b71a3852aa2a5c51bd1ef8187bd39f05ba1",
+  "source_bytes": 508986,
+  "interfaces": 4389,
+  "c_bytes": 8168,
+  "native": {
+    "dash": {
+      "session": 75359,
+      "status": 0,
+      "root": "/tmp/webtorrent-rtc-magnet.q71K9aYR",
+      "log_sha256": "7b7b267d93b6dba44995e3907e7754508a421b7f35ee3caf1107191144d00a8b",
+      "metadata_bytes": 20102,
+      "info_hash": "7a306c8f2776ff5027f4176bc4d64aa76dbdec6e"
+    },
+    "/bin/sh": {
+      "session": 75922,
+      "status": 0,
+      "root": "/tmp/webtorrent-rtc-magnet.UsbMreJn",
+      "log_sha256": "d450ad6d74d071070298073c75d704d54ac73c9c61d9680a8235df21f946ed91",
+      "metadata_bytes": 20102,
+      "info_hash": "7a306c8f2776ff5027f4176bc4d64aa76dbdec6e"
+    }
+  },
+  "stream_contract": {
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "status": 0,
+    "log_sha256": "7df08d28008ada903838e21ff9c61ec224fa14d5db27b61269350c757782935b",
+    "assertions": [
+      "Two 16-KiB metadata blocks include all byte values; the hash-verified info dictionary is retained.",
+      "Wrong peer identity or metadata hash fails, with no successful result.",
+      "Empty/zero/reserved/non-numeric owners and malformed peer IDs fail before opening a stream.",
+      "Owned readers and watchers retire, the transport owner survives and a release marker is published."
+    ]
+  },
+  "regressions": {
+    "status": 0,
+    "checks": [
+      "magnet",
+      "magnet-reject",
+      "utp-metadata"
+    ],
+    "log_sha256": "1e9f3aff822747692f51b6b8f3ec39d98ff6acf2dffd37d7052f64a477582051"
+  },
+  "scope": "CLI info on a v1 BTIH magnet through an owned ws://127.0.0.1 tracker and explicit loopback ICE/DTLS/SCTP. Both selected owners exit 0 after graceful SCTP shutdown; Pong/stopped/Close complete. Client and fixture share codecs; this is not independent browser, public-tracker, NAT or TURN evidence. No external candidates or STUN/TURN gathering.",
+  "remaining": "Verify v2/dual-topic magnets and complete downloads through the metadata/piece phase transition. Discovery currently tries native peers/PEX/DHT before the RTC provider. Timeout limits are implemented but their stalled-peer timing still needs dedicated verification. Full I-DATA/weighted scheduling, ICE-TCP and independent interoperability remain open."
+}
