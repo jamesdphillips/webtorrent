@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-20",
+  "browser": "Safari",
+  "browserClient": {
+    "name": "WebTorrent",
+    "version": "3.0.21",
+    "moduleUnmodified": true,
+    "publishedGitHead": "e75f75c7ac6b755c2eb36842c51806da8ff560ff"
+  },
+  "direction": "browser seed to native download",
+  "signaling": "local in-memory WebSocket shim and local callbacks",
+  "externalIceServers": false,
+  "generatedBytes": 40000,
+  "freshFilename": true,
+  "nativeInfoSha1MatchesBrowser": true,
+  "nativeResumeEnabled": false,
+  "nativePeerPool": true,
+  "nativeVerifiedPieces": 2,
+  "nativePayloadCmp": true,
+  "nativeVerifiedBytes": 40000,
+  "browserReportedUploadedBytes": 40186,
+  "browserExtendedHandshakeObserved": true,
+  "browserPeerInterested": true,
+  "browserChoking": false,
+  "browserErrors": null,
+  "browserWarnings": [],
+  "pairedIce": "connected",
+  "pairedConnection": "connected",
+  "streamExit": 0,
+  "transportExit": 0,
+  "controllerExit": 0,
+  "browserClientDestroyed": true,
+  "tabClosed": true,
+  "actorsRetired": true,
+  "conditions": [
+    "same computer",
+    "forced native IPv4",
+    "fresh synthetic torrent identity",
+    "local file page",
+    "continuous Safari RPC through teardown",
+    "normal production peer pool and fetch worker with private stream launch hook",
+    "main abc3a08 private empty extension-handshake fix"
+  ],
+  "limits": [
+    "Browser upload counter includes protocol framing, not just file payload",
+    "One peer and local signaling only",
+    "No public tracker, public NAT or throughput proof",
+    "Native-originated offers and full SCTP association shutdown unproven",
+    "Public CLI browser discovery unproven"
+  ]
+}
