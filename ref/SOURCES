@@ -203,3 +203,5 @@ Complete RTC magnet download, 2026-11-21: rtc-magnet-download-proof.json records
 os-transport/rtc-magnet-tree-proof.json: filtered local evidence from 2026-11-21. Dash download sessions 49612 and 47873 pass v2 and hybrid magnets; 97248 passes file/FIFO metadata good and rejection cases. Concurrent final dash/system-shell attempts 7205/66382 fail and remain recorded. Sequential session 61055 is pending. No system-shell tree result or independent interoperability is claimed. Primary wire sources remain pinned BEP 9, 10 and 52.
 
 RTC tree proof update: session 61055 has completed its sequential /bin/sh v2 and hybrid download cases, including layer assertions, exact payload and zero-status phase owners. Later cases in that invocation remain pending; earlier concurrent failures stay recorded.
+
+RTC tree sequential invocation 61055 is terminal zero. Its final dash/system-shell v2, system-shell hybrid, extracted v1 lookup and system-shell metadata cases all pass. Final fixture hashes are saved. Original concurrent failures remain unresolved; no browser or public-network proof is added.

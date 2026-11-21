@@ -166,4 +166,4 @@ fc7345af5beafa61a0c46341987c3073bb17cee7acde000c90bfba595349af68  ref/os-transpo
 ccf7ff811f5559298be486eef5c44b71a3852aa2a5c51bd1ef8187bd39f05ba1  ref/os-transport/rtc-metadata-runtime.sha256
 52e59c803fd33b035baf2ad7907e70cce57945d842f6da2adbcb752734c5996e  ref/os-transport/rtc-metadata-proof.json
 fe1b8eacffffd60c0e6dbff4834b2b928ea7e9a3e28b192b8b5270d22dcb2d9a  ref/os-transport/rtc-magnet-download-proof.json
-4b1b2f350f1cfa4fecca5af3e6ab04be1c53d0aac5ff9910d417790305a1ccff  ref/os-transport/rtc-magnet-tree-proof.json
+7c8f0333af3b0cf99d513c22a6169c9e6119a19f5dc7e56ad62c1f940664dbf6  ref/os-transport/rtc-magnet-tree-proof.json

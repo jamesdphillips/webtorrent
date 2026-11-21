@@ -79,7 +79,6 @@
       "observation": "Native DTLS helper status 3 before channel readiness. Timeout versus connection failure is undetermined; later cases in that invocation did not run."
     }
   },
-  "pending": "Session 61055 continues final dash v2 assertions, v1 info and system-shell metadata contracts. Its v2/hybrid system-shell cases have completed; the whole invocation is not yet terminal.",
   "scope": "Owned loopback tracker and native peers only. Independent browser, NAT and TURN interoperability remain unproved.",
   "system_shell_downloads": {
     "v2": {
@@ -126,5 +125,91 @@
       },
       "log_sha256": "b2236ddfdd20dab39618edcb98902a35763cf7a08346dde177ca10b416df6d73"
     }
+  },
+  "sequential_invocation": {
+    "session": 61055,
+    "status": 0,
+    "cases": {
+      "v2-system": {
+        "root": "/tmp/webtorrent-rtc-magnet.EE5is5cV",
+        "status": 0,
+        "phases": {
+          "1": {
+            "handler": 0,
+            "client_owner": 0,
+            "answer_owner": 0,
+            "uploaded": 0
+          },
+          "2": {
+            "handler": 0,
+            "client_owner": 0,
+            "answer_owner": 0,
+            "uploaded": 40000
+          }
+        },
+        "metadata_bytes": 20172,
+        "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+        "log_sha256": "22e70113bc10e1557a6beb53a63c903ced3801c3cce8379d0445c7fb2f98dc17"
+      },
+      "hybrid-system": {
+        "root": "/tmp/webtorrent-rtc-magnet.A4I9eCI9",
+        "status": 0,
+        "phases": {
+          "1": {
+            "handler": 0,
+            "client_owner": 0,
+            "answer_owner": 0,
+            "uploaded": 0
+          },
+          "2": {
+            "handler": 0,
+            "client_owner": 0,
+            "answer_owner": 0,
+            "uploaded": 40000
+          }
+        },
+        "metadata_bytes": 20238,
+        "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+        "log_sha256": "b2236ddfdd20dab39618edcb98902a35763cf7a08346dde177ca10b416df6d73"
+      },
+      "v2-dash": {
+        "root": "/tmp/webtorrent-rtc-magnet.aDvXFxjJ",
+        "status": 0,
+        "phases": {
+          "1": {
+            "handler": 0,
+            "client_owner": 0,
+            "answer_owner": 0,
+            "uploaded": 0
+          },
+          "2": {
+            "handler": 0,
+            "client_owner": 0,
+            "answer_owner": 0,
+            "uploaded": 40000
+          }
+        },
+        "metadata_bytes": 20172,
+        "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+        "log_sha256": "cd38598e044424898a201b5a661faee4415d7c012ccc7c9cb27ac19989d56b55"
+      },
+      "v1-isolated-dash": {
+        "status": 0,
+        "log_sha256": "e812fbf4a3ee72302f2718d6663e03faef0d301bba9cd87c348ad57fd3b01bf3"
+      },
+      "tree-isolated-sh": {
+        "status": 0,
+        "log_sha256": "60d692f51daa433bdc18b85b9268d9349e6a7be9b746bc68b3edc67fdc087aea"
+      }
+    }
+  },
+  "fixture_sha256": {
+    "test/rtc-magnet.sh": "c498dd1eef399c218cd3d72e4ede482c3c514e8fc06dd1de58355ee35b46d62e",
+    "test/rtc-magnet-fixture.sh": "ed2f5ea22c00b7f27be650cf6f00dbb351a5976ea0e88735c94bfe4610717dd4",
+    "test/rtc-magnet-tree.sh": "d9b42d6d348e2ac0866fb97999d8b03a18f82272e7ef967ebcfcf344b141c8ef",
+    "test/rtc-magnet-v1.sh": "e734778ee445ae0dc77ff93d814776158a2c998d4cf687f548d939a611f19dfe",
+    "test/rtc-magnet-v2-download.sh": "e53f01618269e96ccb01e1f797a58a3fdf6b2b616047a686605ee78f25b43c86",
+    "test/rtc-magnet-hybrid-download.sh": "9c56403be990d13b0b66cbe123ea5e50331bce01585696b365dea041cc011d5f",
+    "test/rtc-metadata-tree.sh": "4a94b144352c777f4824f8ae1c56b4e80ec5a8937320ae4a954e7b5473f3be91"
   }
 }
