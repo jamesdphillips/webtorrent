@@ -29,6 +29,7 @@ function sctp_rx_unordered_length(s,sid,first,    i,t,want){
             if((t-s["cum"]+4294967296)%4294967296<2147483648&&t!=s["cum"])return 0
             return -1
         }
+        if(("held",t) in s)return 0
         want=(i?0:2)+s["flags",t]%2+4
         if(s["sid",t]!=sid||s["flags",t]!=want)return -1
         if(s["flags",t]%2)return i+1

@@ -1,13 +1,14 @@
 # Free payload separately from receipt markers: delivered gaps stay acknowledged.
 function sctp_rx_forget(s,t,revoke,    i,sid,seq) {
 	sid=s["sid",t]; seq=s["ssn",t]
-	if(s["flags",t]>=6)sctp_rx_unordered_remove(s,sid,t)
+	if(s["flags",t]>=6&&!(("held",t) in s))sctp_rx_unordered_remove(s,sid,t)
 	for (i=1; i<=s["len",t]; i++) delete s["b",t,i]
 	s["used"]-=s["len",t]
 	if ((("begin",sid,seq) in s) && s["begin",sid,seq]==t) delete s["begin",sid,seq]
 	if ((("end",sid,seq) in s) && s["end",sid,seq]==t) delete s["end",sid,seq]
 	delete s["len",t]; delete s["sid",t]; delete s["ssn",t]
 	delete s["ppid",t]; delete s["flags",t]
+	delete s["held",t]
 	if (revoke) delete s["seen",t]
 }
 # Returns bytes, 0 if incomplete/out of stream order, -1 on bad fragment layout.
@@ -25,6 +26,7 @@ function sctp_rx_take(s,sid,out,    key,seq,first,last,count,i,t,want,total,j) {
 			if ((t-s["cum"]+4294967296)%4294967296<2147483648 && t!=s["cum"]) return 0
 			s["failed"]=1; return -1
 		}
+		if (("held",t) in s) return 0
 		want=(count==0) ? 3 : ((i==0) ? 2 : ((i==count) ? 1 : 0))
 		if (s["sid",t]!=sid || s["ssn",t]!=seq || s["flags",t]!=want) {
 			s["failed"]=1; return -1

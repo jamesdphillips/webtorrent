@@ -2,10 +2,10 @@
 
 [WebRTC](glossary.md#webrtc) closes channels through [SCTP](glossary.md#sctp) stream reset. [RFC 6525](../ref/os-transport/rfc6525.txt) defines RE-CONFIG; [RFC 5061](../ref/os-transport/rfc5061.txt) defines its startup support parameter.
 
-The private codec checks parameter shapes and padding. Its sender retains immutable requests and blocks affected streams until the caller handles reset or denial. In-progress replies suppress timeout error increments.
+The private reactor signs negotiated reset and partial-reliability bits in its cookie. It drains accepted sends, exchanges resets and queues one close notice before reuse. Reset denial or timeout aborts the association.
 
-Receiver state defers reset across missing data, replays replies and handles crossed requests. The caller must bound held DATA, drain old messages and apply incoming sequence reset before committing success.
+The [shared receive cache](sctp-defer.md) holds post-boundary DATA and counts it toward credit. Full inboxes delay close notices; later stream data stays hidden. Duplicate controls cannot reset a reused channel again.
 
-Both shells pass 626 assertions with real packets, loss, wrap, collisions and bounded cache reuse. [Runs](../ref/UPSTREAM).
+Both shells pass core, timed-message and full-inbox checks. Private peer pairs close/reuse two generations through lost/duplicate controls and verify binary payloads. [Runs](../ref/UPSTREAM).
 
-No reactor loads or advertises this. Startup negotiation, DATA holding, close notices, native pairs and Safari close/reuse proof remain open. [Partial reliability](sctp-partial.md).
+Private opt-in: `CHANNEL_STREAM_RESET=yes`. Safari close/reuse, restart/shutdown and public CLI integration remain open.
