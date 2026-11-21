@@ -32,7 +32,7 @@ void dtls_state(void *self,int state,void *error){
 	}
 }
 int main(int argc,char **argv){
-	void *endpoint,*params,*configure,*state,*data,*defaults;
+	void *ep,*p,*configure,*state,*data,*defaults;
 	char packet[4096];
 	int size,got,secure;
 	long now;
@@ -43,22 +43,22 @@ int main(int argc,char **argv){
 	notify=argc==9||argc==11;
 	if(notify){if(strcmp(argv[argc-1],"+"))return 1;argc--;}
 	if(argc!=8&&argc!=10)return 1;
-	tcp=!strcmp(argv[3],"tls");
-	secure=!tcp&&(*argv[3]!='-'||argv[3][1]);
+	tcp=!strcmp(argv[3],"tls")||!strcmp(argv[3],"tcp");
+	secure=!tcp&&strcmp(argv[3],"-");
 	if(secure&&(read_fingerprint()||read_identity(argv[7])))return 1;
 	setbuf(__stdoutp,0);
 	queue=dispatch_queue_create(argv[1],0);
 	done=dispatch_semaphore_create(0);
 	defaults=_nw_parameters_configure_protocol_default_configuration;
-	configure=tcp?defaults:(secure?os_block(argv[3]):_nw_parameters_configure_protocol_disable);
+	configure=tcp?(!strcmp(argv[3],"tls")?defaults:_nw_parameters_configure_protocol_disable):(secure?os_block(argv[3]):_nw_parameters_configure_protocol_disable);
 	verify_block=os_block(argv[4]);
 	state=os_block(argv[5]);
 	receiver=os_block(argv[6]);
 	if(!configure||!verify_block||!state||!receiver)return 2;
-	params=(tcp?nw_parameters_create_secure_tcp:nw_parameters_create_secure_udp)(configure,defaults);
-	if(argc==10) nw_parameters_set_local_endpoint(params,nw_endpoint_create_host(argv[8],argv[9]));
-	endpoint=nw_endpoint_create_host(argv[1],argv[2]);
-	conn=nw_connection_create(endpoint,params);
+	p=(tcp?nw_parameters_create_secure_tcp:nw_parameters_create_secure_udp)(configure,defaults);
+	if(argc==10) nw_parameters_set_local_endpoint(p,nw_endpoint_create_host(argv[8],argv[9]));
+	ep=nw_endpoint_create_host(argv[1],argv[2]);
+	conn=nw_connection_create(ep,p);
 	nw_connection_set_queue(conn,queue);
 	nw_connection_set_state_changed_handler(conn,state);
 	nw_connection_start(conn);
@@ -71,7 +71,7 @@ int main(int argc,char **argv){
 	}
 	nw_connection_cancel(conn);
 	nw_release(conn);
-	nw_release(endpoint);
-	nw_release(params);
+	nw_release(ep);
+	nw_release(p);
 	return failed?3:0;
 }

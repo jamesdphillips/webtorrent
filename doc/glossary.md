@@ -116,6 +116,10 @@ The original source project from which a saved reference is copied.
 
 A digest used here to check that saved source files have not changed.
 
+## TCP
+
+Transmission Control Protocol carries an ordered stream of bytes. Received chunks need not match the sender's writes.
+
 ## TLS
 
 Transport Layer Security authenticates a server and encrypts a stream. The OS helper uses the system trust policy and the endpoint's server name.
