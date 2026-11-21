@@ -4,17 +4,16 @@
 long desc[2]={0,32};
 
 void *os_block(char *name){
-	char *block;
-	void *invoke;
-	invoke=dlsym((void *)-2,name);
-	block=calloc(1,32);
-	if(!invoke||!block)return 0;
-	*(void **)block=(void *)&_NSConcreteGlobalBlock;
-	*(int *)(block+8)=268435456;
-	*(void **)(block+16)=invoke;
-	*(void **)(block+24)=desc;
-	return block;
+	char *b;
+	void *fn=dlsym((void *)-2,name);
+	b=calloc(1,32);
+	if(!fn||!b)return 0;
+	*(void **)b=(void *)&_NSConcreteGlobalBlock;
+	*(int *)(b+8)=268435456;
+	*(void **)(b+16)=fn;
+	*(void **)(b+24)=desc;
+	return b;
 }
-void os_complete(char *block,int ok){
-	((void (*)(void *,unsigned char))*(void **)(block+16))(block,ok);
+void os_complete(char *b,int ok){
+	((void (*)(void *,unsigned char))*(void **)(b+16))(b,ok);
 }

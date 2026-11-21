@@ -2,54 +2,53 @@
 #include "dtls.h"
 #include "os-security.h"
 
-void *local_identity;
-char peer_pin[33];
+void *identity;
+char pin[33];
 int verified;
-void dtls_configure(void *self,void *options){
-	options=nw_tls_copy_sec_protocol_options(options);
-	sec_protocol_options_set_local_identity(options,local_identity);
-	sec_protocol_options_set_verify_block(options,verify_block,queue);
-	sec_release(options);
+void dtls_configure(void *self,void *opts){
+	opts=nw_tls_copy_sec_protocol_options(opts);
+	sec_protocol_options_set_peer_authentication_required(opts,1);
+	sec_protocol_options_set_local_identity(opts,identity);
+	sec_protocol_options_set_verify_block(opts,verify_block,queue);
+	sec_release(opts);
 }
 int read_fingerprint(void){
-	return read(4,peer_pin,33)!=32;
+	return read(4,pin,33)!=32;
 }
-void dtls_verify(void *self,void *metadata,void *trust,char *complete){
+void dtls_verify(void *self,void *meta,void *trust,char *reply){
 	void *ref,*chain,*der;
-	char digest[32];
+	char sum[32];
 	ref=sec_trust_copy_ref(trust);
 	chain=0;der=0;verified=0;
 	if(ref) chain=SecTrustCopyCertificateChain(ref);
 	if(chain&&CFArrayGetCount(chain)>0)
 		der=SecCertificateCopyData(CFArrayGetValueAtIndex(chain,0));
 	if(der){
-		CC_SHA256(CFDataGetBytePtr(der),CFDataGetLength(der),digest);
-		verified=timingsafe_bcmp(digest,peer_pin,32)==0;
+		CC_SHA256(CFDataGetBytePtr(der),CFDataGetLength(der),sum);
+		verified=timingsafe_bcmp(sum,pin,32)==0;
 	}
-	os_complete(complete,verified);
+	os_complete(reply,verified);
 	if(der) CFRelease(der);
 	if(chain) CFRelease(chain);
 	if(ref) CFRelease(ref);
 }
 
-int read_identity(char *password){
-	char blob[8192];
+int read_identity(char *pass){
+	char buf[8192];
 	int size;
-	void *keys[2],*values[2];
-	void *items,*options,*data,*identity;
-	size=read(3,blob,8192);
+	void *k[2],*v[2];
+	void *list,*opts,*data,*ref;
+	size=read(3,buf,8192);
 	if(size<1||size==8192)return 1;
-	data=CFDataCreate(0,blob,size);
-	keys[0]=kSecImportExportPassphrase;
-	keys[1]=kSecImportToMemoryOnly;
-	values[0]=CFStringCreateWithCString(0,password,134217984);
-	values[1]=kCFBooleanTrue;
-	if(!data||!values[0])return 1;
-	options=CFDictionaryCreate(0,keys,values,2,0,0);
-	if(!options)return 1;
-	if(SecPKCS12Import(data,options,&items))return 1;
-	if(!CFArrayGetCount(items))return 1;
-	identity=CFDictionaryGetValue(CFArrayGetValueAtIndex(items,0),kSecImportItemIdentity);
-	if(!identity)return 1;
-	return (local_identity=sec_identity_create(identity))==0;
+	data=CFDataCreate(0,buf,size);
+	k[0]=kSecImportExportPassphrase;
+	k[1]=kSecImportToMemoryOnly;
+	v[0]=CFStringCreateWithCString(0,pass,134217984);
+	v[1]=kCFBooleanTrue;
+	if(!data||!v[0])return 1;
+	opts=CFDictionaryCreate(0,k,v,2,0,0);
+	if(!opts||SecPKCS12Import(data,opts,&list)||!CFArrayGetCount(list))return 1;
+	ref=CFDictionaryGetValue(CFArrayGetValueAtIndex(list,0),kSecImportItemIdentity);
+	if(!ref)return 1;
+	return (identity=sec_identity_create(ref))==0;
 }

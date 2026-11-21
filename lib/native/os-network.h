@@ -21,6 +21,12 @@ void nw_connection_start(void *);
 void nw_connection_cancel(void *);
 void nw_connection_send(void *, void *, void *, int, void *);
 void nw_release(void *);
+void *nw_retain(void *);
+void *nw_listener_create(void *);
+void nw_listener_set_queue(void *, void *);
+void nw_listener_set_new_connection_handler(void *, void *);
+void nw_listener_start(void *);
+void nw_listener_cancel(void *);
 extern void *_nw_parameters_configure_protocol_default_configuration,
     *_nw_parameters_configure_protocol_disable,
     *_nw_connection_send_idempotent_content, *_nw_content_context_default_message;

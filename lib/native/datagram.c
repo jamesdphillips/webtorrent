@@ -1,9 +1,9 @@
 #include "os-datagram.h"
-int io(int fd,char *data,int size,int output){
+int io(int fd,char *buf,int sz,int out){
  int at;long n;
  at=0;
- while(at<size){
-  if(output) n=write(fd,data+at,size-at);else n=read(fd,data+at,size-at);
+ while(at<sz){
+  if(out) n=write(fd,buf+at,sz-at);else n=read(fd,buf+at,sz-at);
   if(n<=0)return at ? -1 : n;
   at+=n;
  }
@@ -24,10 +24,10 @@ void unmap(char *a){
  }
 }
 int main(int argc,char **argv){
- struct addrinfo hints,*list,*p;
+ struct addrinfo hint,*list,*p;
  struct pollfd fds[2];
  char *buf;
- int fd,zero,size,port,delay,tcp;unsigned len;long n;
+ int fd,z,sz,port,ms,tcp;unsigned len;long n;
  if(argc==1){ n=clock_gettime_nsec_np(4);return io(1,(char *)&n,8,1)!=8;}
  if(argc==5 && !strcmp(argv[1],"accept")){
   if(setpgid(0,0))return 2;
@@ -38,8 +38,8 @@ int main(int argc,char **argv){
  tcp=argc==6 && !strcmp(argv[1],"listen");if(tcp)argv++;
  buf=malloc(65564);if(!buf)return 1;
  if((argc==4||(argc==5&&!strcmp(argv[4],"all")))&&!strcmp(argv[1],"resolve")){
-  memset(&hints,0,sizeof(hints));hints.type=2;
-  if(getaddrinfo(argv[2],argv[3],&hints,&list))return 1;
+  memset(&hint,0,sizeof(hint));hint.type=2;
+  if(getaddrinfo(argv[2],argv[3],&hint,&list))return 1;
   n=0;
   for(p=list;p;p=p->next){
    if((p->family!=2&&p->family!=30)||p->length>28) continue;
@@ -52,10 +52,10 @@ int main(int argc,char **argv){
  if(argc!=2 && !tcp)return 1;
  port=atoi(argv[1]);if(port<0||port>65535)return 1;
  fd=socket(30,tcp?1:2,0);if(fd<0)return 2;
- size=1;if(tcp && setsockopt(fd,65535,4,&size,4))return 2;
- size=131072;
- if(setsockopt(fd,65535,4097,&size,4)||setsockopt(fd,65535,4098,&size,4))return 2;
- zero=0;if(setsockopt(fd,41,27,&zero,4))return 2;
+ sz=1;if(tcp && setsockopt(fd,65535,4,&sz,4))return 2;
+ sz=131072;
+ if(setsockopt(fd,65535,4097,&sz,4)||setsockopt(fd,65535,4098,&sz,4))return 2;
+ z=0;if(setsockopt(fd,41,27,&z,4))return 2;
  memset(buf,0,28);buf[0]=28;buf[1]=30;
  buf[2]=port/256;buf[3]=port%256;
  if(!strcmp(argv[1],"bind")&&io(0,buf,28,0)!=28)return 4;
@@ -67,25 +67,25 @@ int main(int argc,char **argv){
  }
  len=28;if(getsockname(fd,buf,&len))return 2;
  unmap(buf);
- size=28;if(io(1,(char *)&size,4,1)!=4||io(1,buf,28,1)!=28)return 3;
+ sz=28;if(io(1,(char *)&sz,4,1)!=4||io(1,buf,28,1)!=28)return 3;
  fds[0].fd=0;fds[0].events=1;fds[1].fd=fd;fds[1].events=1;
- delay=-1;
+ ms=-1;
  for(;;){
-  n=poll(fds,2,delay);if(n<0)return 3;
-  if(!n){ delay=-1;if(io(1,(char *)&zero,4,1)!=4)return 3;continue;}
+  n=poll(fds,2,ms);if(n<0)return 3;
+  if(!n){ ms=-1;if(io(1,(char *)&z,4,1)!=4)return 3;continue;}
   if(fds[0].returned){
-   n=io(0,(char *)&size,4,0);if(!n)return 0;
+   n=io(0,(char *)&sz,4,0);if(!n)return 0;
    if(n!=4)return 4;
-   if(size<=0){ zero=size;if(io(0,(char *)&delay,4,0)!=4||delay< -1)return 4;continue;}
-   if(size<28||size>65563||io(0,buf,size,0)!=size)return 4;
-   if(!map(buf))return 4;memset(buf+4,0,4);if(sendto(fd,buf+28,size-28,0,buf,28)!=size-28) continue;
+   if(sz<=0){ z=sz;if(io(0,(char *)&ms,4,0)!=4||ms< -1)return 4;continue;}
+   if(sz<28||sz>65563||io(0,buf,sz,0)!=sz)return 4;
+   if(!map(buf))return 4;memset(buf+4,0,4);if(sendto(fd,buf+28,sz-28,0,buf,28)!=sz-28) continue;
   }
   if(fds[1].returned){
    memset(buf,0,28);len=28;
-   n=recvfrom(fd,buf+28,65535,0,buf,&len);if(n<0) continue;delay=-1;
-   unmap(buf);size=n+28;
+   n=recvfrom(fd,buf+28,65535,0,buf,&len);if(n<0) continue;ms=-1;
+   unmap(buf);sz=n+28;
    n=clock_gettime_nsec_np(4)/1000;memcpy(buf+(buf[1]==2?8:4),&n,4);
-   if(io(1,(char *)&size,4,1)!=4||io(1,buf,size,1)!=size)return 3;
+   if(io(1,(char *)&sz,4,1)!=4||io(1,buf,sz,1)!=sz)return 3;
   }
  }
 }

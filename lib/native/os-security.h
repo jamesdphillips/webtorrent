@@ -12,6 +12,7 @@ void *nw_tls_copy_sec_protocol_options(void *);
 void sec_protocol_options_set_verify_block(void *, void *, void *);
 void sec_release(void *);
 void sec_protocol_options_set_local_identity(void *, void *);
+void sec_protocol_options_set_peer_authentication_required(void *, unsigned char);
 long read(int, void *, unsigned long);
 void *CFDataCreate(void *, void *, long);
 void *CFStringCreateWithCString(void *, char *, int);
