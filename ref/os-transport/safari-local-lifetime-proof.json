@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-20",
+  "browser": "Safari",
+  "signaling": "local callbacks only",
+  "ice": "connected",
+  "connection": "connected",
+  "channel": "open",
+  "uploadedBytes": 40000,
+  "requests": 3,
+  "haves": [
+    0,
+    1
+  ],
+  "bufferedBytes": 0,
+  "pendingPeerBytes": 0,
+  "error": null,
+  "completionDataChannelBytesSent": 40118,
+  "completionDataChannelBytesReceived": 142,
+  "holdSeconds": 265,
+  "lateNativeBytes": 4,
+  "lateNativeBytesMatchFourZeros": true,
+  "nativeVerifiedTorrentBytes": 40000,
+  "nativePayloadCmp": true,
+  "consentExpired": false,
+  "streamExit": 0,
+  "transportExit": 0,
+  "controllerExit": 0,
+  "actorsRetired": true,
+  "tabClosed": true,
+  "conditions": [
+    "same computer",
+    "forced native IPv4",
+    "local file page",
+    "continuous Safari RPC through late-data verification and teardown",
+    "production peer pool with private connected-stream launch hook"
+  ],
+  "limits": [
+    "Completion counters precede the four late bytes",
+    "No public tracker contacted",
+    "Authored minimal browser peer; common-library transfer unproven",
+    "Unpolled behavior and public NAT traversal unproven",
+    "Public CLI browser integration unproven"
+  ]
+}
