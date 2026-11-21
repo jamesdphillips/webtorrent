@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-21",
+  "base": "58de962",
+  "source_bytes": 508986,
+  "interfaces": 4389,
+  "c_bytes": 8168,
+  "runtime_manifest": "rtc-metadata-runtime.sha256",
+  "cases": {
+    "dash": {
+      "session": 31294,
+      "status": 0,
+      "root": "/tmp/webtorrent-rtc-magnet.mcjqyaPX",
+      "metadata_bytes": 20129,
+      "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "listener": [
+        "n127.0.0.1:53855"
+      ],
+      "phases": {
+        "1": {
+          "handler": 0,
+          "client_owner": 0,
+          "answer_owner": 0,
+          "uploaded": 0
+        },
+        "2": {
+          "handler": 0,
+          "client_owner": 0,
+          "answer_owner": 0,
+          "uploaded": 40000
+        }
+      },
+      "log_sha256": "a0bb3555974e3613b241f4c24a6e5b3a3d1198b09086f55ebb37f823a1abcaf7"
+    },
+    "/bin/sh": {
+      "session": 60647,
+      "status": 0,
+      "root": "/tmp/webtorrent-rtc-magnet.hPhgAC6g",
+      "metadata_bytes": 20129,
+      "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "listener": [
+        "n127.0.0.1:54066"
+      ],
+      "phases": {
+        "1": {
+          "handler": 0,
+          "client_owner": 0,
+          "answer_owner": 0,
+          "uploaded": 0
+        },
+        "2": {
+          "handler": 0,
+          "client_owner": 0,
+          "answer_owner": 0,
+          "uploaded": 40000
+        }
+      },
+      "log_sha256": "dca9a2f0902ea1924d0d28e1745f2b82e557ab38f74448c85fed436517856e91"
+    }
+  },
+  "fixture_sha256": {
+    "test/rtc-magnet.sh": "36207873e7644c153141074c7d743e9049d1ce1994e833ee43b3d8963c50915a",
+    "test/rtc-magnet-download.sh": "2f70d8a39afec3f55ed1cc9620b5d104c8c71e74d218395b360a5a6da09acd87",
+    "test/rtc-magnet-fixture.sh": "49597c9ba7c3ea826cad36d2ce55928aef6a472901a0b2ff64d0c3d5ba85f404",
+    "test/rtc-magnet-exchange.sh": "f7c87bf48f6830c99adc222bb6dcd594fe46ddad057f0a40f6917850f779c596",
+    "test/rtc-ws/listener.sh": "fd144c9d19370ecc621366936bd2c342550d37a39a1b0a4b692000a3d9ada88b",
+    "test/rtc-ws/metadata-tracker.sh": "1e294086a1d0325014fcdc9c3c7fac101faa43fa64734ed3a082050b062cab5c",
+    "test/rtc-loopback-local.sh": "6d14136ce3c4f0761be0c917877c69db9ab011655a6d5fabd4a20ab29dd41e1a"
+  },
+  "scope": "One CLI download resolves a v1 BTIH magnet over a local WebSocket tracker and native ICE/DTLS/SCTP, closes that metadata session, reconnects to the same bound tracker listener, and downloads two pieces containing 40000 binary bytes. No direct TCP/uTP peer, web seed, public tracker, STUN/TURN discovery, LAN/public ICE candidate or browser is involved. Client and fixtures share codecs; independent interoperability is not claimed.",
+  "remaining": "v2/dual-topic RTC magnets, stalled-peer/parent-death metadata coverage, full interleaving/weighted scheduling and ICE-TCP, trusted TLS redirects and independent browser/NAT/TURN validation."
+}

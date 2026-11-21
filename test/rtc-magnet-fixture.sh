@@ -1,6 +1,6 @@
 set -eu
 project=$PWD;LIB_DIR=$project/lib;WS_ROOT=$LIB_DIR/ws;TEST_WS_ROOT=$project/test/rtc-ws
-export LIB_DIR WS_ROOT TEST_WS_ROOT
+PROJECT_TEST_ROOT=$project/test;export LIB_DIR WS_ROOT TEST_WS_ROOT PROJECT_TEST_ROOT
 . "$LIB_DIR/core/children.sh"
 . "$LIB_DIR/core/clock.sh"
 . "$LIB_DIR/native/build-datagram.sh"
@@ -16,7 +16,7 @@ clean(){
 }
 trap clean 0
 trap 'exit 143' INT HUP TERM
-mkdir "$base/runtime" "$base/tracker" "$base/answerer" "$base/seed" "$base/seed/peers" "$base/cli-tmp"
+mkdir "$base/runtime" "$base/tracker" "$base/seed" "$base/seed/peers" "$base/cli-tmp"
 for file in "$LIB_DIR/rtc/"*.sh "$LIB_DIR/rtc/"*.awk;do ln -s "$file" "$base/runtime/${file##*/}";done
 rm "$base/runtime/browser-local.sh"
 cp "$project/test/rtc-loopback-local.sh" "$base/runtime/browser-local.sh"
@@ -32,23 +32,27 @@ wait_file(){
         [ "$(transport_now "$base/clock")" -lt "$deadline" ] || return 1;sleep .05
     done
 }
-mkfifo "$base/tracker/in" "$base/tracker/out";exec 9<>"$base/tracker/in"
-nc -l 127.0.0.1 0 <"$base/tracker/in" >"$base/tracker/out" 9>&- &server=$!
-"$peer_shell" "$TEST_WS_ROOT/metadata-tracker.sh" "$base/tracker" <"$base/tracker/out" >"$base/tracker/in" 9>&- 2>"$base/tracker/error" &handler=$!
-test_listen_port "$server" "$base/tracker/port";read -r port <"$base/tracker/port"
+RTC_TRACKER_PHASES=1
+[ "$rtc_action" != download ] || RTC_TRACKER_PHASES=2
+export RTC_TRACKER_PHASES
+ln "$base/clock" "$base/tracker/clock"
+"$base/clock" resolve 127.0.0.1 0 >"$base/tracker/bind"
+"$base/clock" listen bind /bin/sh "$TEST_WS_ROOT/listener.sh" "$base/tracker" \
+    <"$base/tracker/bind" >"$base/tracker/listener.log" 2>"$base/tracker/error" &server=$!
+port=$(test_wait_port "$server" "$base/tracker/port")
 seed_root=$base/seed
-printf hi >"$seed_root/payload"
+awk 'BEGIN{for(i=0;i<40000;i++)printf "%c",i%256}' >"$seed_root/payload"
 {
-    printf 'd6:lengthi2e4:name4:tiny7:padding20000:'
+    printf 'd6:lengthi40000e4:name4:tiny7:padding20000:'
     awk 'BEGIN{for(i=0;i<20000;i++)printf "%c",i%256}'
-    printf '12:piece lengthi16e6:pieces20:'
-    openssl dgst -sha1 -binary "$seed_root/payload"
+    printf '12:piece lengthi32768e6:pieces40:'
+    for piece in 0 1;do dd if="$seed_root/payload" bs=32768 skip="$piece" count=1 2>/dev/null | openssl dgst -sha1 -binary;done
     printf '7:privatei1ee'
 } >"$seed_root/info"
 openssl dgst -sha1 -binary "$seed_root/info" >"$seed_root/info-sha"
 printf abcdefghijklmnopqrst >"$seed_root/peer-id"
-printf '16\n' >"$seed_root/piece-length";printf '2\n' >"$seed_root/total"
+printf '32768\n' >"$seed_root/piece-length";printf '40000\n' >"$seed_root/total"
 printf '1\n' >"$seed_root/private";printf '0\n' >"$seed_root/now"
-openssl dgst -sha1 "$seed_root/payload" | sed 's/.*= //' >"$seed_root/hashes"
+for piece in 0 1;do dd if="$seed_root/payload" bs=32768 skip="$piece" count=1 2>/dev/null | openssl dgst -sha1 | sed 's/.*= //';done >"$seed_root/hashes"
 hash=$(od -An -v -tx1 "$seed_root/info-sha" | tr -d ' \n')
 uri="magnet:?xt=urn:btih:$hash&tr=ws%3A%2F%2F127.0.0.1%3A$port%2Fannounce"
