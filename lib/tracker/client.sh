@@ -18,6 +18,7 @@ tracker_peers() {
 	if [ "$private" = 0 ] && [ -f "$work/magnet-peers" ]; then cat "$work/magnet-peers" >> "$work/peers" || return 1; fi
 	while IFS= read -r tracker; do
 		case $tracker in
+			ws://*|wss://*) continue ;;
 			udp://*)
 				if udp_tracker "$tracker" 2 "$total" 0 6881 30 "$work/tracker-interval" > "$work/tracker-peers"; then
 					cat "$work/tracker-peers" >> "$work/peers"

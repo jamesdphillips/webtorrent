@@ -1,13 +1,19 @@
 seed_peer_exec() {
 	set -eu
+	case $# in 1|2|3) ;;*) exit 1;;esac
 	seed_root=$1
+	peer_dial=tcp;peer_address=;expected_id=-
+	case $# in
+		2) peer_dial=utp;peer_address=$2 ;;
+		3) [ "$2" = stream ] || exit 1
+		   expected_id=$3;case $expected_id in *[!0-9a-f]*) exit 1;;esac
+		   [ "${#expected_id}" -eq 40 ] || exit 1;peer_dial=stream ;;
+	esac
 	pex_root=$1;pex_fixed_port=
 	work=$seed_root/peers/$$
 	umask 077
 	mkdir "$work"
-	peer_dial=tcp;peer_address=
 	if [ "$#" -eq 2 ];then
-		peer_dial=utp;peer_address=$2
 		: > "$seed_root/utp-peers/$$"
 	fi
 	printf '0\n' > "$work/uploaded"

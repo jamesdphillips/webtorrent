@@ -8,6 +8,8 @@ peer_download() {
 	[ "$piece_length" -le 4294967295 ] && [ "$num_pieces" -le 4294967295 ] || return 1
 	mkdir -p "$work/pieces" || return 1
 	[ -x "$work/udp-pipe" ] || build_datagram "$work/udp-pipe" || return 1
+	. "$LIB_DIR/rtc/pool.sh"
+	rtc_pool_open || return 1
 	rm -f "$work/dht-seen" "$work/pex-seen"
 	while :; do
 		printf '%s\n' "${dht_pid-}" > "$work/dht-pid"
@@ -19,11 +21,13 @@ peer_download() {
 			done
 			if [ "$index" -eq "$num_pieces" ] && verify_pieces; then
 				rm -rf "$work/pieces"
+				rtc_pool_close
 				return 0
 			fi
 		fi
 		pex_next || dht_peers || break
 	done
+	rtc_pool_close
 	return 1
 }
 peer_pool_launch() {

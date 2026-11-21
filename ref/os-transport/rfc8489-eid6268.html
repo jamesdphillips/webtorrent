@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erratum 6268 - RFC 8489</title>
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/search/">RFC Errata</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="https://www.rfc-editor.org/series/rfc-errata/" rel="noopener" target="_blank">About</a></li>
+                    
+                    <li class="nav-item"><a class="nav-link" href="/oidc/authenticate/">Login</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card mb-4">
+                <div class="card-header bg-info text-dark">
+                    <h2 class="mb-0"><a href="https://www.rfc-editor.org/info/rfc8489" rel="noopener" target="_blank">RFC 8489</a> <a href="https://www.rfc-editor.org/rfc/inline-errata/rfc8489.html" rel="noopener" target="_blank" class="small">inline-errata</a>, "Session Traversal Utilities for NAT (STUN)", February 2020</h2>
+                </div>
+                <div class="card-body">
+                    <p class="mb-0"><strong>Source of RFC:</strong> tram (tsv)</p>
+                    
+                    
+                    
+                </div>
+            <!-- Erratum Header -->
+                <div class="card mb-4">
+                    <div class="card-header bg-light text-dark">
+                        <h3 class="mb-0">Errata-ID: 6268</h>
+                    </div>
+                    <div class="card-body">
+                        <dl class="row">
+                            <dt class="col-sm-4">Status:</dt>
+                            <dd class="col-sm-8">
+                                <span class="badge bg-info">Verified</span>
+                            </dd>
+
+                            <dt class="col-sm-4">Type:</dt>
+                            <dd class="col-sm-8">
+                                
+                                    <span class="badge bg-secondary">Technical</span>
+                                
+                            </dd>
+
+                            
+
+                            <dt class="col-sm-4">Reported By:</dt>
+                            <dd class="col-sm-8">
+                                <span>Jared Williams</span>
+                            </dd>
+
+                            <dt class="col-sm-4">Date Reported:</dt>
+                            <dd class="col-sm-8">
+                                <span>2020-08-30</span>
+                            </dd>
+
+                            
+                            <dt class="col-sm-4">Verified by:</dt>
+                            <dd class="col-sm-8">
+                                <span>Magnus Westerlund</span>
+                            </dd>
+                            
+
+                            
+                            <dt class="col-sm-4">Date Verified:</dt>
+                            <dd class="col-sm-8">
+                                <span>2020-10-19</span>
+                            </dd>
+                            
+
+                        </dl>
+                        <p> 
+                            
+                                Section Appendix B.1 says:
+                            
+                        </p>
+                        
+                            <pre class="bg-light p-3 rounded"><code>        00 01 00 9c      Request type and message length
+        21 12 a4 42      Magic cookie
+        78 ad 34 33   }
+        c6 ad 72 c0   }  Transaction ID
+        29 da 41 2e   }
+        00 1e 00 20      USERHASH attribute header
+        4a 3c f3 8f   }
+        ef 69 92 bd   }
+        a9 52 c6 78   }
+        04 17 da 0f   }  Userhash value (32 bytes)
+        24 81 94 15   }
+        56 9e 60 b2   }
+        05 c4 6e 41   }
+        40 7f 17 04   }
+        00 15 00 29      NONCE attribute header
+        6f 62 4d 61   }
+        74 4a 6f 73   }
+        32 41 41 41   }
+        43 66 2f 2f   }
+        34 39 39 6b   }  Nonce value and padding (3 bytes)
+        39 35 34 64   }
+        36 4f 4c 33   }
+        34 6f 4c 39   }
+        46 53 54 76   }
+        79 36 34 73   }
+        41 00 00 00   }
+        00 14 00 0b      REALM attribute header
+        65 78 61 6d   }
+        70 6c 65 2e   }  Realm value (11 bytes) and padding (1 byte)
+        6f 72 67 00   }
+        00 1c 00 20      MESSAGE-INTEGRITY-SHA256 attribute header
+        e4 68 6c 8f   }
+        0e de b5 90   }
+        13 e0 70 90   }
+        01 0a 93 ef   }  HMAC-SHA256 value
+        cc bc cc 54   }
+        4c 0a 45 d9   }
+        f8 30 aa 6d   }
+        6f 73 5a 01   }
+ </code></pre>
+                        
+                        
+                            <p>It should say:</p>
+                            <pre class="bg-light p-3 rounded"><code>   Password Algorithm: SHA-256 (0x0002), and parameters len (0)
+
+      00 01 00 90     Request type and message length
+      21 12 a4 42     Magic cookie
+      78 ad 34 33  }
+      c6 ad 72 c0  }  Transaction ID
+      29 da 41 2e  }
+      00 1e 00 20     USERHASH attribute header
+      4a 3c f3 8f  }
+      ef 69 92 bd  }
+      a9 52 c6 78  }
+      04 17 da 0f  }  Userhash value (32  bytes)
+      24 81 94 15  }
+      56 9e 60 b2  }
+      05 c4 6e 41  }
+      40 7f 17 04  }
+      00 15 00 29     NONCE attribute header
+      6f 62 4d 61  }
+      74 4a 6f 73  }
+      32 41 41 41  }
+      43 66 2f 2f  }
+      34 39 39 6b  }  Nonce value and padding (3 bytes)
+      39 35 34 64  }
+      36 4f 4c 33  }
+      34 6f 4c 39  }
+      46 53 54 76  }
+      79 36 34 73  }
+      41 00 00 00  }
+      00 14 00 0b     REALM attribute header
+      65 78 61 6d  }
+      70 6c 65 2e  }  Realm value (11  bytes) and padding (1 byte)
+      6f 72 67 00  }
+      00 1d 00 04     PASSWORD-ALGORITHM attribute header
+      00 02 00 00     PASSWORD-ALGORITHM value (4 bytes)
+      00 1c 00 20     MESSAGE-INTEGRITY-SHA256 attribute header
+      b5 c7 bf 00  }
+      5b 6c 52 a2  }
+      1c 51 c5 e8  }
+      92 f8 19 24  }  HMAC-SHA256 value
+      13 62 96 cb  }
+      92 7c 43 14  }
+      93 09 27 8c  }
+      c6 51 8e 65  }</code></pre>
+                        
+                        
+                            <p>Notes:</p>
+                            <pre class="bg-light p-3 rounded errata-notes"><code>The message length in the test vector (first line, value: 9c) is the absolute length of the whole test vector. However from section 5. STUN Message Structure
+
+&quot;The message length MUST contain the size of the message in bytes, not
+   including the 20-byte STUN header.&quot;
+
+So the message length in the header should be 20 bytes less than absolute length of the whole message. 
+
+0x9C - 20 = 0x88.
+
+Also the section was missing an indication of what password algorithm that was to be used to derive the password. As SHA-256 was used, and is not the default the PASSWORD-ALGORITHM attribute is required. Thus, this corrected message contains that STUN attribute. 
+
+The corrected message has a recalculated Message-Integrity-SHA256 attribute. </code></pre>
+                        
+                        
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex gap-2 mb-4">
+                
+                <a href="/new/entry-instructions/" class="btn btn-primary">Report New Erratum</a>
+                <a href="/search/" class="btn btn-secondary">
+                    Back to Search
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container-xl">
+            <div class="row">
+                <div class="col">
+                    <div class="mb-4">rfc-editor.org is maintained by the <a href="https://www.ietf.org/" rel="noopener" target="_blank">Internet Engineering Task Force</a></div>
+                    <img src="https://static.ietf.org/logos/ietf-inverted.svg" alt="IETF"
+                        style="width: 105px; height: 60px" />
+                </div>
+                <div class="col">
+                    <div class="row">
+                        <div class="col">
+                            <h5>Useful links</h5>
+                            <ul class="list-unstyled mt-3">
+                                <li><a href="https://www.ietf.org" rel="noopener" target="_blank" class="text-white">IETF.org</a></li>
+                                <li><a href="https://www.irtf.org" rel="noopener" target="_blank" class="text-white">IRTF.org</a></li>
+                                <li><a href="https://www.iab.org" rel="noopener" target="_blank" class="text-white">IAB.org</a></li>
+                                <li><a href="https://datatracker.ietf.org" rel="noopener" target="_blank" class="text-white">Datatracker</a></li>
+                                <li><a href="https://authors.ietf.org" rel="noopener" target="_blank" class="text-white">Author Resources</a></li>
+                            </ul>
+                        </div>
+                        <div class="col">
+                            <h5>Contact Us</h5>
+                            <ul class="list-unstyled mt-3">
+                                <li><a href="https://www.rfc-editor.org/about/contact/" rel="noopener" target="_blank" class="text-white">RFC Editor</a></li>
+                                <li><a href="http://mailman.rfc-editor.org/mailman/listinfo/rfc-dist" rel="noopener" target="_blank" class="text-white">rfc-dist Info Page</a></li>
+                                <li><a href="http://mailman.rfc-editor.org/mailman/listinfo/rfc-interest" rel="noopener" target="_blank" class="text-white">rfc-interest Info Page</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

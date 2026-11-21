@@ -1,0 +1,50 @@
+set -eu
+LIB_DIR=${LIB_DIR:?}
+ICE_ROOT=${ICE_ROOT-$LIB_DIR/rtc}
+BASE_CONTROL_PRIORITY=yes;export ICE_ROOT LIB_DIR BASE_CONTROL_PRIORITY
+. "$LIB_DIR/ice/hosts.sh"
+. "$LIB_DIR/core/clock.sh"
+. "$LIB_DIR/ice/packet.sh"
+. "$ICE_ROOT/multi-helper.sh"
+. "$ICE_ROOT/dtls-role.sh"
+. "$ICE_ROOT/browser-local.sh"
+. "$ICE_ROOT/browser-remote.sh"
+. "$ICE_ROOT/browser-turn-stop.sh"
+root=$1;work=$root;udp_binary=$root/udp;peer_shell=${ICE_PEER_SHELL-dash}
+signal_role=${BROWSER_SIGNAL_ROLE-answer}
+case $signal_role in offer|answer) ;;*) exit 1;;esac
+CHANNEL_APP_MODE=${CHANNEL_APP_MODE-probe};export CHANNEL_APP_MODE
+if [ "${BROWSER_CONSENT-yes}" = yes ];then ICE_REQUIRE_CONSENT=yes;export ICE_REQUIRE_CONSENT;fi
+jobs= agent= agent_guard= client= dtls_guard=
+trap 'trap "" INT HUP TERM;[ -z "${channel_crypto-}" ] || kill -KILL "$channel_crypto" 2>/dev/null || :;[ -z "${channel-}" ] || kill -KILL "$channel" 2>/dev/null || :;browser_turn_stop;stop_children "${resolver-}" "${channel_crypto-}" "$dtls_guard" "$client" "$agent_guard" "$agent" $jobs;exec 4>&- 5>&- 6>&-' 0
+trap 'exit 143' INT HUP TERM
+build_datagram "$udp_binary"
+if [ "${BROWSER_DTLS:-no}" = yes ];then
+    if [ -n "${BROWSER_DTLS_BINARY-}" ];then [ -x "$BROWSER_DTLS_BINARY" ];cp "$BROWSER_DTLS_BINARY" "$root/client"
+    else . "$LIB_DIR/native/build-transport.sh";build_transport "$root/client";fi
+fi
+if [ "$signal_role" = answer ];then browser_remote_read offer;else mid=0;fi
+browser_local_open
+ice_role=controlled
+if [ "$signal_role" = offer ];then
+    . "$ICE_ROOT/browser-description.sh";browser_description offer
+    browser_remote_wait;ice_role=controlling
+fi
+mkfifo "$root/events";exec 5<>"$root/events"
+ice_multi_awk -v output="$root/output" -v ready="$root/ready" -v audit="$root/events.audit" -f "$ICE_ROOT/multi-agent.awk" < "$root/events" 5>&- 2> "$root/agent.error" & agent=$!
+(exec 5>&-;watch_parent "$$" "$agent") & agent_guard=$!
+ice_event init "$(transport_now "$udp_binary")" "$ice_role" "$own_tie" "$own_ufrag" "$own_password" "$remote_ufrag"
+[ "$event" = READY ]
+. "$ICE_ROOT/browser-candidates.sh"
+browser_candidates_local "$root/bases"
+. "$ICE_ROOT/browser-resolve.sh"
+resolver=
+browser_resolve_plan
+browser_candidates_resolved "$root/resolved"
+browser_candidates_start
+if [ "$signal_role" = answer ];then . "$ICE_ROOT/browser-answer.sh";fi
+if [ "${BROWSER_WAIT_START:-no}" = yes ];then
+    tries=0
+    until [ -f "$root/start" ];do tries=$((tries+1));[ "$tries" -lt 1800 ];kill -0 "$agent";sleep .05;done
+fi
+. "$ICE_ROOT/browser-loop.sh"

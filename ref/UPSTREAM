@@ -747,3 +747,19 @@ The first IPv4 positive prototype passes. An early IPv6 attempt fails in the ins
 Main OS listener promotion completed, 2026-11-21: original32944 returns zero for the fresh complete default dash test/all.sh run on the promoted listener and compacted native files. The log confirms both IPv4/IPv6 good/wrong-pin/no-certificate listener cases, mutual client DTLS/readiness, TLS trust rejection, raw UDP, ordinary/bound TCP, transfer/resume/concurrent seed, uTP, DHT, tracker, SCTP, ICE and consent regressions. The explicit opt-in installed Transmission check is skipped, as the log states; this default run does not add new external interoperability or browser proof. No runtime/test files were changed during the run. Source remains 261515 bytes; interfaces 4161 and total C 8191. SDK/source hash checks, contributor checks, quota checks and diff whitespace verification pass separately. Browser/private runtime migration and public-traffic/source-cap approvals remain separate outstanding work.
 
 TLS reference-name API, 2026-11-21: os-transport/apple-tls-server-name.md pins the public Apple Markdown response. API available since macOS 10.14; installed SDK declaration agrees. Used for numeric-IP TLS dialing with a distinct certificate identity. Wayback availability inaccessible.
+
+Reduced RTC import, 2026-11-21: exact retained private source bytes copied into ref/os-transport/; hashes pin the raw content. RFC 4571 framing is used by the TURN/TCP stream, while ICE-TCP candidate integration remains deferred.
+
+rfc8656.txt: fixed numbered RFC 8656, February 2020. Authoritative https://www.rfc-editor.org/rfc/rfc8656.txt. Saved unmodified; sha256 in SHA256SUMS. Wayback calendar lookup unavailable; not represented as an archived copy.
+
+rfc8489-eid6268.html: https://www.rfc-editor.org/errata/eid6268. Status Verified; verification date 2020-10-19. Fetched HTML snapshot and hash pin the exact corrected vector used here. The original RFC remains unchanged.
+
+rfc8842.txt: fixed numbered RFC 8842, January 2021. Official raw text fetched 2026-11-21; SHA256SUMS pins its exact bytes. Wayback availability endpoint inaccessible; no archived copy verified.
+
+rfc3264.txt: fixed numbered RFC 3264, June 2002. Official raw text fetched 2026-11-21; SHA256SUMS pins unchanged bytes. Wayback availability endpoint inaccessible. Used for restart origin validation.
+
+rfc8835.txt: fixed numbered RFC 8835, January 2021. Unchanged official IETF text fetched 2026-11-21; SHA256SUMS pins bytes. Used to audit mandatory transport scope. RFC Editor fetch returned 429; Wayback availability inaccessible.
+
+RFC 8260 import, 2026-11-21: unchanged numbered RFC, copied from private prototype 44484ff. Its guard values and extension negotiation are retained; live interleaving remains disabled. Exact bytes are pinned in SHA256SUMS.
+
+RTC profile promotion, 2026-11-21: private code a17a8a7 and evidence dbb974f; main base 4e8317f. Import 145 runtime files plus the existing peer-worker integration. Result: source 505821/524288 bytes, interfaces 4389, authored C 8168, largest file 4081. All 126 default checks and trailing variants pass across the recorded resumed runs; optional Transmission interoperability is skipped. Live I-DATA, ICE-TCP candidates, WebRTC magnet metadata and independent browser/NAT/TURN validation remain open. External-traffic approvals remain pending.

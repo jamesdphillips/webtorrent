@@ -13,4 +13,4 @@ DTLS imports: OS Security, Network, CoreFoundation, and libSystem. The test peer
 
 The awk [SCTP](glossary.md#sctp) and [STUN](stun.md) codecs pass wire checks. A [limited Safari binary channel](browser.md) passes cookie setup, channel OPEN/ACK, DATA, and cumulative ACKs.
 
-Full [ICE](glossary.md#ice), SCTP reliability, and browser torrent transfers remain pending. [CLI downloads](../man/README.md) work separately. [Pipe contract](transport-io.md).
+See the [torrent data-channel runtime](rtc.md) for CLI streams and remaining ICE/SCTP work. Independent browser interoperability is pending. [Pipe contract](transport-io.md).

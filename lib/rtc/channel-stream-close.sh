@@ -1,0 +1,25 @@
+channel_stream_shutdown_tick() {
+    [ -f "$stream/shutdown" ] || [ -f "$root/channel.shutdown" ] || return 0
+    stream_check=shutdown
+    if [ -f "$root/channel.shutdown" ] && [ ! -f "$stream/remote-eof" ];then
+        if [ -f "$stream/input-eof" ];then wait "$reader" || return 1
+        else stop_children "$reader";fi
+        reader=
+        if [ -s "$stream/input" ] || [ -s "$stream/input-next" ];then : >"$stream/input-abandoned";fi
+        : >"$stream/remote-eof"
+    fi
+    if [ -f "$stream/shutdown" ] && [ -f "$stream/input-drained" ] && [ ! -f "$stream/shutdown-requested" ] && [ ! -f "$root/channel.shutdown" ];then
+        shutdown_status=0;channel_stream_command shutdown '' || shutdown_status=$?
+        case $shutdown_status in
+            0) ;;
+            2) [ ! -f "$root/channel.closed" ] &&
+                awk '$7~/^SHUTDOWN-/||$7=="CLOSED"{ok=1}END{exit !ok}' "$root/channel.stats" || return 1 ;;
+            *) return 1 ;;
+        esac
+        : >"$stream/shutdown-requested"
+    fi
+    if [ -f "$root/channel.shutdown" ] && [ ! -f "$stream/delivery" ] &&
+        awk '$2==0&&$4==0&&$6==0&&$8==0{ok=1}END{exit !ok}' "$root/app.metrics";then
+        : >"$stream/shutdown-complete"
+    fi
+}

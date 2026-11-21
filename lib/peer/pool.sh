@@ -1,4 +1,7 @@
 . "$LIB_DIR/merkle/piece.sh"
+peer_pool_discover() { :; }
+peer_pool_pending() { return 1; }
+peer_pool_release() { :; }
 peer_pool_collect() {
 	[ -s "$1/pex-state" ] || return 0
 	[ -f "$work/pex-state" ] || : > "$work/pex-state"
@@ -8,7 +11,10 @@ peer_pool_collect() {
 peer_pool_stop() {
 	stop_children $peer_jobs
 	peer_jobs=
-	for pool_job in $pool_jobs;do peer_pool_collect "$work/downloads/${pool_job%%:*}";done
+	for pool_job in $pool_jobs;do
+		peer_pool_release "$work/downloads/${pool_job%%:*}"
+		peer_pool_collect "$work/downloads/${pool_job%%:*}"
+	done
 	pool_jobs=
 }
 peer_pool_assign() {
@@ -49,7 +55,7 @@ peer_pool_run() {
 				pool_pids="$pool_pids $pool_pid";pool_count=$((pool_count+1))
 			else
 				wait "$pool_pid" 2>/dev/null || :
-				peer_pool_collect "$pool_dir";rm -rf "$pool_dir"
+				peer_pool_release "$pool_dir";peer_pool_collect "$pool_dir";rm -rf "$pool_dir"
 			fi
 		done
 		pool_jobs=$pool_alive;peer_jobs=$pool_pids
@@ -74,6 +80,7 @@ peer_pool_run() {
 			printf '%s\n' "$pool_pid" > "$pool_dir/pid";: > "$pool_dir/launched"
 			pool_count=$((pool_count+1))
 		done
+		peer_pool_discover
 		pool_busy=no
 		for pool_job in $pool_jobs;do
 			pool_id=${pool_job%%:*};pool_dir=$work/downloads/$pool_id
@@ -81,7 +88,7 @@ peer_pool_run() {
 		done
 		if [ "$pool_busy" = no ];then
 			peer_pool_stop
-			[ "$pool_eof" = no ] || break
+			[ "$pool_eof" = no ] || peer_pool_pending || break
 		fi
 		sleep .1
 	done

@@ -1,5 +1,8 @@
+. "$LIB_DIR/rtc/seed-rtc.sh"
 seed_accept_publish() {
-	sum=$((retired+utp_retired))
+	rtc_uploaded=0
+	if [ -s "$root/rtc-uploaded" ];then IFS= read -r rtc_uploaded <"$root/rtc-uploaded" || return 1;fi
+	sum=$((retired+utp_retired+rtc_uploaded))
 	: > "$root/pex-live-next"
 	for contact in "$root"/peers/*/contact; do
 		[ ! -s "$contact" ] || cat "$contact" >> "$root/pex-live-next" 2>/dev/null || :
@@ -14,6 +17,7 @@ seed_accept_publish() {
 }
 seed_accept_close() {
 	stop_children "$sleeper" "$ticker"
+	seed_rtc_close
 	seed_udp_close
 	for worker in $workers; do seed_group_stop "$worker";done
 	seed_accept_publish || :
@@ -27,7 +31,7 @@ seed_accept_exec() {
 	. "$LIB_DIR/tracker/client.sh"
 	. "$LIB_DIR/tracker/seed.sh"
 	. "$LIB_DIR/torrent/udp-seed.sh"
-	seed_udp_guard=;utp_retired=0;udp_pid=;udp_reader=
+	seed_udp_guard=;utp_retired=0;udp_pid=;udp_reader=;rtc_seed_pid=
 	trap seed_accept_close 0
 	trap 'stopping=yes' INT TERM HUP
 	launcher=$(ps -o ppid= -p "$$" | tr -d '[:space:]')
@@ -38,6 +42,7 @@ seed_accept_exec() {
 	mkdir "$root/peers"
 	: > "$root/pex-live"
 	seed_udp_open || exit 1
+	seed_rtc_open
 	while [ "$stopping" = no ] && kill -0 "$launcher" 2>/dev/null; do
 		now=$(transport_now "$binary") || exit 1
 		printf '%s\n' "$now" > "$root/now-next";mv "$root/now-next" "$root/now"
@@ -71,5 +76,8 @@ seed_accept_exec() {
 		fi
 		[ -z "$ticker" ] || kill -0 "$ticker" 2>/dev/null || exit 1
 		seed_udp_step || exit 1
+		if [ -n "$rtc_seed_pid" ] && ! kill -0 "$rtc_seed_pid" 2>/dev/null;then
+			wait "$rtc_seed_pid" 2>/dev/null || :;rtc_seed_pid=
+		fi
 	done
 }

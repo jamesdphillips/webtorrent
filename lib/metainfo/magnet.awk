@@ -70,7 +70,7 @@ END {
 			hash=substr(hash,5)
 			if(v2_found!="" && hash!=v2_found)fail("conflicting v2 info hashes")
 			v2_found=hash
-		} else if(key=="tr" && value~/^(https?|udp):\/\// && value!~/[[:space:]]/) {
+		} else if(key=="tr" && value~/^(https?|udp|wss?):\/\// && value!~/[[:space:]]/) {
 			if(!seen[value]++) { trackers[++count]=value; print value > (directory "/trackers") }
 		} else if(key=="x.pe") peer(value)
 	}

@@ -27,6 +27,7 @@ seed_announce() {
 		case $tracker in *\?*) separator='&' ;; *) separator='?' ;; esac
 		uploaded=$(cat "$work/uploaded")
 		case $tracker in
+			ws://*|wss://*) continue ;;
 			udp://*)
 				case $1 in started) event=2 ;; stopped) event=3 ;; completed) event=1 ;; *) event=0 ;; esac
 				if udp_tracker "$tracker" "$event" 0 "$uploaded" "$listen_port" "$2" "$work/seed-interval" > /dev/null && [ "$1" != stopped ]; then

@@ -1,0 +1,117 @@
+{
+  "date": "2026-11-21",
+  "main_base": "4e8317f",
+  "private_base": "a17a8a7",
+  "runtime_manifest": "space-reduction-runtime.sha256",
+  "runtime_manifest_sha256": "39f05ba9cec72c27e5b7ed307622fd5312382c653331b1678866c3ca8bf702d4",
+  "code": {
+    "root": "/private/tmp/webtorrent-merge.08QIzbdX/repo",
+    "source": 505821,
+    "interfaces": 4389,
+    "c": 8168,
+    "largest": 4081,
+    "normalized_sha256": "274e80fefb2da9fee12e044dcbbcd6921e335cf28afa0616fd92c8c9a09fd728",
+    "files": 309,
+    "equivalent_native_drafts": [
+      "/tmp/webtorrent-turn-tcp.k0eL1vfC/draft/",
+      "/tmp/webtorrent-turn-tcp.BUn2q0Y0/draft/"
+    ],
+    "assertion": "All src/lib bytes equal both passing reduced native snapshots after removing only leading AWK indentation. The AWK modules have no escaped newlines."
+  },
+  "source_cap": 524288,
+  "interface_cap": 524288,
+  "previous_source": 524183,
+  "source_saved": 18362,
+  "source_headroom": 18467,
+  "runtime_profile": {
+    "files": 145,
+    "bytes": 242608,
+    "inputs": {
+      "migration-inventory.sh": "2b9604e3ce9dbdac50b3e1dd43a657e4ed4ac566f7fed0650fa97854405286d0",
+      "migration-profile.sh": "fa1218c3a7c7e7b0f7ae86f11dbc098d34002f6e3130a69034a02caac4bb32ea",
+      "migration-copy.sh": "c836d8ef40b5f7e7493bc7083d93151563b29e84d56f3997c6774bda47c1f58e",
+      "migration-cli.patch": "ded012a7dccd636871430d8544e0abc18ec76e57d62db0c503066f4342813e13"
+    }
+  },
+  "methods": [
+    "Share guarded crypto-worker lifecycle between STUN, TURN and SCTP cookies.",
+    "Use tabs for leading AWK indentation, preserving every remaining source byte and forbidding escaped newlines in the comparison.",
+    "Keep unwired I-DATA storage/encoding, I-FORWARD and the ICE-TCP sender in the private prototype; retain the TURN/TCP decoder and shared reset negotiation. No implementation moved into headers or extension allowances."
+  ],
+  "native": {
+    "dash": {
+      "root": "/tmp/webtorrent-turn-tcp.k0eL1vfC",
+      "log": "/tmp/webtorrent-space-native.log",
+      "case_status": 0
+    },
+    "sh": {
+      "session": 4106,
+      "root": "/tmp/webtorrent-turn-tcp.BUn2q0Y0",
+      "log": "/tmp/webtorrent-space-native-sh-corrected.log",
+      "status": 0
+    },
+    "bytes_per_shell": 40000,
+    "assertions": [
+      "Selected IPv6 TURN relay reached through IPv4 TCP; mutual ICE/DTLS/SCTP.",
+      "Exact torrent bytes, both owner statuses 0, shutdown-complete markers and allocation deletion.",
+      "Canonical src/lib bytes equal these passing snapshots after leading AWK indentation is removed."
+    ],
+    "additional_tab_snapshot": {
+      "session": 87733,
+      "status": 0,
+      "log": "/tmp/webtorrent-space-final-native.log",
+      "note": "Passed both shells; this intermediate profile still contained a dormant capture hook. The canonical equivalence comparison uses the earlier snapshots with that hook omitted."
+    }
+  },
+  "offline": {
+    "channel_session": 21876,
+    "status": 0,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "reassembly_checks_per_shell": 821,
+    "existing_app_checks_per_shell": 2246,
+    "wrong_mode_abort_checks_per_shell": 27,
+    "profile_indentation_check": "migration-profile-check.sh passes in both shells; probes, capture and fault hooks are absent with either leading tabs or spaces.",
+    "rtc_pool_system_shell": {
+      "status": 0,
+      "log": "/tmp/webtorrent-space-rtc-pool-sh.log"
+    }
+  },
+  "functional": {
+    "first_session": 56418,
+    "first_status": 1,
+    "first_log": "/tmp/webtorrent-space-final-suite.log",
+    "completed_through": "peer-download, including all v2 checks and the new RTC pool/agent checks",
+    "remainder_session": 22774,
+    "remainder_status": 1,
+    "remainder_log": "/tmp/webtorrent-space-remainder.log",
+    "remainder_starts_at": "peer-concurrent",
+    "scope": "Every default test/all.sh check passed across resumed runs, with its unchanged trailing pipeline/tracker variants and system-shell cases. The last run repeats earlier checks too. Optional installed Transmission interoperability remains opt-in and is skipped.",
+    "remainder_completed_through": "utp-pool-cancel",
+    "final_session": 27935,
+    "final_status": 0,
+    "final_log": "/tmp/webtorrent-space-last-checks.log",
+    "default_checks_covered": 126,
+    "missing_checks": [
+
+    ]
+  },
+  "corrections": [
+    "The first reduced /bin/sh native attempt stopped at a 15-second fixture setup deadline with SCTP still handshaking. 1ee0f8b applies bounded production stage waits; the corrected case passes.",
+    "An initial full attempt stopped without diagnostics in the /bin/sh v2 outgoing-hash uTP case. It passed in retained isolated session 52908 and in the fresh complete v2 portion of session 56418; no product change or root-cause claim is made.",
+    "Session 56418 later hit a PID-derived peer-fixture port held by an unrelated listener. 1bcd21d uses OS-assigned held ports and fresh listeners for cancellation phases; six fixture scenarios pass. The remaining checks resume at the failed case.",
+    "The new peer-fixture port publisher initially assumed a TCP listener. The existing uTP nc adapter owns a native UDP socket; 4e8317f publishes its ready local endpoint instead. Automatic-fallback and forced-uTP transfer checks pass."
+  ],
+  "remaining": "Live I-DATA integration, weighted service and reset coordination; ICE-TCP candidates; WebRTC magnet metadata lookup; trusted TLS redirects; independent browser/NAT/TURN interoperability. External-traffic approvals remain pending.",
+  "validation_log_sha256": {
+    "/tmp/webtorrent-space-final-suite.log": "2a42305ed9a11938f52ead5b3b69dedfe53f46d853ca8376553bbf10cc2a0c17",
+    "/tmp/webtorrent-space-remainder.log": "67d0d02897872de834bc7342df0959f24f7a402e84f2040a8f556a87c2b1de54",
+    "/tmp/webtorrent-space-last-checks.log": "5400b87bbc39b7ab72bb5add667a014fa7ece3c935122aa7b727f9919fd603fb",
+    "/tmp/webtorrent-space-native.log": "53cfcdf95a7715985bde10c74de7a6ae8ca26883c024b1511ba0ead014bcedc2",
+    "/tmp/webtorrent-space-native-sh-corrected.log": "768f76e576b26a5d4926635a2c1bc21b116181e0e8fe6e0bfc238194dec56ca5",
+    "/tmp/webtorrent-space-indent-channel.log": "3daaa49d1c9c4a17527fb8248d9607a38b99f406ffccc26bd6e3e031b3590c37",
+    "/tmp/webtorrent-space-utp-ports-final.log": "2547979b27540570663e283b378c850f5186bd22fd616e529bd8a1e29e6026e6"
+  }
+}

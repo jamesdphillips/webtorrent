@@ -159,3 +159,11 @@ A 160-bit hash used by v1 BitTorrent and STUN message integrity. See [BEP 3](../
 ## Web Crypto
 
 Browser cryptographic API. The [browser seed fixture](browser-seed.md) calls `crypto.subtle.digest` to check SHA-1 piece hashes before sending HAVE.
+
+## NAT
+
+Network address translation: a network device rewrites packet addresses. Relayed paths can connect peers when direct paths fail. See [TURN](#turn).
+
+## TURN
+
+Traversal Using Relays around [NAT](#nat). A server relays traffic for peers that cannot use a direct path. [RFC 8656](../ref/os-transport/rfc8656.txt) defines the protocol.
