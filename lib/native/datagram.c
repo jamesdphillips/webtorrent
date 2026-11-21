@@ -1,14 +1,5 @@
 #include "os-datagram.h"
-int io(int fd,char *buf,int sz,int out){
- int at;long n;
- at=0;
- while(at<sz){
-  if(out) n=write(fd,buf+at,sz-at);else n=read(fd,buf+at,sz-at);
-  if(n<=0)return at ? -1 : n;
-  at+=n;
- }
- return at;
-}
+#include "os-io.h"
 int map(char *a){
  char ip[4];
  if((a[1]!=2&&a[1]!=30)||a[0]!=(a[1]==2?16:28))return 0;
@@ -28,7 +19,7 @@ int main(int argc,char **argv){
  struct pollfd fds[2];
  char *buf;
  int fd,z,sz,port,ms,tcp;unsigned len;long n;
- if(argc==1){ n=clock_gettime_nsec_np(4);return io(1,(char *)&n,8,1)!=8;}
+ if(argc==1)return os_clock();
  if(argc==5 && !strcmp(argv[1],"accept")){
   if(setpgid(0,0))return 2;
   fd=accept(3,0,0);if(fd<0)return 2;close(3);
@@ -67,16 +58,16 @@ int main(int argc,char **argv){
  }
  len=28;if(getsockname(fd,buf,&len))return 2;
  unmap(buf);
- sz=28;if(io(1,(char *)&sz,4,1)!=4||io(1,buf,28,1)!=28)return 3;
+ if(frame(buf,28))return 3;
  fds[0].fd=0;fds[0].events=1;fds[1].fd=fd;fds[1].events=1;
  ms=-1;
  for(;;){
   n=poll(fds,2,ms);if(n<0)return 3;
-  if(!n){ ms=-1;if(io(1,(char *)&z,4,1)!=4)return 3;continue;}
+  if(!n){ ms=-1;if(io(1,&z,4,1)!=4)return 3;continue;}
   if(fds[0].returned){
-   n=io(0,(char *)&sz,4,0);if(!n)return 0;
+   n=io(0,&sz,4,0);if(!n)return 0;
    if(n!=4)return 4;
-   if(sz<=0){ z=sz;if(io(0,(char *)&ms,4,0)!=4||ms< -1)return 4;continue;}
+   if(sz<=0){ z=sz;if(io(0,&ms,4,0)!=4||ms< -1)return 4;continue;}
    if(sz<28||sz>65563||io(0,buf,sz,0)!=sz)return 4;
    if(!map(buf))return 4;memset(buf+4,0,4);if(sendto(fd,buf+28,sz-28,0,buf,28)!=sz-28) continue;
   }
@@ -85,7 +76,7 @@ int main(int argc,char **argv){
    n=recvfrom(fd,buf+28,65535,0,buf,&len);if(n<0) continue;ms=-1;
    unmap(buf);sz=n+28;
    n=clock_gettime_nsec_np(4)/1000;memcpy(buf+(buf[1]==2?8:4),&n,4);
-   if(io(1,(char *)&sz,4,1)!=4||io(1,buf,sz,1)!=sz)return 3;
+   if(frame(buf,sz))return 3;
   }
  }
 }

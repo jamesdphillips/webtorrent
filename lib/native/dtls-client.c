@@ -1,11 +1,9 @@
 #include "os-block.h"
 #include "dtls.h"
 #include "os-network.h"
+#include "os-io.h"
 void *queue,*conn,*verify_block,*rx,*done,*state;
 int failed,ready,tcp,notify;
-int frame(void *buf,int n){
-	return fwrite(&n,4,1,__stdoutp)!=1||fwrite(buf,1,n,__stdoutp)!=n;
-}
 void receive(void){
 	if(tcp)nw_connection_receive(conn,1,4096,rx);
 	else nw_connection_receive_message(conn,rx);
@@ -24,7 +22,7 @@ void dtls_receive(void *self,void *data,void *context,int end,void *err){
 void dtls_state(void *self,int state,void *err){
 	if(state==3||state==4){
 		if(state==3){
-			if(notify){ready=-1;fwrite(&ready,4,1,__stdoutp);}
+			if(notify){ready=-1;io(1,&ready,4,1);}
 			ready=1;receive();
 		}
 		else { failed=1;if(ready)frame(0,0);}
@@ -44,11 +42,7 @@ int main(int argc,char **argv){
 	void *ep,*p,*cfg,*data,*def;
 	char buf[4096];
 	int n,nr,secure,srv;
-	long t;
-	if(argc==1){
-		t=clock_gettime_nsec_np(4);
-		return fwrite(&t,8,1,__stdoutp)!=1;
-	}
+	if(argc==1)return os_clock();
 	notify=argc==9||argc==11;
 	if(notify){if(strcmp(argv[argc-1],"+"))return 1;argc--;}
 	if(argc!=8&&argc!=10)return 1;
@@ -57,7 +51,6 @@ int main(int argc,char **argv){
 	srv=!strcmp(argv[1],"-");
 	if(srv&&(!secure||argc!=10))return 1;
 	if(secure&&(read_fingerprint()||read_identity(argv[7])))return 1;
-	setbuf(__stdoutp,0);
 	queue=dispatch_queue_create(argv[1],0);
 	done=dispatch_semaphore_create(0);
 	def=_nw_parameters_configure_protocol_default_configuration;
@@ -78,8 +71,8 @@ int main(int argc,char **argv){
 		conn=nw_connection_create(ep,p);run();
 	}
 	if(dispatch_semaphore_wait(done,dispatch_time(0,10000000000L))||failed||(secure&&!verified))return 3;
-	while(!failed&&(nr=fread(&n,1,4,__stdinp))!=0){
-		if(nr!=4||n<1||n>4096||fread(buf,1,n,__stdinp)!=n)return 4;
+	while(!failed&&(nr=io(0,&n,4,0))!=0){
+		if(nr!=4||n<1||n>4096||io(0,buf,n,0)!=n)return 4;
 		data=dispatch_data_create(buf,n,queue,0);
 		nw_connection_send(conn,data,_nw_content_context_default_message,1,_nw_connection_send_idempotent_content);
 		dispatch_release(data);
