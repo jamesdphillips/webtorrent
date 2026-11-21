@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-21",
+  "base": "f93ebe0",
+  "startup_limit_seconds": 60,
+  "source_bytes": 508986,
+  "interface_bytes": 4389,
+  "c_bytes": 8168,
+  "positive_cases": {
+    "dash": {
+      "session": 19272,
+      "case_status": 0,
+      "configured_peer_delay_seconds": 12,
+      "root": "/var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls-server.TTNQRAlP",
+      "listener": [
+        "n127.0.0.1:56562"
+      ],
+      "authenticated_notice_hex": "ffffffff",
+      "client_bytes": 4,
+      "native_bytes": 4,
+      "compiled_bytes": 72848,
+      "compiled_sha256": "12f9b67d0e7501493b25a04c8c8b395bd85ed19d888f652258eb6f7d472e732d",
+      "log_sha256": "c95debbd5fec8bf553fa5fd492538124ae39f19fdf285ad5bdeb7aef6f1ab5b5"
+    },
+    "/bin/sh": {
+      "session": 66053,
+      "case_status": 0,
+      "configured_peer_delay_seconds": 12,
+      "root": "/var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls-server.O7T56Tr8",
+      "listener": [
+        "n127.0.0.1:54485"
+      ],
+      "authenticated_notice_hex": "ffffffff",
+      "client_bytes": 4,
+      "native_bytes": 4,
+      "compiled_bytes": 72848,
+      "compiled_sha256": "12f9b67d0e7501493b25a04c8c8b395bd85ed19d888f652258eb6f7d472e732d",
+      "log_sha256": "be878f56667ec65bf3956768b0988e7734a168f4085d569a1511d1ff3fc78646"
+    }
+  },
+  "before": {
+    "probe_session": 19358,
+    "probe_status": 0,
+    "observed_native_status": 3,
+    "regression_session": 25557,
+    "regression_status": 1,
+    "regression_log_sha256": "0a46e59a9a9cd37e35f77870e63e293edf09818eda6e490e2ace06ef36eb857b"
+  },
+  "system_shell_rejection_cases": {
+    "session": 66053,
+    "case_status": 0,
+    "cases": "IPv4/IPv6 good, wrong-pin, no-certificate and invalid modes",
+    "log_sha256": "58829cf3ae6c82e2afd72ed3343a3f878983e3768196f641086a029498e8636b"
+  },
+  "full_suite": {
+    "session": 66053,
+    "status": "running",
+    "log": "/tmp/webtorrent-startup-all.log"
+  },
+  "files": {
+    "lib/native/dtls-client.c": "0e2e663311f71aad27637abeb4100c6b3e2018ff3e871c15c01909cbecead0f4",
+    "test/dtls-server.sh": "7fc699ce21ff84954a14245870d71048b9f0beb839b82cda4dca88cc5ea4184b",
+    "test/dtls-server-delay.sh": "6975b9d3305a697cd4d23eb63e3340455b06d58b56f5ff052524da1ffa178b4f",
+    "test/dtls-server-fixture.sh": "bd2119a03dd84c036efc6546f4698995c1dfa3135d84f452346f57f5bf28e7c9"
+  },
+  "scope": "A verified bound loopback DTLS listener waits twelve seconds before the independent installed LibreSSL peer connects; certificate pins, mutual authentication, readiness and four binary bytes in each direction pass in both shells. No install, trust change, C growth or external traffic. This does not establish the cause of earlier concurrent RTC startup failures."
+}

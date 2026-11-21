@@ -205,3 +205,5 @@ os-transport/rtc-magnet-tree-proof.json: filtered local evidence from 2026-11-21
 RTC tree proof update: session 61055 has completed its sequential /bin/sh v2 and hybrid download cases, including layer assertions, exact payload and zero-status phase owners. Later cases in that invocation remain pending; earlier concurrent failures stay recorded.
 
 RTC tree sequential invocation 61055 is terminal zero. Its final dash/system-shell v2, system-shell hybrid, extracted v1 lookup and system-shell metadata cases all pass. Final fixture hashes are saved. Original concurrent failures remain unresolved; no browser or public-network proof is added.
+
+os-transport/dtls-startup-proof.json: local delayed-peer evidence, 2026-11-21. Existing ten-second native startup limit times out before a peer delayed twelve seconds. The sixty-second limit passes mutual pinned DTLS, authenticated readiness and exact binary bytes in dash and /bin/sh against installed LibreSSL. Earlier concurrent RTC startup failures are separate and unresolved. Full default suite session 66053 is still running.

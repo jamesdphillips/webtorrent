@@ -1,4 +1,5 @@
 . "$(dirname "$0")/dtls-server-fixture.sh"
+case ${DTLS_SERVER_START_DELAY-0} in 0|12) ;;*) exit 1;;esac
 for host in ${DTLS_SERVER_HOSTS-127.0.0.1 ::1};do
     case $host in 127.0.0.1|::1) ;;*) exit 1;;esac
     for mode in ${DTLS_SERVER_CASES-good wrong-pin no-certificate};do
@@ -12,6 +13,10 @@ for host in ${DTLS_SERVER_HOSTS-127.0.0.1 ::1};do
             8>&- 9>&- 2>"$dir/native.err" &native=$!
         exec 5<"$dir/native.out"
         listen_port
+        if [ "${DTLS_SERVER_START_DELAY-0}" -eq 12 ];then
+            sleep 12 &timer=$!;wait "$timer";timer=
+            kill -0 "$native"
+        fi
         family=-4;[ "$host" != ::1 ] || family=-6
         set -- -cert "$work/client.pem" -key "$work/client.key"
         [ "$mode" != no-certificate ] || set --

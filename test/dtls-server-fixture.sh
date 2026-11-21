@@ -5,9 +5,9 @@ LIB_DIR=$PWD/lib
 . "$LIB_DIR/core/children.sh"
 . "$LIB_DIR/core/frame.sh"
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-dtls-server.XXXXXXXX")
-native=;client=
+native=;client=;timer=
 clean(){
-    stop_children "$native" "$client";exec 5<&- 8>&- 9>&-
+    stop_children "$native" "$client" "$timer";exec 5<&- 8>&- 9>&-
     if [ "${KEEP_WORK-no}" = yes ];then printf 'DTLS server files: %s\n' "$work" >&2
     else rm -rf "$work";fi
 }

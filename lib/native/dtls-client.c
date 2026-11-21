@@ -77,7 +77,7 @@ int main(int argc,char **argv){
 		ep=nw_endpoint_create_host(argv[1],argv[2]);
 		conn=nw_connection_create(ep,p);run();
 	}
-	if(dispatch_semaphore_wait(done,dispatch_time(0,10000000000L))||failed||(secure&&!verified))return 3;
+	if(dispatch_semaphore_wait(done,dispatch_time(0,60000000000L))||failed||(secure&&!verified))return 3;
 	while(!failed&&(nr=io(0,&n,4,0))!=0){
 		if(nr!=4||n<1||n>4096||io(0,buf,n,0)!=n)return 4;
 		data=dispatch_data_create(buf,n,queue,0);

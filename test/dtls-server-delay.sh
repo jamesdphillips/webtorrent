@@ -1,0 +1,4 @@
+DTLS_SERVER_HOSTS=127.0.0.1
+DTLS_SERVER_CASES=good
+DTLS_SERVER_START_DELAY=12
+. "$(dirname "$0")/dtls-server.sh"
