@@ -21,7 +21,8 @@ nc -l 127.0.0.1 "$port" < "$work/out" > "$work/in" 3>&- & net=$!
 exec 4<"$work/in"
 if [ -n "${9-}" ];then
     . ./test/listen-port.sh
-    test_listen_port "$net" "$9"
+    if [ -n "${UTP_TEST_ROOT-}" ];then test_utp_port "$net" "$9"
+    else test_listen_port "$net" "$9";fi
     read -r port <"$9"
 fi
 . ./lib/peer/wire.sh
