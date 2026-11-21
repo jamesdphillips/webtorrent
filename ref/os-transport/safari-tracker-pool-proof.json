@@ -1,0 +1,54 @@
+{
+  "signaling": "public",
+  "signalEvents": [
+    "ws:open",
+    "offer:sent",
+    "answer:received"
+  ],
+  "answered": true,
+  "localMessages": 0,
+  "ice": "connected",
+  "connection": "connected",
+  "channel": "open",
+  "uploadedBytes": 40000,
+  "requests": 3,
+  "haves": [
+    0,
+    1
+  ],
+  "bufferedBytes": 0,
+  "pendingPeerBytes": 0,
+  "stream": 1,
+  "bytesSent": 40118,
+  "bytesReceived": 142,
+  "error": null,
+  "date": "2026-11-20",
+  "browser": "Safari",
+  "tracker": "wss://tracker.openwebtorrent.com/",
+  "nativeVerifiedBytes": 40000,
+  "nativePayloadCmp": true,
+  "dtlsReadyObserved": true,
+  "selectedPortsReversed": true,
+  "productionPeerPool": true,
+  "suppliedDownloadTasks": false,
+  "trackerPeerIdChecked": true,
+  "borrowedStreamSurvivedWorkerCleanup": true,
+  "nativeExit": 0,
+  "actorsRetired": true,
+  "tabClosed": true,
+  "explicitUserApproval": true,
+  "conditions": [
+    "same computer",
+    "forced IPv4 native candidates",
+    "local file page",
+    "continuous Safari RPC",
+    "private transport launch hook; public CLI not used"
+  ],
+  "limits": [
+    "Not raw RTCStats",
+    "Candidate address equality not checked",
+    "Not public NAT traversal or throughput proof",
+    "Not common WebTorrent-library interoperability",
+    "Native local-offer/DTLS-server role and public CLI integration remain unproven"
+  ]
+}

@@ -2,6 +2,7 @@ peer_disconnect() {
 	trap '' INT HUP TERM USR1
 	stop_children "$read_child"
 	read_child=
+	if [ "${peer_dial-tcp}" = stream ];then exec 3>&- 4<&-;net=;return;fi
 	if [ "${peer_dial-tcp}" = utp ] && [ -n "$net" ];then
 		exec 3>&-
 		(
@@ -34,6 +35,11 @@ peer_connect() {
 	peer_open && peer_hello "$@"
 }
 peer_open() {
+	if [ "$peer_dial" = stream ];then
+		case ${peer_stream_owner-} in ''|*[!0-9]*) return 1;;esac
+		[ "$peer_stream_owner" -gt 1 ] && kill -0 "$peer_stream_owner" 2>/dev/null || return 1
+		net=$peer_stream_owner;exec 3>&1 4<&0;return
+	fi
 	rm -f "$work/peer.in" "$work/peer.out"
 	mkfifo "$work/peer.in" "$work/peer.out" || return 1
 	exec 3<>"$work/peer.in"

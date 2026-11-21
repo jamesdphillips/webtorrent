@@ -49,7 +49,7 @@ for peer_transport in auto tcp utp;do
     dash bin/webtorrent info "$work/file.torrent" --transport "$peer_transport" > "$work/info"
     jq -e '.Name=="tiny"' "$work/info" >/dev/null
 done
-for bad in '' bogus TCP;do
+for bad in '' bogus TCP stream;do
     if dash bin/webtorrent info "$work/file.torrent" "--transport=$bad" > "$work/info" 2> "$work/error";then exit 1;fi
     [ ! -s "$work/info" ];grep 'invalid peer transport' "$work/error" >/dev/null
 done

@@ -1,4 +1,5 @@
 pex_contact() {
+	[ "${peer_dial-tcp}" != stream ] || return 0
 	[ "${private-0}" != 1 ] && [ -n "${pex_root-}" ] || return 0
 	if [ -n "${pex_fixed_port-}" ];then pex_port=$pex_fixed_port
 	elif [ -s "$work/pex-port" ];then IFS= read -r pex_port < "$work/pex-port"
