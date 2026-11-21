@@ -17,6 +17,10 @@ peer_read 4 "$work/length"
 length=$(peer_number "$work/length")
 peer_read "$length" "$work/message"
 if [ "$mode" = private ]; then
+    printf '\024\000d1:mdee' > "$work/private-extension"
+    cmp "$work/message" "$work/private-extension"
+    peer_read 4 "$work/length";length=$(peer_number "$work/length")
+    peer_read "$length" "$work/message"
     [ "$length" -eq 1 ] && [ "$(od -An -tu1 "$work/message")" -eq 2 ]
 else
     od -An -v -tu1 "$work/message" > "$work/bytes"

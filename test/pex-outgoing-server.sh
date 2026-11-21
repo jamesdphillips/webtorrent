@@ -34,6 +34,7 @@ forwarded=no;count=0;map=no
 while peer_frame;do
     case $type in
         6)
+            [ "$mode" != private ] || [ "$map" = empty ]
             [ "$length" -eq 13 ]
             set -- $(peer_values "$work/message" 3)
             [ "$1" -eq "$index" ]
@@ -43,7 +44,11 @@ while peer_frame;do
             printf '%s %s\n' "$1" "$2" >> "$record/$port"
             count=$((count+1)) ;;
         20)
-            [ "$mode" != private ] || exit 1
+            if [ "$mode" = private ];then
+                printf '\024\000d1:mdee' > "$work/private-extension"
+                cmp "$work/message" "$work/private-extension"
+                map=empty;continue
+            fi
             extension=$(od -An -j1 -N1 -tu1 "$work/message" | tr -d ' ')
             if [ "$extension" -eq 0 ];then
                 od -An -v -tu1 "$work/message" > "$work/bytes"

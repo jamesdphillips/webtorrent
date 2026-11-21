@@ -3,8 +3,9 @@ peer_transfer() {
 	peer_connect extended || exit 1
 	pex_contact
 	flag=$(od -An -j25 -N1 -tu1 "$work/handshake")
-	if [ "$((flag/16%2))" -eq 1 ] && [ "$private" != 1 ]; then
-		printf 'd1:md6:ut_pexi2eee' > "$work/extension"
+	if [ "$((flag/16%2))" -eq 1 ]; then
+		if [ "$private" = 1 ];then printf 'd1:mdee'
+		else printf 'd1:md6:ut_pexi2eee';fi > "$work/extension"
 		peer_extended 0 "$work/extension" || exit 1
 	fi
 	peer_send 2 || exit 1
