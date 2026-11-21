@@ -1,0 +1,686 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>WebTorrent API Documentation</title><meta property="og:title" content="WebTorrent API Documentation"><meta name="description" content="WebTorrent, the streaming torrent client for the browser, Mac, Windows, and Linux"><meta property="og:description" content="WebTorrent, the streaming torrent client for the browser, Mac, Windows, and Linux"><meta property="og:type" content="website"><meta property="og:image" content="/img/WebTorrent.png"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="apple-touch-icon" sizes="76x76" href="/apple-touch-icon-76x76.png"><link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120x120.png"><link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png"><link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32"><link rel="icon" type="image/png" href="/android-chrome-192x192.png" sizes="192x192"><link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96"><link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16"><link rel="manifest" href="/manifest.json"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><meta name="msapplication-TileColor" content="#b91d47"><meta name="msapplication-TileImage" content="/mstile-144x144.png"><meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="/style.css" charset="utf-8"><link rel="stylesheet" href="//fonts.googleapis.com/css?family=Asap:400,700"><link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Sans+Pro:400,700,400italic,700italic"><link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400,700"></head><body><div class="headerWrap"><header class="header"><h1><a href="/">WebTorrent</a></h1><nav><a href="/intro">Get Started</a><a href="/docs">Docs</a><a href="/faq">FAQ</a><a class="new-release" href="/desktop">WebTorrent Desktop</a><a href="https://instant.io" target="_blank">Instant.io</a><a class="btn" href="https://github.com/webtorrent/webtorrent" target="_blank">GitHub</a></nav></header></div><main><article><h1>WebTorrent Documentation</h1>
+<p>WebTorrent is a streaming torrent client for <strong>Node.js</strong> and the <strong>web</strong>. WebTorrent
+provides the same API in both environments.</p>
+<p>To use WebTorrent in the browser, <a href="https://en.wikipedia.org/wiki/WebRTC">WebRTC</a> support is required (Chrome, Firefox, Opera, Safari).</p>
+<h2>Install</h2>
+<pre><code class="language-bash"><div class="hljs">npm install webtorrent
+</div></code></pre>
+<h2>Quick Example</h2>
+<pre><code class="language-js"><div class="hljs"><span class="hljs-keyword">const</span> client = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebTorrent</span>()
+
+<span class="hljs-keyword">const</span> torrentId = <span class="hljs-string">&#x27;magnet:?xt=urn:btih:08ada5a7a6183aae1e09d831df6748d566095a10&amp;dn=Sintel&amp;tr=udp%3A%2F%2Fexplodie.org%3A6969&amp;tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&amp;tr=udp%3A%2F%2Ftracker.empire-js.us%3A1337&amp;tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&amp;tr=wss%3A%2F%2Ftracker.btorrent.xyz&amp;tr=wss%3A%2F%2Ftracker.fastcast.nz&amp;tr=wss%3A%2F%2Ftracker.openwebtorrent.com&amp;ws=https%3A%2F%2Fwebtorrent.io%2Ftorrents%2F&amp;xs=https%3A%2F%2Fwebtorrent.io%2Ftorrents%2Fsintel.torrent&#x27;</span>
+
+<span class="hljs-comment">// see tutorials.md for a full example of streaming media using service workers</span>
+navigator.<span class="hljs-property">serviceWorker</span>.<span class="hljs-title function_">register</span>(<span class="hljs-string">&#x27;sw.min.js&#x27;</span>)
+<span class="hljs-keyword">const</span> controller = <span class="hljs-keyword">await</span> navigator.<span class="hljs-property">serviceWorker</span>.<span class="hljs-property">ready</span>
+client.<span class="hljs-title function_">createServer</span>({ controller })
+
+client.<span class="hljs-title function_">add</span>(torrentId, <span class="hljs-function"><span class="hljs-params">torrent</span> =&gt;</span> {
+  <span class="hljs-comment">// Torrents can contain many files. Let&#x27;s use the .mp4 file</span>
+  <span class="hljs-keyword">const</span> file = torrent.<span class="hljs-property">files</span>.<span class="hljs-title function_">find</span>(<span class="hljs-function"><span class="hljs-params">file</span> =&gt;</span> {
+    <span class="hljs-keyword">return</span> file.<span class="hljs-property">name</span>.<span class="hljs-title function_">endsWith</span>(<span class="hljs-string">&#x27;.mp4&#x27;</span>)
+  })
+
+  <span class="hljs-comment">// Display the file by adding it to the DOM. Supports video, audio, image, etc. files</span>
+  file.<span class="hljs-title function_">streamTo</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;video&#x27;</span>))
+})
+</div></code></pre>
+<h1>WebTorrent API</h1>
+<h2><code>WebTorrent.WEBRTC_SUPPORT</code></h2>
+<p>Is WebRTC natively supported in the environment?</p>
+<pre><code class="language-js"><div class="hljs"><span class="hljs-keyword">if</span> (<span class="hljs-title class_">WebTorrent</span>.<span class="hljs-property">WEBRTC_SUPPORT</span>) {
+  <span class="hljs-comment">// WebRTC is supported</span>
+} <span class="hljs-keyword">else</span> {
+  <span class="hljs-comment">// Use a fallback</span>
+}
+</div></code></pre>
+<h2><code>client = new WebTorrent([opts])</code></h2>
+<p>Create a new <code>WebTorrent</code> instance.</p>
+<p>If <code>opts</code> is specified, then the default options (shown below) will be overridden.</p>
+<pre><code class="language-js"><div class="hljs">{
+  <span class="hljs-attr">maxConns</span>: <span class="hljs-title class_">Number</span>,        <span class="hljs-comment">// Max number of connections per torrent (default=55)</span>
+  <span class="hljs-attr">nodeId</span>: <span class="hljs-title class_">String</span>|<span class="hljs-title class_">Uint8Array</span>,   <span class="hljs-comment">// DHT protocol node ID (default=randomly generated)</span>
+  <span class="hljs-attr">peerId</span>: <span class="hljs-title class_">String</span>|<span class="hljs-title class_">Uint8Array</span>,   <span class="hljs-comment">// Wire protocol peer ID (default=randomly generated)</span>
+  <span class="hljs-attr">tracker</span>: <span class="hljs-title class_">Boolean</span>|<span class="hljs-title class_">Object</span>, <span class="hljs-comment">// Enable trackers (default=true), or options object for Tracker</span>
+  <span class="hljs-attr">dht</span>: <span class="hljs-title class_">Boolean</span>|<span class="hljs-title class_">Object</span>,     <span class="hljs-comment">// Enable DHT (default=true), or options object for DHT</span>
+  <span class="hljs-attr">lsd</span>: <span class="hljs-title class_">Boolean</span>,            <span class="hljs-comment">// Enable BEP14 local service discovery (default=true)</span>
+  <span class="hljs-attr">utPex</span>: <span class="hljs-title class_">Boolean</span>,          <span class="hljs-comment">// Enable BEP11 Peer Exchange (default=true)</span>
+  <span class="hljs-attr">natUpnp</span>: <span class="hljs-title class_">Boolean</span> | <span class="hljs-title class_">String</span>, <span class="hljs-comment">// Enable NAT port mapping via NAT-UPnP (default=true). NodeJS only</span>
+  <span class="hljs-attr">natPmp</span>: <span class="hljs-title class_">Boolean</span>,         <span class="hljs-comment">// Enable NAT port mapping via NAT-PMP (default=true). NodeJS only.</span>
+  <span class="hljs-attr">webSeeds</span>: <span class="hljs-title class_">Boolean</span>,       <span class="hljs-comment">// Enable BEP19 web seeds (default=true)</span>
+  <span class="hljs-attr">utp</span>: <span class="hljs-title class_">Boolean</span>,            <span class="hljs-comment">// Enable BEP29 uTorrent transport protocol (default=true)</span>
+  <span class="hljs-attr">seedOutgoingConnections</span>: <span class="hljs-title class_">Boolean</span> <span class="hljs-comment">// Enable outgoing connections when seeding (default=true)</span>
+  <span class="hljs-attr">blocklist</span>: <span class="hljs-title class_">Array</span>|<span class="hljs-title class_">String</span>, <span class="hljs-comment">// List of IP&#x27;s to block</span>
+  <span class="hljs-attr">downloadLimit</span>: <span class="hljs-title class_">Number</span>,   <span class="hljs-comment">// Max download speed (bytes/sec) over all torrents (default=-1)</span>
+  <span class="hljs-attr">uploadLimit</span>: <span class="hljs-title class_">Number</span>,     <span class="hljs-comment">// Max upload speed (bytes/sec) over all torrents (default=-1)</span>
+}
+</div></code></pre>
+<p>For possible values of <code>opts.dht</code> see the
+<a href="https://github.com/webtorrent/bittorrent-dht#dht--new-dhtopts"><code>bittorrent-dht</code> documentation</a>.</p>
+<p>For possible values of <code>opts.tracker</code> see the
+<a href="https://github.com/webtorrent/bittorrent-tracker#client"><code>bittorrent-tracker</code> documentation</a>.</p>
+<p>For possible values of <code>opts.blocklist</code> see the
+<a href="https://github.com/webtorrent/load-ip-set#usage"><code>load-ip-set</code> documentation</a>.</p>
+<p>For <code>opts.natUpnp</code> and <code>opts.natPmp</code>, if both are set to <code>true</code>, PMP will be attempted first, then fallback to UPNP. NodeJS only.</p>
+<p>For <code>opts.natUpnp</code>, if set to <code>true</code>, a temporary mapping is used, if set to <code>permanent</code>, a permanent TTL will be used for UPNP if the router only supports permanent leases. NodeJS only.</p>
+<p>For <code>opts.seedOutgoingConnections</code>, if set <code>true</code>, outgoing connections will be established while seeding, otherwise, only inbound connections will be responded to.</p>
+<p>For <code>downloadLimit</code> and <code>uploadLimit</code> the possible values can be:</p>
+<ul>
+<li><code>&gt; 0</code>. The client will set the throttle at that speed</li>
+<li><code>0</code>. The client will block any data from being downloaded or uploaded</li>
+<li><code>-1</code>. The client will is disable the throttling and use the whole bandwidth available</li>
+</ul>
+<h2><code>client.add(torrentId, [opts], [function ontorrent (torrent) {}])</code></h2>
+<p>Start downloading a new torrent.</p>
+<p><code>torrentId</code> can be one of:</p>
+<ul>
+<li>magnet uri (string)</li>
+<li>torrent file (Uint8Array)</li>
+<li>info hash (hex string or Uint8Array)</li>
+<li>parsed torrent (from <a href="https://github.com/webtorrent/parse-torrent">parse-torrent</a>)</li>
+<li>http/https url to a torrent file (string)</li>
+<li>filesystem path to a torrent file (string) <em>(Node.js only)</em></li>
+</ul>
+<p>If <code>opts</code> is specified, then the default options (shown below) will be overridden.</p>
+<pre><code class="language-js"><div class="hljs">{
+  <span class="hljs-attr">announce</span>: [<span class="hljs-title class_">String</span>],        <span class="hljs-comment">// Torrent trackers to use (added to list in .torrent or magnet uri)</span>
+  <span class="hljs-attr">getAnnounceOpts</span>: <span class="hljs-title class_">Function</span>, <span class="hljs-comment">// Custom callback to allow sending extra parameters to the tracker</span>
+  <span class="hljs-attr">urlList</span>: [<span class="hljs-title class_">String</span>],         <span class="hljs-comment">// Array of web seeds</span>
+  <span class="hljs-attr">maxWebConns</span>: <span class="hljs-title class_">Number</span>,       <span class="hljs-comment">// Max number of simultaneous connections per web seed [default=4]</span>
+  <span class="hljs-attr">path</span>: <span class="hljs-title class_">String</span>,              <span class="hljs-comment">// Folder to download files to (default=`/tmp/webtorrent/`)</span>
+  <span class="hljs-attr">private</span>: <span class="hljs-title class_">Boolean</span>,          <span class="hljs-comment">// If true, client will not share the hash with the DHT nor with PEX (default is the privacy of the parsed torrent)</span>
+  <span class="hljs-attr">store</span>: <span class="hljs-title class_">Function</span>,           <span class="hljs-comment">// Custom chunk store (must follow [abstract-chunk-store](https://www.npmjs.com/package/abstract-chunk-store) API)</span>
+  <span class="hljs-attr">destroyStoreOnDestroy</span>: <span class="hljs-title class_">Boolean</span>, <span class="hljs-comment">// If truthy, client will delete the torrent&#x27;s chunk store (e.g. files on disk) when the torrent is destroyed</span>
+  <span class="hljs-attr">storeCacheSlots</span>: <span class="hljs-title class_">Number</span>,   <span class="hljs-comment">// Number of chunk store entries (torrent pieces) to cache in memory [default=20]; 0 to disable caching</span>
+  <span class="hljs-attr">storeOpts</span>: <span class="hljs-title class_">Object</span>,         <span class="hljs-comment">// Custom options passed to the store</span>
+  <span class="hljs-attr">addUID</span>: <span class="hljs-title class_">Boolean</span>,           <span class="hljs-comment">// (Node.js only) If true, the torrent will be stored in it&#x27;s infoHash folder to prevent file name collisions (default=false)</span>
+  <span class="hljs-attr">skipVerify</span>: <span class="hljs-title class_">Boolean</span>,       <span class="hljs-comment">// If true, client will skip verification of pieces for existing store and assume it&#x27;s correct</span>
+  <span class="hljs-attr">bitfield</span>: <span class="hljs-title class_">Uint8Array</span>,      <span class="hljs-comment">// Preloaded numerical array/buffer to use to know what pieces are already downloaded (any type accepted by UInt8Array constructor is valid)</span>
+  <span class="hljs-attr">preloadedStore</span>: <span class="hljs-title class_">Function</span>,  <span class="hljs-comment">// Custom, pre-loaded chunk store (must follow [abstract-chunk-store](https://www.npmjs.com/package/abstract-chunk-store) API)</span>
+  <span class="hljs-attr">strategy</span>: <span class="hljs-title class_">String</span>,          <span class="hljs-comment">// Piece selection strategy, `rarest` or `sequential`(defaut=`sequential`)</span>
+  <span class="hljs-attr">noPeersIntervalTime</span>: <span class="hljs-title class_">Number</span>, <span class="hljs-comment">// The amount of time (in seconds) to wait between each check of the `noPeers` event (default=30)</span>
+  <span class="hljs-attr">paused</span>: <span class="hljs-title class_">Boolean</span>,           <span class="hljs-comment">// If true, create the torrent in a paused state (default=false)</span>
+  <span class="hljs-attr">deselect</span>: <span class="hljs-title class_">Boolean</span>,         <span class="hljs-comment">// If true, create the torrent with no pieces selected (default=false)</span>
+  <span class="hljs-attr">alwaysChokeSeeders</span>: <span class="hljs-title class_">Boolean</span> <span class="hljs-comment">// If true, client will automatically choke seeders if it&#x27;s seeding. (default=true)</span>
+}
+</div></code></pre>
+<p>If <code>ontorrent</code> is specified, then it will be called when <strong>this</strong> torrent is ready to be
+used (i.e. metadata is available). Note: this is distinct from the 'torrent' event which
+will fire for <strong>all</strong> torrents.</p>
+<p>If you want access to the torrent object immediately in order to listen to events as the
+metadata is fetched from the network, then use the return value of <code>client.add</code>. If you
+just want the file data, then use <code>ontorrent</code> or the 'torrent' event.</p>
+<p>If you provide <code>opts.store</code>, it will be called as
+<code>opts.store(chunkLength, storeOpts)</code> with:</p>
+<ul>
+<li><code>storeOpts</code> - custom <code>storeOpts</code> specified in <code>opts</code></li>
+<li><code>storeOpts.length</code> - size of all the files in the torrent</li>
+<li><code>storeOpts.files</code> - an array of torrent file objects</li>
+<li><code>storeOpts.torrent</code> - the torrent instance being stored</li>
+<li><code>storeOpts.path</code> - path to the store, based on <code>opts.path</code></li>
+<li><code>storeOpts.name</code> - the info hash of the torrent instance being stored</li>
+<li><code>storeOpts.addUID</code> - boolean which tells the store if it should include an UID in it's file paths</li>
+<li><code>storeOpts.rootDir</code> - <em>(browser only)</em> <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryHandle">FileSystemDirectoryHandle</a> - if supported by the browser, allows the user to specify a custom directory to stores the files in, retaining the torrent's folder and file structure</li>
+</ul>
+<p><strong>Note (browser only):</strong> If you don't want to retain data across sessions, make sure to manually destroy the torrent store when the page closes (More on how below). This has to happen on the <code>beforeunload</code> event at latest, in order for the data to be removed. <a href="https://developers.google.com/web/updates/2018/07/page-lifecycle-api">About page lifecycles.</a></p>
+<p><strong>Note:</strong> Downloading a torrent automatically seeds it, making it available for download by other peers.</p>
+<h2><code>client.seed(input, [opts], [function onseed (torrent) {}])</code></h2>
+<p>Start seeding a new torrent.</p>
+<p><code>input</code> can be any of the following:</p>
+<ul>
+<li>filesystem path to file or folder
+(string) <em>(Node.js only)</em></li>
+<li>W3C <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileList">FileList</a> object (basically an array of <code>File</code> objects) <em>(browser only)</em></li>
+<li>W3C <a href="https://developer.mozilla.org/en-US/docs/Web/API/File">File</a>/<a href="https://developer.mozilla.org/en-US/docs/Web/API/Blob">Blob</a> object (from an <code>&lt;input&gt;</code> or drag and drop)</li>
+<li>typed array or array of numbers</li>
+<li>Node <a href="https://nodejs.org/api/buffer.html">Buffer</a> object</li>
+<li>Node <a href="https://nodejs.org/api/stream.html#stream_class_stream_readable">Readable stream</a> object</li>
+</ul>
+<p>Or, an <strong>array of of any of those values</strong>.</p>
+<p>If <code>opts</code> is specified, it should contain the following types of options:</p>
+<ul>
+<li>options for <a href="https://github.com/webtorrent/create-torrent#createtorrentinput-opts-function-callback-err-torrent-">create-torrent</a> (to allow configuration of the .torrent file that is created)</li>
+<li>options for <code>client.add</code> (see above)</li>
+</ul>
+<p>If <code>onseed</code> is specified, it will be called when the client has begun seeding the file.</p>
+<p><strong>Note:</strong> Every torrent is required to have a name. If one is not explicitly provided
+through <code>opts.name</code>, one will be determined automatically using the following logic:</p>
+<ul>
+<li>If all files share a common path prefix, that will be used. For example, if all file
+paths start with <code>/imgs/</code> the torrent name will be <code>imgs</code>.</li>
+<li>Otherwise, the first file that has a name will determine the torrent name. For example,
+if the first file is <code>/foo/bar/baz.txt</code>, the torrent name will be <code>baz.txt</code>.</li>
+<li>If no files have names (say that all files are Uint8Array or Stream objects), then a name
+like &quot;Unnamed Torrent <id>&quot; will be generated.</li>
+</ul>
+<p><strong>Note:</strong> Every file is required to have a name. For filesystem paths or W3C File objects,
+the name is included in the object. For Uint8Array or Readable stream types, a <code>name</code> property
+can be set on the object, like this:</p>
+<pre><code class="language-js"><div class="hljs"><span class="hljs-keyword">const</span> buf = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Uint8Array</span>(<span class="hljs-string">&#x27;Some file content&#x27;</span>)
+buf.<span class="hljs-property">name</span> = <span class="hljs-string">&#x27;Some file name&#x27;</span>
+client.<span class="hljs-title function_">seed</span>(buf, cb)
+</div></code></pre>
+<h2><code>client.on('add', function (torrent) {})</code></h2>
+<p>Emitted when a torrent is added to client.torrents. This allows attaching to torrent events that may be emitted before the client 'torrent' event is emitted. See the torrent section for more info on what methods a <code>torrent</code> has.</p>
+<h2><code>client.on('remove', function (torrent) {})</code></h2>
+<p>Emitted when a torrent is removed from client.torrents. See the torrent section for more info on what methods a <code>torrent</code> has.</p>
+<h2><code>client.on('torrent', function (torrent) {})</code></h2>
+<p>Emitted when a torrent is ready to be used (i.e. metadata is available and store is
+ready). See the torrent section for more info on what methods a <code>torrent</code> has.</p>
+<h2><code>client.on('error', function (err) {})</code></h2>
+<p>Emitted when the client encounters a fatal error. The client is automatically
+destroyed and all torrents are removed and cleaned up when this occurs.</p>
+<p>Always listen for the 'error' event.</p>
+<h2><code>await client.remove(torrentId, [opts], [function callback (err) {}])</code></h2>
+<p>Remove a torrent from the client. Destroy all connections to peers and delete all saved file metadata.</p>
+<p>If <code>opts.destroyStore</code> is specified, it will override <code>opts.destroyStoreOnDestroy</code> passed when the torrent was added.
+If truthy, <code>store.destroy()</code> will be called, which will delete the torrent's files from the disk.</p>
+<p>If <code>callback</code> is provided, it will be called when the torrent is fully destroyed,
+i.e. all open sockets are closed, and the storage is either closed or destroyed.</p>
+<h2><code>client.destroy([function callback (err) {}])</code></h2>
+<p>Destroy the client, including all torrents and connections to peers. If <code>callback</code> is specified, it will be called when the client has gracefully closed.</p>
+<h2><code>client.torrents[...]</code></h2>
+<p>An array of all torrents in the client.</p>
+<h2><code>await client.get(torrentId)</code></h2>
+<p>Returns a promise which resolves the torrent with the given <code>torrentId</code>. Convenience method. Easier than searching
+through the <code>client.torrents</code> array. Returns <code>null</code> if no matching torrent found.</p>
+<h2><code>client.downloadSpeed</code></h2>
+<p>Total download speed for all torrents, in bytes/sec.</p>
+<h2><code>client.uploadSpeed</code></h2>
+<p>Total upload speed for all torrents, in bytes/sec.</p>
+<h2><code>client.progress</code></h2>
+<p>Total download progress for all <strong>active</strong> torrents, from 0 to 1.</p>
+<h2><code>client.ratio</code></h2>
+<p>Aggregate &quot;seed ratio&quot; for all torrents (uploaded / downloaded).</p>
+<h2><code>client.throttleDownload(rate)</code></h2>
+<p>Sets the maximum speed at which the client downloads the torrents, in bytes/sec.</p>
+<p><code>rate</code> must be bigger or equal than zero, or <code>-1</code> to disable the download throttle and
+use the whole bandwidth of the connection.</p>
+<h2><code>client.throttleUpload(rate)</code></h2>
+<p>Sets the maximum speed at which the client uploads the torrents, in bytes/sec.</p>
+<p><code>rate</code> must be bigger or equal than zero, or <code>-1</code> to disable the upload throttle and
+use the whole bandwidth of the connection.</p>
+<h2><code>client.createServer([opts], force)</code></h2>
+<p>Create an http server to serve the contents of this torrent, dynamically fetching the needed torrent pieces to satisfy http requests. Range requests are supported.
+If <code>opts</code> is specified, it can have the following properties:</p>
+<pre><code class="language-js"><div class="hljs">{
+  <span class="hljs-attr">origin</span>: <span class="hljs-title class_">String</span> <span class="hljs-comment">// Allow requests from specific origin. `false` for same-origin. [default: &#x27;*&#x27;]</span>
+  <span class="hljs-attr">hostname</span>: <span class="hljs-title class_">String</span> <span class="hljs-comment">// If specified, only allow requests whose `Host` header matches this hostname. Note that you should not specify the port since this is automatically determined by the server. Ex: `localhost` [default: `undefined`]. NodeJS only.</span>
+  <span class="hljs-attr">path</span>: <span class="hljs-title class_">String</span> <span class="hljs-comment">// Allows to overwrite the default `/webtorrent` base path. [default: &#x27;/webtorrent&#x27;]. NodeJS only.</span>
+  <span class="hljs-attr">controller</span>: <span class="hljs-title class_">ServiceWorkerRegistration</span> <span class="hljs-comment">// Accepts an existing service worker registration [await navigator.serviceWorker.getRegistration()]. Browser only. Required!</span>
+}
+</div></code></pre>
+<p>If <code>force</code> is specified, it can force WebTorrent to use a specific implementation for enviorments which run both Node and Browser like NW.js or Electron. Allowed values:</p>
+<pre><code class="language-js"><div class="hljs"><span class="hljs-string">&#x27;browser&#x27;</span> || <span class="hljs-string">&#x27;node&#x27;</span>
+</div></code></pre>
+<p>Visiting the root of the server <code>/</code> won't show anything. Visiting <code>/webtorrent/</code> will list all torrents. Access individual torrents at <code>/webtorrent/&lt;infohash&gt;</code> where <code>infohash</code> is the hash of the torrent. To acceess individual files, go to <code>/webtorrent/&lt;infoHash&gt;/&lt;filepath&gt;</code> where filepath is the file's path in the torrent.</p>
+<p>Here is a usage example for Node.js:</p>
+<pre><code class="language-js"><div class="hljs"><span class="hljs-keyword">const</span> client = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebTorrent</span>()
+<span class="hljs-keyword">const</span> magnetURI = <span class="hljs-string">&#x27;magnet: ...&#x27;</span>
+
+<span class="hljs-keyword">const</span> instance = client.<span class="hljs-title function_">createServer</span>()
+instance.<span class="hljs-property">server</span>.<span class="hljs-title function_">listen</span>(<span class="hljs-number">0</span>) <span class="hljs-comment">// start the server listening to a port</span>
+<span class="hljs-comment">// 0 automatically finds an open port instead of forcing a potentially used one</span>
+client.<span class="hljs-title function_">add</span>(magnetURI, <span class="hljs-function"><span class="hljs-params">torrent</span> =&gt;</span> {
+  <span class="hljs-comment">// create HTTP server for this torrent</span>
+
+  <span class="hljs-keyword">const</span> url = torrent.<span class="hljs-property">files</span>[<span class="hljs-number">0</span>].<span class="hljs-property">streamURL</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(url)
+  <span class="hljs-comment">// visit http://localhost:&lt;port&gt;/webtorrent/ to see a list of torrents</span>
+
+  <span class="hljs-comment">// access individual torrents at http://localhost:&lt;port&gt;/webtorrent/&lt;infoHash&gt; where infoHash is the hash of the torrent</span>
+})
+
+<span class="hljs-comment">// later, cleanup...</span>
+instance.<span class="hljs-title function_">close</span>()
+client.<span class="hljs-title function_">destroy</span>()
+</div></code></pre>
+<p>In browser needs either <a href="https://github.com/webtorrent/webtorrent/blob/master/sw.min.js">this worker</a> to be used, or have <a href="https://github.com/webtorrent/webtorrent/blob/master/lib/worker.js">this functionality</a> implemented.</p>
+<p>Here is a user example for browser:</p>
+<pre><code class="language-js"><div class="hljs"><span class="hljs-keyword">const</span> client = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebTorrent</span>()
+<span class="hljs-keyword">const</span> magnetURI = <span class="hljs-string">&#x27;magnet: ...&#x27;</span>
+<span class="hljs-keyword">const</span> player = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;video&#x27;</span>)
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">download</span> (instance) {
+  client.<span class="hljs-title function_">add</span>(magnetURI, <span class="hljs-function"><span class="hljs-params">torrent</span> =&gt;</span> {
+    <span class="hljs-keyword">const</span> url = torrent.<span class="hljs-property">files</span>[<span class="hljs-number">0</span>].<span class="hljs-property">streamURL</span>
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(url)
+    <span class="hljs-comment">// visit &lt;origin&gt;/webtorrent/ to see a list of torrents, where origin is the worker registration scope.</span>
+
+    <span class="hljs-comment">// access individual torrents at /webtorrent/&lt;infoHash&gt; where infoHash is the hash of the torrent</span>
+  })
+}
+navigator.<span class="hljs-property">serviceWorker</span>.<span class="hljs-title function_">register</span>(<span class="hljs-string">&#x27;./sw.min.js&#x27;</span>, { <span class="hljs-attr">scope</span>: <span class="hljs-string">&#x27;./&#x27;</span> }).<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">reg</span> =&gt;</span> {
+  <span class="hljs-keyword">const</span> worker = reg.<span class="hljs-property">active</span> || reg.<span class="hljs-property">waiting</span> || reg.<span class="hljs-property">installing</span>
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">checkState</span> (worker) {
+    <span class="hljs-keyword">return</span> worker.<span class="hljs-property">state</span> === <span class="hljs-string">&#x27;activated&#x27;</span> &amp;&amp; <span class="hljs-title function_">download</span>(client.<span class="hljs-title function_">createServer</span>({ <span class="hljs-attr">controller</span>: reg }))
+  }
+  <span class="hljs-keyword">if</span> (!<span class="hljs-title function_">checkState</span>(worker)) {
+    worker.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;statechange&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">{ target }</span>) =&gt;</span> <span class="hljs-title function_">checkState</span>(target))
+  }
+})
+
+<span class="hljs-comment">// later, cleanup...</span>
+client.<span class="hljs-property">_server</span>.<span class="hljs-title function_">close</span>()
+client.<span class="hljs-title function_">destroy</span>()
+</div></code></pre>
+<p>Needs either <a href="https://github.com/webtorrent/webtorrent/blob/master/sw.min.js">this worker</a> to be used, or have <a href="https://github.com/webtorrent/webtorrent/blob/master/lib/worker.js">this functionality</a> implemented.</p>
+<h1>Torrent API</h1>
+<h2><code>torrent.name</code></h2>
+<p>Name of the torrent (string).</p>
+<h2><code>torrent.infoHash</code></h2>
+<p>Info hash of the torrent (string).</p>
+<h2><code>torrent.magnetURI</code></h2>
+<p>Magnet URI of the torrent (string).</p>
+<h2><code>torrent.torrentFile</code></h2>
+<p><code>.torrent</code> file of the torrent (Uint8Array).</p>
+<h2><code>torrent.torrentFileBlob</code></h2>
+<p><code>.torrent</code> file of the torrent (Blob). Useful for creating Blob URLs via <code>URL.createObjectURL(blob)</code></p>
+<h2><code>torrent.announce[...]</code></h2>
+<p>Array of all tracker servers. Each announce is an URL (string).</p>
+<h2><code>torrent.files[...]</code></h2>
+<p>Array of all files in the torrent. See documentation for <code>File</code> below to learn what
+methods/properties files have.</p>
+<h2><code>torrent.pieces[...]</code></h2>
+<p>Array of all pieces in the torrent. See documentation for <code>Piece</code> below to learn what
+properties pieces have. Some pieces can be null.</p>
+<h2><code>torrent.pieceLength</code></h2>
+<p>Length in bytes of every piece but the last one.</p>
+<h2><code>torrent.lastPieceLength</code></h2>
+<p>Length in bytes of the last piece (&lt;= of <code>torrent.pieceLength</code>).</p>
+<h2><code>torrent.timeRemaining</code></h2>
+<p>Time remaining for download to complete (in milliseconds).</p>
+<h2><code>torrent.received</code></h2>
+<p>Total bytes received from peers (<em>including</em> invalid data).</p>
+<h2><code>torrent.downloaded</code></h2>
+<p>Total <em>verified</em> bytes received from peers.</p>
+<h2><code>torrent.uploaded</code></h2>
+<p>Total bytes uploaded to peers.</p>
+<h2><code>torrent.downloadSpeed</code></h2>
+<p>Torrent download speed, in bytes/sec.</p>
+<h2><code>torrent.uploadSpeed</code></h2>
+<p>Torrent upload speed, in bytes/sec.</p>
+<h2><code>torrent.progress</code></h2>
+<p>Torrent download progress, from 0 to 1.</p>
+<h2><code>torrent.ratio</code></h2>
+<p>Torrent &quot;seed ratio&quot; (uploaded / downloaded).</p>
+<h2><code>torrent.numPeers</code></h2>
+<p>Number of peers in the torrent swarm.</p>
+<h2><code>torrent.maxWebConns</code></h2>
+<p>Max number of simultaneous connections per web seed, as passed in the options.</p>
+<h2><code>torrent.path</code></h2>
+<p>Torrent download location.</p>
+<h2><code>torrent.ready</code></h2>
+<p>True when the torrent is ready to be used (i.e. metadata is available and store is
+ready).</p>
+<h2><code>torrent.paused</code></h2>
+<p>True when the torrent has stopped connecting to new peers. Note that this does
+not pause new incoming connections, nor does it pause the streams of existing
+connections or their wires.</p>
+<h2><code>torrent.done</code></h2>
+<p>True when all the torrent files have been downloaded.</p>
+<h2><code>torrent.length</code></h2>
+<p>Sum of the files length (in bytes).</p>
+<h2><code>torrent.created</code></h2>
+<p>Date of creation of the torrent (as a <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date">Date</a> object).</p>
+<h2><code>torrent.createdBy</code></h2>
+<p>Author of the torrent (string).</p>
+<h2><code>torrent.comment</code></h2>
+<p>A comment optionnaly set by the author (string).</p>
+<h2><code>torrent.destroy([opts], [callback])</code></h2>
+<p>Remove the torrent from its client. Destroy all connections to peers and delete all saved file metadata.</p>
+<p>If <code>opts.destroyStore</code> is specified, it will override <code>opts.destroyStoreOnDestroy</code> passed when the torrent was added.
+If truthy, <code>store.destroy()</code> will be called, which will delete the torrent's files from the disk.</p>
+<p>If <code>callback</code> is provided, it will be called when the torrent is fully destroyed,
+i.e. all open sockets are closed, and the storage is either closed or destroyed.</p>
+<h2><code>torrent.addPeer(peer)</code></h2>
+<p>Add a peer to the torrent swarm. This is advanced functionality. Normally, you should not
+need to call <code>torrent.addPeer()</code> manually. WebTorrent will automatically find peers using
+the tracker servers or DHT. This is just for manually adding a peer to the client.</p>
+<p>This method should not be called until the <code>infoHash</code> event has been emitted.</p>
+<p>Returns <code>true</code> if peer was added, <code>false</code> if peer was blocked by the loaded blocklist.</p>
+<p>The <code>peer</code> argument must be an address string in the format <code>12.34.56.78:4444</code> (for
+normal TCP/uTP peers), or a <a href="https://github.com/feross/simple-peer"><code>simple-peer</code></a>
+instance (for WebRTC peers).</p>
+<h2><code>torrent.addWebSeed(urlOrConn)</code></h2>
+<p>Add a web seed to the torrent swarm. For more information on BitTorrent web seeds, see
+<a href="http://www.bittorrent.org/beps/bep_0019.html">BEP19</a>.</p>
+<p>In the browser, web seed servers must have proper CORS (Cross-origin resource sharing)
+headers so that data can be fetched across domain.</p>
+<p>The <code>urlOrConn</code> argument is either the web seed URL, or an object that provides a custom
+web seed implementation. A custom conn object is a duplex stream that speaks the bittorrent
+wire protocol and pretends to be a remote peer. It must have a <code>connId</code> property that
+uniquely identifies the custom web seed.</p>
+<h2><code>torrent.removePeer(peer)</code></h2>
+<p>Remove a peer from the torrent swarm. This is advanced functionality. Normally, you should
+not need to call <code>torrent.removePeer()</code> manually. WebTorrent will automatically remove
+peers from the torrent swarm when they're slow or don't have pieces that are needed.</p>
+<p>The <code>peer</code> argument should be an address (i.e. &quot;ip:port&quot; string), a peer id (hex string),
+or <code>simple-peer</code> instance.</p>
+<h2><code>torrent.select(start, end, [priority], [notify])</code></h2>
+<p>Selects a range of pieces to prioritize starting with <code>start</code> and ending with <code>end</code> (both
+inclusive) at the given <code>priority</code>. <code>notify</code> is an optional callback to be called when the
+selection is updated with new data.</p>
+<h2><code>torrent.deselect(start, end)</code></h2>
+<p>Deprioritizes a range of previously selected pieces.</p>
+<h2><code>torrent.critical(start, end)</code></h2>
+<p>Marks a range of pieces as critical priority to be downloaded ASAP. From <code>start</code> to <code>end</code>
+(both inclusive).</p>
+<h2><code>torrent.pause()</code></h2>
+<p>Temporarily stop connecting to new peers. Note that this does not pause new incoming
+connections, nor does it pause the streams of existing connections or their wires.</p>
+<h2><code>torrent.resume()</code></h2>
+<p>Resume connecting to new peers.</p>
+<h2><code>torrent.rescanFiles([function callback (err) {}])</code></h2>
+<p>Verify the hashes of all pieces in the store and update the bitfield for any new valid
+pieces. Useful if data has been added to the store outside WebTorrent, e.g. if another
+process puts a valid file in the right place. Once the scan is complete,
+<code>callback(null)</code> will be called (if provided), unless the torrent was destroyed during
+the scan, in which case <code>callback</code> will be called with an error.</p>
+<h2><code>torrent.on('infoHash', function () {})</code></h2>
+<p>Emitted when the info hash of the torrent has been determined.</p>
+<h2><code>torrent.on('metadata', function () {})</code></h2>
+<p>Emitted when the metadata of the torrent has been determined. This includes the full
+contents of the .torrent file, including list of files, torrent length, piece hashes,
+piece length, etc.</p>
+<h2><code>torrent.on('ready', function () {})</code></h2>
+<p>Emitted when the torrent is ready to be used (i.e. metadata is available and store is
+ready).</p>
+<h2><code>torrent.on('warning', function (err) {})</code></h2>
+<p>Emitted when there is a warning. This is purely informational and it is not necessary to
+listen to this event, but it may aid in debugging.</p>
+<h2><code>torrent.on('error', function (err) {})</code></h2>
+<p>Emitted when the torrent encounters a fatal error. The torrent is automatically destroyed
+and removed from the client when this occurs.</p>
+<p><strong>Note:</strong> Torrent errors are emitted at <code>torrent.on('error')</code>. If there are no
+'error' event handlers on the torrent instance, then the error will be emitted at
+<code>client.on('error')</code>. This prevents throwing an uncaught exception (unhandled
+'error' event), but it makes it impossible to distinguish client errors versus
+torrent errors. Torrent errors are not fatal, and the client is still usable
+afterwards. Therefore, always listen for errors in both places
+(<code>client.on('error')</code> and <code>torrent.on('error')</code>).</p>
+<h2><code>torrent.on('idle', function () {})</code></h2>
+<p>Emitted when the torrent has no more active selections to download, and starts idling
+or seeding. This can happen when a file is fully downloaded, or when the desired pieces
+have been downloaded.</p>
+<h2><code>torrent.on('done', function () {})</code></h2>
+<p>Emitted when all the torrent files have been downloaded.</p>
+<p>Here is a usage example:</p>
+<pre><code class="language-js"><div class="hljs">torrent.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;done&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;torrent finished downloading&#x27;</span>)
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> file <span class="hljs-keyword">of</span> torrent.<span class="hljs-property">files</span>) { 
+    <span class="hljs-comment">// do something with file</span>
+  }
+})
+</div></code></pre>
+<h2><code>torrent.on('download', function (bytes) {})</code></h2>
+<p>Emitted whenever data is downloaded. Useful for reporting the current torrent status, for
+instance:</p>
+<pre><code class="language-js"><div class="hljs">torrent.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;download&#x27;</span>, <span class="hljs-function"><span class="hljs-params">bytes</span> =&gt;</span> {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;just downloaded: &#x27;</span> + bytes)
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;total downloaded: &#x27;</span> + torrent.<span class="hljs-property">downloaded</span>)
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;download speed: &#x27;</span> + torrent.<span class="hljs-property">downloadSpeed</span>)
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;progress: &#x27;</span> + torrent.<span class="hljs-property">progress</span>)
+})
+</div></code></pre>
+<h2><code>torrent.on('upload', function (bytes) {})</code></h2>
+<p>Emitted whenever data is uploaded. Useful for reporting the current torrent status.</p>
+<h2><code>torrent.on('wire', function (wire) {})</code></h2>
+<p>Emitted whenever a new peer is connected for this torrent. <code>wire</code> is an instance of
+<a href="https://github.com/webtorrent/bittorrent-protocol"><code>bittorrent-protocol</code></a>, which is a
+node.js-style duplex stream to the remote peer. This event can be used to specify
+<a href="https://github.com/webtorrent/bittorrent-protocol#extension-api">custom BitTorrent protocol extensions</a>.</p>
+<p>Here is a usage example:</p>
+<pre><code class="language-js"><div class="hljs"><span class="hljs-keyword">import</span> <span class="hljs-title class_">MyExtension</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./my-extension&#x27;</span>
+
+torrent1.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;wire&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">wire, addr</span>) =&gt;</span> {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;connected to peer with address &#x27;</span> + addr)
+  wire.<span class="hljs-title function_">use</span>(<span class="hljs-title class_">MyExtension</span>)
+})
+</div></code></pre>
+<p>See the <code>bittorrent-protocol</code>
+<a href="https://github.com/webtorrent/bittorrent-protocol#extension-api">extension api docs</a> for more
+information on how to define a protocol extension.</p>
+<h2><code>torrent.on('noPeers', function (announceType) {})</code></h2>
+<p>Emitted every couple of seconds when no peers have been found. <code>announceType</code> is either <code>'tracker'</code>, <code>'dht'</code>, <code>'lsd'</code>, or <code>'ut_pex'</code> depending on which announce occurred to trigger this event. Note that if you're attempting to discover peers from a tracker, a DHT, a LSD, and PEX you'll see this event separately for each.</p>
+<h2><code>torrent.on('verified', function (index) {})</code></h2>
+<p>Emitted every time a piece is verified, the value of the event is the index of the verified piece.</p>
+<h1>File API</h1>
+<p>Webtorrent Files closely mimic W3C <a href="https://developer.mozilla.org/en-US/docs/Web/API/File">Files</a>/<a href="https://developer.mozilla.org/en-US/docs/Web/API/Blob">Blobs</a> except for <code>slice</code> where instead you pass the offsets as objects to the arrayBuffer/stream/createReadStream functions.</p>
+<h2><code>file.name</code></h2>
+<p>File name, as specified by the torrent. <em>Example: 'some-filename.txt'</em></p>
+<h2><code>file.path</code></h2>
+<p>File path, as specified by the torrent. <em>Example: 'some-folder/some-filename.txt'</em></p>
+<h2><code>file.length</code> or <code>file.size</code></h2>
+<p>File length (in bytes), as specified by the torrent. <em>Example: 12345</em></p>
+<h2><code>file.type</code></h2>
+<p>Mime type of the file, falls back to <code>application/octet-stream</code> if the type is not recognized.</p>
+<h2><code>file.downloaded</code></h2>
+<p>Total <em>verified</em> bytes received from peers, for this file.</p>
+<h2><code>file.progress</code></h2>
+<p>File download progress, from 0 to 1.</p>
+<h2><code>file.select([priority])</code></h2>
+<p>Selects the file to be downloaded, at the given <code>priority</code>.
+Useful if you know you need the file at a later stage.</p>
+<h2><code>file.deselect()</code></h2>
+<p>Deselects the file's specific priority, which means it won't be downloaded unless someone creates a stream for it.</p>
+<h2><code>stream = file.createReadStream([opts])</code></h2>
+<p>Create a <a href="https://nodejs.org/api/stream.html#stream_class_stream_readable">readable stream</a>
+to the file. Pieces needed by the stream will be prioritized highly and fetched from the
+swarm first.</p>
+<p>You can pass <code>opts</code> to stream only a slice of a file.</p>
+<pre><code class="language-js"><div class="hljs">{
+  <span class="hljs-attr">start</span>: startByte,
+  <span class="hljs-attr">end</span>: endByte
+}
+</div></code></pre>
+<p>Both <code>start</code> and <code>end</code> are inclusive.</p>
+<h2><code>stream = file.stream(opts)</code></h2>
+<p>Create a W3C <a href="https://devdocs.io/dom/readablestream">ReadableStream</a>
+to the file. Pieces needed by the stream will be prioritized highly and fetched from the
+swarm first.</p>
+<p>You can pass <code>opts</code> to stream only a slice of a file.</p>
+<pre><code class="language-js"><div class="hljs">{
+  <span class="hljs-attr">start</span>: startByte,
+  <span class="hljs-attr">end</span>: endByte
+}
+</div></code></pre>
+<p>Both <code>start</code> and <code>end</code> are inclusive.</p>
+<h2><code>iterator = file[Symbol.asyncIterator]</code></h2>
+<p>Create an <a href="https://devdocs.io/javascript/global_objects/symbol/asynciterator">async iterator</a>
+to the file. Pieces needed by the stream will be prioritized highly and fetched from the
+swarm first.</p>
+<p>You can pass <code>opts</code> to iterate only a slice of a file.</p>
+<pre><code class="language-js"><div class="hljs">{
+  <span class="hljs-attr">start</span>: startByte,
+  <span class="hljs-attr">end</span>: endByte
+}
+</div></code></pre>
+<p>Both <code>start</code> and <code>end</code> are inclusive.</p>
+<p>Example:</p>
+<pre><code class="language-js"><div class="hljs"><span class="hljs-keyword">for</span> <span class="hljs-keyword">await</span> (<span class="hljs-keyword">const</span> chunk <span class="hljs-keyword">of</span> file) {
+  <span class="hljs-comment">// do something with chunk</span>
+}
+</div></code></pre>
+<h2><code>arrayBuffer = await file.arrayBuffer(opts)</code></h2>
+<p>Get the file contents as a <code>ArrayBuffer</code>.</p>
+<p>You can pass <code>opts</code> to get only a part of an ArrayBuffer.</p>
+<pre><code class="language-js"><div class="hljs">{
+  <span class="hljs-attr">start</span>: startByte,
+  <span class="hljs-attr">end</span>: endByte
+}
+</div></code></pre>
+<pre><code class="language-js"><div class="hljs"><span class="hljs-keyword">const</span> data = <span class="hljs-keyword">await</span> file.<span class="hljs-title function_">arrayBuffer</span>()
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(data) <span class="hljs-comment">// ArrayBuffer { [Uint8Contents]: &lt;00 62 00 01&gt;, byteLength: 4 }</span>
+</div></code></pre>
+<h2><code>blob = await file.blob(opts)</code></h2>
+<p>Get a W3C <code>Blob</code> object which contains the file data.</p>
+<p>Useful for creating Blob URLs via <code>URL.createObjectURL(blob)</code>.</p>
+<p>You can pass <code>opts</code> to get only a part of an Blob.</p>
+<pre><code class="language-js"><div class="hljs">{
+  <span class="hljs-attr">start</span>: startByte,
+  <span class="hljs-attr">end</span>: endByte
+}
+</div></code></pre>
+<h2><code>file.streamTo(elem)</code> <em>(browser only)</em></h2>
+<p>Requires <code>client.createServer</code> to be ran beforehand. Sets the element source to the file's streaming URL. Supports streaming, seeking and all browser codecs and containers.</p>
+<p>Support table:</p>
+<table>
+<thead>
+<tr><th>Containers</th><th style="text-align:center">Chromium</th><th style="text-align:center">Mobile Chromium</th><th style="text-align:center">Edge</th><th style="text-align:center">Chrome</th><th style="text-align:center">Firefox</th></tr>
+</thead>
+<tbody>
+<tr><td>3g2</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+<tr><td>3gp</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✘</td></tr>
+<tr><td>avi</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td></tr>
+<tr><td>m2ts</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✓**</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td></tr>
+<tr><td>m4v etc.</td><td style="text-align:center">✓*</td><td style="text-align:center">✓*</td><td style="text-align:center">✓*</td><td style="text-align:center">✓*</td><td style="text-align:center">✓*</td></tr>
+<tr><td>mp4</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+<tr><td>mpeg</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td></tr>
+<tr><td>mov</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+<tr><td>ogm ogv</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+<tr><td>webm</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+<tr><td>mkv</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✘</td></tr>
+</tbody>
+</table>
+<p>* Container might be supported, but the container's codecs might not be.<br>
+** Documented as working, but can't reproduce.</p>
+<table>
+<thead>
+<tr><th>Video Codecs</th><th style="text-align:center">Chromium</th><th style="text-align:center">Mobile Chromium</th><th style="text-align:center">Edge</th><th style="text-align:center">Chrome</th><th style="text-align:center">Firefox</th></tr>
+</thead>
+<tbody>
+<tr><td>AV1</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+<tr><td>H.263</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td></tr>
+<tr><td>H.264</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+<tr><td>H.265</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✓*</td><td style="text-align:center">✓</td><td style="text-align:center">✘</td></tr>
+<tr><td>MPEG-2/4</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td></tr>
+<tr><td>Theora</td><td style="text-align:center">✓</td><td style="text-align:center">✘</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+<tr><td>VP8/9</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+</tbody>
+</table>
+<p>* Requires MSStore extension which you can get by opening this link <code>ms-windows-store://pdp/?ProductId=9n4wgh0z6vhq</code> while using Edge.</p>
+<table>
+<thead>
+<tr><th>Audio Codecs</th><th style="text-align:center">Chromium</th><th style="text-align:center">Mobile Chromium</th><th style="text-align:center">Edge</th><th style="text-align:center">Chrome</th><th style="text-align:center">Firefox</th></tr>
+</thead>
+<tbody>
+<tr><td>AAC</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+<tr><td>AC3</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✓</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td></tr>
+<tr><td>DTS</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td></tr>
+<tr><td>EAC3</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✓</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td></tr>
+<tr><td>FLAC</td><td style="text-align:center">✓</td><td style="text-align:center">✓*</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+<tr><td>MP3</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+<tr><td>Opus</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+<tr><td>TrueHD</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td><td style="text-align:center">✘</td></tr>
+<tr><td>Vorbis</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓*</td></tr>
+</tbody>
+</table>
+<p>* Might not work in some video containers.</p>
+<p>Since container and codec support is browser dependent these values might change over time.</p>
+<h2><code>file.streamURL</code></h2>
+<p>Requires <code>client.createServer</code> to be ran beforehand.</p>
+<p>Returns the URL of the file which is recognized by the HTTP server.</p>
+<p>This method is useful both for servers which run WebTorrent or client apps. A few examples:</p>
+<pre><code class="language-js"><div class="hljs"><span class="hljs-keyword">const</span> url = file.<span class="hljs-property">streamURL</span>
+
+<span class="hljs-comment">// create download link</span>
+<span class="hljs-keyword">if</span> (err) <span class="hljs-keyword">throw</span> err
+<span class="hljs-keyword">const</span> a = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;a&#x27;</span>)
+a.<span class="hljs-property">target</span> = <span class="hljs-string">&quot;_blank&quot;</span>
+a.<span class="hljs-property">href</span> = url
+a.<span class="hljs-property">textContent</span> = <span class="hljs-string">&#x27;Download &#x27;</span> + file.<span class="hljs-property">name</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">append</span>(a)
+
+<span class="hljs-comment">// render an image on a canvas</span>
+<span class="hljs-keyword">const</span> canvas = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;canvas&#x27;</span>)
+<span class="hljs-keyword">const</span> ctx = canvas.<span class="hljs-title function_">getContext</span>(<span class="hljs-string">&#x27;2d&#x27;</span>)
+<span class="hljs-keyword">const</span> img = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Image</span>()
+<span class="hljs-keyword">const</span> loaded = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function"><span class="hljs-params">resolve</span> =&gt;</span> img.<span class="hljs-property">onload</span> = resolve)
+img.<span class="hljs-property">src</span> = url
+<span class="hljs-keyword">await</span> loaded
+ctx.<span class="hljs-title function_">drawImage</span>(img)
+
+<span class="hljs-comment">// send the file URL to another device on the network which can then display the file remotely [nodejs only]</span>
+<span class="hljs-keyword">import</span> networkAddress <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;network-address&#x27;</span>
+
+<span class="hljs-keyword">const</span> networkURL = <span class="hljs-string">`http://<span class="hljs-subst">${networkAddress()}</span>:<span class="hljs-subst">${client._server.port}</span><span class="hljs-subst">${url}</span>`</span>
+<span class="hljs-title function_">sendRemote</span>(networkURL)
+</div></code></pre>
+<h2><code>file.on('stream', function ({ stream, file, req }, function pipeCallback) {})</code></h2>
+<p>This is advanced functionality.</p>
+<p>Emitted every time when the HTTP server creates a new read stream. For example every time the user seeks a video. This allows you to find out what parts of the file the browser is requesting, and how it's requesting them. Additionally it allows you to manipulate the data that's being streamed.</p>
+<p>Yields an object with 3 values and a function:</p>
+<ul>
+<li>object - information about the request,
+<ul>
+<li><code>stream</code> - a <a href="https://nodejs.org/api/stream.html#stream_class_stream_readable">readable stream</a> which the user can manipulate,</li>
+<li><code>file</code> - the file object that's being streamed,</li>
+<li><code>req</code> - all the request information which the browser made when requesting the data.</li>
+</ul></li>
+<li>function - if you pipe the <code>stream</code>, use this function to callback the piped stream <strong>synchronously!</strong> Otherwise the playback is likely to break.</li>
+</ul>
+<p>Example usage:</p>
+<pre><code class="language-js"><div class="hljs">file.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;stream&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">{ stream, file, req }, cb</span>) =&gt;</span> {
+  <span class="hljs-keyword">if</span> (req.<span class="hljs-property">destination</span> === <span class="hljs-string">&#x27;audio&#x27;</span> &amp;&amp; file.<span class="hljs-property">name</span>.<span class="hljs-title function_">endsWith</span>(<span class="hljs-string">&#x27;.dts&#x27;</span>)) {
+    <span class="hljs-keyword">const</span> transcoder = <span class="hljs-keyword">new</span> <span class="hljs-title class_">SomeAudioTranscoder</span>()
+    <span class="hljs-title function_">cb</span>(transcoder)
+    <span class="hljs-comment">// do other things</span>
+  }
+})
+</div></code></pre>
+<h2><code>file.on('iterator', function ({ stream, file, req }, function transformCallback) {})</code></h2>
+<p>This is advanced functionality.</p>
+<p>Same as with the <code>stream</code> event this is emitted by the HTTP server when it creates an async iterator for the file's data. This is used for very low-level manipulation of the incoming data and they way it's generated for example you could potentially accelerate how fast and how much data is pulled from the torrent.</p>
+<p>Yields an object with 3 values and a function:</p>
+<ul>
+<li>object - information about the request,
+<ul>
+<li><code>iterator</code> - an <a href="https://devdocs.io/javascript/global_objects/symbol/asynciterator">async iterator</a> which the user can manipulate,</li>
+<li><code>file</code> - the file object that's being streamed,</li>
+<li><code>req</code> - all the request information which the browser made when requesting the data.</li>
+</ul></li>
+<li>function - if you wish to transform the <code>iterator</code>, use this function to callback the transformed iterator <strong>synchronously!</strong> Otherwise the playback is likely to break.</li>
+</ul>
+<p>Example usage:</p>
+<pre><code class="language-js"><div class="hljs"><span class="hljs-keyword">import</span> par <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;it-parallel&#x27;</span>
+
+file.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;iterator&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">{ iterator, file, req }, cb</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> transform = <span class="hljs-title function_">par</span>(iterator, { <span class="hljs-attr">concurrency</span>: <span class="hljs-number">5</span>, <span class="hljs-attr">ordered</span>: <span class="hljs-literal">true</span> })
+  <span class="hljs-title function_">cb</span>(transform)
+})
+</div></code></pre>
+<h2><code>file.includes(piece)</code></h2>
+<p>Check if the piece number contains this file's data.</p>
+<h2><code>file.on('done', function () {})</code></h2>
+<p>Emitted when the file has been downloaded.</p>
+<h1>Piece API</h1>
+<h2><code>piece.length</code></h2>
+<p>Piece length (in bytes). <em>Example: 12345</em></p>
+<h2><code>piece.missing</code></h2>
+<p>Piece missing length (in bytes). <em>Example: 100</em></p>
+<h1>Wire API</h1>
+<h2><code>wire.peerId</code></h2>
+<p>Remote peer id (hex string)</p>
+<h2><code>wire.type</code></h2>
+<p>Connection type ('webrtc', 'tcpIncoming', 'tcpOutgoing', 'utpIncoming', 'utpOutgoing', 'webSeed')</p>
+<h2><code>wire.uploaded</code></h2>
+<p>Total bytes uploaded to peer.</p>
+<h2><code>wire.downloaded</code></h2>
+<p>Total bytes downloaded from peer.</p>
+<h2><code>wire.uploadSpeed</code></h2>
+<p>Peer upload speed, in bytes/sec.</p>
+<h2><code>wire.downloadSpeed</code></h2>
+<p>Peer download speed, in bytes/sec.</p>
+<h2><code>wire.remoteAddress</code></h2>
+<p>Peer's remote address. Only exists for tcp/utp peers.</p>
+<h2><code>wire.remotePort</code></h2>
+<p>Peer's remote port. Only exists for tcp/utp peers.</p>
+<h2><code>wire.destroy()</code></h2>
+<p>Close the connection with the peer. This however doesn't prevent the peer from simply re-connecting.</p>
+</article></main><div class="footerWrap"><footer class="clearfix"><section><h3>Learn</h3><a href="/intro">Get Started</a><a href="/docs">Docs</a><a href="/faq">FAQ</a><a href="/desktop">WebTorrent Desktop</a></section><section><h3>Connect</h3><a href="https://twitter.com/WebTorrentApp">Twitter</a><a href="https://github.com/webtorrent/webtorrent">GitHub</a><iframe class="gh-button" src="https://ghbtns.com/github-btn.html?user=webtorrent&amp;repo=webtorrent&amp;type=star&amp;count=true&amp;size=large" frameborder="0" scrolling="0" width="160px" height="30px"></iframe></section><section><h3>Support</h3><a href="https://discord.gg/cnXkm4Z" target="_blank">Join our Discord</a><a href="https://github.com/webtorrent/webtorrent/discussions" target="_blank">Start a GitHub discussion</a><a href="https://github.com/webtorrent/webtorrent/issues" target="_blank">Open an issue</a></section><section class="sponsors"><h3>Sponsors</h3><a href="https://socket.dev" target="_blank">Socket – JavaScript Security</a><a href="https://wormhole.app" target="_blank">Wormhole</a></section></footer></div><script src="/bundle.js"></script><script>window.ga = window.ga || function () {
+  (ga.q = ga.q || []).push(arguments)
+}
+ga.l = +new Date
+ga('create', 'UA-3898076-19', 'auto')
+ga('send', 'pageview')</script><script async src="//www.google-analytics.com/analytics.js"></script></body></html>

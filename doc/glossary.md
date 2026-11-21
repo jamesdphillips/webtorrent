@@ -116,6 +116,10 @@ The original source project from which a saved reference is copied.
 
 A digest used here to check that saved source files have not changed.
 
+## TLS
+
+Transport Layer Security authenticates a server and encrypts a stream. The OS helper uses the system trust policy and the endpoint's server name.
+
 ## DTLS
 
 TLS encryption adapted to datagrams. WebRTC data channels carry SCTP packets inside it.
