@@ -1,5 +1,4 @@
-function pr_delta(a,b){return (a-b+4294967296)%4294967296}
-function pr_old(a,b){return a==b||pr_delta(a,b)>=2147483648}
+function pr_old(a,b){return a==b||u32_delta(a,b)>=2147483648}
 function pr_rx_next(s,sid){return (("next",sid) in s)?s["next",sid]:0}
 # Caller validates the association, CRC and PR negotiation before this call.
 function pr_rx_packet(s,p,n,at,    len,cum,delta,i,sid,seq,want,drop,key,t){

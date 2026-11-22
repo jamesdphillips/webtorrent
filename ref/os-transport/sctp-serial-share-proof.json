@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-21",
+  "base": "f00a4c0",
+  "branch": "interleave-receive",
+  "source_before": 519853,
+  "source_after": 519370,
+  "bytes_saved": 483,
+  "interface_bytes": 4389,
+  "c_bytes": 8168,
+  "regressions": {
+    "session": 15860,
+    "offline_checks_completed": [
+      "sctp-session",
+      "sctp-tx",
+      "sctp-send",
+      "sctp-partial",
+      "sctp-defer",
+      "sctp-probe",
+      "sctp-retry",
+      "sctp-rx",
+      "browser-receive",
+      "sctp-idata",
+      "sctp-irx",
+      "sctp-iforward"
+    ],
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "offline_log_sha256": "646f0ee90f8509ba2ff9d7d5c528560c61943bf1a4fc1d45c3bf5360ea1597ed",
+    "overall_status": 1
+  },
+  "native_attempt": {
+    "root": "/tmp/webtorrent-rtc-magnet.eGx4D3Lg",
+    "status": 1,
+    "phase_one_handler": 0,
+    "phase_one_answer_owner": 0,
+    "uploaded_bytes": 40000,
+    "final_output_exists": false,
+    "log_sha256": "b017fad0f79e38ba5b61cefb125d49d42d85c3b270e489704deebc542dda00a9",
+    "observation": "Phase two uploaded 40000 bytes. During the live inspection, a 40000-byte assembled payload existed and verified piece files had been removed. The client stream had a shutdown marker but no input EOF/drained marker, despite zero channel queues. The fixture timed out waiting for teardown and canceled the answer owner (143). CLI temporary paths were deleted before descriptor inspection could identify remaining FIFO writers. This is not a completed download/shutdown proof. Cause is unresolved."
+  },
+  "after_sha256": {
+    "lib/core/bytes.awk": "6ef7fe1ca25ebc8f540c90dd66d434b874a5c7bd47d8c14cc1fb0713123e8633",
+    "lib/rtc/channel-shutdown-ack.awk": "134705563fb75b50fb03bd38a5591b2afff29a19228f117c3b68eda0c96d8da1",
+    "lib/sctp/forward-receive.awk": "3fc416535c1964732201d501ca6042556d2c3d737acfd19c2ab9869ed9063a87",
+    "lib/sctp/forward-trim.awk": "975126ec15e8eba1d97afe31b18b82a2128fc2d09aebc71c8889bcff352235f5",
+    "lib/sctp/irx-forward.awk": "1a95af253619848100aeb51cfb7f6bbe0e2e5bd6fea7a27c11b75273764984b1",
+    "lib/sctp/irx.awk": "b4ecabbb2611f94342e59fd3637eddfea5b5f9ea44ed124d2600e698c15bcea6",
+    "lib/sctp/reassemble.awk": "35fac83ac3fecefa88605e34bc6cd76cb3e856591df1ea03f9faf0cfcb4706b5",
+    "lib/sctp/rx-unordered.awk": "8c7439aec7749aa5415f5ce4c235497b9efa11a0351fccfb3e244e1fcfb8ed54",
+    "lib/sctp/rx.awk": "8e6117f86aba6d4105c07c799c98160f7448ef2164c96bcc3e22a204f7cfdede",
+    "lib/sctp/sack.awk": "13c091310d812c128f654236128b5510a01e55ba67cbc027c6f50f8ad5c19c53",
+    "lib/sctp/send-forward.awk": "2a810e5e2368302253fdc5c3ba8e564375df8b4d96a72fb562716bf145fc2ddf",
+    "lib/sctp/send-receipt.awk": "3e78d1ad53881719bfe843ce5850639952002cc414c8baa8977b3a86b98a3f7b",
+    "lib/sctp/send-sack.awk": "15ee277b9f3e8022b76a52f9d320218e6c28dead5cc854a753df7bdd9eaebeea",
+    "lib/sctp/send-state.awk": "5da6e7262c0bbfe60913fa50ad3f4decda5d561f97efaff6853025e51663fbf0",
+    "lib/sctp/tx.awk": "7dd2f6e04793f4a7b4dd71223fed9da8b089254d4cecd0b59c6340d24d6e203d"
+  },
+  "scope": "Serial-distance sharing only. Protocol packet framing is unchanged from the preceding shared-codec commit. File-only regressions pass, but the native teardown failure leaves the draft unready. No new browser/public-network result; main3ce550e remains the separately verified baseline."
+}

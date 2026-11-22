@@ -27,3 +27,5 @@ function be_get(bytes,at,width,    i,value) {
 	for (i=0; i<width; i++) value=value*256+bytes[at+i]
 	return value
 }
+# Unsigned 32-bit serial distance; callers supply bounded words.
+function u32_delta(a,b){return (a-b+4294967296)%4294967296}

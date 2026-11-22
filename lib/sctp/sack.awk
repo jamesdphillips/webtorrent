@@ -3,7 +3,7 @@ function sctp_rx_sack(s,r,source,dest,tag,budget,    n,gaps,dups,limit,i,start,t
 	if (!("capacity" in s) || budget<28 || budget>4096 || budget!=int(budget) || s["failed"]) return 0
 	n=sctp_sack(r,source,dest,tag,s["cum"],s["capacity"]-s["used"])
 	if (!n) return 0
-	limit=(s["high"]-s["cum"]+4294967296)%4294967296
+	limit=u32_delta(s["high"],s["cum"])
 	gaps=0; i=1
 	while (i<=limit && n+4<=budget) {
 		t=(s["cum"]+i)%4294967296

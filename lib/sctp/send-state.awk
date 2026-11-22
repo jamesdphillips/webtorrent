@@ -1,10 +1,9 @@
 function sctp_send_uint(n,max){return n>=0&&n<=max&&n==int(n)}
-function sctp_send_delta(a,b){return (a-b+4294967296)%4294967296}
 function sctp_send_time(s,now){return s["ready"]&&!s["failed"]&&sctp_send_uint(now,9007199254680991)&&now>=s["clock"]}
 function sctp_send_init(s,first,window,now,    key){
 	if(!sctp_send_uint(first,4294967295)||!sctp_send_uint(window,4294967295)||!sctp_send_uint(now,9007199254680991))return 0
 	for(key in s)delete s[key]
-	s["ready"]=1;s["ack"]=(first+4294967295)%4294967296;s["next"]=first
+	s["ready"]=1;s["ack"]=u32_delta(first,1);s["next"]=first
 	s["clock"]=now;s["rto"]=1000;s["window"]=s["advertised"]=window
 	s["pmdcs"]=1040;s["cwnd"]=4160;s["ssthresh"]=4294967295;s["tail"]=63
 	if(!window)s["probe-due"]=now+1000

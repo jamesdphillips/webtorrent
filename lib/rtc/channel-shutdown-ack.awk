@@ -1,6 +1,6 @@
 # SHUTDOWN carries only cumulative progress; preserve existing gap acknowledgements.
 function app_shutdown_cumulative(cum,    delta,head,i,id,g,ng,owners,result){
-	delta=sctp_send_delta(cum,tx["ack"])
+	delta=u32_delta(cum,tx["ack"])
 	if(delta>=2147483648)return 0
 	head=tx["head"]
 	for(i=0;i<tx["count"];i++)owners[i]=tx[(head+i)%64,"message"]

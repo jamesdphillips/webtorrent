@@ -18,12 +18,12 @@ function sctp_rx_take(s,sid,out,    key,seq,first,last,count,i,t,want,total,j) {
 	seq=s["next",sid]+0
 	if (!(("begin",sid,seq) in s) || !(("end",sid,seq) in s)) return 0
 	first=s["begin",sid,seq]; last=s["end",sid,seq]
-	count=(last-first+4294967296)%4294967296
+	count=u32_delta(last,first)
 	if (count>=s["capacity"]) { s["failed"]=1; return -1 }
 	for (i=0; i<=count; i++) {
 		t=(first+i)%4294967296
 		if (!(("len",t) in s)) {
-			if ((t-s["cum"]+4294967296)%4294967296<2147483648 && t!=s["cum"]) return 0
+			if (u32_delta(t,s["cum"])<2147483648 && t!=s["cum"]) return 0
 			s["failed"]=1; return -1
 		}
 		if (("held",t) in s) return 0

@@ -30,8 +30,8 @@ function sctp_send_receipt(s,cum,window,g,ng,now,delta,    i,id,ack,oldgap,offse
 		}
 		delete s[id,"reneged"]
 	}
-	if(marked&&!s["recovery"]){sctp_send_reduce(s,0);s["recovery"]=1;s["exit"]=(s["next"]+4294967295)%4294967296;s["fast-allow"]=1;s["fast-events"]++}
-	if(s["recovery"]&&sctp_send_delta(cum,s["exit"])<2147483648){s["recovery"]=0;s["fast-allow"]=0}
+	if(marked&&!s["recovery"]){sctp_send_reduce(s,0);s["recovery"]=1;s["exit"]=u32_delta(s["next"],1);s["fast-allow"]=1;s["fast-events"]++}
+	if(s["recovery"]&&u32_delta(cum,s["exit"])<2147483648){s["recovery"]=0;s["fast-allow"]=0}
 	if(!s["marked"])s["fast-allow"]=0
 	if(newbytes||delta){s["errors"]=0;s["timeout-hold"]=0}
 	s["freed"]=delta

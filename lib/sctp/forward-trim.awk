@@ -8,13 +8,13 @@ function pr_rx_trim(s,cum,want,drop,    chunks,visited,key,t,left,right,prior,fo
 		if(t in visited)continue
 		left=t
 		while(int(s["flags",left]/2)%2==0){
-			prior=(left+4294967295)%4294967296
+			prior=u32_delta(left,1)
 			if(!(prior in chunks))break
 			if(s["flags",prior]%2||!pr_rx_same(s,left,prior))return 0
 			left=prior
 		}
 		partial=(int(s["flags",left]/2)%2==0)
-		expire=partial&&pr_old((left+4294967295)%4294967296,cum)
+		expire=partial&&pr_old(u32_delta(left,1),cum)
 		right=left;count=0
 		while(1){
 			run[++count]=right;visited[right]=1

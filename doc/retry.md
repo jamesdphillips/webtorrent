@@ -1,6 +1,6 @@
 # DATA retries
 
-`lib/sctp/tx.awk` (load `lib/core/rto.awk` first) tracks one [SCTP](glossary.md#sctp) DATA chunk of at most 1024 bytes. The caller supplies [monotonic milliseconds](clock.md), saves the packet and resends on retry events. Delay starts at one second, doubles to 60 seconds, and allows ten retries.
+`lib/sctp/tx.awk` (load `lib/core/{bytes,rto}.awk` first) tracks one [SCTP](glossary.md#sctp) DATA chunk of at most 1024 bytes. The caller supplies [monotonic milliseconds](clock.md), saves the packet and resends on retry events. Delay starts at one second, doubles to 60 seconds, and allows ten retries.
 
 Cumulative ACKs stop retries. Old/future ACKs are ignored. [RTT samples](rto.md) exclude retransmitted chunks.
 

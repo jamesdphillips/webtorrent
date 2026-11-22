@@ -1,6 +1,6 @@
 function check(ok,label){checks++;if(!ok){print "FAIL: window example "label>"/dev/stderr";exit 1}}
 function packet(slot,    b,i,n,offset,bits){
-    offset=(sctp_send_delta(tx[slot,"tsn"],first))*1024
+    offset=(u32_delta(tx[slot,"tsn"],first))*1024
     for(i=1;i<=1024;i++)b[i]=(offset+i-1)%256
     n=sctp_data(p,5001,5000,102,tx[slot,"tsn"],0,0,53,b,1024)
     bits=(offset==0?2:0)+(offset==4096?1:0);p[14]=bits;sctp_checksum(p,n)

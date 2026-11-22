@@ -3,7 +3,7 @@
 function sctp_tx_init(s,first,window,now,    key) {
 	if (first<0 || first>4294967295 || first!=int(first) || window<0 || window>4294967295 || window!=int(window) || now<0 || now!=int(now)) return 0
 	for (key in s) delete s[key]
-	s["ack"]=(first+4294967295)%4294967296
+	s["ack"]=u32_delta(first,1)
 	s["window"]=window; s["clock"]=now; s["rto"]=1000
 	return 1
 }
@@ -21,7 +21,7 @@ function sctp_tx_sample(s,rtt) { return rto_sample(s,rtt,1000,60000,1) }
 # 0: stale/invalid, 1: window update, 2: current DATA acknowledged.
 function sctp_tx_ack(s,cum,window,now,    delta,left,rtt) {
 	if (s["failed"] || now<s["clock"] || now!=int(now) || cum<0 || cum>4294967295 || cum!=int(cum) || window<0 || window>4294967295 || window!=int(window)) return 0
-	delta=(cum-s["ack"]+4294967296)%4294967296
+	delta=u32_delta(cum,s["ack"])
 	if (delta>1 || (delta==1 && !s["active"])) return 0
 	s["clock"]=now
 	if (s["probe"] && delta==0) s["retries"]=0

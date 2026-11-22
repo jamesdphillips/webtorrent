@@ -26,7 +26,7 @@ function sctp_rx_unordered_length(s,sid,first,    i,t,want){
 	for(i=0;i<s["capacity"];i++){
 		t=(first+i)%4294967296
 		if(!(("len",t) in s)){
-			if((t-s["cum"]+4294967296)%4294967296<2147483648&&t!=s["cum"])return 0
+			if(u32_delta(t,s["cum"])<2147483648&&t!=s["cum"])return 0
 			return -1
 		}
 		if(("held",t) in s)return 0

@@ -8,20 +8,20 @@ function sctp_irx_next(s,sid,u){return (("i-next",sid,u) in s?s["i-next",sid,u]:
 function sctp_irx_next_set(s,sid,u,next_mid,    floor,old){
 	if(("i-abandoned",sid,u) in s){
 		floor=s["i-abandoned",sid,u];old=sctp_irx_next(s,sid,u)
-		if((old-floor+4294967296)%4294967296<2147483648&&(next_mid-floor+4294967296)%4294967296>=2147483648)delete s["i-abandoned",sid,u]
+		if(u32_delta(old,floor)<2147483648&&u32_delta(next_mid,floor)>=2147483648)delete s["i-abandoned",sid,u]
 	}
 	s["i-next",sid,u]=next_mid
 }
 function sctp_irx_receipt(s,t,delta){
 	s["seen",t]=1
-	if(delta>(s["high"]-s["cum"]+4294967296)%4294967296)s["high"]=t
+	if(delta>u32_delta(s["high"],s["cum"]))s["high"]=t
 	while(("seen",(s["cum"]+1)%4294967296) in s){s["cum"]=(s["cum"]+1)%4294967296;delete s["seen",s["cum"]]}
 }
 # 1 stored, 2 duplicate TSN, 0 no capacity/window, -1 malformed identity.
 function sctp_irx_put(s,p,at,n,    f,len,t,delta,k,u,sid,mid,fsn,old,i,freed,drop,new,head){
 	len=sctp_idata_fields(p,n,at,f)
 	if(!s["idata"]||s["failed"]||!len)return -1
-	t=f["tsn"];delta=(t-s["cum"]+4294967296)%4294967296
+	t=f["tsn"];delta=u32_delta(t,s["cum"])
 	if(!delta||delta>=2147483648||(("seen",t) in s)){
 		if(s["dups"]<16)s["dup",++s["dups"]]=t
 		return 2
@@ -29,10 +29,10 @@ function sctp_irx_put(s,p,at,n,    f,len,t,delta,k,u,sid,mid,fsn,old,i,freed,dro
 	if(delta>65535)return 0
 	sid=f["sid"];u=f["unordered"];mid=f["mid"];fsn=f["fsn"]
 	if(sid>=s["streams"]||(!f["begin"]&&!fsn)||(("defer",sid) in s))return -1
-	if((("i-abandoned",sid,u) in s)&&(s["i-abandoned",sid,u]-mid+4294967296)%4294967296<2147483648){sctp_irx_receipt(s,t,delta);return 1}
+	if((("i-abandoned",sid,u) in s)&&u32_delta(s["i-abandoned",sid,u],mid)<2147483648){sctp_irx_receipt(s,t,delta);return 1}
 	if(fsn>=s["capacity"])return -1
 	if(len>s["capacity"])return 0
-	if((mid-sctp_irx_next(s,sid,u)+4294967296)%4294967296>=2147483648)return -1
+	if(u32_delta(mid,sctp_irx_next(s,sid,u))>=2147483648)return -1
 	k=sctp_irx_key(sid,u,mid);new=!(("i-size",k) in s)
 	if(!new){
 		if(s["i-delivered",k]||(("i-x",k,fsn) in s))return -1
@@ -40,13 +40,13 @@ function sctp_irx_put(s,p,at,n,    f,len,t,delta,k,u,sid,mid,fsn,old,i,freed,dro
 	}
 	if(new&&(s["i-count"]>=s["i-slots"]||(s["i-count"]>=s["i-slots"]-1&&mid!=sctp_irx_next(s,sid,u))))return 0
 	# Plan all evictions before changing either receipt or payload state.
-	for(old=(s["high"]-s["cum"]+4294967296)%4294967296;len>s["capacity"]-s["used"]+freed&&old>delta;old--){
+	for(old=u32_delta(s["high"],s["cum"]);len>s["capacity"]-s["used"]+freed&&old>delta;old--){
 		i=(s["cum"]+old)%4294967296
 		if(("len",i) in s){drop[i]=1;freed+=s["len",i]}
 	}
 	if(len>s["capacity"]-s["used"]+freed)return 0
 	for(i in drop)sctp_irx_forget(s,i,1,0)
-	while(s["high"]!=s["cum"]&&!(("seen",s["high"]) in s))s["high"]=(s["high"]+4294967295)%4294967296
+	while(s["high"]!=s["cum"]&&!(("seen",s["high"]) in s))s["high"]=u32_delta(s["high"],1)
 	if(!(("i-size",k) in s))sctp_irx_message(s,k,sid,u,mid)
 	head=s["i-fragment",k];s["i-frag-next",t]=head;if(length(head))s["i-frag-prev",head]=t
 	s["i-fragment",k]=t

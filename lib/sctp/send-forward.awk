@@ -1,6 +1,6 @@
 function pr_send_advance(s,    i,id,point){
 	if(!s["pr"])return
-	if(("forward-sent" in s)&&sctp_send_delta(s["ack"],s["forward-sent"])<2147483648)delete s["forward-sent"]
+	if(("forward-sent" in s)&&u32_delta(s["ack"],s["forward-sent"])<2147483648)delete s["forward-sent"]
 	point=s["ack"]
 	for(i=0;i<s["count"];i++){id=(s["head"]+i)%64;if(!s[id,"abandoned"])break;point=s[id,"tsn"]}
 	if(point==s["ack"]){delete s["forward"];s["forward-pending"]=0}
@@ -8,13 +8,13 @@ function pr_send_advance(s,    i,id,point){
 }
 # Never acknowledge a skipped terminal marker before its FORWARD was emitted.
 function pr_send_tsn_safe(s,tsn,    offset,id){
-	offset=sctp_send_delta(tsn,s["ack"])
+	offset=u32_delta(tsn,s["ack"])
 	if(offset<1||offset>s["count"])return 1
 	id=(s["head"]+offset-1)%64
-	return !s[id,"virtual"]||(("forward-sent" in s)&&sctp_send_delta(s["forward-sent"],tsn)<2147483648)
+	return !s[id,"virtual"]||(("forward-sent" in s)&&u32_delta(s["forward-sent"],tsn)<2147483648)
 }
 function pr_send_ack_safe(s,cum,g,ng,    i,id,offset,delta){
-	delta=sctp_send_delta(cum,s["ack"])
+	delta=u32_delta(cum,s["ack"])
 	for(i=0;i<s["count"];i++){
 		id=(s["head"]+i)%64;offset=i+1
 		if(s[id,"virtual"]&&(offset<=delta||sctp_send_gapped(g,ng,offset-delta))){
