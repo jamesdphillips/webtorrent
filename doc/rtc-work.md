@@ -1,9 +1,11 @@
 # Remaining data-channel work
 
-Edit shipped code under `lib/rtc`. Branch `prototype/rtc` preserves private work; its tools expect `/tmp/webtorrent-ice-prototype`.
+Edit shipped code under `lib/rtc`. Older prototypes live on `prototype/rtc`.
 
-Complete [SCTP](glossary.md#sctp) interleaving: couple fragment storage to acknowledgements and receive credit, add sender support and weighted scheduling, and coordinate reset, partial reliability and capability binding. Live I-DATA remains disabled.
+Branch `interleave-receive` at `f45f645` adds atomic [SCTP](glossary.md#sctp) receipt/storage and I-FORWARD receiving. Live sender, weighted scheduling, capability binding, reset and full multi-stream buffer progress remain. I-DATA is disabled.
 
-V1, v2 and hybrid [WebRTC](glossary.md#webrtc) downloads pass both shells on loopback. Concurrent startup failures remain unresolved. [Evidence](../ref/os-transport/rtc-magnet-tree-proof.json). Finish TCP candidates for [ICE](glossary.md#ice). Trusted [TLS](glossary.md#tls) redirects and independent Safari, [NAT](glossary.md#nat) and [TURN](glossary.md#turn) checks remain open. External-traffic approvals are pending.
+V1/v2/hybrid [WebRTC](glossary.md#webrtc) downloads pass both shells on loopback. The full default suite passes on `03a65a7`; concurrent startup failures remain unexplained. [Proof](../ref/os-transport/dtls-startup-proof.json).
 
-Source uses 508986 of 524288 bytes; 15302 remain. Interfaces use 4389 bytes. C uses 8168 bytes and must stay below 8192. [Runtime](rtc.md).
+Finish TCP candidates for [ICE](glossary.md#ice). Trusted [TLS](glossary.md#tls) redirects and independent Safari, [NAT](glossary.md#nat) and [TURN](glossary.md#turn) checks remain. External-traffic approvals are pending.
+
+Main source uses 508986 of 524288 bytes; 15302 remain. Interfaces use 4389 bytes. C uses 8168 bytes and must stay below 8192. [Runtime](rtc.md).
