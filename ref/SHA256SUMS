@@ -173,3 +173,4 @@ c83f02b98e8167a4f82f05671660294c12decc192a39cae1593a82915c66b56e  ref/os-transpo
 76980b17214ba79c1f70a423fe6a00f4955ed0af6c13537dcc1f8548aa0709ac  ref/os-transport/startup-runtime.sha256
 e02e060303f50a5a633e5e1c6c169de9661124062e0c4d3f28fcc8212ed0d849  ref/os-transport/sctp-packet-share-proof.json
 ae44dd813450e35d6f7bb018b3b1ba8e995263a1dac8325ff5d53e3371ca2839  ref/os-transport/sctp-serial-share-proof.json
+4c3ba22933736e78c0cbff70b7fa29fff102980fda527562b49ac44bb7dc1cc8  ref/os-transport/peer-reader-eof-proof.json

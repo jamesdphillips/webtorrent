@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-21",
+  "runtime_commit": "2d3746f",
+  "source_bytes": 509006,
+  "interface_bytes": 4389,
+  "c_bytes": 8168,
+  "fix": "Asynchronous peer reads duplicate descriptor4 onto stdin, then close unused descriptor3 (the send writer) and redundant descriptor4. A pending reader cannot retain the send FIFO writer while its owner retires.",
+  "before": {
+    "session": 68824,
+    "status": 1,
+    "log_sha256": "3a4cba6e1c398a020a2126d0628729da4b02c72db6916d4a471521df41271d3e",
+    "observation": "The deterministic FIFO test holds a peer prefix reader pending. Closing the parent writer fails to deliver EOF until the inherited reader writer is removed."
+  },
+  "after": {
+    "unit_shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "repeat_invocations": 20,
+    "repeat_log_sha256": "0772ce0a562eea5958212a7cb14e42a6e06c8c7a233870b60707e659537b1444",
+    "peer_close_session": 96590,
+    "peer_close_status": 0,
+    "peer_close_shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "peer_close_log_sha256": "c58c50928d08f608cd044fdeedc763b9e53cdd4556e621421250cced91ea45a2",
+    "rtc_session": 29821,
+    "rtc_status": 0,
+    "root": "/tmp/webtorrent-rtc-magnet.Egt2n3ZW",
+    "payload_bytes": 40000,
+    "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+    "phases": {
+      "1": {
+        "handler": 0,
+        "client_owner": 0,
+        "answer_owner": 0,
+        "uploaded": 0
+      },
+      "2": {
+        "handler": 0,
+        "client_owner": 0,
+        "answer_owner": 0,
+        "uploaded": 40000
+      }
+    },
+    "rtc_log_sha256": "787bf5d19c197e338be62a199db4e9202f3df132953399c33122b8337bec47a1"
+  },
+  "runtime_sha256": {
+    "lib/peer/wire.sh": "b8b54e1757b77583b6346f56c07561b5da9936ccaf2c81e1baa2a827fe53032e",
+    "lib/peer/connect.sh": "06d6bf980bf446cf054464970280cfdabcf3684a67b7aadfaf26056bf6f44c73",
+    "lib/rtc/transport-stream.sh": "69f062759487927152a8d971476ad8ab967db142a06ff921b5386392de0d81fc",
+    "lib/rtc/channel-stream.sh": "552a3b0200594ab213138b81b8e3cab91834797c1e2d5760b2794d275ed220b8",
+    "lib/rtc/channel-stream-io.sh": "230174bce804ea61b4ec1c3cbe8e116109ecf7b16eda955445d64fc89e0a3c99"
+  },
+  "test_sha256": "a71f9001d271e23a1c1dd5c1726c1ae40a055bfa030a4014fe552fe529188da2",
+  "scope": "Deterministic descriptor inheritance regression and one complete main v2 WebRTC loopback download after the fix. Both phases verify graceful owner retirement. The prior uninterrupted 133-check default suite remains evidence for its earlier runtime, not a new complete-suite claim after this fix. Independent browser/NAT/TURN checks and live interleaving remain open."
+}
