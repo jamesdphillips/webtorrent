@@ -28,6 +28,9 @@ rtc_magnet_exchange() {
     "$peer_shell" -c '. "$LIB_DIR/peer/worker.sh";seed_peer_exec "$@"' rtc-metadata-seed \
         "$seed_root" stream "$expected" <"$answer/receive" >"$answer/send" 9>&- 2>"$tracker/seed.log" &seeder=$!
     wait_file "$contact/release" "$client"
+    if [ "${RTC_CLOSE_TRACE-no}" = yes ];then
+        "$peer_shell" "$project/test/rtc-close-snapshot.sh" "$contact" "$tracker" 9>&- &observer=$!
+    fi
     : >"$tracker/drain-ping"
     wait_file "$tracker/server-complete" "$server"
     wait_file "$answer/owner.status" "$answerer"
@@ -37,4 +40,5 @@ rtc_magnet_exchange() {
     [ "$(cat "$tracker/client-owner.status")" -eq 0 ] && [ "$(cat "$answer/owner.status")" -eq 0 ]
     [ -f "$tracker/client-shutdown-complete" ] && [ -f "$answer/stream/shutdown-complete" ]
     [ -f "$tracker/pong-before-stop" ] && [ -f "$tracker/stopped" ]
+    [ -z "$observer" ] || { wait "$observer";observer=; }
 }
