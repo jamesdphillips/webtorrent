@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-21",
+  "base": "7213216",
+  "branch": "interleave-receive",
+  "source_before": 520320,
+  "source_after": 519853,
+  "bytes_saved": 467,
+  "interface_bytes": 4389,
+  "c_bytes": 8168,
+  "differential": {
+    "status": 0,
+    "cases": 74,
+    "status_and_packet_byte_assertions": 11734,
+    "scope": "Previous commit constructors are renamed in an ephemeral comparison program; DATA/I-DATA return codes and every output byte, including padding/checksums, are compared at valid/invalid boundaries. No old implementation is shipped.",
+    "log_sha256": "380741704959434bee38b5f7914bd7b6f4f0b4aa016b4df0ca76bbf7fcaba659"
+  },
+  "regressions": {
+    "session": 21956,
+    "status": 0,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "checks": [
+      "sctp-session",
+      "sctp-send",
+      "sctp-partial",
+      "sctp-defer",
+      "sctp-probe",
+      "sctp-retry",
+      "sctp-rx",
+      "browser-receive",
+      "sctp-idata",
+      "sctp-irx",
+      "sctp-iforward"
+    ],
+    "log_sha256": "85663fdf3b2328a4791b0371c7a6de13099d101d03b42ec18f78cd9bf65d208a"
+  },
+  "before_sha256": {
+    "lib/sctp/message.awk": "4033cdd9861b34fd70b44851387d518d8b0486720f930614179027f272030a8f",
+    "lib/sctp/idata.awk": "721265ce1723ecfc219e5f5cba48aca17ddb66d1c3028622710eff0802124610",
+    "lib/sctp/iforward.awk": "49e97bec724785a09250b31b7fded1ada0e18a438920858499bafa4e7892a6e1",
+    "lib/sctp/irx.awk": "68e28f89f8badb1b3d9c4904df4c70279dfd15acfd400ad515654e769d4ca8cb",
+    "lib/sctp/irx-message.awk": "eddca639c4e1d491f9e79fc703606dd38a67cb3cccebe0e4d4e518781592b0bb"
+  },
+  "after_sha256": {
+    "lib/sctp/message.awk": "c2db7f7c13fa3157c4ba0e8e08dd91904c2213ed39b5a44c029230665f990a03",
+    "lib/sctp/idata.awk": "1212ebb3ea2cd840ddc73a0668f934038339e18b8593a0fb2cdf661faa8d8887",
+    "lib/sctp/iforward.awk": "9132acb275de84d54f9afc71384e88273af071c19d6e76aeeb036f4be753dfd4",
+    "lib/sctp/irx.awk": "6c4d859bf6cea844407dfe07cf58425f29211aec980c3edd832bb5026a94fb11",
+    "lib/sctp/irx-message.awk": "465417d5f9b4a48e766b86a8c58caada1b4d956b8a955f301a16d97b39060f4a"
+  },
+  "scope": "Shared codec implementation only; existing public constructor arguments and wire layouts stay compatible. File-only validation and saved Safari trace replay. Live I-DATA negotiation remains disabled; full isolated-branch default suite is not claimed."
+}
