@@ -5,7 +5,7 @@ peer_activity() {
 }
 peer_prefix() {
 	: > "$work/length" || return 1
-	dd bs=1 count=4 <&4 > "$work/length" 2>/dev/null & read_child=$!
+	dd bs=1 count=4 <&4 > "$work/length" 3>&- 4<&- 2>/dev/null & read_child=$!
 	peer_pending=yes
 }
 peer_read() {
@@ -14,7 +14,7 @@ peer_read() {
 	if [ "${peer_pending-no}" = yes ];then
 		[ "$1" -eq 4 ] && [ "$2" = "$work/length" ] || return 1
 		peer_pending=no
-	else dd bs=1 count="$1" <&4 > "$2" 2>/dev/null & read_child=$!;fi
+	else dd bs=1 count="$1" <&4 > "$2" 3>&- 4<&- 2>/dev/null & read_child=$!;fi
 	while :; do
 		peer_wait_status=0;wait "$read_child" || peer_wait_status=$?
 		[ "$peer_wait_status" -ne 0 ] || break
