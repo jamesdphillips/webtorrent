@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-21",
+  "base": "0e03301",
+  "branch": "interleave-receive",
+  "validation_session": 14469,
+  "status": 0,
+  "source_bytes": 520320,
+  "interface_bytes": 4389,
+  "c_bytes": 8168,
+  "scope": "File-only I-FORWARD receiver and codec prototype. No live capability negotiation, sender or channel integration; no sockets/browser/public traffic.",
+  "cases": {
+    "dash": {
+      "receive_assertions": 110,
+      "wire_assertions": 22,
+      "forward_log_sha256": "d87566618b296ee405ed667ea2874d96d9746a9d4a4d0ef44224610b5b6424cc",
+      "receipt_regression_assertions": 382,
+      "receipt_log_sha256": "8fdbba64ea83501b89f4fb4742548ce4476ce90d5975a8204959cf8dcd62ad2f"
+    },
+    "/bin/sh": {
+      "receive_assertions": 110,
+      "wire_assertions": 22,
+      "forward_log_sha256": "d87566618b296ee405ed667ea2874d96d9746a9d4a4d0ef44224610b5b6424cc",
+      "receipt_regression_assertions": 382,
+      "receipt_log_sha256": "8fdbba64ea83501b89f4fb4742548ce4476ce90d5975a8204959cf8dcd62ad2f"
+    }
+  },
+  "covered": [
+    "entry validation is atomic across mixed valid/invalid entries",
+    "skip advances cumulative receipts and frees only abandoned partial payloads",
+    "complete stranded messages and independent ordered/unordered floors survive later forwards",
+    "other streams retain live fragments regardless of TSN adjacency",
+    "late abandoned fragments beyond the cumulative point receive receipts without reopening messages",
+    "TSN/MID wrap, TSN-zero fragment list, sparse FSNs and large scalar skips",
+    "near-half-space initialized counters verify obsolete marker expiry before future legitimate MIDs",
+    "legacy DATA forward type, unnegotiated PR, bad streams and ambiguous serial values reject without mutation"
+  ],
+  "runtime_sha256": {
+    "lib/core/bytes.awk": "4b315c334b9971db51564ae3193b30d104f1b71cc9e04161bf77cb31b555c8c4",
+    "lib/sctp/idata.awk": "721265ce1723ecfc219e5f5cba48aca17ddb66d1c3028622710eff0802124610",
+    "lib/sctp/iforward.awk": "49e97bec724785a09250b31b7fded1ada0e18a438920858499bafa4e7892a6e1",
+    "lib/sctp/irx-forward.awk": "5173d61d5a3d1ae62e2a3edd5282a20086060e16aeb806aeaf53dd1789134ddc",
+    "lib/sctp/irx-message.awk": "eddca639c4e1d491f9e79fc703606dd38a67cb3cccebe0e4d4e518781592b0bb",
+    "lib/sctp/irx.awk": "68e28f89f8badb1b3d9c4904df4c70279dfd15acfd400ad515654e769d4ca8cb",
+    "lib/sctp/message.awk": "4033cdd9861b34fd70b44851387d518d8b0486720f930614179027f272030a8f",
+    "lib/sctp/packet.awk": "45ef597bcda2efd879eb0f5b8fecfc72112b4543ae657ee3ea9b5b7a3cc50a9a",
+    "lib/sctp/reassemble.awk": "3b30a93776fca417e5fd8e4d3caf5c0ff77ebcf0a272a9f302bbb455838be63b",
+    "lib/sctp/rx-unordered.awk": "24102b844527613dca4528b4051ba94c2cbffd6f9dedfa5be1b41cc1c9d80d4e",
+    "lib/sctp/rx.awk": "b1a24063e7b9afcd8c63e6eba7cb41595e2399ded7b67b44ac019251c2071aea",
+    "lib/sctp/sack.awk": "2ac7e0c1dc24cb23f8417b00a6277125719bb2821d911eadf0b1acb624bf36ef"
+  },
+  "tests_sha256": {
+    "test/sctp-iforward-common.awk": "7f7ae0b4aacb310aa5092f5b4525a176a4530488344b8191d5b1df108a5eda54",
+    "test/sctp-iforward-late.awk": "1c4b263aba5fcf9479ed210bc127a18f33ae06d3df5f6170c0058abd8eb4af61",
+    "test/sctp-iforward-reject.awk": "8957837541daa906b59115a0e89d9c821ac4e26f829c5bbd27d57b8e2a401b93",
+    "test/sctp-iforward-wire.awk": "a26a5a89fa1eb0616fe74db0229d915a8d5f07bc42fdb967f8d7faa79a8254c0",
+    "test/sctp-iforward.awk": "e74b14f9f54a22e2e3fe0acf5451aa785e8081ab0b48d5989b0fa00d4078384f",
+    "test/sctp-iforward.sh": "e9f33cf28b8c0627025c84842ac2870640e058468e7043627b07d1e5df071666",
+    "test/sctp-irx-capacity.awk": "718582e6154d0c20e98600d07d71e7b0185e169a5f480ae31d6d361c69638866",
+    "test/sctp-irx-common.awk": "2fe6acf1851ca5572d6151006a196e8b2a04c56c12f7e501e1f902e492c960f5",
+    "test/sctp-irx-reject.awk": "d81e7032f6931dff2848c85031b63a5e0695c34cd0bbc5f5a42d3c3a17d842c8",
+    "test/sctp-irx.awk": "2df039b3eb24b89a7f36783d86da069d7337db48348f2b3088dc12c5baedf81e",
+    "test/sctp-irx.sh": "771eb5a9a494b449e07eec6a7cdaad0724086533b5b4da0d712912254a14855d"
+  },
+  "remaining": "Live I-DATA sender, weighted scheduling, startup cookie/capability binding, stream reset, full multi-stream buffer progress and independent interoperability."
+}

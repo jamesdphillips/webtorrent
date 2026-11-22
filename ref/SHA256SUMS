@@ -169,3 +169,4 @@ fe1b8eacffffd60c0e6dbff4834b2b928ea7e9a3e28b192b8b5270d22dcb2d9a  ref/os-transpo
 7c8f0333af3b0cf99d513c22a6169c9e6119a19f5dc7e56ad62c1f940664dbf6  ref/os-transport/rtc-magnet-tree-proof.json
 8480879d67188f912514cdc4f40585f23e1f580a001c88a43a4be94617615f03  ref/os-transport/dtls-startup-proof.json
 c83f02b98e8167a4f82f05671660294c12decc192a39cae1593a82915c66b56e  ref/os-transport/idata-receipt-proof.json
+02019c8b5499c8ebfab6caaef99297d78b97f63c3cd609c17a384061c22dd3af  ref/os-transport/idata-forward-proof.json

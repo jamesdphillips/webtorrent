@@ -6,4 +6,4 @@ This [SCTP](glossary.md#sctp) prototype stores [I-DATA](glossary.md#message-inte
 
 Run `dash test/sctp-irx.sh`. Tests cover reordering, eviction, limits, binary fragments, duplicates and wraps.
 
-The channel reactor does not negotiate this prototype. Sender, weighted service, partial reliability, reset and full multi-stream buffer progress need integration. Deferred-reset input is rejected.
+The channel reactor does not negotiate this prototype. Sender, weighted service, [partial reliability](sctp-iforward.md), reset and full multi-stream buffer progress need integration. Deferred-reset input is rejected.
