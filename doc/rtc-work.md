@@ -8,4 +8,4 @@ V1/v2/hybrid [WebRTC](glossary.md#webrtc) downloads pass both shells on loopback
 
 Finish TCP candidates for [ICE](glossary.md#ice). Trusted [TLS](glossary.md#tls) redirects and independent Safari, [NAT](glossary.md#nat) and [TURN](glossary.md#turn) checks remain. External-traffic approvals are pending.
 
-Main source uses 508986 of 524288 bytes; 15302 remain. Interfaces use 4389 bytes. C uses 8168 bytes and must stay below 8192. [Runtime](rtc.md).
+Main source uses 509006 of 524288 bytes; 15282 remain. Interfaces use 4389 bytes. C uses 8168 bytes and must stay below 8192. [Runtime](rtc.md).
