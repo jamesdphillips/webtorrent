@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-21",
+  "base": "03a65a7",
+  "branch": "interleave-receive",
+  "scope": "File-only prototype. No channel negotiation or application wiring; no sockets, browser or external traffic. Receipt, payload admission, eviction and byte credit use one bounded state and the existing SACK encoder.",
+  "source_bytes": 515126,
+  "interface_bytes": 4389,
+  "c_bytes": 8168,
+  "cases": {
+    "dash": {
+      "receipt_assertions": 382,
+      "wire_assertions": 66,
+      "receipt_log_sha256": "8fdbba64ea83501b89f4fb4742548ce4476ce90d5975a8204959cf8dcd62ad2f",
+      "wire_log_sha256": "6d01db9113b3b9b4c297003bcd92920538685bb958c17b06b5e77ad41b5a4bf8"
+    },
+    "/bin/sh": {
+      "receipt_assertions": 382,
+      "wire_assertions": 66,
+      "receipt_log_sha256": "8fdbba64ea83501b89f4fb4742548ce4476ce90d5975a8204959cf8dcd62ad2f",
+      "wire_log_sha256": "6d01db9113b3b9b4c297003bcd92920538685bb958c17b06b5e77ad41b5a4bf8"
+    }
+  },
+  "covered": [
+    "fragment order independent of TSN; ordered/unordered MID spaces",
+    "cumulative/gap/duplicate SACKs after storage and delivery",
+    "eviction revokes payload and receipt together; retransmission restores fragments",
+    "insufficient eviction budget preserves all previous receipts and bytes",
+    "bounded unordered tombstones reserve prefix progress",
+    "binary bytes, stream/MID/TSN/FSN checks, serial wrap, malformed identities",
+    "header/payload/padding vectors, flag semantics, maximum packet and bundling"
+  ],
+  "runtime_sha256": {
+    "lib/core/bytes.awk": "4b315c334b9971db51564ae3193b30d104f1b71cc9e04161bf77cb31b555c8c4",
+    "lib/sctp/idata.awk": "721265ce1723ecfc219e5f5cba48aca17ddb66d1c3028622710eff0802124610",
+    "lib/sctp/irx-message.awk": "97c4e2f1eb0c99ff0531c2d60ac66da26dee1bc2b0d001c8ee9910194db6430a",
+    "lib/sctp/irx.awk": "a0ba1d8bc7789bc30e60f12603194f44dfb7358239df9222aa7f52fac3ec5d8a",
+    "lib/sctp/message.awk": "4033cdd9861b34fd70b44851387d518d8b0486720f930614179027f272030a8f",
+    "lib/sctp/packet.awk": "45ef597bcda2efd879eb0f5b8fecfc72112b4543ae657ee3ea9b5b7a3cc50a9a",
+    "lib/sctp/reassemble.awk": "3b30a93776fca417e5fd8e4d3caf5c0ff77ebcf0a272a9f302bbb455838be63b",
+    "lib/sctp/rx-unordered.awk": "24102b844527613dca4528b4051ba94c2cbffd6f9dedfa5be1b41cc1c9d80d4e",
+    "lib/sctp/rx.awk": "b1a24063e7b9afcd8c63e6eba7cb41595e2399ded7b67b44ac019251c2071aea",
+    "lib/sctp/sack.awk": "2ac7e0c1dc24cb23f8417b00a6277125719bb2821d911eadf0b1acb624bf36ef"
+  },
+  "tests_sha256": {
+    "test/sctp-idata.awk": "a7c155596cc7feffa78b3d1f17af3ce462181e0f852684fc80011ec47961046c",
+    "test/sctp-idata.sh": "a575247be338cc1480fbfd170f1fb95327c9bab897d1800a5fc0a5fce37d0c3e",
+    "test/sctp-irx-capacity.awk": "718582e6154d0c20e98600d07d71e7b0185e169a5f480ae31d6d361c69638866",
+    "test/sctp-irx-common.awk": "2fe6acf1851ca5572d6151006a196e8b2a04c56c12f7e501e1f902e492c960f5",
+    "test/sctp-irx-reject.awk": "d81e7032f6931dff2848c85031b63a5e0695c34cd0bbc5f5a42d3c3a17d842c8",
+    "test/sctp-irx.awk": "2df039b3eb24b89a7f36783d86da069d7337db48348f2b3088dc12c5baedf81e",
+    "test/sctp-irx.sh": "771eb5a9a494b449e07eec6a7cdaad0724086533b5b4da0d712912254a14855d"
+  },
+  "remaining": "Live sender/negotiation, weighted scheduling, I-FORWARD-TSN, reset, full multi-stream buffer progress and independent interoperability. Capacity/metadata exhaustion remains an explicit refusal; deferred-reset input is rejected."
+}

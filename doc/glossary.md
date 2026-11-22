@@ -167,3 +167,7 @@ Network address translation: a network device rewrites packet addresses. Relayed
 ## TURN
 
 Traversal Using Relays around [NAT](#nat). A server relays traffic for peers that cannot use a direct path. [RFC 8656](../ref/os-transport/rfc8656.txt) defines the protocol.
+
+## Message interleaving
+
+SCTP I-DATA lets fragments from several messages share a connection. A transmission sequence number (TSN) identifies each chunk for acknowledgements. Independent ordered/unordered message identifiers (MIDs) group messages per stream; fragment sequence numbers (FSNs) order their parts. [RFC 8260](../ref/os-transport/rfc8260.txt) defines the format and its negotiation.
