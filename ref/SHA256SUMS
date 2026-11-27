@@ -341,3 +341,5 @@ cdcd7a0bafc76ac6599b03502c3e5a56ba05417038bae2f97489d2c2e458e287  ref/os-transpo
 488910b28d80b8257908a82bf28110df256143e9e098dfea003693263a6a827e  ref/os-transport/ice-tcp-owners-cancel.log
 5c375b7756a6009601a8fe4440ee1375a7db82f78142e5117bed411c13db3b70  ref/os-transport/ice-tcp-owners-unit.log
 4644fbf450499fbf6029b4f03b9cd4151b601b86b0d2bb3589ff05491956a087  ref/os-transport/ice-tcp-owners-proof.json
+3ff2323528b259bfba9b97fd24994570e50408566fec41d98b6b30fa37011fc2  ref/os-transport/ice-tcp-sdp.log
+1fa458ac05720135cbab865e43d45ec7c8898bf69206b9de88a363fa4b977f76  ref/os-transport/ice-tcp-sdp-proof.json

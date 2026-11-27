@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-27",
+  "production_base": "3d7ae86",
+  "runtime_base": "61c5633",
+  "prototype_root": "/private/tmp/webtorrent-ice-tcp-integrate.eol3vniv",
+  "prototype_is_loaded_by_cli": false,
+  "prior_prototype_root": "/private/tmp/webtorrent-ice-tcp-owner._51gqejf",
+  "session": 86416,
+  "exit": 0,
+  "checks_per_shell": 69,
+  "existing_sdp_cases_per_shell": 33,
+  "shells": [
+    "dash",
+    "/bin/sh"
+  ],
+  "coverage": [
+    "TCP active/passive/SO candidate role parsing and atomic malformed-candidate rejection",
+    "Native IPv4/IPv6 endpoint resolution preserves optional role; UDP rows unchanged",
+    "Local and remote registration accepted by the real controller, forming UDP, active/passive and SO/SO pairs",
+    "Mixed descriptions prefer UDP even when TCP candidates occur first; TCP-only descriptions advertise TCP/DTLS/SCTP and connection:new",
+    "Generated TCP SDP roundtrip and restart alias role/ID preservation"
+  ],
+  "fixture_correction": "First controller expectation assumed an IPv4 active candidate could pair with an IPv6 passive candidate. Controller correctly formed only two compatible pairs. Fixture passive address was changed to IPv4; final run forms three, retaining IPv6 SO coverage. No controller change.",
+  "source_projection": 541671,
+  "source_cap": 524288,
+  "over_cap": 17383,
+  "limits": [
+    "Connection gathering, owned-connection dispatch and DTLS/SCTP/torrent routing remain to integrate",
+    "Registration test uses real controller and native resolver; it does not establish connections or prove browser interoperability",
+    "Concurrent pair instances, later SDP association updates, source reduction and final full suite remain",
+    "No private runtime algorithms copied into references or loaded by CLI"
+  ],
+  "sha256": {
+    "lib/rtc/browser-offer.awk": "d2a307652f7cacf1d83fa4efb563e6612daf7a9df4df437a17f4a9661df7ae9b",
+    "lib/rtc/browser-resolve.sh": "3a8aa92892d847e04fb16ad9553302d2642a7cef5012247fcf6c6ea2bfc69900",
+    "lib/rtc/browser-candidates.sh": "5fdf4b7664bc038c8128984a81c26dfa2aebc44ab7c6413daf9c913908d512ef",
+    "lib/rtc/browser-description.sh": "f3cc57720341a9037310813fca2dc4eacfd04b0ef9b53bfb4314e3c4e57c4958",
+    "lib/rtc/browser-restart-input.sh": "1ef85757aec1fa810e302bdfd632cec049d97c282e9e06a213d7575a056aa4b8",
+    "test/tcp-sdp.sh": "603f98013a910e4feb20c3e643b3514c701839b112e317f79d48dd5f0c337839",
+    "test/tcp-sdp-chain.sh": "62868a792b4d6217c41b733e29cfd1aea58f996600385279488f01701ac26a36",
+    "test/tcp-sdp-description.sh": "d9e9c167accb35269b5d6e74fbffb377e7d6956ef3dfea16932be699d4ec64f5"
+  }
+}

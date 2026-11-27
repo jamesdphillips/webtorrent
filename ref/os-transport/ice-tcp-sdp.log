@@ -1,0 +1,8 @@
+dash
+PASS: TCP SDP parsing, resolution, registration, defaults and restart aliases (69 checks)
+system
+PASS: TCP SDP parsing, resolution, registration, defaults and restart aliases (69 checks)
+legacy-dash
+PASS: SDP ports, message limits, defaults, unbounded values, CRLF and atomic rejection (33 cases)
+legacy-system
+PASS: SDP ports, message limits, defaults, unbounded values, CRLF and atomic rejection (33 cases)
