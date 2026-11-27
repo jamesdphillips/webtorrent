@@ -386,3 +386,10 @@ cb305d0a0a5ed68a0240f15ff3cf930dfcd116c2e7ce7c9d6b7894ef2856639f  ref/os-transpo
 fc4e8bd756e3cbf32de8fb9c2ecfe8163a0f5b7a5e47448077a7e3c1d2361746  ref/os-transport/ice-tcp-restart-proof.json
 3354dd2b76f0ffd1da16e5445091d6ec039d2b3f245d9c336115f72915a9b392  ref/os-transport/ice-tcp-restart-system.log
 10a411f533311571a6db63fe328d47c29d054727db2dafcbc434bfa3357e1bf0  ref/os-transport/ice-tcp-restart-ipv6.log
+adea787381cc83a269bb8a67754b0086ea1a5c11ddb338eadf07a85f68baf8bb  ref/os-transport/od.1
+17700a2edc4b6be9c921dde59830e2c9a23d88accf708f0bed3644401c2be2b8  ref/os-transport/clock-integer-after.log
+0725d87cb4d262fd837add5a0ea00ea184c7884c38c8c1ed9a494195b01438f9  ref/os-transport/clock-integer-before.log
+f9c3029a837d4f0669b8ece763bc53f45c72f55ac24e056ece9f966d68da4c60  ref/os-transport/clock-integer-bench-after.log
+9072939520c5895ee4d2b859e7b69788cfeb323a08e5cf645c3cc1d625fe9b72  ref/os-transport/clock-integer-bench-before.log
+fd41db9a086a388dc395174de9f1bd012bb800e5a1ee7d7598b06cabe1ccb859  ref/os-transport/clock-integer-proof.json
+30243613d8ef16f37fb2844d3246ab03590eb048f078107ca1d70eaf9f23a971  ref/os-transport/clock-integer-hashes.log

@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-27",
+  "production_base": "d228af2",
+  "source_delta": -10,
+  "source_bytes": 524392,
+  "authored_c_bytes": 8191,
+  "interfaces": 4730,
+  "contract": "Decode exactly one positive signed native64-bit nanosecond clock value; return integer milliseconds. Reject empty, partial, extra, zero and negative clock data.",
+  "before_regression": "9007199999999999 nanoseconds rounded to9007200000 milliseconds instead of9007199999 with floating point. Exact integer division returns9007199999.",
+  "checks": {
+    "values": "14 cases in each shell",
+    "native_session": 6417,
+    "native_scope": "Both-shell IPv4/IPv6 arrival timestamps, system-shell native elapsed time, datagram deadlines",
+    "native_exit": 0,
+    "outgoing_hash_session": 94693,
+    "outgoing_hash_exit": 0,
+    "outgoing_hash_scope": "dash and system-shell clients over TCP and \u00b5TP, four cases; no overlapping private transport stress job"
+  },
+  "benchmark": {
+    "calls": 1000,
+    "shell": "dash",
+    "before": {
+      "real_seconds": 3.47,
+      "user_seconds": 2.17,
+      "system_seconds": 3.67
+    },
+    "after": {
+      "real_seconds": 3.66,
+      "user_seconds": 1.51,
+      "system_seconds": 2.8
+    },
+    "note": "Single sequential local microbenchmark. About26 percent lower summed CPU time; wall time is similar/slightly higher. It removes the awk program, while shell command substitution adds a subshell. No claim of one fewer total process or a solved \u00b5TP timeout.",
+    "binary_sha256": "0a7b83715e67d1b9ea760dd8a5fcf1d5d5ed55cbc1d3d2d6a46b6082bcd9376f"
+  },
+  "limits": [
+    "Default suite21399 exited1 at system-shell \u00b5TP outgoing hashes; failed artifacts were removed by the older fixture. Runtime cause remains unproven.",
+    "The retained-failure fixture d228af2 now reports watchdog expiry and preserves files; a forced .1-second probe exits1 with all eight recorded transport children absent.",
+    "Complete default suite and TCP promotion remain separate gates."
+  ],
+  "sha256": {
+    "lib/core/clock.sh": "20b8a4d1bfe6be3644d6219490d572c7c5c072f7259c220c62d6d487811bbfc2",
+    "test/clock-values.sh": "8cc7e3020d61fd9542a7af34736e9021185fc2b810536248303334e5191f0dbe"
+  }
+}

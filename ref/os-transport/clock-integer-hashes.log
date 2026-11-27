@@ -1,0 +1,4 @@
+PASS: dash tcp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+PASS: dash utp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+PASS: /bin/sh tcp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+PASS: /bin/sh utp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment

@@ -1,10 +1,7 @@
 # Native monotonic milliseconds.
 transport_now() {
-	"$1"|od -An -v -tu1|awk '{ for (i=1; i<=NF; i++) b[++n]=$i }
-	END {
-		if (n!=8) exit 1
-		for (i=8; i>=1; i--) ns=ns*256+b[i]
-		if (ns<=0) exit 1
-		printf "%.0f\n",int(ns/1000000)
-	}'
+ clock_words=$("$1"|od -Ad -v -tu8)||return 1
+ set -- $clock_words
+ [ "$#" -eq 3 ]&&[ "$1" -eq 0 ]&&[ "$3" -eq 8 ]&&[ "$2" -gt 0 ]||return 1
+ printf '%s\n' "$(($2/1000000))"
 }
