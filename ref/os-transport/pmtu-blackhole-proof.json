@@ -1,0 +1,66 @@
+{
+  "date_utc": "2026-11-27T11:10:28.302388+00:00",
+  "base_revision": "2cbd3bb",
+  "source_before": 523902,
+  "source_after": 524208,
+  "added_source_bytes": 306,
+  "interface_bytes": 4730,
+  "c_bytes": 8191,
+  "regression_session": 39697,
+  "regression_exit": 0,
+  "blackhole_checks_per_shell": 8556,
+  "shells": [
+    "dash",
+    "/bin/sh"
+  ],
+  "policy": "Three real DATA T3 expiries without cumulative ACK progress restart discovery only in SEARCHING/SEARCH_COMPLETE with a live DATA slot and positive peer window. New DATA immediately uses the minimum budget. Idle, ACK progress and zero-window stalls reset evidence; DISABLED cannot be re-enabled. Pending probes are invalidated. DATA errors, retransmission bytes and congestion accounting remain intact.",
+  "unit_scope": "Both DATA formats use production queue, DATA timers, PMTU reactor, SACK handling and peer reassembly under deterministic dropped DATA. Tests cover threshold, exact immutable retry, later smaller chunks and exact recovery, ACK progress while new DATA stays outstanding, zero-window wire SACK and disabled probing. Recovery enables delivery of the immutable old packet to model fragmentation becoming available; it is not an OS packet-fragmentation or forced network-MTU test.",
+  "native_session": 35053,
+  "native_exit": 0,
+  "native_bytes": 40000,
+  "native_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+  "native_phases": [
+    {
+      "phase": 1,
+      "owners": {
+        "owner": 0,
+        "client_owner": 0,
+        "handler": 0
+      },
+      "association": "CLOSED",
+      "answerer_probe_attempts": 7,
+      "confirmed_sctp_bytes": 4096,
+      "confirmed_full_ipv4_bytes": 4161,
+      "mapped_and_emitted": [
+        69,
+        68
+      ]
+    },
+    {
+      "phase": 2,
+      "owners": {
+        "owner": 0,
+        "client_owner": 0,
+        "handler": 0
+      },
+      "association": "CLOSED",
+      "answerer_probe_attempts": 7,
+      "confirmed_sctp_bytes": 4096,
+      "confirmed_full_ipv4_bytes": 4161,
+      "mapped_and_emitted": [
+        83,
+        82
+      ]
+    }
+  ],
+  "source_sha256": {
+    "lib/rtc/channel-pmtu.awk": "3fd8ae61c61e4185f7a0e00a1358f4ca42445226171695254e9d0e6e4e043a09",
+    "lib/rtc/channel-app-send.awk": "c51bc3202fc9321d575f6d673fb9b5a239349d79bb264d11bd12a65361f08f3b",
+    "lib/sctp/send-retry.awk": "00dd2cfcc6dc629716ad448fac991b2ebd9d4eb538e312dc463bdc478564e288",
+    "lib/sctp/send-receipt.awk": "3e78d1ad53881719bfe843ce5850639952002cc414c8baa8977b3a86b98a3f7b",
+    "test/rtc-sender.sh": "283ca6f2d44a5e9d84ab91b8072018d00b3462264392058c4e121ef511137c3b",
+    "test/rtc-sender-common.awk": "cf2878cfab980e11c336acffab9652d6f7cacd2ebf8efeb8b2ca806b920c02f7",
+    "test/rtc-sender-blackhole.awk": "6c8b0bea032868f3c151e0e62ae93bf36a0b730e9fbdd1a7a45d1f6b30d6806b"
+  },
+  "limits": "A conservative loss heuristic can also react to congestion. Native smoke test is an ordinary IPv4/I-DATA loopback transfer, with no forced MTU change. Old TSNs cannot be resegmented and still require fragmentation or association recovery. Relay probing, control-packet budgets, fresh Safari/NAT/TURN and final full-suite validation remain open."
+}

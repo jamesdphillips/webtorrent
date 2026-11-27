@@ -6,4 +6,4 @@ A size is learned only after a fresh token has both a nonfragmenting packet repo
 
 The probe timer defaults to 16 seconds and accepts longer transport timeouts through 60 seconds. Three consecutive losses end search or trigger minimum-size fallback. A completed search waits 600 seconds before another increase; SCTP has no separate confirmation timer. Path changes preserve the token counter but discard pending and learned limits.
 
-The [direct UDP runtime](rtc-pmtu.md) uses these states. Relay probing and DATA-triggered blackhole recovery remain open. [Checks](../test/sctp-pmtu.sh).
+The [direct UDP runtime](rtc-pmtu.md) uses these states. [DATA-loss triggers](rtc-pmtu-blackhole.md) restart BASE; relay probing remains open. [Checks](../test/sctp-pmtu.sh).

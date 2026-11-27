@@ -309,3 +309,6 @@ e4d4b8ce2223fb9108c8c793598c3dceecc932f852313612e8f0a574c6a63655  ref/os-transpo
 3607373f68ae3344ea27091b620adb5f3875bbbf6967f1aa255b85cbc5399187  ref/os-transport/pmtu-runtime-prototype-native.log
 62eba7a7fcbebf6191d5d6d802a7b26cdafcdf1792d0617e16e62c7a9c08f5b9  ref/os-transport/pmtu-runtime-native.log
 870dbe0363f46d3cc87ca45c82e0c040ee518b6c3d6746dcdec959e88b200419  ref/os-transport/pmtu-runtime-proof.json
+39439670d7be265834772f4b89d56a09cd0709969b43643184499367c1edc6d8  ref/os-transport/pmtu-blackhole-proof.json
+20d51baa1f38f964d2c57190f269f8a8a5d138921692c050e5727dbbefce9384  ref/os-transport/pmtu-blackhole-regression.log
+cd0d2dc63e4f1eb58161a5b9195d6fe7b19edde78d5a3ba0bdac2cde5cb5d30a  ref/os-transport/pmtu-blackhole-native.log
