@@ -6,4 +6,4 @@ Both shells pass 159 checks in each reused/changed-source and nomination-policy 
 
 The [proof](../ref/os-transport/ice-tcp-agent-proof.json) pins files and limits. Separate native UDP v2 checks verify 40000 bytes and graceful owners in both shells. Endpoint discovery passes four real IPv4/IPv6 socket checks without C changes.
 
-Production is unchanged. Live TCP owners, frames, candidate parsing, selected routing, concurrent pair instances and source reductions still need integration.
+[Native owners](ice-tcp-owners.md) now have live checks. Production is unchanged; candidate parsing, selected routing, concurrent pair instances and source reductions remain.

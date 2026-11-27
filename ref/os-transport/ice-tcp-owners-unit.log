@@ -1,0 +1,4 @@
+PASS: native/packet TCP send vectors, null/max frames, IPC boundaries and wrong-peer/oversize rejection across both address families
+PASS: DF metadata preserves consent target identity, port/address/scope checks, expiry and STUN renewal (32 checks)
+PASS: native/packet TCP send vectors, null/max frames, IPC boundaries and wrong-peer/oversize rejection across both address families
+PASS: DF metadata preserves consent target identity, port/address/scope checks, expiry and STUN renewal (32 checks)

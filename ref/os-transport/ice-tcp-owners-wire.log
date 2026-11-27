@@ -1,0 +1,80 @@
+CASE host=127.0.0.1 shell=dash active-ice-role=controlling nomination=all
+PASS: TCP controller frames crossed real 127.0.0.1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (181 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.kcMfFhla
+TCP controller files: /private/tmp/webtorrent-tcp-agents.2XR1ehXB
+CASE host=127.0.0.1 shell=/bin/sh active-ice-role=controlling nomination=all
+PASS: TCP controller frames crossed real 127.0.0.1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (181 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.6dadPKCq
+TCP controller files: /private/tmp/webtorrent-tcp-agents.Pl9hqEdo
+CASE host=127.0.0.1 shell=dash active-ice-role=controlling nomination=single
+PASS: TCP controller frames crossed real 127.0.0.1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (181 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.DbWdtZ3j
+TCP controller files: /private/tmp/webtorrent-tcp-agents.VBIKop7S
+CASE host=127.0.0.1 shell=/bin/sh active-ice-role=controlling nomination=single
+PASS: TCP controller frames crossed real 127.0.0.1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (181 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.5I0nkIMA
+TCP controller files: /private/tmp/webtorrent-tcp-agents.N1RtwKi6
+CASE host=127.0.0.1 shell=dash active-ice-role=controlled nomination=all
+PASS: TCP controller frames crossed real 127.0.0.1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (181 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.rPhWq3rq
+TCP controller files: /private/tmp/webtorrent-tcp-agents.L9QBNdwh
+CASE host=127.0.0.1 shell=/bin/sh active-ice-role=controlled nomination=all
+PASS: TCP controller frames crossed real 127.0.0.1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (181 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.4sAZDzUy
+TCP controller files: /private/tmp/webtorrent-tcp-agents.CX4PhIPW
+CASE host=127.0.0.1 shell=dash active-ice-role=controlled nomination=single
+PASS: TCP controller frames crossed real 127.0.0.1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (181 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.ASGt2Iha
+TCP controller files: /private/tmp/webtorrent-tcp-agents.w06s4c6Z
+CASE host=127.0.0.1 shell=/bin/sh active-ice-role=controlled nomination=single
+PASS: TCP controller frames crossed real 127.0.0.1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (181 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.lb4iEQPV
+TCP controller files: /private/tmp/webtorrent-tcp-agents.Gtc8HX3O
+CASE host=::1 shell=dash active-ice-role=controlling nomination=all
+PASS: TCP controller frames crossed real ::1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (181 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.PNNQ4k2F
+TCP controller files: /private/tmp/webtorrent-tcp-agents.FGmRgrjJ
+CASE host=::1 shell=/bin/sh active-ice-role=controlling nomination=all
+PASS: TCP controller frames crossed real ::1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (181 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.H2FjMZAo
+TCP controller files: /private/tmp/webtorrent-tcp-agents.qAMuQPHT
+CASE host=::1 shell=dash active-ice-role=controlling nomination=single
+PASS: TCP controller frames crossed real ::1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (181 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.fEDuw7g0
+TCP controller files: /private/tmp/webtorrent-tcp-agents.47ne8Tpm
+CASE host=::1 shell=/bin/sh active-ice-role=controlling nomination=single
+PASS: TCP controller frames crossed real ::1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (181 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.sL0fxrFo
+TCP controller files: /private/tmp/webtorrent-tcp-agents.ndnOJhnv
+CASE host=::1 shell=dash active-ice-role=controlled nomination=all
+PASS: TCP controller frames crossed real ::1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (181 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.9IS927uk
+TCP controller files: /private/tmp/webtorrent-tcp-agents.deD8vNrL
+CASE host=::1 shell=/bin/sh active-ice-role=controlled nomination=all
+PASS: TCP controller frames crossed real ::1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (181 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.SK874EEw
+TCP controller files: /private/tmp/webtorrent-tcp-agents.Mo0VgXu8
+CASE host=::1 shell=dash active-ice-role=controlled nomination=single
+PASS: TCP controller frames crossed real ::1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (181 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.9t6vivwL
+TCP controller files: /private/tmp/webtorrent-tcp-agents.FSysJWzk
+CASE host=::1 shell=/bin/sh active-ice-role=controlled nomination=single
+PASS: TCP controller frames crossed real ::1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (181 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.w7ZRi2t8
+TCP controller files: /private/tmp/webtorrent-tcp-agents.cZPwiKhp

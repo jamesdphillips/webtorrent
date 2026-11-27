@@ -337,3 +337,7 @@ cdcd7a0bafc76ac6599b03502c3e5a56ba05417038bae2f97489d2c2e458e287  ref/os-transpo
 98ba9b067bde780c199a19685cbc8d5c458b188a7e585207e751e3162ad482c5  ref/os-transport/ice-tcp-agent-native-udp.log
 9b48e1dad75eecc6bc09864098933e567e1a7fecedf2251f3ef2a2f5fd423605  ref/os-transport/ice-tcp-endpoint-probe.log
 5e8c7b5afeb418ace3287afac7e3f1f2eb7d5a8c5c3e6b969295cfe60ee890a9  ref/os-transport/ice-tcp-agent-proof.json
+678459b079393870c3e0fc20e419d41eafe5d5c3adf5961c3a4fd51d175ecce6  ref/os-transport/ice-tcp-owners-wire.log
+488910b28d80b8257908a82bf28110df256143e9e098dfea003693263a6a827e  ref/os-transport/ice-tcp-owners-cancel.log
+5c375b7756a6009601a8fe4440ee1375a7db82f78142e5117bed411c13db3b70  ref/os-transport/ice-tcp-owners-unit.log
+4644fbf450499fbf6029b4f03b9cd4151b601b86b0d2bb3589ff05491956a087  ref/os-transport/ice-tcp-owners-proof.json

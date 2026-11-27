@@ -1,0 +1,451 @@
+{
+  "date": "2026-11-27",
+  "production_base": "71b5e58",
+  "runtime_base": "61c5633",
+  "prototype_root": "/private/tmp/webtorrent-ice-tcp-owner._51gqejf",
+  "prototype_is_loaded_by_cli": false,
+  "prior_prototype_root": "/private/tmp/webtorrent-ice-tcp-agent.zzs04awo",
+  "prior_sha256_verified_before_copy": true,
+  "wire_session": 48173,
+  "wire_exit": 0,
+  "wire_cases": [
+    {
+      "case": "host=127.0.0.1 shell=dash active-ice-role=controlling nomination=all",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.kcMfFhla",
+      "owners": {
+        "a1": "0",
+        "b1": "0",
+        "a2": "0",
+        "b2": "0"
+      },
+      "passive_eof": true,
+      "source_port_changed": true,
+      "listener_endpoint_retained": true,
+      "authenticated_stun_frames": 22,
+      "media_bytes_each_direction": 196605,
+      "media_sha256": "5e53bbce7859292c85f6eca7c085a7a6511ed8721fb4493e084bdc0a4db8d969"
+    },
+    {
+      "case": "host=127.0.0.1 shell=/bin/sh active-ice-role=controlling nomination=all",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.6dadPKCq",
+      "owners": {
+        "a1": "0",
+        "b1": "0",
+        "a2": "0",
+        "b2": "0"
+      },
+      "passive_eof": true,
+      "source_port_changed": true,
+      "listener_endpoint_retained": true,
+      "authenticated_stun_frames": 22,
+      "media_bytes_each_direction": 196605,
+      "media_sha256": "5e53bbce7859292c85f6eca7c085a7a6511ed8721fb4493e084bdc0a4db8d969"
+    },
+    {
+      "case": "host=127.0.0.1 shell=dash active-ice-role=controlling nomination=single",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.DbWdtZ3j",
+      "owners": {
+        "a1": "0",
+        "b1": "0",
+        "a2": "0",
+        "b2": "0"
+      },
+      "passive_eof": true,
+      "source_port_changed": true,
+      "listener_endpoint_retained": true,
+      "authenticated_stun_frames": 22,
+      "media_bytes_each_direction": 196605,
+      "media_sha256": "5e53bbce7859292c85f6eca7c085a7a6511ed8721fb4493e084bdc0a4db8d969"
+    },
+    {
+      "case": "host=127.0.0.1 shell=/bin/sh active-ice-role=controlling nomination=single",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.5I0nkIMA",
+      "owners": {
+        "a1": "0",
+        "b1": "0",
+        "a2": "0",
+        "b2": "0"
+      },
+      "passive_eof": true,
+      "source_port_changed": true,
+      "listener_endpoint_retained": true,
+      "authenticated_stun_frames": 22,
+      "media_bytes_each_direction": 196605,
+      "media_sha256": "5e53bbce7859292c85f6eca7c085a7a6511ed8721fb4493e084bdc0a4db8d969"
+    },
+    {
+      "case": "host=127.0.0.1 shell=dash active-ice-role=controlled nomination=all",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.rPhWq3rq",
+      "owners": {
+        "a1": "0",
+        "b1": "0",
+        "a2": "0",
+        "b2": "0"
+      },
+      "passive_eof": true,
+      "source_port_changed": true,
+      "listener_endpoint_retained": true,
+      "authenticated_stun_frames": 22,
+      "media_bytes_each_direction": 196605,
+      "media_sha256": "5e53bbce7859292c85f6eca7c085a7a6511ed8721fb4493e084bdc0a4db8d969"
+    },
+    {
+      "case": "host=127.0.0.1 shell=/bin/sh active-ice-role=controlled nomination=all",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.4sAZDzUy",
+      "owners": {
+        "a1": "0",
+        "b1": "0",
+        "a2": "0",
+        "b2": "0"
+      },
+      "passive_eof": true,
+      "source_port_changed": true,
+      "listener_endpoint_retained": true,
+      "authenticated_stun_frames": 22,
+      "media_bytes_each_direction": 196605,
+      "media_sha256": "5e53bbce7859292c85f6eca7c085a7a6511ed8721fb4493e084bdc0a4db8d969"
+    },
+    {
+      "case": "host=127.0.0.1 shell=dash active-ice-role=controlled nomination=single",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.ASGt2Iha",
+      "owners": {
+        "a1": "0",
+        "b1": "0",
+        "a2": "0",
+        "b2": "0"
+      },
+      "passive_eof": true,
+      "source_port_changed": true,
+      "listener_endpoint_retained": true,
+      "authenticated_stun_frames": 22,
+      "media_bytes_each_direction": 196605,
+      "media_sha256": "5e53bbce7859292c85f6eca7c085a7a6511ed8721fb4493e084bdc0a4db8d969"
+    },
+    {
+      "case": "host=127.0.0.1 shell=/bin/sh active-ice-role=controlled nomination=single",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.lb4iEQPV",
+      "owners": {
+        "a1": "0",
+        "b1": "0",
+        "a2": "0",
+        "b2": "0"
+      },
+      "passive_eof": true,
+      "source_port_changed": true,
+      "listener_endpoint_retained": true,
+      "authenticated_stun_frames": 22,
+      "media_bytes_each_direction": 196605,
+      "media_sha256": "5e53bbce7859292c85f6eca7c085a7a6511ed8721fb4493e084bdc0a4db8d969"
+    },
+    {
+      "case": "host=::1 shell=dash active-ice-role=controlling nomination=all",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.PNNQ4k2F",
+      "owners": {
+        "a1": "0",
+        "b1": "0",
+        "a2": "0",
+        "b2": "0"
+      },
+      "passive_eof": true,
+      "source_port_changed": true,
+      "listener_endpoint_retained": true,
+      "authenticated_stun_frames": 22,
+      "media_bytes_each_direction": 196605,
+      "media_sha256": "5e53bbce7859292c85f6eca7c085a7a6511ed8721fb4493e084bdc0a4db8d969"
+    },
+    {
+      "case": "host=::1 shell=/bin/sh active-ice-role=controlling nomination=all",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.H2FjMZAo",
+      "owners": {
+        "a1": "0",
+        "b1": "0",
+        "a2": "0",
+        "b2": "0"
+      },
+      "passive_eof": true,
+      "source_port_changed": true,
+      "listener_endpoint_retained": true,
+      "authenticated_stun_frames": 22,
+      "media_bytes_each_direction": 196605,
+      "media_sha256": "5e53bbce7859292c85f6eca7c085a7a6511ed8721fb4493e084bdc0a4db8d969"
+    },
+    {
+      "case": "host=::1 shell=dash active-ice-role=controlling nomination=single",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.fEDuw7g0",
+      "owners": {
+        "a1": "0",
+        "b1": "0",
+        "a2": "0",
+        "b2": "0"
+      },
+      "passive_eof": true,
+      "source_port_changed": true,
+      "listener_endpoint_retained": true,
+      "authenticated_stun_frames": 22,
+      "media_bytes_each_direction": 196605,
+      "media_sha256": "5e53bbce7859292c85f6eca7c085a7a6511ed8721fb4493e084bdc0a4db8d969"
+    },
+    {
+      "case": "host=::1 shell=/bin/sh active-ice-role=controlling nomination=single",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.sL0fxrFo",
+      "owners": {
+        "a1": "0",
+        "b1": "0",
+        "a2": "0",
+        "b2": "0"
+      },
+      "passive_eof": true,
+      "source_port_changed": true,
+      "listener_endpoint_retained": true,
+      "authenticated_stun_frames": 22,
+      "media_bytes_each_direction": 196605,
+      "media_sha256": "5e53bbce7859292c85f6eca7c085a7a6511ed8721fb4493e084bdc0a4db8d969"
+    },
+    {
+      "case": "host=::1 shell=dash active-ice-role=controlled nomination=all",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.9IS927uk",
+      "owners": {
+        "a1": "0",
+        "b1": "0",
+        "a2": "0",
+        "b2": "0"
+      },
+      "passive_eof": true,
+      "source_port_changed": true,
+      "listener_endpoint_retained": true,
+      "authenticated_stun_frames": 22,
+      "media_bytes_each_direction": 196605,
+      "media_sha256": "5e53bbce7859292c85f6eca7c085a7a6511ed8721fb4493e084bdc0a4db8d969"
+    },
+    {
+      "case": "host=::1 shell=/bin/sh active-ice-role=controlled nomination=all",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.SK874EEw",
+      "owners": {
+        "a1": "0",
+        "b1": "0",
+        "a2": "0",
+        "b2": "0"
+      },
+      "passive_eof": true,
+      "source_port_changed": true,
+      "listener_endpoint_retained": true,
+      "authenticated_stun_frames": 22,
+      "media_bytes_each_direction": 196605,
+      "media_sha256": "5e53bbce7859292c85f6eca7c085a7a6511ed8721fb4493e084bdc0a4db8d969"
+    },
+    {
+      "case": "host=::1 shell=dash active-ice-role=controlled nomination=single",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.9t6vivwL",
+      "owners": {
+        "a1": "0",
+        "b1": "0",
+        "a2": "0",
+        "b2": "0"
+      },
+      "passive_eof": true,
+      "source_port_changed": true,
+      "listener_endpoint_retained": true,
+      "authenticated_stun_frames": 22,
+      "media_bytes_each_direction": 196605,
+      "media_sha256": "5e53bbce7859292c85f6eca7c085a7a6511ed8721fb4493e084bdc0a4db8d969"
+    },
+    {
+      "case": "host=::1 shell=/bin/sh active-ice-role=controlled nomination=single",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.w7ZRi2t8",
+      "owners": {
+        "a1": "0",
+        "b1": "0",
+        "a2": "0",
+        "b2": "0"
+      },
+      "passive_eof": true,
+      "source_port_changed": true,
+      "listener_endpoint_retained": true,
+      "authenticated_stun_frames": 22,
+      "media_bytes_each_direction": 196605,
+      "media_sha256": "5e53bbce7859292c85f6eca7c085a7a6511ed8721fb4493e084bdc0a4db8d969"
+    }
+  ],
+  "wire_assertions_per_case": 181,
+  "cancel_session": 8635,
+  "cancel_exit": 0,
+  "cancel_cases": [
+    {
+      "case": "mode=terminate host=127.0.0.1 shell=dash",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.7e6Ogkjc",
+      "owner_exit": 143,
+      "blocked_for_at_least_ms": 500,
+      "writer_ppid_verified": true,
+      "tracked_child_retired_within_ms": 5000,
+      "listener_port_rebound": true
+    },
+    {
+      "case": "mode=terminate host=127.0.0.1 shell=/bin/sh",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.vARiiq6H",
+      "owner_exit": 143,
+      "blocked_for_at_least_ms": 500,
+      "writer_ppid_verified": true,
+      "tracked_child_retired_within_ms": 5000,
+      "listener_port_rebound": true
+    },
+    {
+      "case": "mode=terminate host=::1 shell=dash",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.evrq7YxW",
+      "owner_exit": 143,
+      "blocked_for_at_least_ms": 500,
+      "writer_ppid_verified": true,
+      "tracked_child_retired_within_ms": 5000,
+      "listener_port_rebound": true
+    },
+    {
+      "case": "mode=terminate host=::1 shell=/bin/sh",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.21Uh7asO",
+      "owner_exit": 143,
+      "blocked_for_at_least_ms": 500,
+      "writer_ppid_verified": true,
+      "tracked_child_retired_within_ms": 5000,
+      "listener_port_rebound": true
+    },
+    {
+      "case": "mode=expiry host=127.0.0.1 shell=dash",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.on0KShgt",
+      "owner_exit": 1,
+      "blocked_for_at_least_ms": 500,
+      "writer_ppid_verified": true,
+      "tracked_child_retired_within_ms": 5000,
+      "listener_port_rebound": true
+    },
+    {
+      "case": "mode=expiry host=127.0.0.1 shell=/bin/sh",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.DBp9C3Ud",
+      "owner_exit": 1,
+      "blocked_for_at_least_ms": 500,
+      "writer_ppid_verified": true,
+      "tracked_child_retired_within_ms": 5000,
+      "listener_port_rebound": true
+    },
+    {
+      "case": "mode=expiry host=::1 shell=dash",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.rsgAy0kI",
+      "owner_exit": 1,
+      "blocked_for_at_least_ms": 500,
+      "writer_ppid_verified": true,
+      "tracked_child_retired_within_ms": 5000,
+      "listener_port_rebound": true
+    },
+    {
+      "case": "mode=expiry host=::1 shell=/bin/sh",
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.H6P7wwxb",
+      "owner_exit": 1,
+      "blocked_for_at_least_ms": 500,
+      "writer_ppid_verified": true,
+      "tracked_child_retired_within_ms": 5000,
+      "listener_port_rebound": true
+    }
+  ],
+  "unit_session": 78562,
+  "unit_exit": 0,
+  "unit_shells": [
+    "dash",
+    "/bin/sh"
+  ],
+  "unit_observations": [
+    "Fixed native-IPC and raw-packet frame vectors cover null/max bodies, IPC boundaries and wrong-peer/oversize/invalid-encoding rejection.",
+    "Existing DF/endpoint/consent regressions pass32 assertions per shell with the quiet missing-deadline guard."
+  ],
+  "observations": [
+    "Active Network.framework TCP and accepted raw TCP owners exchange real RFC4571 frames through bounded per-connection queues.",
+    "Both shells, IPv4/IPv6, both ICE-role assignments and both nomination policies pass authenticated checks, observed EOF, reconnect and retained restart.",
+    "Every case exchanges22 authenticated STUN frames and three65535-byte binary media messages in each direction.",
+    "Each case rejects media before consent on both connections and grants it only from controller consent records.",
+    "Every reconnect changes its actual OS source port; the listener endpoint stays fixed.",
+    "All64 owner statuses are zero in successful wire cases; the passive side publishes actual EOF.",
+    "Termination and actual native-clock consent expiry cancel a directly tracked raw writer blocked behind a stalled owned peer; its PPID is checked, the child retires and the original port rebinds.",
+    "Native socket endpoint discovery and framing add no C."
+  ],
+  "production_source_bytes": 524173,
+  "prototype_added_source_bytes": 16826,
+  "projected_source_bytes": 540999,
+  "projected_bytes_over_cap": 16711,
+  "interface_bytes": 4730,
+  "authored_c_bytes": 8191,
+  "per_file_runtime_and_new_test_limits_satisfied": true,
+  "scope_limits": [
+    "The binary media frames are synthetic; DTLS/SCTP and torrent transfer integration remains pending.",
+    "The active owner is deliberately stopped after the transfer. Its internal parser may mark forced teardown; passive EOF and public owner status, not that private teardown flag, establish normal closure.",
+    "Controller fixture times are a fixed offset from the native clock; separate blocked-writer expiry uses the actual native clock.",
+    "Loopback shared-code evidence does not establish independent browser/NAT/TURN interoperability."
+  ],
+  "development_failures": [
+    {
+      "log": "/private/tmp/webtorrent-tcp-owner-native-first.log",
+      "exit": 1,
+      "cause": "The fixture gave native execv a PATH name for the shell. Resolving the shell path fixed the listener harness."
+    },
+    {
+      "session": 72017,
+      "exit": 1,
+      "cause": "The fixture consent hook treated a SEND record as an inactive permission state and wrote zero expiry. The owner correctly expired; the hook now distinguishes SEND from permission states."
+    },
+    {
+      "scope": "post-run proof extraction",
+      "cause": "BSD wc output included padding; numeric whitespace normalization fixed the artifact assertion without runtime changes."
+    }
+  ],
+  "remaining": [
+    "Integrate TCP candidate SDP gathering/parsing and the CLI selected-route dispatcher.",
+    "Carry actual DTLS/SCTP and torrent data through the selected TCP owner; disable IP PMTU discovery for stream paths.",
+    "Implement production passive-listener concurrency, preauthentication deadlines and resource limits.",
+    "Add per-connection pair instances and replacement-race coverage for a shared logical pair.",
+    "Cover loss during a pending ICE restart while preserving the previous association as required.",
+    "Remove the recorded source excess before runtime promotion.",
+    "Independent browser/NAT/TURN, remaining original-goal requirements and final current-tip full suite."
+  ],
+  "prototype_sha256": {
+    "lib/ice/consent.awk": "b5e7673b96c0f84da54691d27f85cde1c7365293c5b3309215dbdc4bce9ba8f0",
+    "lib/ice/check.sh": "2160c2fc562315eb23d00422e9864fdc6d405210765feadd7c77f9c1c77e6d8e",
+    "lib/rtc/tcp-endpoint.sh": "be27efab45cb15f5d4c5c1a25f73b5a61bcf29c090a2c623d44e363a99dde2a5",
+    "lib/rtc/tcp-owner-loop.sh": "6269179efe4f9c28ce825b21935696c8613d2e9953073e47651044b1ae4e51c9",
+    "lib/rtc/consent-agent.awk": "c2e1f3b7b53a7df3fd8e5ab08c198b0dc4787288a1c0307d2b4fa5e2206ab02f",
+    "lib/rtc/tcp-owner-guard.sh": "4dd6ed6eec1e7375c36a0006ecfaff205625718cf23903844cbd96605fc11000",
+    "lib/rtc/tcp-frame-send.sh": "7f35c7e4999702de473d40f7bde801f567a656d368a2866905409046e56b9c9a",
+    "lib/rtc/candidate-await.awk": "81dfa375cb98b2182a55ecd7a30bb2ce9c7421e3265961341f213788b018e652",
+    "lib/rtc/tcp-agent.awk": "9ebfd84f6a5df5dfe344766cbee7e2436b4e2b6ddaf6ab1aa11bdac8bc91a672",
+    "lib/rtc/multi-receive.awk": "824024caca095f7f409eb84f1e0f899564b27ac25187efff138a395be872c4c6",
+    "lib/rtc/multi-incoming.awk": "49d09148fde4adf946fbde0a329155d057b7e71a8d95e96cb475370eb91a691c",
+    "lib/rtc/tcp-owner.sh": "72d105761a25a03b520963b036ecdb6408869e374fb947c166d67ac38c440958",
+    "lib/rtc/restart-agent.awk": "99f3609e1cd835bb7c60134332240867b814024f1e1e653dc5d0bd3e510bd6c2",
+    "lib/rtc/multi-agent.awk": "34172850502609743521f9e5d19542b54b0ee75ed6424d5be2663ecad9bc17bd",
+    "lib/rtc/tcp-passive-owner.sh": "790f3058aa067cfcc77cf57271cf8e5965772f53b4b3af0abef7bb957115707f",
+    "lib/rtc/tcp-active-owner.sh": "9412efeba584960afd83bdbda11106e9821040b972d70e5cf39c8700b777966c",
+    "lib/rtc/base-consent.sh": "1c433a33a78d0f3bb2f6281c80d2bfaf79bbf63ec75d795458e50a2c37bb160f",
+    "lib/rtc/multi-helper.sh": "818f44d2b4f119129e6dccc0c17396b18d5a4b9f0242d11e22676b59c5e8a7f7",
+    "lib/ice/check/admit.awk": "fd002ac12e1f6faeafdb285b7f50d1a92b9ac5dcc45ef5f30e6dc6ad66aeca8b",
+    "lib/ice/check/transaction.awk": "b1e5003965926c9e00567d3b22a9d9c03ff087544cf67a1149c9a7dc5a767a79",
+    "lib/ice/check/receive.awk": "b73620709ed8028eab5c09c6f595c36f944dfcdac9c5fc52d58136704c3ed6aa",
+    "lib/ice/check/connection.awk": "b6a1f074754b16b44a8c9d6edc92459757ca7b52aeb3e675a873a21c03064c25",
+    "lib/ice/check/queue.awk": "45edc30a1b32b393588aacceb588c7e8d59bc0ef13e94570397e9b42a33a6a1f",
+    "lib/ice/check/remote.awk": "c43f83e84e7952132c9b91c0847793a96478f81fe86486b4c0a5cae0fe32050a",
+    "lib/ice/check/foundation.awk": "b3f4b55e429952a88aacab71035752f58a04081d9eb596041ce35e3c46af86e6",
+    "lib/ice/check/transport.awk": "83a36fa4b681283c0de1c23533530f41f1f9b212d97ffc3472f8a9c67cd91a6c",
+    "lib/ice/check/candidate.awk": "2f81e0167bfaa10bcc380aa8c1c107a55a570b71d979d4918e35f85618dfff17",
+    "lib/ice/check/connection-loss.awk": "b389afe74376d3ef16f67240c271247db448b71516a3141df10f36d26b49250b",
+    "lib/ice/check/bind.awk": "06499624af4a73c802b1e7a516ee80fa515375a03b3d20d0be79e775d68049c1",
+    "lib/ice/check/pairs.awk": "e444cb645bfe2e0abd28e10f6ab5259373ecc3ebc1ce6bb945118c0b8ce09dc4",
+    "lib/ice/check/valid.awk": "759803060f8e00018e0765ef411f07bdb6b46fc67630f6390149695174629caf",
+    "test/agent-native-data.sh": "190aec0e5340d427a8457383d3dcbbf2c9de695af4615be1b45c9b15d42cdab5",
+    "test/agent-packets.sh": "0967e3313db37399a2908bb74f583261bc320260f76d311ce93986a9b3aa4ea2",
+    "test/agent.sh": "e52a9ffb1f6d8de5b00611d89623068f3d6624b4651c757e3df6733cdd83c59c",
+    "test/agent-restart.sh": "d71ed2c7aa8b7eb08ddbd5c7c9d943cad052350d380cd09b525a395e01102ddb",
+    "test/agent-helper.sh": "200e33f253718994dc30ffcb377ef0ddd2a6697c3d5561a8b99023867a0813ee",
+    "test/agent-candidates.sh": "c8b3aebb0c4b006f9eafd2b6d5911ba139e14eab6ab31065ec488078f5ebe220",
+    "test/agent-native.sh": "4e2b1e51160467fc0ba08b622c69adc869ecaf1550f34c98d722230b487f1f12",
+    "test/agent-reconnect.sh": "87da8560bebe4b9e0dbc0ad3945e17f0c79609baf68a1262bc955b0879e742eb",
+    "test/tcp-owner-setup.sh": "a7911a4490d0113689a4f83f4fdc1145da46b19c8c695976b45b692da33372bb",
+    "test/tcp-owner-transfer.sh": "1e12b6594050f8687d2059da1b02c78ba0f7bfd01360050f0e0843e8e06e68cb",
+    "test/tcp-owner-listener.sh": "ed4f7e8cf8a8f0ef72f65b731f51ca64398c512352e169717c7dbc55353ba2ba",
+    "test/tcp-owner-native.sh": "11e0a4937e7f3ce3276b8f4ddf9fbad0bed57af8963ce5e6744a1ceb567d86e0",
+    "test/tcp-owner-cancel.sh": "9300dc2627e95d39fb92703397c36fd98ef7cd2a5875cc13a553060ce01e6220",
+    "test/tcp-frame-send.sh": "bb5c96090aee67d97798e7c68c2a1d8e258dc6f6028e3e19e3a06328f00f3e0c"
+  }
+}

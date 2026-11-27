@@ -1,0 +1,24 @@
+CASE mode=terminate host=127.0.0.1 shell=dash
+PASS: native TCP 127.0.0.1 blocked writer terminate after 41 queued frames; tracked child retired and listener port released
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.7e6Ogkjc
+CASE mode=terminate host=127.0.0.1 shell=/bin/sh
+PASS: native TCP 127.0.0.1 blocked writer terminate after 41 queued frames; tracked child retired and listener port released
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.vARiiq6H
+CASE mode=terminate host=::1 shell=dash
+PASS: native TCP ::1 blocked writer terminate after 41 queued frames; tracked child retired and listener port released
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.evrq7YxW
+CASE mode=terminate host=::1 shell=/bin/sh
+PASS: native TCP ::1 blocked writer terminate after 41 queued frames; tracked child retired and listener port released
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.21Uh7asO
+CASE mode=expiry host=127.0.0.1 shell=dash
+PASS: native TCP 127.0.0.1 blocked writer expiry after 41 queued frames; tracked child retired and listener port released
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.on0KShgt
+CASE mode=expiry host=127.0.0.1 shell=/bin/sh
+PASS: native TCP 127.0.0.1 blocked writer expiry after 41 queued frames; tracked child retired and listener port released
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.DBp9C3Ud
+CASE mode=expiry host=::1 shell=dash
+PASS: native TCP ::1 blocked writer expiry after 41 queued frames; tracked child retired and listener port released
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.rsgAy0kI
+CASE mode=expiry host=::1 shell=/bin/sh
+PASS: native TCP ::1 blocked writer expiry after 41 queued frames; tracked child retired and listener port released
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.H6P7wwxb
