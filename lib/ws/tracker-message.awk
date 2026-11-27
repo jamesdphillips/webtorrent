@@ -1,6 +1,6 @@
 # 0 ignore, 1 update, 2 offer, 3 correlated answer, 4 tracker failure, -1 bad.
 function wt_message(s,t,now,out,    k,hash,peer,id,offer,answer,failure,warning,node,field,code,sdp,temp){
-	for(k in out)delete out[k]
+	array_clear(out)
 	if(!s["ready"]||!wt_uint(now,9007199254690991)||t[1,"type"]!="object")return wt_bad(out,"state/root")
 	now+=0
 	wt_expire(s,now)

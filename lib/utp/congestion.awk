@@ -1,7 +1,7 @@
 function utp_cc_delta(a,b){return (a-b+6442450944)%4294967296-2147483648}
-function utp_cc_init(c,packet,capacity,now,    key){
+function utp_cc_init(c,packet,capacity,now){
 	if(!uint(packet,1400) || packet<150 || !uint(capacity,65536) || capacity<packet || !uint(now,9007199254740991))return 0
-	for(key in c)delete c[key]
+	array_clear(c)
 	c["packet"]=packet;c["capacity"]=capacity;c["clock"]=now
 	c["window"]=(2*packet<capacity?2*packet:capacity)
 	return 1

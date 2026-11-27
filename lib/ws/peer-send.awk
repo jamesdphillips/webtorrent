@@ -2,8 +2,8 @@ function peer_read(name,    path,line,n){
 	path=ENVIRON["WS_WORK"]"/"name;n=(getline line < path);close(path)
 	return n==1?line:"!"
 }
-function peer_unhex(hex,b,    key,at){
-	for(key in b)delete b[key]
+function peer_unhex(hex,b,    at){
+	array_clear(b)
 	if(length(hex)%2||hex~/[^0-9a-f]/)return -1
 	for(at=1;at<=length(hex);at+=2)b[(at+1)/2]=json_hex_byte(hex,at)
 	return length(hex)/2

@@ -1,6 +1,6 @@
-function utp_init(s,id,seq,window,    key){
+function utp_init(s,id,seq,window){
 	if(!uint(id,65535) || !uint(seq,65535) || !uint(window,4294967295))return 0
-	for(key in s)delete s[key]
+	array_clear(s)
 	s["phase"]="syn-sent";s["recv"]=id;s["send"]=(id+1)%65536
 	s["syn"]=seq;s["next"]=(seq+1)%65536;s["ack"]=0
 	s["space"]=window;s["reply"]=0
@@ -35,11 +35,11 @@ function utp_control(s,h,now,    delta){
 	s["peer_window"]=h["window"];s["reply"]=(now%4294967296-h["time"]+4294967296)%4294967296
 	return 1
 }
-function utp_header(s,h,type,now,    key){
+function utp_header(s,h,type,now){
 	if(!uint(type,4) || !uint(now,9007199254740991) || s["phase"]=="reset" || s["phase"]=="")return 0
 	if(s["phase"]=="syn-sent" && type!=4 && type!=3)return 0
 	if(type==4 && s["phase"]!="syn-sent")return 0
-	for(key in h)delete h[key]
+	array_clear(h)
 	h["type"]=type;h["id"]=(type==4?s["recv"]:s["send"])
 	h["seq"]=(type==4?s["syn"]:(type==2 && s["phase"]=="syn-recv"?s["synack"]:s["next"]))
 	h["ack"]=s["ack"];h["time"]=now%4294967296;h["delay"]=s["reply"];h["window"]=s["space"]

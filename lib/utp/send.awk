@@ -1,6 +1,6 @@
-function utp_tx_init(t,first,capacity,window,now,    key){
+function utp_tx_init(t,first,capacity,window,now){
 	if(!uint(first,65535) || !uint(capacity,65536) || !capacity || !uint(window,4294967295) || !uint(now,9007199254740991))return 0
-	for(key in t)delete t[key]
+	array_clear(t)
 	t["ack"]=(first+65535)%65536;t["next"]=first;t["capacity"]=capacity;t["window"]=window
 	t["clock"]=now;t["rto"]=1000;t["used"]=t["count"]=t["flight"]=0
 	return 1

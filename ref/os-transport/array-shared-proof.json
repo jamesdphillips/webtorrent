@@ -1,0 +1,87 @@
+{
+  "date_utc": "2026-11-27T07:12:55.325487+00:00",
+  "base_revision": "b0298dc",
+  "source_before": 524272,
+  "source_after": 524006,
+  "saved_bytes": 266,
+  "interfaces_bytes": 4371,
+  "c_bytes": 8173,
+  "runtime_sha256": {
+    "lib/utp/congestion.awk": "33821a22947c02ea65748ce663353ee080b9d2ece320573324357c51a464cbba",
+    "lib/utp/receive.awk": "e608ebe18ec2d1a79b893a7e98463b2ca6b9515476467b1cee3e3a006e50ba55",
+    "lib/utp/send.awk": "bbbe825c27f2314a124c1e537c7c8ce613103bac60865beafe8ad8ca4f1543fc",
+    "lib/utp/session.awk": "8c88be1b0dc2a6c43e8217fc4e78fa3cdc357a3e60f5dadba648e77ea576a555",
+    "lib/utp/wire.awk": "483bc077f3677f9f139ea78367bdbf0afea335a395f9fa74d7e0a304a8545cd8",
+    "lib/ws/peer-send.awk": "f1a3ffb1e38d504909878a2e759216ca6febd40c7dd99799523f239491001fc8",
+    "lib/ws/send.awk": "745f0a37bba084f7087c01f7c8d5880e58d1f76408bbeb0b5164c9adcc55b83a",
+    "lib/ws/state.awk": "88c812c917813a5f61737c025bc10ed236356db7f10c75dc30fbcfcfa2ef9ceb",
+    "lib/ws/tracker-message.awk": "e814878eee8b23a12609099b78b619a5eac1d82920b2d48779a4d3a280679fca",
+    "lib/ws/tracker-state.awk": "4c2a243c60467d3df371a4028aefc2f3f0fec7f4733350cca3399276a4bbe2b2",
+    "lib/ws/upgrade.awk": "dfd32fe6cf1468e2b1550dae3fd0080f891148d9b7f9f947142bcf8a1743ce1f"
+  },
+  "native_utp": {
+    "session": 14421,
+    "exit": 0,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "checks": [
+      "utp-wire",
+      "utp-session",
+      "utp-receive",
+      "utp-send",
+      "utp-congestion",
+      "utp-send-stream",
+      "utp-loss",
+      "utp-stream",
+      "utp-stream-half",
+      "utp-stream-window"
+    ]
+  },
+  "websocket_native": {
+    "session": 16650,
+    "exit": 0,
+    "cases": [
+      {
+        "shell": "dash",
+        "root": "/tmp/webtorrent-rtc-magnet.FLu6zzEy",
+        "metadata_bytes": 20172,
+        "metadata_sha256": "24bb9d4ba02aa0e75856e3c7bb11c8508a4f491339f295fb5223cfa9266cb618",
+        "owners": [
+          0,
+          0
+        ],
+        "state": "CLOSED",
+        "shutdown_and_pong": true
+      },
+      {
+        "shell": "system",
+        "root": "/tmp/webtorrent-rtc-magnet.ppEG4UT8",
+        "metadata_bytes": 20172,
+        "metadata_sha256": "24bb9d4ba02aa0e75856e3c7bb11c8508a4f491339f295fb5223cfa9266cb618",
+        "owners": [
+          0,
+          0
+        ],
+        "state": "CLOSED",
+        "shutdown_and_pong": true
+      }
+    ]
+  },
+  "logs": {
+    "utp": {
+      "path": "ref/os-transport/array-shared-utp.log",
+      "sha256": "1e63fd4b1a774f0b4717999d1d98b729b4871a8de528eefecbd90ce458b7d46a"
+    },
+    "ws-dash": {
+      "path": "ref/os-transport/array-shared-ws-dash.log",
+      "sha256": "9b775aa674524e45e60c7c6d6922c4694320fd7c69b8b1ae25fc27c98ef869b8"
+    },
+    "ws-system": {
+      "path": "ref/os-transport/array-shared-ws-system.log",
+      "sha256": "8ea7e1636fa5dd9b1638162c5d6a82e8665746f88dbfc390b97829711d0474c5"
+    }
+  },
+  "scope": "Function-local full-array deletion loops reuse core array_clear. Selective deletion and top-level loops stay unchanged. The standalone URL parser keeps its own loop because its loader does not import bytes.awk. Native cases use only owned loopback. No new protocol feature or browser/public-network result."
+}

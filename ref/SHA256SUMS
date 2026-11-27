@@ -236,3 +236,7 @@ dd6d0b2a18bb01ea42b8864f73aec6894efd14099dbd1ff63f4526851aaed5ea  ref/os-transpo
 6d03ca2ea2824f99763afcac827c4453d162c1b3f15f692d60856792c6f9ff24  ref/os-transport/datagram-df-proof.json
 daac2d64982e36e8f61ccee7b9cc3a3407986ad921421d330b181d2058bd32ed  ref/os-transport/datagram-df-stack-rejected.log
 80facc3a877f989faa05f23168f97689ca70abbfafdaf55c339335a97c7f4980  ref/os-transport/datagram-df-system.log
+c893f0ab9133527bce7cac390220e65d434c4aa4174fc439c35f54f192580f2b  ref/os-transport/array-shared-proof.json
+1e63fd4b1a774f0b4717999d1d98b729b4871a8de528eefecbd90ce458b7d46a  ref/os-transport/array-shared-utp.log
+9b775aa674524e45e60c7c6d6922c4694320fd7c69b8b1ae25fc27c98ef869b8  ref/os-transport/array-shared-ws-dash.log
+8ea7e1636fa5dd9b1638162c5d6a82e8665746f88dbfc390b97829711d0474c5  ref/os-transport/array-shared-ws-system.log

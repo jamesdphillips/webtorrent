@@ -1,13 +1,13 @@
-function ws_init(s,m,client,limit,    key){
+function ws_init(s,m,client,limit){
 	if((client!=0&&client!=1)||!uint(limit,1048576)||!limit)return 0
-	for(key in s)delete s[key]
-	for(key in m)delete m[key]
+	array_clear(s)
+	array_clear(m)
 	s["ready"]=1;s["client"]=client;s["limit"]=limit;s["phase"]="first"
 	return 1
 }
 function ws_bad(s,m,code,    key){
 	s["failed"]=code;s["phase"]="failed";s["message-size"]=s["message-op"]=0
-	for(key in m)delete m[key]
+	array_clear(m)
 	for(key in s)if(index(key,"control" SUBSEP)==1)delete s[key]
 	return -1
 }

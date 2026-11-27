@@ -1,7 +1,7 @@
 # Caller supplies the expected SHA-1/base64 Accept for its fresh request key.
-function wsh_init(s,accept,    k){
+function wsh_init(s,accept){
 	if(length(accept)!=28||substr(accept,28)!="="||substr(accept,1,27)~/[^A-Za-z0-9+\/]/||index("AEIMQUYcgkosw048",substr(accept,27,1))==0)return 0
-	for(k in s)delete s[k]
+	array_clear(s)
 	s["expected"]=accept;s["ready"]=1
 	return 1
 }

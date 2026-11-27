@@ -1,6 +1,6 @@
 # Caller supplies four fresh unpredictable mask bytes for each client frame.
 # Emits one complete immutable frame; no extensions or outgoing fragmentation.
-function ws_send(s,opcode,p,n,mask,out,    b,i,at,key){
+function ws_send(s,opcode,p,n,mask,out,    b,i,at){
 	if(!s["ready"]||(s["got-close"]&&opcode!=8)||!uint(n,1048576))return 0
 	if(s["sent-close"]&&opcode!=9&&opcode!=10)return 0
 	if(opcode!=1&&opcode!=2&&opcode!=8&&opcode!=9&&opcode!=10)return 0
@@ -14,7 +14,7 @@ function ws_send(s,opcode,p,n,mask,out,    b,i,at,key){
 	if(n>=126){be_put(b,3,n,(n<65536?2:8));at+=(n<65536?2:8)}
 	if(s["client"]){for(i=1;i<=4;i++)b[at++]=mask[i]}
 	for(i=1;i<=n;i++)b[at++]=(s["client"]?xor32(p[i],mask[(i-1)%4+1]):p[i])
-	for(key in out)delete out[key]
+	array_clear(out)
 	for(i=1;i<at;i++)out[i]=b[i]
 	if(opcode==8)s["sent-close"]=1
 	return at-1

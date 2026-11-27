@@ -1,6 +1,6 @@
 function utp_delta(a,b){return (a-b+65536)%65536}
-function utp_decode(b,n,h,    key,at,ext,following,len){
-	for(key in h)delete h[key]
+function utp_decode(b,n,h,    at,ext,following,len){
+	array_clear(h)
 	if(n<20 || n>65535 || b[1]%16!=1 || int(b[1]/16)>4)return 0
 	h["type"]=int(b[1]/16);h["id"]=be_get(b,3,2)
 	h["time"]=be_get(b,5,4);h["delay"]=be_get(b,9,4)

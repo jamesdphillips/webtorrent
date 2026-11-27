@@ -5,9 +5,9 @@ function wt_field(t,id,name,    i,key){
 	return t[id,"key",key]
 }
 function wt_uint(n,max){return n~/^-?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?$/&&n+0>=0&&n+0<=max&&n+0==int(n+0)}
-function wt_init(s,hash,peer,    k){
+function wt_init(s,hash,peer){
 	if(!json_id_quote(hash)||!json_id_quote(peer))return 0
-	for(k in s)delete s[k]
+	array_clear(s)
 	s["hash"]=tolower(hash);s["self"]=tolower(peer);s["ready"]=1
 	s["pending-count"]=s["seen-count"]=0
 	return 1
@@ -31,7 +31,7 @@ function wt_pending(s,id,now){
 	if(s["pending-count"]>=5||(("pending" SUBSEP id) in s))return 0
 	s["pending",id]=now+50000;s["pending-count"]++;return 1
 }
-function wt_bad(out,why,    k){for(k in out)delete out[k];out["error"]=why;return -1}
+function wt_bad(out,why){array_clear(out);out["error"]=why;return -1}
 function wt_sdp(t,id,kind,    type,value,hex,i){
 	type=wt_field(t,id,"type");value=wt_field(t,id,"sdp")
 	if(t[type,"type"]!="string"||t[type,"value"]!=kind||t[value,"type"]!="string")return ""

@@ -1,0 +1,30 @@
+PASS: uTP header vectors, binary DATA, SACK bit order/wrap, extension chains, malformed rejection
+PASS: uTP connection IDs, non-consuming STATE, initial ACK, duplicates, wrap, reset, future-ACK rejection
+PASS: uTP ordered bytes, gaps/SACKs, duplicates, bounded windows, ring wrap, FIN and EOF
+PASS: uTP multi-packet queue, SACK/fast retry, Karn, pacing, credit, FIN, fractional deadlines, and bounds
+PASS: uTP delay target, window gain/backoff, two-minute baseline, wrap, application limit, pacing, and bounded history
+PASS: uTP 64 KiB stream across sequence wrap, repeated DATA/ACK loss, slow reads, bounded credit, and FIN
+PASS: uTP IPv4/IPv6 fast and timed loss recovery, retained payloads, ordered bytes, FIN acknowledgment
+PASS: uTP IPv4/IPv6 duplex byte streams, real handshake, retained delivery, FINs, and EOF
+Kept /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-utp-stream.kDQU18dy
+PASS: uTP IPv4/IPv6 duplex byte streams, real handshake, retained delivery, FINs, and EOF
+Kept /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-utp-stream.Zphl2kQB
+PASS: uTP peer waits for request EOF before sending its response
+PASS: uTP IPv4/IPv6 duplex byte streams, real handshake, retained delivery, FINs, and EOF
+Kept /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-utp-stream.imLAWq5i
+PASS: uTP waits through zero receive credit, probes after 15 seconds, and completes both directions
+PASS: uTP header vectors, binary DATA, SACK bit order/wrap, extension chains, malformed rejection
+PASS: uTP connection IDs, non-consuming STATE, initial ACK, duplicates, wrap, reset, future-ACK rejection
+PASS: uTP ordered bytes, gaps/SACKs, duplicates, bounded windows, ring wrap, FIN and EOF
+PASS: uTP multi-packet queue, SACK/fast retry, Karn, pacing, credit, FIN, fractional deadlines, and bounds
+PASS: uTP delay target, window gain/backoff, two-minute baseline, wrap, application limit, pacing, and bounded history
+PASS: uTP 64 KiB stream across sequence wrap, repeated DATA/ACK loss, slow reads, bounded credit, and FIN
+PASS: uTP IPv4/IPv6 fast and timed loss recovery, retained payloads, ordered bytes, FIN acknowledgment
+PASS: uTP IPv4/IPv6 duplex byte streams, real handshake, retained delivery, FINs, and EOF
+Kept /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-utp-stream.ULDpenM3
+PASS: uTP IPv4/IPv6 duplex byte streams, real handshake, retained delivery, FINs, and EOF
+Kept /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-utp-stream.4wPmV59g
+PASS: uTP peer waits for request EOF before sending its response
+PASS: uTP IPv4/IPv6 duplex byte streams, real handshake, retained delivery, FINs, and EOF
+Kept /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-utp-stream.N94tu6RO
+PASS: uTP waits through zero receive credit, probes after 15 seconds, and completes both directions

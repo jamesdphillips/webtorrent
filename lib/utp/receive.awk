@@ -1,6 +1,6 @@
-function utp_rx_init(r,first,capacity,    key){
+function utp_rx_init(r,first,capacity){
 	if(!uint(first,65535) || !uint(capacity,65536) || !capacity)return 0
-	for(key in r)delete r[key]
+	array_clear(r)
 	r["ack"]=(first+65535)%65536;r["capacity"]=capacity
 	r["used"]=r["ready"]=r["head"]=r["tail"]=0
 	return 1
@@ -49,8 +49,8 @@ function utp_rx_put(r,h,p,n,    seq,len,delta,i,t,free){
 	return 1
 }
 # Bytes, 0 while waiting, -1 at EOF after buffered bytes, -2 for an invalid limit.
-function utp_rx_take(r,out,limit,    key,i,count){
-	for(key in out)delete out[key]
+function utp_rx_take(r,out,limit,    i,count){
+	array_clear(out)
 	if(!uint(limit,65536) || !limit)return -2
 	count=(limit<r["ready"]?limit:r["ready"])
 	for(i=1;i<=count;i++){
