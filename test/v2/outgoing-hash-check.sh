@@ -9,7 +9,7 @@ LIB_DIR="$V2_PROJECT/lib";export LIB_DIR
 client_shell=${1-/bin/sh};transport=${2-tcp}
 work=$(mktemp -d /tmp/webtorrent-v2-outgoing-hash.XXXXXXXX)
 server=;client=;watchdog=;driver=
-trap 'stop_children "$watchdog" "$client" "$server" "$driver";v2_work_close' 0
+trap 'stop_children "$watchdog" "$driver" "$client" "$server";v2_work_close' 0
 trap 'exit 143' INT HUP TERM
 mkdir -p "$work/pieces" "$work/downloads/1"
 od -An -v -tu1 "$V2_FIXTURE/source.torrent" > "$work/bytes"
@@ -47,7 +47,7 @@ until [ -f "$ready" ];do tries=$((tries+1));[ "$tries" -lt 100 ];sleep .1;done
     trap 'stop_children "$nap"' 0
     trap 'exit 143' INT HUP TERM
     sleep 30 & nap=$!;wait "$nap" || exit
-    : > "$work/timed-out";kill "$client" "$server" 2>/dev/null || :
+    : > "$work/timed-out";kill "$client" "$server" ${driver:+"$driver"} 2>/dev/null || :
 ) & watchdog=$!
 wait "$server" || { cat "$work/server.error" "$work/client.error";exit 1; };server=
 [ -f "$work/passed" ] && [ ! -f "$work/timed-out" ]
