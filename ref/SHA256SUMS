@@ -368,3 +368,8 @@ fce516b31088ebd76ce73143d4e64589b7ba1a97cedb2dd716c30d3b08f536d3  ref/os-transpo
 9f254f0c27f1c4ab0e6b419ad0001686a071f69104706723fde30248331997f3  ref/os-transport/ice-tcp-golf-expiry.log
 48954b55d45a0a505ee4c04ecb86b87746404030418803abe3cec181206b3630  ref/os-transport/ice-tcp-golf-owner.log
 d7f4a5f8744534326c9be3f7760cee7baad02ae09e1a5ec6cf699b9e8e34640c  ref/os-transport/ice-tcp-golf-proof.json
+7946ec9a3795499c33eddbeb6ca367bef919a7ba44522654af3a7bddb9639fd7  ref/os-transport/ice-tcp-clean-proof.json
+bb533848a53717402f2c04c899c26f461cb6e9d933be9c2132244439fe1f8267  ref/os-transport/ice-tcp-clean-transfer.log
+6d8a0a9855f264f377d5386856c37a7dd6f9955cf79180dc967535e908be6a3d  ref/os-transport/ice-tcp-clean-turn-dash.log
+6d8a0a9855f264f377d5386856c37a7dd6f9955cf79180dc967535e908be6a3d  ref/os-transport/ice-tcp-clean-turn-system.log
+30ea7deec06c9ac1e865344b2bd4bc4cfd5413f91198c511a74f1daf78c66518  ref/os-transport/ice-tcp-clean-v2.log

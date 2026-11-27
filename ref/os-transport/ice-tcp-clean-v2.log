@@ -1,0 +1,53 @@
+PASS: v2 piece map has contiguous storage and file-aligned wire indexes; short pieces hash to the selected layer
+PASS: published libtorrent root authenticates all 2/4/8/16-hash ranges; omitted proofs and corrupt-layer rejection
+PASS: BEP 52 whole-layer and all left/right partial proofs reach the pinned root; missing or corrupt hashes fail
+PASS: v2 transfers, rooted paths, file-aligned short pieces, TCP/uTP and offline verified resume
+PASS: tcp choked hash exchange, authenticated leaf/piece proofs, short data, padding and correlated rejections
+PASS: utp choked hash exchange, authenticated leaf/piece proofs, short data, padding and correlated rejections
+PASS: IPv4/IPv6 TCP/uTP btmh metadata and payloads, full SHA-256 identity, and offline payload resume
+PASS: TCP/uTP btmh metadata-only peer, 512-hash proofs and three published 1000/1001-node piece layers
+PASS: btmh rejects corrupt, short, mismatched and rejected hash replies; a later honest peer still resolves
+PASS: dual-topic hybrid fallback checks both digests and v2 shape without fetching unused layers; legacy, missing-tree and future metadata fail
+PASS: v2 dht discovery uses truncated wire identity with full magnet identity; IPv4/TCP, IPv6/uTP, exact payloads and torrent source discovery
+PASS: v2 udp discovery uses truncated wire identity with full magnet identity; IPv4/TCP, IPv6/uTP, exact payloads and torrent source discovery
+PASS: dash tcp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+PASS: dash utp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+PASS: /bin/sh tcp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+PASS: /bin/sh utp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+owner: line 8: 72018 Killed: 9               v2_proof 0 0 2 0 1 0000000000000000000000000000000000000000000000000000000000000000 < "$1/input" > "$1/output"
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+owner: line 8: 72059 Killed: 9               /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec 0 1 proof 0 2 0 0000000000000000000000000000000000000000000000000000000000000000' < "$1/input" > "$1/output"
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+owner: line 8: 72180 Killed: 9               v2_hash 0 < "$1/input" > "$1/output"
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+owner: line 8: 72221 Killed: 9               /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec 0 0 data' < "$1/input" > "$1/output"
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+/Users/jamesphillips/Projects/james.phillips.pub/webtorrent-cli/lib/merkle/proof.sh: line 22: 72262 Killed: 9               ( [ "$#" -eq 6 ] || exit 1; merkle_launch "$1" "$5" proof "$2" "$3" "$4" "$6" )
+PASS: proof filter SIGKILL retires its blocked input, guards and private state while its caller stays alive
+PASS: filter TERM stops its paused hashing job and guards, clears state, and leaves its caller alive
+owner: line 4: 72352 Killed: 9               /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec 0 1 proof 0 2 0 0000000000000000000000000000000000000000000000000000000000000000' < "$1/input" > "$1/output"
+PASS: filter KILL stops its paused hashing job and guards, clears state, and leaves its caller alive

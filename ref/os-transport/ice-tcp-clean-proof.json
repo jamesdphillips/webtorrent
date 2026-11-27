@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-27",
+  "prototype_root": "/private/tmp/webtorrent-tcp-golf.g735knbt",
+  "prototype_commit": "4a19399",
+  "prototype_parent": "10aea2e",
+  "loaded_by_cli": false,
+  "source_before": 558741,
+  "source_after": 557685,
+  "saved_bytes": 1056,
+  "total_saved_since_golf_baseline": 1232,
+  "source_cap": 589824,
+  "source_remaining": 32139,
+  "authored_c_bytes": 8191,
+  "interfaces": 4730,
+  "changes": [
+    "Remove temporary SCTP packet and DTLS carrier tracing",
+    "Use the committed metadata progress monitor without private reason tracing",
+    "Copy the final committed greeting preparation failure guard"
+  ],
+  "checks": {
+    "tcp_session": 62848,
+    "tcp_exit": 0,
+    "codec_controller_session": 59437,
+    "codec_controller_exit": 0,
+    "turn_dash_session": 98079,
+    "turn_dash_exit": 0,
+    "turn_system_session": 29776,
+    "turn_system_exit": 0,
+    "production_v2_session": 81235,
+    "production_v2_exit": 0
+  },
+  "tcp_cases": [
+    {
+      "shell": "dash",
+      "action": "download",
+      "root": "/private/tmp/webtorrent-rtc-magnet.QGXVrxsi",
+      "metadata": true,
+      "verified_payload_bytes": 40000,
+      "graceful_phase_owners": true
+    },
+    {
+      "shell": "/bin/sh",
+      "action": "info",
+      "root": "/private/tmp/webtorrent-rtc-magnet.CNc3K9Dp",
+      "metadata": true,
+      "graceful_phase_owners": true
+    }
+  ],
+  "turn_note": "Prior matrix failure requested relay family6 but left TURN_FIXTURE_RELAY_HOST at its IPv4 default. Matching relay and peer hosts pass in both cross-family control/relay directions; no TURN runtime fix was needed.",
+  "limits": [
+    "Private draft remains unmerged; full browser restart, concurrent controller instances, mixed carriers and independent interoperability remain",
+    "These runs overlapped the production v2 regression group; no isolated throughput benchmark claim",
+    "Complete production v2 group passes; the full default suite has not yet been rerun."
+  ],
+  "sha256": {
+    "lib/peer/hello.sh": "bca5e2f8515c6a9ff2621ef62da14d36c2933aa31507a505e3bc145daf7b8608",
+    "lib/rtc/browser-dtls-path.sh": "a279e90478b7293a4d9caac865fd9942d0da0891844a81a89d727e86fdf6df14",
+    "lib/rtc/browser-proxy.sh": "6d3242976db68dfcf0bb39064b547464f20c791044735d65a40b35805974ac20",
+    "lib/rtc/channel-association.awk": "28a1f71ef21ae72467a745b7fa77f4afe519ed92a5a0d6c45b293b2f2f86887c",
+    "lib/rtc/channel-worker.sh": "10e95674d6464e3f83c52628b64700c9df35ca98e31409c2430954ab00a7f44e",
+    "lib/rtc/channel.awk": "0035e5b280fd54dd458b241d28b01effff8b2d072a63027353a22cfd0bd50188",
+    "lib/rtc/metadata.sh": "390aeb65506bd9bf077cced927266f2c2247a25c8ed516a32c1740b8981edc9d"
+  },
+  "production_v2_commit": "67ac88b",
+  "fixture_cleanup": "67ac88b retires the owned transport driver on watchdog expiry and before fixture readers during exit cleanup. Normal dash/system \u00b5TP outgoing-hash cases pass; forced .1-second watchdog exits1 as expected, with all eight recorded transport child PIDs absent afterward."
+}

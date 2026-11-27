@@ -4,4 +4,4 @@ The private [ICE](glossary.md#ice)-TCP prototype connects owned sockets to check
 
 Receive admission uses validated association paths, including retained paths during restart. Direct TCP uses a 4096-byte SCTP budget without UDP probes. Failed connects can abort unbound checks; closed records retire after queued input drains.
 
-The [proof](../ref/os-transport/ice-tcp-route-proof.json) pins code and limits. One parallel metadata assertion failed; its cause remains open. Production is unchanged. Full browser restart retention, concurrent controller instances, source reduction, IPv6 routing and independent interoperability still need work. [Gathering](ice-tcp-gather.md).
+The [route proof](../ref/os-transport/ice-tcp-route-proof.json) records an earlier parallel failure. Later [reduction checks](../ref/os-transport/ice-tcp-clean-proof.json) pass metadata and payload transfer with the polling fix. TCP stays private. Browser restart, concurrent instances, mixed carriers, IPv6 routing and independent interoperability need work. [Gathering](ice-tcp-gather.md).
