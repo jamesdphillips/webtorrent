@@ -347,3 +347,11 @@ cdcd7a0bafc76ac6599b03502c3e5a56ba05417038bae2f97489d2c2e458e287  ref/os-transpo
 b89605db0da4aae3f66ed6666f0f607df0fe9c886fa2eb9a74dd05c2bdedde3a  ref/os-transport/ice-tcp-gather-matrix.log
 95bf8413b86f2e0e3e923992e502b0c9fd8a973168998d2e8a65cd5fe8c310eb  ref/os-transport/ice-tcp-gather-controller.log
 2a38b7f3e65f6e78586b17a9c48f2bcdca40f52575ac0bd2e2cc031f49625502  ref/os-transport/ice-tcp-gather-udp.log
+a1ac5b5485a12ec27a20290196d8949d95626e5ec375f0f17061a20de018e11a  ref/os-transport/ice-tcp-route-proof.json
+ce89a6f4483e5fd113b6e3ca680b864596976c846fcb14186300e6489be8cb5c  ref/os-transport/ice-tcp-route-dash.log
+2646e637c4727494a51203fa401df7ed8fe8f44954b26741cb79c74c7e4cf2bf  ref/os-transport/ice-tcp-route-system.log
+dc8a131e5dbcd7470ebe15b3490ef0316da00aa00202adda1f63bb91f1b3a1aa  ref/os-transport/ice-tcp-route-controller.log
+bffb1c1eb3e30cd929b42bea0eb8acbe89e631b0c0c44745e759c71e179dd01a  ref/os-transport/ice-tcp-route-unit.log
+7ace64d24e441d2ba3645a54504415d3906c64f6eed8eb231d0f6cebb430e194  ref/os-transport/ice-tcp-route-pmtu.log
+4fa5f66c6ceb82d726a51299271b1e618e1f933cd86fd42972822bdb8dfedefb  ref/os-transport/ice-tcp-route-parallel-failure.log
+ef392ff6e6bfe8b2b177e7e0f964ab843c167a3944b6a01da8e693b9afbe82e5  ref/os-transport/ice-tcp-route-controller-expiry.log

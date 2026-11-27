@@ -1,0 +1,188 @@
+{
+  "date": "2026-11-27",
+  "production_base": "59d244c",
+  "runtime_base": "61c5633",
+  "prototype_root": "/private/tmp/webtorrent-ice-tcp-route.xcl8jgn7",
+  "prototype_is_loaded_by_cli": false,
+  "prior_prototype_root": "/private/tmp/webtorrent-ice-tcp-gather.8edre13i",
+  "prior_sha256_verified_before_copy": true,
+  "tcp_only_transfers": [
+    {
+      "shell": "/bin/sh",
+      "session": 20880,
+      "exit": 0,
+      "root": "/private/tmp/webtorrent-rtc-magnet.BsHhCdNi",
+      "phases": [
+        {
+          "phase": 1,
+          "client-tcp-connection": "2",
+          "client-tcp-role": "passive",
+          "answer-tcp-connection": "1",
+          "answer-tcp-role": "active",
+          "client-owner.status": "0",
+          "client-stream.status": "0 shutdown",
+          "uploaded": "0",
+          "answer_owner": "0",
+          "answer_sctp_state": "CLOSED",
+          "client_shutdown": true,
+          "answer_shutdown": true
+        },
+        {
+          "phase": 2,
+          "client-tcp-connection": "2",
+          "client-tcp-role": "passive",
+          "answer-tcp-connection": "1",
+          "answer-tcp-role": "active",
+          "client-owner.status": "0",
+          "client-stream.status": "0 shutdown",
+          "uploaded": "40000",
+          "answer_owner": "0",
+          "answer_sctp_state": "CLOSED",
+          "client_shutdown": true,
+          "answer_shutdown": true
+        }
+      ],
+      "bytes": 40000,
+      "sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb"
+    },
+    {
+      "shell": "dash",
+      "session": 72482,
+      "exit": 0,
+      "root": "/private/tmp/webtorrent-rtc-magnet.07UtOWm6",
+      "phases": [
+        {
+          "phase": 1,
+          "client-tcp-connection": "2",
+          "client-tcp-role": "passive",
+          "answer-tcp-connection": "1",
+          "answer-tcp-role": "active",
+          "client-owner.status": "0",
+          "client-stream.status": "0 shutdown",
+          "uploaded": "0",
+          "answer_owner": "0",
+          "answer_sctp_state": "CLOSED",
+          "client_shutdown": true,
+          "answer_shutdown": true
+        },
+        {
+          "phase": 2,
+          "client-tcp-connection": "1",
+          "client-tcp-role": "active",
+          "answer-tcp-connection": "2",
+          "answer-tcp-role": "passive",
+          "client-owner.status": "0",
+          "client-stream.status": "0 shutdown",
+          "uploaded": "40000",
+          "answer_owner": "0",
+          "answer_sctp_state": "CLOSED",
+          "client_shutdown": true,
+          "answer_shutdown": true
+        }
+      ],
+      "bytes": 40000,
+      "sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb"
+    }
+  ],
+  "assertion_scope": [
+    "Both SDP descriptions contain exactly two TCP candidates and TCP/DTLS/SCTP; no UDP candidate fallback",
+    "DTLS connection serials resolve to live registered owned sockets; native peer descriptor equals DTLS destination; selected endpoints equal consent endpoints",
+    "Exact v2 metadata and Merkle hash layer,40000 downloaded bytes and seed upload accounting",
+    "Both phase owners exit0, client streams report0 shutdown, both shutdown markers retained and answer SCTP reports CLOSED"
+  ],
+  "fixture_revision_note": "System transfer preceded addition of the optional metadata diagnostic snapshot. Runtime and TCP route assertions are identical to current pinned files. Final isolated dash transfer includes the snapshot.",
+  "controller_checks": {
+    "file_shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "file_checks_each": 163,
+    "native_session": 24258,
+    "native_exit": 0,
+    "native_checks": 185,
+    "native_root": "/private/tmp/webtorrent-tcp-owner-wire.4aCCQ4rH",
+    "scope": "Authenticated real TCP checks, connection-correlated consent, wrong-owner media rejection, reconnect and retained model restart. This is not a full browser restart test."
+  },
+  "unit_session": 25487,
+  "unit_exit": 0,
+  "unit_scope": "Both shells: unbound TCP abort,69 SDP/resolve/registration cases and32 existing consent/DF assertions. The abort fixture runs the exec-based AWK launcher in a subshell so its assertions execute.",
+  "pmtu_session": 20342,
+  "pmtu_exit": 0,
+  "pmtu_scope": "Both-shell parent and24 relay-route cases; direct TCP fixed4096-byte budget and probing disabled; existing UDP/relay route rules preserved.",
+  "changes": [
+    "Asynchronous owned TCP connects and pending checks; accepted-socket registration, same-socket replies and consent",
+    "Transport-aware selected path and DTLS media queue routing without creating a second DTLS/SCTP association for route updates",
+    "Path admission accepts current validated association paths and cached prior paths during restart, gated by exact live TCP ownership",
+    "Failed connects can abort unbound transactions; EOF drains queued input before loss; closed connection directories retire after listener reaping",
+    "Native listener resolves shell executable through PATH before execv; legacy UDP base lookup excludes appended TCP role rows"
+  ],
+  "findings_and_failures": [
+    {
+      "session": 44702,
+      "exit": 143,
+      "scope": "First offer failed because native execv received a relative shell name. Verified owned test PID98252 was terminated; original session was confirmed terminal before rerun. Fixed by command -v."
+    },
+    {
+      "session": 80540,
+      "exit": 2,
+      "root": "/private/tmp/webtorrent-rtc-magnet.0a2vs1np",
+      "scope": "Parallel dash transfer passed selected TCP socket checks and graceful metadata-phase owners, then failed the expected seed Merkle-layer-file assertion. No cause established. Isolated dash and system transfer successes do not resolve this failure."
+    },
+    {
+      "session": 24561,
+      "exit": 1,
+      "root": "/private/tmp/webtorrent-tcp-owner-wire.5Jx5R7MR",
+      "scope": "Native controller fixture under simultaneous transfer load reported consent-stopped on both second-round owners. Fixture uses a fixed model-to-native clock offset. Isolated native rerun24258 passes185 checks; no broad concurrent timing claim."
+    }
+  ],
+  "source_projection": 557369,
+  "source_cap": 524288,
+  "over_cap": 33081,
+  "authored_c_bytes": 8191,
+  "interfaces": 4730,
+  "runtime_tree_sha256": "d00b572b8b028369473210bba91f12709e9fe664be96aee5d88576e2977f2fa6",
+  "limits": [
+    "Production is unchanged and private source exceeds cap; no algorithm stored in references or secretly loaded by CLI",
+    "Parallel metadata failure remains unresolved; later diagnostics snapshot is only available for isolated successful run",
+    "Full browser/CLI ICE restart retention of owned sockets, concurrent controller pair instances and initial simultaneous-open behavior need work",
+    "IPv6 route transfers, mixed-carrier switching, abrupt loss/fallback, broader listener rejection/backpressure and final full suite need stronger evidence",
+    "Independent current browser/NAT/TURN and trusted TLS redirect checks remain; no public server traffic or new browser run",
+    "Reduce source before runtime promotion; later SDP association updates and reset default decision remain"
+  ],
+  "sha256": {
+    "lib/rtc/browser-dtls-path.sh": "a279e90478b7293a4d9caac865fd9942d0da0891844a81a89d727e86fdf6df14",
+    "lib/rtc/browser-dtls.sh": "d9246724cb5c555380d5659faedcc8bcbf1f09ef2bc07dcaccbf5c724fb4c479",
+    "lib/rtc/browser-loop.sh": "fea69ca54278a356f473acc62f15f96813fb01854bc80081da37258f1154f315",
+    "lib/rtc/browser-peer.sh": "dd64fa4bffb9c4c93696bc6ef8af107a87112af9a3be462ed5a6333d864b88a5",
+    "lib/rtc/browser-pmtu.sh": "d99f06acadd752c8ea1687fc1665a40e6c97fa9c081aceb2fc46f04d3a032a14",
+    "lib/rtc/browser-proxy.sh": "6d3242976db68dfcf0bb39064b547464f20c791044735d65a40b35805974ac20",
+    "lib/rtc/browser-receive.sh": "e2b1dfc00a93934dc8eb39f1af9ebc5bc27a8e2913a8a9260138c4a21291e4e3",
+    "lib/rtc/browser-restart-stage.sh": "683f175356e7b9810c0c8b8a6914f3e6cfa40d21334b13fe4dff7757db726049",
+    "lib/rtc/browser-tcp-check.sh": "84dd9fd710726ef7d5b1a50eb2b4dccae7e71bdfd9e6c039abc2fb2c42275d9d",
+    "lib/rtc/browser-tcp-local.sh": "d97cc6f2c385cdd086408fe8589685e875d78a494e245e0baf30b82f8a4fd8b0",
+    "lib/rtc/browser-tcp-poll.sh": "00d917a8adf2aacaeb307b2946958049fda64b5d3008162cb823b93aa3072729",
+    "lib/rtc/browser-tcp.sh": "a8b57b676c31675464f03d6889a80402ecb3432f6afb013e9dac129a413ade0c",
+    "lib/rtc/consent-agent.awk": "3c90c05c3cb1bdf2a308761b56b6f42187f034808f47bda3d51fcf78a2007514",
+    "lib/rtc/consent-helper.sh": "c719e05c5cd5592b8c7298f5c95e8a7d774dd9f2ca7089a36f501f31323d23b6",
+    "lib/rtc/multi-helper.sh": "fceac18cc41c7716c87367e7f31537d54959bba54266b1ebbec8c03cd1648b3c",
+    "lib/rtc/path-agent.awk": "75f78c1284304d0ccc6c01693e6888bf91ef3daccd07195243cf1facb416d510",
+    "lib/rtc/restart-agent.awk": "6bc03a5d1789a69f25e0db07aa383915d3292a7dab56b1b6d05ba00317489458",
+    "test/agent-helper.sh": "fa36a28c7ac106e1e307a34cdc6040c17be97645166c648a21de44d3c40d3208",
+    "test/agent-native.sh": "a8d41eec99045ffaed69de243f16d8767c0c67f4fd20f355dce1d3991a7f69b1",
+    "test/agent-restart.sh": "0b2bc0692af1a79c31261c69fd27aa0b9fa40c2f0dda5da040eb360b9a2f146b",
+    "test/agent.sh": "9c28acd1f8a7d5e3a806458771623f4caadc0d0af12e7fc43fc48d5fbdfee8b3",
+    "test/check.sh": "4e7be22e56e8fd8b8e63945406161ed060fce4072ebd14020a6b5086d0aa7382",
+    "test/loss-check.sh": "c7a20521880f3965d2385a0f8c41935a35891a6e4965bb7e5f09a69141aa3018",
+    "test/rtc-agent.sh": "59e11bb6c73df3f14e5d1cd2c68c8781ee03af9b30caa84ae87e982de1987db3",
+    "test/rtc-magnet-exchange.sh": "6969a42e8ec4b6567a5c6c02634164f691241d661a0a7151df42247d3ddea1d8",
+    "test/rtc-magnet-fixture.sh": "dd5c3ed354d1972a0bff280fc0e5caee6f0b11344b8f68417eeaf83c3b7e6917",
+    "test/rtc-pmtu-parent.sh": "76a3e957d8adbb9eea154f375f954cee0a1e00ee57cb615a22930985027f99df",
+    "test/rtc-tcp-download.sh": "c0fa22add44f77b11ff71d333e984b4fcabaa3fbc4686d6f2da37f7b93081aa1",
+    "test/rtc-tcp-local.sh": "7d01e9d58d53defd90673db1c2781ad3fc5a74527e0353e58abb4d9ef36cf5c7",
+    "test/rtc-tcp-path.sh": "8b54877512a3e645c6faa96f2934007117758d20c516e80f533989b130572d30",
+    "test/tcp-abort.sh": "b05a6505d043385243f72e7618e2832ee9fd3a3be969c832def70bbcfd90c1c7",
+    "test/tcp-owner-cancel.sh": "586695ec7fe2daa277e2180e0cf7c31b5d2a68988c4cfffc30d54b2d97dbcc52",
+    "test/tcp-owner-native.sh": "05b53a9908b055fb2761027abb91caea518b6a81665665914969c1e79d1bb96e",
+    "test/tcp-owner-setup.sh": "f14a49adfca1fee689599ce1a24d4e86509b2c3520f2ed2a1629af7c9ab5a380"
+  }
+}

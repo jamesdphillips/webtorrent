@@ -1,0 +1,4 @@
+PASS: route budget, path epochs, pause invalidation, exact probe-only DF, IPv4/IPv6 sizes, stale records and relay fallback
+PASS: route budget, path epochs, pause invalidation, exact probe-only DF, IPv4/IPv6 sizes, stale records and relay fallback
+PASS: 24 TURN route profiles, exact wrapper budgets, negotiated DF gates and conservative fallback
+PASS: 24 TURN route profiles, exact wrapper budgets, negotiated DF gates and conservative fallback

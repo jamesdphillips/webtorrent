@@ -1,0 +1,3 @@
+PASS: phase 1 uses TCP-only SDP, owned selected sockets and matching consent/DTLS endpoints
+cmp: /tmp/webtorrent-rtc-magnet.0a2vs1np/seed/peers/*/tree-89957368dc5ea8597b99a9c1d4649a4529fa424806ca0b3cabd952af40a84161/1: No such file or directory
+RTC magnet files: /tmp/webtorrent-rtc-magnet.0a2vs1np

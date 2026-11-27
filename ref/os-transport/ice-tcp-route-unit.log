@@ -1,0 +1,6 @@
+PASS: unbound TCP check abort retires a failed connect without waiting for reliable-check expiry
+PASS: unbound TCP check abort retires a failed connect without waiting for reliable-check expiry
+PASS: TCP SDP parsing, resolution, registration, defaults and restart aliases (69 checks)
+PASS: TCP SDP parsing, resolution, registration, defaults and restart aliases (69 checks)
+PASS: DF metadata preserves consent target identity, port/address/scope checks, expiry and STUN renewal (32 checks)
+PASS: DF metadata preserves consent target identity, port/address/scope checks, expiry and STUN renewal (32 checks)
