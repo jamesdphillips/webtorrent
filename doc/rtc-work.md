@@ -4,7 +4,7 @@ Edit shipped code under `lib/rtc`. Older prototypes live on `prototype/rtc`.
 
 Branch `interleave-receive` adds tested [SCTP](glossary.md#sctp) [receipt/reset binding](rtc-receive.md), [queue emission](rtc-sender.md) and [pressure checks](sctp-irx-full.md). [Startup](sctp-capabilities.md) offers I-DATA by default with DATA fallback. [SCTP profile gaps](sctp-work.md) remain.
 
-V1/v2/hybrid [WebRTC](glossary.md#webrtc) downloads pass both shells on loopback. The full default suite passes on `03a65a7`; concurrent startup failures remain unexplained. [Proof](../ref/os-transport/dtls-startup-proof.json).
+V1/v2/hybrid [WebRTC](glossary.md#webrtc) downloads pass both shells on loopback. The [full suite](default-suite.md) passes on `88a042f`; Transmission is skipped. Earlier concurrent startup failures remain unexplained.
 
 Finish TCP candidates for [ICE](glossary.md#ice). Trusted [TLS](glossary.md#tls) redirects and independent Safari, [NAT](glossary.md#nat) and [TURN](glossary.md#turn) checks remain. External-traffic approvals are pending.
 

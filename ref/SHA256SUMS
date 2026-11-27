@@ -182,3 +182,6 @@ b4f4ed265c063282cb851254a5c903f9c1bc484f4e6bb720703c758583eff8b9  ref/os-transpo
 4ea0dd5ec187869ff8968f29506b5082228c40c2681ed9ecc94434bf599e6412  ref/os-transport/sctp-reset-pair-proof.json
 26eb8860af3615099fa24f5d951517303a68d3d87891052f0933fb1f3fe1f7f6  ref/os-transport/dcep-share-proof.json
 d8050e7b455dd902f06e2c1fbfd05a81c220f3ea9a67ea2a2b0e9e499471331b  ref/os-transport/array-clear-proof.json
+1f0202319c5ee10651d02cedd49022e3b486a1ed517b1fe66bf38c6aa8770584  ref/os-transport/interleave-default-proof.json
+32e4ea7ae4d4ef1dd229e4e8f6c5eb46f7c69dc8fa5c3f37987f954993f34540  ref/os-transport/interleave-default-suite.log
+a37301af05c9bb38e7d9dd69d8e321f42a3c7b58d5b7458a432edc9ce114a297  ref/os-transport/interleave-default-files.sha256
