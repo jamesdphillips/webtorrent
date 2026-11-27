@@ -382,3 +382,7 @@ bdd7122ae3788e889ce96da25f99fe5023a80a88ab0e6db9f93cf3174187301c  ref/os-transpo
 141b26fc28bb22d4fe6095ea66be1701609358ab69f8e92ae65da565032a4d5e  ref/os-transport/torrent-https-proof.json
 cb305d0a0a5ed68a0240f15ff3cf930dfcd116c2e7ce7c9d6b7894ef2856639f  ref/os-transport/torrent-https-dash.log
 96a3e48f0b1df3fd80e3bf73571691adae76c877f3952a8c6df392ac0687666e  ref/os-transport/torrent-https-system.log
+692b3ffd8426fc17419f38e428419b4970d7a8c0a5d9fca336dc990d22ce6b78  ref/os-transport/ice-tcp-restart-dash.log
+fc4e8bd756e3cbf32de8fb9c2ecfe8163a0f5b7a5e47448077a7e3c1d2361746  ref/os-transport/ice-tcp-restart-proof.json
+3354dd2b76f0ffd1da16e5445091d6ec039d2b3f245d9c336115f72915a9b392  ref/os-transport/ice-tcp-restart-system.log
+10a411f533311571a6db63fe328d47c29d054727db2dafcbc434bfa3357e1bf0  ref/os-transport/ice-tcp-restart-ipv6.log

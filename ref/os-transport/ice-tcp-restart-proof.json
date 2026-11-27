@@ -1,0 +1,123 @@
+{
+  "date": "2026-11-27",
+  "prototype_root": "/private/tmp/webtorrent-tcp-restart-work",
+  "prototype_commit": "26b0870",
+  "runtime_commit": "4a19399",
+  "loaded_by_cli": false,
+  "source_bytes": 557685,
+  "authored_c_bytes": 8191,
+  "interfaces": 4730,
+  "sessions": [
+    {
+      "id": 9652,
+      "exit": 0
+    },
+    {
+      "id": 36273,
+      "exit": 0
+    },
+    {
+      "id": 97843,
+      "exit": 0
+    }
+  ],
+  "cases": [
+    {
+      "shell": "dash",
+      "root": "/private/tmp/webtorrent-rtc-magnet.ZwwRUiC0",
+      "verified_payload_bytes": 40000,
+      "ends": {
+        "client": {
+          "old_socket": "1",
+          "new_socket": "3",
+          "old_owner": "37887",
+          "peer_verification_tag": "1305282585",
+          "identity_preservation_checked_by_successful_fixture": true,
+          "owner_exit": "0"
+        },
+        "answer": {
+          "old_socket": "2",
+          "new_socket": "3",
+          "old_owner": "35341",
+          "peer_verification_tag": "3217167646",
+          "identity_preservation_checked_by_successful_fixture": true,
+          "owner_exit": "0"
+        }
+      }
+    },
+    {
+      "shell": "/bin/sh",
+      "root": "/private/tmp/webtorrent-rtc-magnet.WmDmRxZK",
+      "verified_payload_bytes": 40000,
+      "ends": {
+        "client": {
+          "old_socket": "2",
+          "new_socket": "3",
+          "old_owner": "42643",
+          "peer_verification_tag": "2142841645",
+          "identity_preservation_checked_by_successful_fixture": true,
+          "owner_exit": "0"
+        },
+        "answer": {
+          "old_socket": "1",
+          "new_socket": "3",
+          "old_owner": "47361",
+          "peer_verification_tag": "3308179642",
+          "identity_preservation_checked_by_successful_fixture": true,
+          "owner_exit": "0"
+        }
+      }
+    },
+    {
+      "shell": "dash",
+      "host": "::1",
+      "root": "/private/tmp/webtorrent-rtc-magnet.vpal5K5J",
+      "fixture_commit": "26b0870",
+      "verified_payload_bytes": 40000,
+      "ends": {
+        "client": {
+          "old_socket": "2",
+          "new_socket": "4",
+          "old_owner": "48531",
+          "peer_verification_tag": "712822161",
+          "identity_preservation_checked_by_successful_fixture": true,
+          "owner_exit": "0"
+        },
+        "answer": {
+          "old_socket": "1",
+          "new_socket": "3",
+          "old_owner": "50960",
+          "peer_verification_tag": "2521080587",
+          "identity_preservation_checked_by_successful_fixture": true,
+          "owner_exit": "0"
+        }
+      }
+    }
+  ],
+  "scope": [
+    "New ICE credentials and TCP-only SDP; stable fingerprint and SCTP port",
+    "Previously selected owned sockets remain ready and live while restart signaling is pending, including a deliberately delayed answer",
+    "Both endpoints commit new selected TCP sockets and report restart1 done",
+    "Original live native DTLS process, SCTP IDs, key and peer verification tag remain unchanged with ESTABLISHED state at restart commit",
+    "Old TCP owners and registry links retire within15 seconds after commit",
+    "Post-restart v2 torrent payload bytes and graceful phase owners verify"
+  ],
+  "limits": [
+    "Real CLI-to-CLI browser transport path; no independent Safari/WebRTC run",
+    "Old-socket liveness during signaling is checked; continuous application payload during nomination is not yet demonstrated",
+    "Optional simultaneous-open same-socket SDP reuse is not advertised by this fixture",
+    "Mixed-carrier transitions and independent concurrent controller-pair isolation remain separate checks",
+    "Normal CLI cleanup removes its live peer directory; preservation was asserted before release by the pinned fixture, while old snapshots and final socket IDs remain in tracker artifacts"
+  ],
+  "fixture_sha256": {
+    "test/rtc-magnet-exchange.sh": "39f2dd320232bb2632d510f76f040c3dad5af20379532f8552942846fd6d8ce7",
+    "test/rtc-tcp-restart-download.sh": "f872a9b866ab1e6dacd0a1bee01c59241100d0132b827c7d504b8f389a22e656",
+    "test/rtc-tcp-restart.sh": "563cc71d2723161f77c696b14f9b9ba05feda08e669f913622a888d7c786a839",
+    "test/rtc-tcp-restart-state.sh": "c7afed9e72eb558a0f7d5ed3d3ff85f5fd9269af8524ddd4aa8928b7545674f2"
+  },
+  "ipv4_fixture_commit": "7ad7f3c",
+  "ipv6_fixture_sha256": {
+    "test/rtc-tcp-local.sh": "56739482ddfbbd5699d2764451de67b12b1ebdc9dafdfe5cb4077711c5bab354",
+    "test/rtc-magnet-exchange.sh": "a363d87871216d80f8e2b677864e22f49aae6e971766500d6ffdc36651904b54"
+  }
+}
