@@ -1,0 +1,4 @@
+PASS: dash live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 1)
+PASS: dash live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 0)
+PASS: /bin/sh live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 1)
+PASS: /bin/sh live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 0)

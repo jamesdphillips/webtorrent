@@ -851,3 +851,5 @@ Quoted-program-safe shell indentation,2026-11-27: original2812 and26035 terminal
 RFC6347 record-format source,2026-11-27: exact fixed numbered RFC Editor text URL. Raw bytes and notices preserved; SHA256SUMS pins the body. Wayback availability API inaccessible. Used for local outgoing-record tracking only; DTLS cryptography stays with the OS.
 
 DTLS record-order prototype,2026-11-27: original65106 terminal0; both-shell125 checks and four native carrier cases. Unit and live ciphertext-order oracles agree. Ciphertext record ordinals alone do not prove plaintext identity; runtime correlation and automatic PMTU cancellation remain open.
+
+SCTP DATA-budget wiring,2026-11-27: original15469 and81204 terminal0; same-path shrink preserves outstanding bytes and adjusts new fragment sizes before scheduler charge. Native default-size transfers pass both formats; they do not prove live PMTU discovery. Prior reactor reset/reuse session82884 terminal0, both shells/formats, with no browser claim.

@@ -294,3 +294,7 @@ e520e8ba9e749f616ea215d31d848fcac6cfef31a08b9b474b002ec14101c294  ref/os-transpo
 16c851f2ee94586e653566cc3276c6c58256f0b54f3331a68784a6d55357104b  ref/os-transport/rfc6347.txt
 1bae1e5b820aa6232fa4be905ac1bd5aa88fb8dafac0a28ab897e796522f2441  ref/os-transport/dtls-wire-proof.json
 10a01b6af2c35358072393d2c7944d621edbfa366ba6d7d9619848216f26fc56  ref/os-transport/dtls-wire-regression.log
+98171deb4fb0e637d1f795c7d894405b7548c0c30ef6138f20c8bc5a40d0b45a  ref/os-transport/data-mtu-regression.log
+4078f519081bd406ca55d14308b9a4c7b8feea0d9fb1cc1551f8c17ac5f71063  ref/os-transport/data-mtu-native.log
+38ed582e257630500a9ce9faa88924871bb6b77241a41953f7495f5661415c60  ref/os-transport/data-mtu-reset-recheck.log
+75ec92744b8339961247f05b0130caee763421514d56045600285da02e7b5c56  ref/os-transport/data-mtu-proof.json

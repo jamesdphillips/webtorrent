@@ -1,0 +1,96 @@
+{
+  "date_utc": "2026-11-27T10:23:16.369739+00:00",
+  "base_revision": "698fc92",
+  "source_bytes": 520618,
+  "interfaces_bytes": 4730,
+  "c_bytes": 8191,
+  "regression_session": 15469,
+  "regression_exit": 0,
+  "shells": [
+    "dash",
+    "/bin/sh"
+  ],
+  "checks_per_mtu_case": 8440,
+  "source_sha256": {
+    "lib/sctp/send-state.awk": "0975dc94804eae326ff79f39ec879d373c1270e033a8131860f5cb3fa243a7ee",
+    "lib/rtc/channel.awk": "d2c22c2f9ce8a537b2e19c06694d1404a4d775fe8299331914b80f90e6d9ff50",
+    "lib/rtc/channel-app-control.awk": "12107c550a13a7ed3ba109c0633e68de87d1af866dcb03b4a1ee5c359281d637",
+    "lib/rtc/channel-app-schedule.awk": "e944623f3fe77d5e4ae196629d07824866421f43d0e150ab530d1f8c99bf990c",
+    "lib/rtc/channel-app-send.awk": "5d063c813446e00316ef15ffdabfbab1db02921c90ebe710167abdf17e8085f6",
+    "test/rtc-sender.sh": "528dfdc1728d73743dca80877bc015a89b86278b878f15b3d4acb89cf54eb1f6",
+    "test/rtc-sender-mtu.awk": "b5bd933e9ad4c13ba18b4c828356c5f372103afdd68c4a114711410a525e5af7"
+  },
+  "reset_recheck": {
+    "session": 82884,
+    "exit": 0,
+    "base_revision": "698fc92",
+    "modes": [
+      "DATA",
+      "I-DATA"
+    ],
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "scope": "Connected native reactor processes with binary wire forwarding, not DTLS or browser interoperability."
+  },
+  "scope": "New DATA/I-DATA payloads and scheduler service honor explicit aligned SCTP budgets; outstanding TSNs retain original bytes, flight and congestion credit. Default1024-byte payload unchanged. Internal data-mtu reactor event exists; PMTU probe discovery, automatic transport binding, path-change congestion restart and control-packet budgeting remain open.",
+  "native_session": 81204,
+  "native_exit": 0,
+  "native": [
+    {
+      "mode": "I-DATA",
+      "bytes": 40000,
+      "sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "phases": [
+        {
+          "phase": 1,
+          "statuses": {
+            "owner": 0,
+            "client_owner": 0,
+            "handler": 0
+          },
+          "association": "CLOSED",
+          "shutdown": "complete"
+        },
+        {
+          "phase": 2,
+          "statuses": {
+            "owner": 0,
+            "client_owner": 0,
+            "handler": 0
+          },
+          "association": "CLOSED",
+          "shutdown": "complete"
+        }
+      ]
+    },
+    {
+      "mode": "DATA fallback",
+      "bytes": 40000,
+      "sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "phases": [
+        {
+          "phase": 1,
+          "statuses": {
+            "owner": 0,
+            "client_owner": 0,
+            "handler": 0
+          },
+          "association": "CLOSED",
+          "shutdown": "complete"
+        },
+        {
+          "phase": 2,
+          "statuses": {
+            "owner": 0,
+            "client_owner": 0,
+            "handler": 0
+          },
+          "association": "CLOSED",
+          "shutdown": "complete"
+        }
+      ]
+    }
+  ]
+}

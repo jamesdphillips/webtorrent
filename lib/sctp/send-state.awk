@@ -4,7 +4,7 @@ function sctp_send_init(s,first,window,now){
 	array_clear(s)
 	s["ready"]=1;s["ack"]=u32_delta(first,1);s["next"]=first
 	s["clock"]=now;s["rto"]=1000;s["window"]=s["advertised"]=window
-	s["pmdcs"]=1040;s["cwnd"]=4160;s["ssthresh"]=4294967295;s["tail"]=63
+	s["payload"]=1024;s["pmdcs"]=1040;s["cwnd"]=4160;s["ssthresh"]=4294967295;s["tail"]=63
 	if(!window)s["probe-due"]=now+1000
 	return 1
 }
@@ -19,7 +19,7 @@ function sctp_send_forget(s,id,    keys,n,i){
 }
 # Returns slot 0..63, or -1 if new DATA must wait. Caller retains immutable bytes.
 function sctp_send_start(s,size,now,probe,    id){
-	if(!sctp_send_time(s,now)||!uint(size,1024)||!size||(probe!=0&&probe!=1)||s["count"]>=64||s["marked"]||s["timeout-hold"])return -1
+	if(!sctp_send_time(s,now)||!uint(size,s["payload"])||!size||(probe!=0&&probe!=1)||s["count"]>=64||s["marked"]||s["timeout-hold"])return -1
 	if(s["count"]&&s[(s["head"]+0)%64,"probe"])return -1
 	s["clock"]=now;sctp_send_idle(s,now)
 	if(s["flight"]>=s["cwnd"])return -1
@@ -35,4 +35,10 @@ function sctp_send_start(s,size,now,probe,    id){
 	s["last-send"]=now;s["sent-any"]=1;s["idle-periods"]=0
 	if(s["count"]>s["peak"])s["peak"]=s["count"]
 	return id
+}
+# A same-path SCTP packet budget affects only future DATA chunks.
+function sctp_send_mtu(s,n,    payload){
+	if(!s["ready"]||s["failed"]||!uint(n,4096)||n<36||n%4)return 0
+	payload=n-28-4*s["idata"];if(payload>1024)payload=1024
+	s["payload"]=payload;s["pmdcs"]=16+4*s["idata"]+payload;return 1
 }

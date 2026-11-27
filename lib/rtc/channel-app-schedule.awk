@@ -2,7 +2,7 @@ function app_schedule(    i,id,sid,size,weight,seen){
 	for(i=0;i<aq["count"];i++){
 		id=(aq["head"]+i)%128;sid=aq[id,"sid"]
 		if(aq[id,"cancelled"]||aq[id,"sent"]>=aq[id,"size"]||(sid in seen))continue
-		seen[sid]=1;size=aq[id,"size"]-aq[id,"sent"];if(size>1024)size=1024
+		seen[sid]=1;size=aq[id,"size"]-aq[id,"sent"];if(size>tx["payload"])size=tx["payload"]
 		if(tx["window"]&&size>tx["window"])size=tx["window"]
 		if(!(sid in wq)||schedule[sid,"id"]!=id||schedule[sid,"size"]!=size){
 			sctp_wfq_cancel(wq,sid);weight=channels[sid,"priority"]+0;if(!weight)weight=1

@@ -35,7 +35,7 @@ function channel_emit(b,n,    i,size){
 		channel_receive(packet,n)
 	}else if($1=="shutdown"){
 		print (started&&rx_ready&&NF==2&&shutdown_open(association,now,tx["rto"])?"ACCEPTED":"REJECTED")>app_status;close(app_status)
-	}else if($1=="open"||$1=="send"||$1=="consume"||$1=="close"){
+	}else if($1=="open"||$1=="send"||$1=="consume"||$1=="close"||$1=="data-mtu"){
 		print (app_command()?"ACCEPTED":"REJECTED")>app_status;close(app_status)
 	}else if($1=="cookie-signed"||$1=="cookie-verified"||$1=="cookie-rejected"){
 		if(NF!=($1=="cookie-rejected"?2:3)||!started)exit 1

@@ -24,7 +24,7 @@ function app_pump(    batch,id,size,left,slot,probe,tries,result,u,seq,n){
 		}else{
 			if(!aq["unsent"])break
 			id=(association["idata"]?app_schedule():aq["send-head"]);if(id<0)break
-			left=aq[id,"size"]-aq[id,"sent"];size=(association["idata"]?schedule[aq[id,"sid"],"size"]:(left>1024?1024:left));probe=0
+			left=aq[id,"size"]-aq[id,"sent"];size=(association["idata"]?schedule[aq[id,"sid"],"size"]:(left>tx["payload"]?tx["payload"]:left));probe=0
 			if(size>tx["window"]){
 				if(!tx["advertised"]&&!tx["count"])probe=1
 				else if(tx["window"]&&!tx["count"]){
