@@ -99,7 +99,7 @@
     "Previously selected owned sockets remain ready and live while restart signaling is pending, including a deliberately delayed answer",
     "Both endpoints commit new selected TCP sockets and report restart1 done",
     "Original live native DTLS process, SCTP IDs, key and peer verification tag remain unchanged with ESTABLISHED state at restart commit",
-    "Old TCP owners and registry links retire within15 seconds after commit",
+    "Old TCP owner processes retire within15 seconds after commit; the original registry-link check was insufficient",
     "Post-restart v2 torrent payload bytes and graceful phase owners verify"
   ],
   "limits": [
@@ -119,5 +119,6 @@
   "ipv6_fixture_sha256": {
     "test/rtc-tcp-local.sh": "56739482ddfbbd5699d2764451de67b12b1ebdc9dafdfe5cb4077711c5bab354",
     "test/rtc-magnet-exchange.sh": "a363d87871216d80f8e2b677864e22f49aae6e971766500d6ffdc36651904b54"
-  }
+  },
+  "correction": "Retained dash artifacts reveal a dangling passive socket2 registry in answerer-2. The original -e-only assertion missed broken symlinks; owner process retirement still holds, but complete registry retirement was not established. See tcp-retire-proof.json for reproduced failure and the pending live-tested fix."
 }
