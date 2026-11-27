@@ -2,7 +2,7 @@
 
 Edit shipped code under `lib/rtc`. Older prototypes live on `prototype/rtc`.
 
-Branch `interleave-receive` adds tested [SCTP](glossary.md#sctp) receipt/storage and [sender primitives](sctp-isend.md). Live sender, weighted scheduling, capability binding, reset and full multi-stream buffer progress remain. I-DATA is disabled.
+Branch `interleave-receive` adds tested [SCTP](glossary.md#sctp) receipt/storage and [sender primitives](sctp-isend.md). Live sender, [scheduling](sctp-wfq.md), capability binding, reset and full multi-stream buffer progress remain. I-DATA is disabled.
 
 V1/v2/hybrid [WebRTC](glossary.md#webrtc) downloads pass both shells on loopback. The full default suite passes on `03a65a7`; concurrent startup failures remain unexplained. [Proof](../ref/os-transport/dtls-startup-proof.json).
 
