@@ -1,0 +1,33 @@
+BEGIN{
+	init(0)
+	check(pr_send_queue(tx,0,2,10,0)&&pr_send_queue(tx,1,2,10,0),"two timed partial messages")
+	n=fragment(0,0,0,0,0,0,1);check(sctp_irx_put(rx,p,13,n)==1,"ordered acknowledged prefix")
+	n=fragment(1,1,0,1,0,0,2);check(sctp_irx_put(rx,p,13,n)==1,"unordered acknowledged prefix")
+	check(ack(1)==2&&!tx["count"]&&rx["used"]==2,"all prefix TSNs cumulatively acknowledged")
+	check(pr_send_expire(tx,10)==2&&tx["count"]==2&&!tx["flight"],"independent terminal markers reserved")
+	check(!(("building",0) in tx)&&!(("building",1) in tx),"both stream locks released")
+	check(!pr_send_emit(tx,p,5001,5000,102,10,27),"I-FORWARD entry must fit")
+	n=pr_send_emit(tx,p,5001,5000,102,10,28)
+	check(n==28&&sctp_valid(p,n,102)&&p[13]==194&&be_get(p,17,4)==2&&be_get(p,21,2)==0&&be_get(p,23,2)==0,"budget clips to ordered marker")
+	check(sctp_irx_forward(rx,p,n,13)==1&&rx["used"]==1&&sctp_irx_next(rx,0,0)==1,"ordered partial payload released")
+	check(ack(11)==2&&pr_send_close(tx,0),"first marker acknowledged")
+	n=pr_send_emit(tx,p,5001,5000,102,12,28)
+	check(n==28&&p[13]==194&&be_get(p,17,4)==3&&be_get(p,21,2)==1&&be_get(p,23,2)==1,"unordered MID included in I-FORWARD")
+	check(sctp_irx_forward(rx,p,n,13)==1&&!rx["used"]&&sctp_irx_next(rx,1,1)==1,"unordered partial payload released")
+	check(ack(13)==2&&pr_send_close(tx,1)&&!tx["count"]&&!tx["messages"],"both expired messages retire")
+	# Full ring: multiple cancelled streams must keep their pending markers.
+	init(0);tx["cwnd"]=65536
+	for(m=0;m<3;m++)check(pr_send_queue(tx,m,m?2:0,m?10:0,0),"full ring queue")
+	for(i=0;i<62;i++)check(pr_send_start(tx,0,1,0,0,2,0,1,i==61)==i,"reliable prefix fills ring")
+	check(pr_send_start(tx,1,1,0,0,0,0,1,0)==62&&pr_send_start(tx,2,1,0,0,1,0,0,0)==63,"two unfinished streams fill remaining slots")
+	check(pr_send_expire(tx,10)==2&&tx["m",1,"tail"]&&tx["m",2,"tail"]&&tx["count"]==64,"both terminal reservations wait")
+	check(sctp_send_ack(tx,0,131072,g,0,11)==2&&tx["count"]==64&&tx[0,"virtual"]&&tx["m",2,"tail"],"one free slot leaves the other marker pending")
+	check(sctp_send_ack(tx,1,131072,g,0,12)==2&&tx["count"]==64&&tx[1,"virtual"],"next free slot serves the other cancelled stream")
+	check(sctp_send_ack(tx,61,131072,g,0,13)==2&&tx["count"]==4&&tx[0,"virtual"]&&tx[1,"virtual"],"reliable prefix releases both terminal markers")
+	check(tx[0,"tsn"]==64&&tx[1,"tsn"]==65&&!tx["m",1,"tail"]&&!tx["m",2,"tail"],"each pending message gets one distinct terminal TSN")
+	check(pr_send_close(tx,0),"reliable prefix retires")
+	n=pr_send_emit(tx,p,5001,5000,102,14,1200)
+	check(n==36&&sctp_valid(p,n,102)&&sctp_iforward_fields(p,n,13,f)&&f["count"]==2&&f["cum"]==65,"combined I-FORWARD covers interleaved abandoned TSNs")
+	check(sctp_send_ack(tx,65,131072,g,0,15)==2&&pr_send_close(tx,1)&&pr_send_close(tx,2)&&!tx["count"]&&!tx["messages"],"full ring abandonment drains")
+	print "PASS: interleaved expiry, ordered/unordered I-FORWARD, clipped budgets and simultaneous pending terminal markers ("checks" checks)"
+}

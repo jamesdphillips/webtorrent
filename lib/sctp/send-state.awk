@@ -28,7 +28,7 @@ function sctp_send_start(s,size,now,probe,    id){
 	else if(size>s["window"])return -1
 	id=(s["tail"]+1)%64;s["tail"]=id;s["count"]++;s["active"]=1
 	s[id,"tsn"]=s["next"];s["next"]=(s["next"]+1)%4294967296
-	s[id,"size"]=size;s[id,"wire"]=16+4*int((size+3)/4);s[id,"sent"]=now
+	s[id,"size"]=size;s[id,"wire"]=16+4*s["idata"]+4*int((size+3)/4);s[id,"sent"]=now
 	s[id,"probe"]=probe+0;s[id,"inflight"]=1;s["flight"]+=s[id,"wire"]
 	s["window"]=(s["window"]>size?s["window"]-size:0);s["clock"]=now
 	if(!s["due"])s["due"]=now+s["rto"]

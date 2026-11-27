@@ -1,10 +1,10 @@
 function sctp_send_idle(s,now,    periods){
-	if(!s["sent-any"]||s["flight"]||s["marked"]||s["cwnd"]<=4160)return
+	if(!s["sent-any"]||s["flight"]||s["marked"]||s["cwnd"]<=4*s["pmdcs"])return
 	periods=int((now-s["last-send"])/s["rto"])-s["idle-periods"]
 	if(periods<=0)return
 	if(!s["idle-periods"])s["ssthresh"]=s["cwnd"]
 	s["idle-periods"]+=periods;if(periods>32)periods=32
-	s["cwnd"]/=2^periods;if(s["cwnd"]<4160)s["cwnd"]=4160
+	s["cwnd"]/=2^periods;if(s["cwnd"]<4*s["pmdcs"])s["cwnd"]=4*s["pmdcs"]
 }
 function sctp_send_grow(s,bytes,flight,    add,old){
 	if(!bytes||s["recovery"])return
@@ -18,6 +18,6 @@ function sctp_send_grow(s,bytes,flight,    add,old){
 	}
 }
 function sctp_send_reduce(s,timeout){
-	s["ssthresh"]=s["cwnd"]/2;if(s["ssthresh"]<4160)s["ssthresh"]=4160
-	s["cwnd"]=(timeout?1040:s["ssthresh"]);s["partial"]=0
+	s["ssthresh"]=s["cwnd"]/2;if(s["ssthresh"]<4*s["pmdcs"])s["ssthresh"]=4*s["pmdcs"]
+	s["cwnd"]=(timeout?s["pmdcs"]:s["ssthresh"]);s["partial"]=0
 }
