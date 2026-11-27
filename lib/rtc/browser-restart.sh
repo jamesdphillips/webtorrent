@@ -1,3 +1,4 @@
+. "$ICE_ROOT/browser-peer-limit.sh"
 . "$ICE_ROOT/browser-description.sh"
 . "$ICE_ROOT/browser-restart-input.sh"
 . "$ICE_ROOT/browser-restart-stage.sh"
@@ -48,6 +49,8 @@ browser_restart_tick() {
 				restart_state=await-answer;restart_limit=$(($(transport_now "$udp_binary")+50000))
 			else
 				cp "$restart_stage/remote-plan" "$restart_stage/gather/remote-plan.next"&&mv "$restart_stage/gather/remote-plan.next" "$restart_stage/gather/remote-plan"||return 1
+				peer_limit_code=0;browser_peer_limit||peer_limit_code=$?
+				case $peer_limit_code in 0) ;;2) return 0;;*) return 1;;esac
 				browser_restart_describe answer||return 1;restart_state=resolve
 			fi;;
 		resolve) [ ! -f "$restart_stage/gather/remote-ready" ]||browser_restart_apply;;

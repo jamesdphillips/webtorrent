@@ -59,3 +59,4 @@ pair_state a CLOSED;pair_state b CLOSED
 for side in a b;do : >"$work/$side/stop";done
 wait "$left";left=;wait "$right";right=
 printf 'PASS: %s binds peer SCTP port, enforces asymmetric message caps and DCEP bound, preserves exact/empty payloads (%s interleaving)\n' "$peer_shell" "$CHANNEL_INTERLEAVING"
+"$peer_shell" test/rtc-stream-limit.sh "$CHANNEL_INTERLEAVING"

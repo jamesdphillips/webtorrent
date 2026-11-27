@@ -1,0 +1,61 @@
+set -eu
+LC_ALL=C;export LC_ALL
+cd "$(dirname "$0")/.."
+RTC_CHANNEL_LIMIT=yes;export RTC_CHANNEL_LIMIT
+LIB_DIR=$PWD/lib;ICE_ROOT=${RTC_STREAM_RUNTIME-$LIB_DIR/rtc};export LIB_DIR ICE_ROOT
+. "$LIB_DIR/native/build-datagram.sh"
+. "$LIB_DIR/core/clock.sh"
+. "$LIB_DIR/core/children.sh"
+. ./test/rtc-channel-pair.sh
+work=$(mktemp -d /tmp/webtorrent-stream-limit.XXXXXXXX)
+left=;right=;adapter=;sink=
+clean() {
+    result=$?;trap '' INT HUP TERM
+    stop_children "$adapter" "$sink" "$left" "$right"
+    exec 3>&-
+    if [ "$result" -eq 0 ] && [ "${KEEP_WORK-no}" != yes ];then rm -rf "$work"
+    else printf 'Stream limit files: %s\n' "$work" >&2;fi
+}
+trap clean 0
+trap 'exit 143' INT HUP TERM
+stream_wait_file() {
+    until [ -f "$1" ];do
+        if [ -f "$work/a/stream.status" ];then
+            printf 'FAIL: adapter exited before graceful reset shutdown: ' >&2
+            cat "$work/a/stream.status" >&2;return 1
+        fi
+        kill -0 "$adapter";pair_pump
+    done
+}
+CHANNEL_INTERLEAVING=${1-yes}
+case $CHANNEL_INTERLEAVING in yes) expected=1;;no) expected=0;;*) exit 2;;esac
+export CHANNEL_INTERLEAVING
+build_datagram "$work/clock"
+peer_shell=${RTC_METADATA_SHELL-dash};export peer_shell
+: >"$work/empty"
+awk 'BEGIN{for(i=0;i<4096;i++)printf "%c",i%256}' >"$work/payload"
+hex=$(od -An -v -tx1 "$work/payload" | tr -d ' \n')
+for side in a b;do
+    mkdir "$work/$side"
+    printf '5000 65536\n' >"$work/$side/sctp"
+    printf '0\n' >"$work/$side/offset";printf '0\n' >"$work/$side/request"
+    printf '1\n' >"$work/$side/notice"
+done
+CHANNEL_ASSOC_MODE=active CHANNEL_DTLS_CLIENT=yes "$peer_shell" test/rtc-channel-peer.sh \
+    "$work/a" "$work/clock" "$$" >"$work/a.log" 2>&1 &left=$!
+CHANNEL_ASSOC_MODE=passive CHANNEL_DTLS_CLIENT=no "$peer_shell" test/rtc-channel-peer.sh \
+    "$work/b" "$work/clock" "$$" >"$work/b.log" 2>&1 &right=$!
+deadline=$(($(transport_now "$work/clock")+180000))
+pair_wait_file "$work/a/actors";pair_wait_file "$work/b/actors"
+pair_state a ESTABLISHED;pair_state b ESTABLISHED
+awk -v mode="$expected" '$21==1&&$26==mode{ok=1}END{exit !ok}' "$work/a/app.metrics"
+mkfifo "$work/application.in" "$work/application.out"
+exec 3<>"$work/application.in"
+cat "$work/application.out" >"$work/received" 3>&- &sink=$!
+"$peer_shell" "$ICE_ROOT/channel-stream.sh" "$work/a" 1 accept "$left" \
+    <"$work/application.in" >"$work/application.out" 3>&- 2>"$work/adapter.log" &adapter=$!
+stream_wait_file "$work/a/stream/ready"
+pair_command b open 1 - -
+pair_notice b OPEN "$work/empty" 1
+stream_wait_file "$work/a/stream/open"
+. ./test/rtc-stream-limit-transfer.sh

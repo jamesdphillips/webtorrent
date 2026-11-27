@@ -7,15 +7,17 @@ traffic_wait() (
  done
 )
 wait_file(){ traffic_wait "$1"; }
-traffic_post() (
- side=$1;shift
+traffic_expect() (
+ expected=$1;side=$2;shift 2
  read -r index <"$base/$side/request"||exit 1
  printf '%s\n' "$*" >"$base/$side/commands/.next"||exit 1
  mv "$base/$side/commands/.next" "$base/$side/commands/$index"||exit 1
  traffic_wait "$base/$side/responses/$index"||exit 1
- [ "$(cat "$base/$side/responses/$index")" = ACCEPTED ]||exit 1
+ [ "$(cat "$base/$side/responses/$index")" = "$expected" ]||exit 1
  printf '%s\n' "$((index+1))" >"$base/$side/request"
 )
+traffic_post(){ traffic_expect ACCEPTED "$@"; }
+traffic_reject(){ traffic_expect REJECTED "$@"; }
 traffic_notice() (
  side=$1;wanted=$2;payload=$3
  read -r serial <"$base/$side/notice"||exit 1
@@ -33,11 +35,13 @@ traffic_notice() (
  printf '%s\n' "$((serial+1))" >"$base/$side/notice"
 )
 traffic_roundtrip() {
- awk -v phase="$1" 'BEGIN{for(i=0;i<512;i++)printf "%c",(i+phase)%256}' >"$base/payload"||return 1
+ traffic_size=512
+ if [ "$1" -ge 3 ]&&[ -n "${RTC_TRAFFIC_NEW_LIMIT-}" ]&&[ "$RTC_TRAFFIC_NEW_LIMIT" -lt 512 ];then traffic_size=$RTC_TRAFFIC_NEW_LIMIT;fi
+ awk -v phase="$1" -v n="$traffic_size" 'BEGIN{for(i=0;i<n;i++)printf "%c",(i+phase)%256}' >"$base/payload"||return 1
  hex=$(od -An -v -tx1 "$base/payload"|tr -d ' \n')||return 1
  traffic_post a send "$sid" 53 "$hex"&&traffic_notice b MESSAGE "$base/payload"||return 1
  traffic_post b send "$sid" 53 "$hex"&&traffic_notice a MESSAGE "$base/payload"||return 1
- printf '%s 512 512\n' "$1" >>"$base/verified"
+ printf '%s %s %s\n' "$1" "$traffic_size" "$traffic_size" >>"$base/verified"
 }
 traffic_unchanged() {
  for peer in client answer;do
@@ -53,3 +57,19 @@ traffic_closed() (
   sleep .02
  done
 )
+traffic_sdp_forward() {
+ if [ -n "${RTC_TRAFFIC_NEW_LIMIT-}" ];then
+  awk -v n="$RTC_TRAFFIC_NEW_LIMIT" '{if($0~/^a=max-message-size:/)$0="a=max-message-size:"n;print}' "$1" >"$2"
+ else cp "$1" "$2";fi
+}
+traffic_peer_limits() {
+ [ -n "${RTC_TRAFFIC_NEW_LIMIT-}" ]||return 0
+ for side in a b;do
+  read -r port limit <"$base/$side/sctp"||return 1
+  [ "$limit" = "$RTC_TRAFFIC_NEW_LIMIT" ]||return 1
+ done
+ awk -v n="$((RTC_TRAFFIC_NEW_LIMIT+1))" 'BEGIN{for(i=0;i<n;i++)printf "%c",i%256}' >"$base/oversize"||return 1
+ hex=$(od -An -v -tx1 "$base/oversize"|tr -d ' \n')||return 1
+ traffic_reject a send "$sid" 53 "$hex"&&traffic_reject b send "$sid" 53 "$hex"||return 1
+ printf 'PASS: changed SDP peer limits apply in both directions and reject oversized sends\n'
+}

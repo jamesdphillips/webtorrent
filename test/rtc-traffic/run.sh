@@ -3,6 +3,7 @@ set -eu
 LC_ALL=C;export LC_ALL
 project=${RTC_PROJECT-$(pwd)};cd "$project"
 TRAFFIC_ROOT=${TRAFFIC_ROOT-$(cd "$(dirname "$0")"&&pwd)}
+case ${RTC_TRAFFIC_NEW_LIMIT-} in '') ;;0*|*[!0-9]*) exit 2;;*) [ "$RTC_TRAFFIC_NEW_LIMIT" -le 65536 ]||exit 2;;esac
 LIB_DIR=$project/lib;PROJECT_TEST_ROOT=$project/test;export LIB_DIR PROJECT_TEST_ROOT
 . "$LIB_DIR/core/children.sh"
 . "$LIB_DIR/core/clock.sh"

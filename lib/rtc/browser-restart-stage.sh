@@ -25,6 +25,8 @@ browser_restart_fail() {
 	restart_state=failed
 }
 browser_restart_apply() {
+ peer_limit_code=0;browser_peer_limit||peer_limit_code=$?
+ case $peer_limit_code in 0) ;;2) return 0;;*) return 1;;esac
 	read -r next_own_ufrag next_own_password <"$restart_stage/gather/credentials"||return 1
 	read -r next_remote_ufrag <"$restart_stage/ufrag"&&read -r next_password <"$restart_stage/password"||return 1
 	ice_event restart "$(transport_now "$udp_binary")" "$next_own_ufrag" "$next_own_password" "$next_remote_ufrag"||return 1

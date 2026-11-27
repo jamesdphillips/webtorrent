@@ -17,7 +17,7 @@ traffic_wait "$contact/restart.out.ready"
 rtc_restart_sdp "$contact/offer.sdp" "$contact/restart.out.sdp"
 traffic_unchanged
 traffic_roundtrip 2
-cp "$contact/restart.out.sdp" "$answer/restart.in.sdp"
+traffic_sdp_forward "$contact/restart.out.sdp" "$answer/restart.in.sdp"
 rtc_restart_signal "$answer" remote-offer
 traffic_wait "$answer/restart.out.ready"
 [ "$(cat "$answer/restart.out.meta")" = '1 answer' ]
@@ -32,7 +32,7 @@ done
 traffic_unchanged
 traffic_roundtrip 3
 traffic_unchanged
-cp "$answer/restart.out.sdp" "$contact/restart.in.sdp"
+traffic_sdp_forward "$answer/restart.out.sdp" "$contact/restart.in.sdp"
 rtc_restart_signal "$contact" remote-answer
 for peer in client answer;do
  restart_root=$contact;[ "$peer" != answer ]||restart_root=$answer
@@ -42,6 +42,7 @@ for peer in client answer;do
 done
 case $RTC_TRAFFIC_CARRIER in tcp) rtc_tcp_path;;mixed) rtc_tcp_selected;;esac
 traffic_roundtrip 4
+traffic_peer_limits
 traffic_post a shutdown
 traffic_closed "$contact"
 traffic_closed "$answer"

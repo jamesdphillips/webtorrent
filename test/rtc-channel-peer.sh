@@ -30,6 +30,12 @@ printf '%s\n' "$channel" "$channel_guard" "$guard" >"$root/actors"
 while [ ! -f "$root/stop" ];do
     kill -0 "$channel"
     peer_step_time=$(transport_now "$udp_binary")
+    if [ "${RTC_CHANNEL_LIMIT-no}" = yes ]&&[ -s "$root/limit.request" ];then
+        read -r requested_limit <"$root/limit.request"
+        channel_event peer-limit "$peer_step_time" "$requested_limit"
+        [ "$(cat "$root/app.status")" = ACCEPTED ]
+        rm "$root/limit.request";: >"$root/limit.applied"
+    fi
     channel_tick
     if [ -n "${RTC_CHANNEL_CLOCK-}" ];then
         printf '%s\n' "$peer_step_time" >"$root/clock-seen.next"

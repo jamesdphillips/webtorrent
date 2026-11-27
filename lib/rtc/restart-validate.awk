@@ -19,9 +19,8 @@ function bounded(text){return text~/^[0-9]+$/&&!greater(decimal(text),"922337203
 /^a=tls-id:/{tls[side]=substr($0,10);if(++tls_count[side]!=1||length(tls[side])<20||length(tls[side])>255||tls[side]!~/^[A-Za-z0-9+\/_-]+$/)bad=1}
 /^a=setup:/{setup[side]=substr($0,9);if(++setup_count[side]!=1)bad=1}
 /^a=sctp-port:/{port[side]=substr($0,13)}
-/^a=max-message-size:/{size[side]=substr($0,20)}
 END{
-	if(bad||side!=2||origins[1]!=1||origins[2]!=1||"x"session[1]!="x"session[2]||!greater(version[2],version[1])||media[1]!=1||media[2]!=1||mid[1]!=mid[2]||pin[1]==""||pin[1]!=pin[2]||tls[1]!=tls[2]||port[1]!=port[2]||size[1]!=size[2])exit 1
+	if(bad||side!=2||origins[1]!=1||origins[2]!=1||"x"session[1]!="x"session[2]||!greater(version[2],version[1])||media[1]!=1||media[2]!=1||mid[1]!=mid[2]||pin[1]==""||pin[1]!=pin[2]||tls[1]!=tls[2]||port[1]!=port[2])exit 1
 	if(tls[1]==""&&(m[1]!=m[2]||c[1]!=c[2]))exit 1
 	wanted=(client=="yes"?"passive":"active")
 	if(setup[2]!=wanted&&(kind!="offer"||setup[2]!="actpass"))exit 1
