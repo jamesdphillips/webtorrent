@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-27",
+  "integration_commit": "ea9e7fe",
+  "prototype_commit": "aa99a89",
+  "loaded_by_main_cli": false,
+  "observed_failure": {
+    "root": "/private/tmp/webtorrent-rtc-magnet.ZwwRUiC0",
+    "side": "answerer-2",
+    "old_socket": "2",
+    "link_target_exists": false,
+    "link_is_symlink": true,
+    "metadata_files": [
+      "open",
+      "ready",
+      "route"
+    ],
+    "role": "passive"
+  },
+  "cause": "Restart deletes a reaped passive owner directory before the broker sees its status/reaped files. The dangling link was invisible to the old -e-only fixture assertion.",
+  "change": "A missing owner directory now triggers connection loss, and retirement no longer waits for a reap file in a directory already deleted after owned-child shutdown.",
+  "checks": [
+    "Old broker fails the missing-directory regression",
+    "Both-shell new broker removes link and metadata exactly once",
+    "Queued media and STUN packets are preserved until drained",
+    "An existing passive owner directory is retained until its reap marker arrives"
+  ],
+  "source_bytes": 557880,
+  "c_bytes": 8191,
+  "interfaces": 4730,
+  "before_sha256": "00d917a8adf2aacaeb307b2946958049fda64b5d3008162cb823b93aa3072729",
+  "after_sha256": "d66affd78edd298e392669acaaf166079708a1b80ee4ed378d7a8cec84c5d2ad",
+  "limits": [
+    "The regression stubs the controller event response; actual ICE connection loss is covered by separate controller checks.",
+    "Strengthened live restart and mixed-carrier tests are pending; the full baseline suite is still active."
+  ]
+}

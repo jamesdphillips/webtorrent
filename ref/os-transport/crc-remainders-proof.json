@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-27",
+  "integration_commit": "78b38a0",
+  "prototype_commit": "89d1e93",
+  "loaded_by_main_cli": false,
+  "source_delta": 148,
+  "c_bytes": 8191,
+  "fixed_polynomials": [
+    3988292384,
+    2197175160
+  ],
+  "cache_bound_note": "Current callers use these two fixed polynomials and byte values0..255, giving at most512 remainders; this is not a restriction on arbitrary trusted add-on calls.",
+  "checks": "Published RFC3720 SCTP CRC32C and RFC5769 STUN fingerprint/HMAC vectors pass in dash and the system shell.",
+  "benchmark": {
+    "session": 31471,
+    "exit": 0,
+    "work": "20 checksums of4096 bytes with SCTP checksum field zeroed",
+    "checksum_sum": "33388586760",
+    "before": {
+      "real": 7.16,
+      "user": 3.34,
+      "system": 0.02,
+      "peak_rss_bytes": 1949696
+    },
+    "after": {
+      "real": 1.93,
+      "user": 0.88,
+      "system": 0.0,
+      "peak_rss_bytes": 1933312
+    },
+    "limits": "One sequential sample alongside the production full suite and static ICE checks. Peak RSS is similar; no memory reduction claim. No end-to-end transfer or concurrency speed claim."
+  },
+  "sha256": "e0225f9d14d23a914e8c44526ccabc8f4cd333aefb460b763d8787877ab25dda"
+}

@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "becb4c8",
+  "session": 64982,
+  "exit": 0,
+  "command": "dash test/all.sh",
+  "log_lines": 883,
+  "scope": "Complete baseline default suite: native torrent metadata/download/seeding/resume/discovery and UDP WebRTC/DTLS/SCTP, plus clock and lifecycle regressions.",
+  "skip": "Installed Transmission interoperability is explicitly opt-in and was skipped. This run is not an independent browser or NAT test.",
+  "post_start_changes": "Main gained approved add-on quota/docs and evidence commits while this ran; runtime source stayed identical to becb4c8. Both-shell new quota boundary tests and contribution checks passed separately.",
+  "not_covered": "tcp-integration runtime, CRC cache and newly imported TCP fixtures are separate unmerged work.",
+  "library_git_tree": "898a772c1c197dd977bfaace6b4afda29496c67c"
+}

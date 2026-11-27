@@ -4,4 +4,4 @@ The private [ICE](glossary.md#ice)-TCP prototype binds owned sockets to checks, 
 
 The [route proof](../ref/os-transport/ice-tcp-route-proof.json) records an earlier parallel failure. [Reduction checks](../ref/os-transport/ice-tcp-clean-proof.json) pass with the polling fix. [Restart checks](../ref/os-transport/ice-tcp-restart-proof.json) pass in both shells and over IPv6: old sockets survive signaling, new sockets are selected, association identity stays fixed and old owners retire.
 
-TCP stays private. Mixed carriers, concurrent pairs, continuous payload during nomination and independent browser checks remain. [Gathering](ice-tcp-gather.md).
+TCP stays private. A [registry cleanup fix](../ref/os-transport/tcp-retire-proof.json) awaits live checks. Mixed carriers, concurrent pairs, continuous payload during nomination and independent browser checks remain. [Gathering](ice-tcp-gather.md).

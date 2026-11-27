@@ -1,0 +1,4 @@
+PASS: SCTP CRC vectors, INIT encoding, rejection, and binary DTLS framing
+PASS: SCTP CRC vectors, INIT encoding, rejection, and binary DTLS framing
+PASS: RFC STUN requests, IPv4/IPv6 addresses, CRC, HMAC input, and rejection
+PASS: RFC STUN requests, IPv4/IPv6 addresses, CRC, HMAC input, and rejection
