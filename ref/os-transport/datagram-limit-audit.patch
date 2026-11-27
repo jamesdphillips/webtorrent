@@ -1,0 +1,60 @@
+diff --git a/lib/native/dtls-client.c b/lib/native/dtls-client.c
+index cd7377f..377ca88 100644
+--- a/lib/native/dtls-client.c
++++ b/lib/native/dtls-client.c
+@@ -28,7 +28,7 @@ void dtls_receive(void *self,void *data,void *context,int end,void *err){
+ void dtls_state(void *self,int state,void *err){
+ 	if(state==3||state==4){
+ 		if(state==3){
+-			if(notify){ready=-1;io(1,&ready,4,1);}
++			if(notify){state=nw_connection_get_maximum_datagram_size(conn);io(5,&state,4,1);ready=-1;io(1,&ready,4,1);}
+ 			ready=1;receive();
+ 		}
+ 		else { failed=1;if(ready)frame(0,0);}
+diff --git a/lib/native/dtls-verify.c b/lib/native/dtls-verify.c
+index 6207176..fdd5aca 100644
+--- a/lib/native/dtls-verify.c
++++ b/lib/native/dtls-verify.c
+@@ -1,7 +1,6 @@
+ #include "os.h"
+ #include "dtls.h"
+ #include "os-security.h"
+-
+ void *identity;
+ char pin[33];
+ int verified;
+@@ -29,7 +28,6 @@ void dtls_verify(void *self,void *meta,void *trust,char *reply){
+ 	if(chain) CFRelease(chain);
+ 	if(ref) CFRelease(ref);
+ }
+-
+ int load_auth(char *pass){
+ 	char buf[8192];
+ 	int size;
+diff --git a/lib/native/os-block.c b/lib/native/os-block.c
+index 37b38a4..d6cb91d 100644
+--- a/lib/native/os-block.c
++++ b/lib/native/os-block.c
+@@ -1,12 +1,9 @@
+ #include "os.h"
+ #include "os-block-runtime.h"
+-
+ long desc[2]={0,32};
+-
+ void *os_block(char *name){
+-	os_block_t *b;
+ 	void *fn=dlsym((void *)-2,name);
+-	b=calloc(1,32);
++	os_block_t *b=calloc(1,32);
+ 	if(!fn||!b)return 0;
+ 	b->isa=&_NSConcreteGlobalBlock;
+ 	b->flags=268435456;
+diff --git a/lib/native/os-network.h b/lib/native/os-network.h
+index 36ebabc..69c441e 100644
+--- a/lib/native/os-network.h
++++ b/lib/native/os-network.h
+@@ -34,3 +34,4 @@ extern void *__stdinp, *__stdoutp;
+ long fread(void *, long, long, void *);
+ long fwrite(void *, long, long, void *);
+ void setbuf(void *, void *);
++unsigned nw_connection_get_maximum_datagram_size(void *);

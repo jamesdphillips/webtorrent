@@ -1,0 +1,8 @@
+ordinary DTLS maximum:                     16356                                                
+
+bound DTLS maximum:                     16356                                                
+
+PASS: opt-in authenticated DTLS ready notice, payload order, bound mode and rejected pin
+Raw UDP maximum:                     16356                                                
+
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.pg2giRso

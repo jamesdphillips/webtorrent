@@ -1,0 +1,15 @@
+{
+  "date_utc": "2026-11-27T08:15:32.607994+00:00",
+  "base_revision": "96d0e91",
+  "session": 52087,
+  "exit": 1,
+  "ordinary_dtls_limit": 16356,
+  "bound_dtls_limit": 16356,
+  "raw_udp_limit": 16356,
+  "transport": "owned IPv4 loopback only",
+  "observations": "Both authenticated DTLS modes preserve ready/payload order. Bad certificate pin emits neither ready nor metadata. Raw UDP emits the same four-byte size and ready marker. Final unrelated no-notify stdout-empty assertion fails: stdout contains a four-byte zero close frame; fd5 is empty. This is not an all-passing regression.",
+  "conclusion": "The equal sizes do not expose DTLS encryption overhead on this OS/route. Reject this API as the final IP probe size accounting mechanism; production change removed. No PMTU discovery is implemented by this experiment.",
+  "sdk": "MacOSX27.2.sdk Network.framework connection.h, sha256 in sdk-header-hashes.txt",
+  "c_bytes_experiment": 8191,
+  "raw_metadata_hex": "e43f0000"
+}

@@ -257,3 +257,7 @@ d7f6a9b965cbb62895b4639d4cde88a82274729834437f722c16a41af86dae2d  ref/os-transpo
 89fc3b8a7e19493ee8fd125953a0f1ebedabbfbe1f2cc8dbc1f1bb4554afcbbe  ref/os-transport/pad-final-checks.log
 41bfb9b5402d176f0ab646ead4dc915ee037afe2082ba3396c06370dc148ff71  ref/os-transport/block-layout-regression.log
 e658a989bfd59135bf3a9a16bb158a4503079760d1c9edbc06e45729f8fdc4e0  ref/os-transport/block-layout-proof.json
+f77a23695c87d4fd42aad54a26c93dcbac8fc4ffdc5658702bf1f7e300ee0319  ref/os-transport/datagram-limit-audit.patch
+1b8097c71f534f4ef1fb44abc77a266c5bafe1fbc9dea3928e3aad21038acfcd  ref/os-transport/datagram-limit-audit.sh
+fc81bbe0d4b0f3af1ebca279a43a8364213567fed3309290794c9fdd07380ec1  ref/os-transport/datagram-limit-audit.log
+613910a5264caa34ee8d0497b739ccac33336680d9d598fa380cc5dc598450f5  ref/os-transport/datagram-limit-audit.json
