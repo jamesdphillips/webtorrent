@@ -7,13 +7,17 @@ function xor32(a,b,    bit,value) {
 	}
 	return value
 }
-function crc32(bytes,n,poly,zero_checksum,    crc,i,j,byte) {
+function crc32(bytes,n,poly,zero_checksum,    crc,i,j,byte,value) {
 	crc=4294967295
 	for(i=1;i<=n;i++){
 		byte=(zero_checksum&&i>=9&&i<=12) ? 0 : bytes[i]
-		crc=xor32(crc,byte)
-		for(j=0;j<8;j++)
-			crc=(crc%2) ? xor32(int(crc/2),poly) : int(crc/2)
+		byte=xor32(crc%256,byte)
+		if(!((poly,byte) in crc32_cache)){
+			value=byte
+			for(j=0;j<8;j++)value=(value%2)?xor32(int(value/2),poly):int(value/2)
+			crc32_cache[poly,byte]=value
+		}
+		crc=xor32(int(crc/256),crc32_cache[poly,byte])
 	}
 	return 4294967295-crc
 }
