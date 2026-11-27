@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-27",
+  "runtime": "5aba2df",
+  "scope": "Decoded chunk admission and delivery only; packet CRC/tag checks and transport are separate. Not a full-reactor or browser interoperability claim.",
+  "tests": {
+    "test/sctp-irx-full.sh": "2cd4a1e08d91b8e35aae6e2db0f7003b62f8449014202b1b47c199cd9284ac69",
+    "test/sctp-irx-full-common.awk": "4b0fdc208d972a2d43435261a239b9143ac1fd0acd9e4a430a56785161122dd6",
+    "test/sctp-irx-full-partial.awk": "d6723359320ca2be8699768336c3cf70897ca1872c579d7e7cadb2ad7457c314",
+    "test/sctp-irx-full-reclaim.awk": "d1d4c4b96fea9919dcfd3c266f697bd974e4d9e87774bcb1a06c205779f524bf"
+  },
+  "dash": {
+    "exit": 0,
+    "assertions": [
+      4198537,
+      4198605
+    ],
+    "profile": {
+      "command": "/usr/bin/time -l dash test/sctp-irx-full.sh",
+      "wall_seconds": 19.16,
+      "user_seconds": 19.03,
+      "system_seconds": 0.12,
+      "max_resident_bytes": 378241024,
+      "log": "/private/tmp/webtorrent-full-budget-profile.log"
+    }
+  },
+  "system_shell": {
+    "command": "/bin/sh test/sctp-irx-full.sh",
+    "exit": 0,
+    "assertions": [
+      4198537,
+      4198605
+    ],
+    "log": "/private/tmp/webtorrent-full-budget-sh.log"
+  },
+  "first_profile_attempt": {
+    "exit": 1,
+    "checks_printed_pass": true,
+    "limitation": "Timing wrapper could not read kern.clockrate in the sandbox; no resident-memory result. The observed test process finished before a separate authorized profile was run."
+  },
+  "remaining": "Compact payload storage, broader pressure cases and startup capability binding; interleaving remains disabled.",
+  "resident_units_source": {
+    "file": "ref/os-transport/darwin-getrusage.2",
+    "installed_origin": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.2.sdk/usr/share/man/man2/getrusage.2",
+    "sha256": "b4f4ed265c063282cb851254a5c903f9c1bc484f4e6bb720703c758583eff8b9"
+  }
+}

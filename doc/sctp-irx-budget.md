@@ -4,4 +4,4 @@ The [SCTP](glossary.md#sctp) receipt prototype accepts an explicit byte budget u
 
 Run `dash test/sctp-irx.sh`: two overlapping 64 KiB messages must finish with exact bytes and restored receive credit. Limits and oversized partial messages are checked too.
 
-Full-byte-budget progress is still unproven. [Slot reservations](sctp-irx-slots.md) protect missing prefixes; payload admission still needs proof or partial delivery. Interleaving remains disabled. [Receipt API](sctp-interleaving.md) · [RFC 8260 §6](../ref/os-transport/rfc8260.txt).
+[Full-budget checks](sctp-irx-full.md) cover tail completion and prefix reclamation. [Slot reservations](sctp-irx-slots.md) protect metadata. Broader admission coverage and compact storage remain; interleaving is disabled. [Receipt API](sctp-interleaving.md) · [RFC 8260 §6](../ref/os-transport/rfc8260.txt).
