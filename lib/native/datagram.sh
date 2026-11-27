@@ -72,6 +72,7 @@ udp_same_peer() {
 		{for(i=1;i<=NF;i++) b[++n]=$i}
 		END {
 			if(n!=56 || b[2]!=b[30]) exit 1
+			b[1]%=128;b[29]%=128
 			for(i=1;i<=28;i++) {
 				if(b[2]==2 && i>8) continue
 				if(b[2]==30 && i>=5 && i<=8) continue

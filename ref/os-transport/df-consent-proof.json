@@ -1,0 +1,62 @@
+{
+  "date_utc": "2026-11-27T07:19:23.693721+00:00",
+  "base_revision": "75d260e",
+  "source_before": 524006,
+  "source_after": 524037,
+  "interfaces_bytes": 4371,
+  "c_bytes": 8173,
+  "runtime_sha256": {
+    "lib/native/datagram.sh": "52b63fd33005f7a9ffc875d0515bff6bf01406f2f5e3c3c535559c0635ee4485",
+    "lib/rtc/base-consent.sh": "b496bacbf70e163fd4b28cae175d5d863017da05027272003e7e72d3533600e2"
+  },
+  "before_runtime_sha256": {
+    "lib/native/datagram.sh": "70e39afe93d4de63bc272b79b1f956e61be33ef09b02cfe646f77e6e6e78d050",
+    "lib/rtc/base-consent.sh": "3a1125e31371468376b12b1b96114f5533af114ee75af4ecbd53cb4abc909123"
+  },
+  "fixture_sha256": {
+    "test/rtc-df-consent.sh": "a5c1e0a57f91c42a48d7ec85fb3867d89ba9ece4b0470a6ab0cbb625601ce307",
+    "test/all.sh": "c75a054e5c500529281b203bcb2d6c46cc1e041faea35183aa7ca62c46428dff"
+  },
+  "before": {
+    "peer_comparison_exit": 1,
+    "consent_gate_exit": 1,
+    "note": "Both relevant runtime files still matchedb0298dc. Other uncommitted array-sharing files did not participate in these file-only tests."
+  },
+  "after": {
+    "session": 25069,
+    "exit": 0,
+    "checks_per_shell": 32,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "checks": [
+      "DF metadata ignored in symmetric endpoint identity",
+      "normal and flagged authorized targets accepted",
+      "different port/address/IPv6 scope rejected",
+      "expired, zero or malformed consent rejected",
+      "existing STUN renewal exception preserved"
+    ],
+    "regressions": [
+      "datagram-bind",
+      "datagram-df",
+      "udp-route",
+      "ice-consent"
+    ]
+  },
+  "scope": "Strip only the output descriptor high length bit for peer comparison. Consent uses network endpoint identity with family, address, port and IPv6 scope retained. Receive padding and flow information retain the existing udp_same_peer semantics. No SCTP PMTU state machine, TURN DONT-FRAGMENT handling or independent network result is claimed.",
+  "logs": {
+    "peer-before": {
+      "path": "ref/os-transport/df-consent-peer-before.log",
+      "sha256": "08adfc20793ce17af092d946da3c10c1ef4447cc42fb91e286a1adaaef7c3a8c"
+    },
+    "consent-before": {
+      "path": "ref/os-transport/df-consent-consent-before.log",
+      "sha256": "ee0124a191405ebe6f1a2d809143d14bd742ea92edc4490e7ec455dc5479bd84"
+    },
+    "after": {
+      "path": "ref/os-transport/df-consent-after.log",
+      "sha256": "2c3aafde4c3f391c2bc935fc46263b14abc4a6c6de922c50a30e3849e218bbdf"
+    }
+  }
+}

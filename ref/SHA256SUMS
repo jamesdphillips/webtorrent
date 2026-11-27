@@ -240,3 +240,7 @@ c893f0ab9133527bce7cac390220e65d434c4aa4174fc439c35f54f192580f2b  ref/os-transpo
 1e63fd4b1a774f0b4717999d1d98b729b4871a8de528eefecbd90ce458b7d46a  ref/os-transport/array-shared-utp.log
 9b775aa674524e45e60c7c6d6922c4694320fd7c69b8b1ae25fc27c98ef869b8  ref/os-transport/array-shared-ws-dash.log
 8ea7e1636fa5dd9b1638162c5d6a82e8665746f88dbfc390b97829711d0474c5  ref/os-transport/array-shared-ws-system.log
+2c3aafde4c3f391c2bc935fc46263b14abc4a6c6de922c50a30e3849e218bbdf  ref/os-transport/df-consent-after.log
+ee0124a191405ebe6f1a2d809143d14bd742ea92edc4490e7ec455dc5479bd84  ref/os-transport/df-consent-consent-before.log
+08adfc20793ce17af092d946da3c10c1ef4447cc42fb91e286a1adaaef7c3a8c  ref/os-transport/df-consent-peer-before.log
+b80d21f01d3c51c2e1572c3be7a68f7502ca3aa9d57e87acc04a0bd9690a9a0d  ref/os-transport/df-consent-proof.json

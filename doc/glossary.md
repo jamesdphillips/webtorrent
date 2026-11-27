@@ -183,3 +183,7 @@ Session Description Protocol: text describing a connection's media, transport ch
 ## RTO
 
 Retransmission timeout: the wait before retrying a chunk or probe. SCTP adjusts it from measured round-trip times and backs it off after loss. [RFC 9260 §6.3](../ref/os-transport/rfc9260.txt).
+
+## Consent
+
+Permission from a peer to keep sending application data on a selected network path. ICE renews it with authenticated STUN checks. [RFC 7675](../ref/os-transport/rfc7675.txt).

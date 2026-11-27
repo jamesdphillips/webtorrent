@@ -14,7 +14,7 @@ base_permitted() {
     base_deadline || return 1
     [ "$(transport_now "$udp_binary")" -lt "$consent_until" ] || return 1
     dd if="$base/sending" bs=28 count=1 2>/dev/null > "$base/target" || return 1
-    cmp -s "$base/target" "$base/consent-peer"
+    udp_same_peer "$base/target" "$base/consent-peer"
 }
 base_native_guard() {
     trap - 0

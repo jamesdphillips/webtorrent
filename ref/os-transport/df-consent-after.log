@@ -1,0 +1,10 @@
+PASS: DF metadata preserves consent target identity, port/address/scope checks, expiry and STUN renewal (32 checks)
+PASS: exact IPv4/IPv6 binds, two-way binary/empty UDP, occupied endpoints and malformed bind records
+PASS: IPv4/IPv6 per-packet DF, exact binary/large UDP, dropped oversized sends, timeout tags and flag reset (loopback MTU 16384, payload 16640)
+PASS: mixed STUN/DTLS routing, authenticated reply, binary framing, bad input
+PASS: consent pacing, one-shot transactions, endpoint binding, renewal, replay, revocation and expiry (53 checks)
+PASS: DF metadata preserves consent target identity, port/address/scope checks, expiry and STUN renewal (32 checks)
+PASS: exact IPv4/IPv6 binds, two-way binary/empty UDP, occupied endpoints and malformed bind records
+PASS: IPv4/IPv6 per-packet DF, exact binary/large UDP, dropped oversized sends, timeout tags and flag reset (loopback MTU 16384, payload 16640)
+PASS: mixed STUN/DTLS routing, authenticated reply, binary framing, bad input
+PASS: consent pacing, one-shot transactions, endpoint binding, renewal, replay, revocation and expiry (53 checks)
