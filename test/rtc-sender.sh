@@ -3,7 +3,7 @@ cd "$(dirname "$0")/.."
 LC_ALL=C;export LC_ALL
 work=$(mktemp -d /tmp/webtorrent-sender.XXXXXXXX)
 trap 'rm -rf "$work"' 0
-for check in queue retry control mtu blackhole;do
+for check in queue retry control mtu blackhole forward-budget;do
     awk -v pmtu_probe="$work/probe" -f lib/core/bytes.awk -f lib/core/rto.awk -f lib/core/utf8.awk \
         -f lib/sctp/packet.awk -f lib/sctp/pmtu.awk -f lib/sctp/heartbeat.awk -f lib/sctp/message.awk -f lib/sctp/idata.awk \
         -f lib/sctp/rx.awk -f lib/sctp/rx-unordered.awk -f lib/sctp/reassemble.awk -f lib/sctp/rx-defer.awk \

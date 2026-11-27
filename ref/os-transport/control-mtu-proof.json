@@ -1,0 +1,79 @@
+{
+  "date_utc": "2026-11-27T11:41:24.812166+00:00",
+  "base_revision": "2d88478",
+  "source_before": 524208,
+  "source_after": 524277,
+  "net_source_bytes_added": 69,
+  "interface_bytes": 4730,
+  "c_bytes": 8191,
+  "regression_session": 71942,
+  "regression_exit": 0,
+  "checks_per_shell": {
+    "sack": 589,
+    "chunk_errors_and_echoes": 123,
+    "forward_prefixes": 1022,
+    "delayed_forward_acks": 120
+  },
+  "protocol": "SACK generation and receive-credit updates use the current SCTP packet budget. FORWARD variants emit complete stream-summary prefixes; the highest ever announced TSN remains safe across a real T3 retry at a smaller budget. Tests cover TSN zero/wrap, delayed and duplicate ACKs and never-announced virtual tails. Unknown extension action bits stop/skip/report correctly, and preceding DATA still receives its SACK. Chunk-value quotes may clip with the original header retained. Mandatory heartbeat information and complete parameter reports retain prior bytes and can require IP fragmentation.",
+  "counterexample": {
+    "expected_exit": 1,
+    "source_revision": "2d88478",
+    "source_path": "lib/sctp/send-forward.awk",
+    "source_sha256": "0dbd845d7f694a3eeac8ceed619be1ea44affc185c5e108ede86f9c7561aaca7",
+    "result": "The final 120-check test fails against the old implementation at the delayed larger virtual-terminal authorization check."
+  },
+  "initial_refinement_validation": {
+    "session": 5252,
+    "exit": 1,
+    "cause": "A new assertion incorrectly expected status2 for an unchanged cumulative ACK; the documented API returns1. The assertion was corrected before final checks."
+  },
+  "native_session": 93814,
+  "native_exit": 0,
+  "native_bytes": 40000,
+  "native_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+  "native_phases": [
+    {
+      "phase": 1,
+      "owners": {
+        "owner": 0,
+        "client_owner": 0,
+        "handler": 0
+      },
+      "association": "CLOSED",
+      "mapped_and_emitted": [
+        67,
+        66
+      ]
+    },
+    {
+      "phase": 2,
+      "owners": {
+        "owner": 0,
+        "client_owner": 0,
+        "handler": 0
+      },
+      "association": "CLOSED",
+      "mapped_and_emitted": [
+        85,
+        84
+      ]
+    }
+  ],
+  "source_sha256": {
+    "lib/rtc/channel-app-inbox.awk": "12bf0b98561847b199585abc8cc8d0fa3de2e9973c101ec414287b339608988f",
+    "lib/rtc/channel-app-send.awk": "670dde339281ff23cebcf42ca4cb8324ff5c2207c2d1205e1b6e40911fbdc60a",
+    "lib/rtc/channel-packet.awk": "2f0ef3b0e60f77968539aaf3ec8cb06389fd3d5e4030c47e98af37f2d821ed63",
+    "lib/rtc/channel-pmtu.awk": "68dddf95629956ce8b9395b709ff3581d79ab1a7d986dc36a495e491958df012",
+    "lib/rtc/channel-reset-receive.awk": "a075edba1106df0a24c91215123a5e783c881fa5bf82779509dc01b0df66bb7b",
+    "lib/sctp/send-forward.awk": "b180af963298d1fd76fd9eabfb30f1764b230e4a5c739ac413e423626ef582e7",
+    "test/rtc-receive-control.awk": "ff8bae34ca05b5e626ef557ad06c9f5ccb293b7f91347661188ac0c4d500af1e",
+    "test/rtc-receive-errors.awk": "803ba54bcc02681a2d5387b802fb747f57cce361590b6e3ad877cced5ffe3bad",
+    "test/rtc-sender-forward-budget.awk": "dda42c8f39e3762d9764c48f04257f715949b21cf9c694e12921c0a58ccfda5d",
+    "test/sctp-forward-watermark.awk": "32a0a19c2f461549d0a45cef45212bd6858a2ed05d762b82d5d0cf1264f64b9a",
+    "test/rtc-receive.sh": "b8721a1007b295543d172ddec7c096354462f878d41b185bd7ce0a19e18140ca",
+    "test/rtc-sender.sh": "f846d157eb173ac6109091e12e8fde87cb75126cfbb6907f094fb673560eec78",
+    "test/sctp-partial.sh": "10054f5377684691373e68e639d4f3dc655e8c8f1741fada7947024bd17d2028",
+    "test/rtc-sender-common.awk": "fe6088e8e67a83c1ae8ab331c33c3210419baa20ff699358f7b96725ebc15870"
+  },
+  "scope": "Both-shell protocol checks plus normal IPv4/I-DATA native smoke with exact data, PMTU confirmation and owner shutdown. Loss, dense gaps, summary splitting and delayed ACKs are deterministic production-code tests, not forced network losses. No fresh Safari/NAT/TURN, relay PMTU or final full-suite claim. Opaque control echoes and cached immutable retransmissions can exceed the new packet budget and rely on fragmentation."
+}

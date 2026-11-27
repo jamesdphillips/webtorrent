@@ -1,3 +1,4 @@
+function channel_mtu(){return pmtu["ready"]?pmtu["mtu"]:1200}
 function channel_pmtu_path(epoch,minimum,base,maximum){
  if(minimum<36||!(pmtu["ready"]?sctp_pmtu_path(pmtu,minimum,base,maximum,epoch,now):sctp_pmtu_init(pmtu,minimum,base,maximum,epoch,now)))return 0
  pmtu["ack"]=tx["ack"];pmtu["loss"]=tx["timeouts"]

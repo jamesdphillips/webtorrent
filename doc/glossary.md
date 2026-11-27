@@ -195,3 +195,11 @@ The negotiated set of cryptographic algorithms for a TLS or DTLS connection.
 ## Idempotent
 
 An operation whose effect stays the same when repeated. The OS send override permits replay, so its caller must ensure that repeating the content is safe.
+
+## SACK
+
+Selective acknowledgment: an [SCTP](#sctp) report of contiguous received data and later [TSN](#message-interleaving) ranges. Gap ranges run from lowest to highest and fit the current [path MTU](#path-mtu). See [RFC 9260 §6.7](../ref/os-transport/rfc9260.txt).
+
+## Forward TSN
+
+An [SCTP](#sctp) message telling a receiver to skip abandoned data. I-FORWARD-TSN adds [interleaved message identifiers](#message-interleaving). See [RFC 3758](../ref/os-transport/rfc3758.txt) and [RFC 8260](../ref/os-transport/rfc8260.txt).

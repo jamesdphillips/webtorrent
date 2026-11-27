@@ -27,6 +27,7 @@ function channel_emit(p,n,    f,i){
 	check(sctp_valid(p,n,102),"emitted CRC and verification tag")
 	emitted++;trace[emitted,"hex"]=bytes_hex(p,1,n)
 	if(p[13]==4){array_clear(mtu_probe);for(i=1;i<=n;i++)mtu_probe[i]=p[i];return}
+	if(p[13]==192||p[13]==194)return
 	trace[emitted,"sid"]=be_get(p,21,2);trace[emitted,"flags"]=p[14];trace[emitted,"tsn"]=be_get(p,17,4)
 	if(association["idata"]){
 		check(p[13]==64&&sctp_idata_fields(p,n,13,f)>0,"production I-DATA header")

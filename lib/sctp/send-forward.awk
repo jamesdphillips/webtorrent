@@ -1,6 +1,6 @@
 function pr_send_advance(s,    i,id,point){
 	if(!s["pr"])return
-	if(("forward-sent" in s)&&u32_delta(s["ack"],s["forward-sent"])<2147483648)delete s["forward-sent"]
+	if(("announced" in s)&&u32_delta(s["ack"],s["announced"])<2147483648)delete s["announced"]
 	point=s["ack"]
 	for(i=0;i<s["count"];i++){id=(s["head"]+i)%64;if(!s[id,"abandoned"])break;point=s[id,"tsn"]}
 	if(point==s["ack"]){delete s["forward"];s["forward-pending"]=0}
@@ -11,7 +11,7 @@ function pr_send_tsn_safe(s,tsn,    offset,id){
 	offset=u32_delta(tsn,s["ack"])
 	if(offset<1||offset>s["count"])return 1
 	id=(s["head"]+offset-1)%64
-	return !s[id,"virtual"]||(("forward-sent" in s)&&u32_delta(s["forward-sent"],tsn)<2147483648)
+	return !s[id,"virtual"]||(("announced" in s)&&u32_delta(s["announced"],tsn)<2147483648)
 }
 function pr_send_ack_safe(s,cum,g,ng,    i,id,offset,delta){
 	delta=u32_delta(cum,s["ack"])
@@ -41,7 +41,7 @@ function pr_send_emit(s,r,source,dest,tag,now,budget,    i,id,m,sid,point,pairs,
 	n=sctp_frame(r,source,dest,tag,(s["idata"]?194:192),8+width*pairs);if(!n)return 0
 	be_put(r,17,point,4)
 	i=21;for(key in seq){be_put(r,i,ids[key],2);if(s["idata"])be_put(r,i+2,unordered[key],2);be_put(r,i+width/2,seq[key],width/2);i+=width}
-	sctp_checksum(r,n);s["clock"]=now;s["forward-sent"]=point;s["forward-pending"]=0
+	sctp_checksum(r,n);s["clock"]=now;if(!("announced" in s)||u32_delta(point,s["announced"])<2147483648)s["announced"]=point;s["forward-pending"]=0
 	if(!s["due"])s["due"]=now+s["rto"]
 	s["forward-emissions"]++
 	return n

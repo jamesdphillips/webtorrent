@@ -1,0 +1,127 @@
+Return-Path: <randall@lakerest.net>
+X-Original-To: tsvwg@mail2.ietf.org
+Delivered-To: tsvwg@mail2.ietf.org
+Received: from localhost (localhost [127.0.0.1])
+	by mail2.ietf.org (Postfix) with ESMTP id EC697B62DDA2
+	for <tsvwg@mail2.ietf.org>; Thu, 12 Feb 2026 04:09:02 -0800 (PST)
+X-Virus-Scanned: amavisd-new at ietf.org
+X-Spam-Flag: NO
+X-Spam-Score: -2.599
+X-Spam-Level: 
+X-Spam-Status: No, score=-2.599 tagged_above=-999 required=5
+	tests=[BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
+	RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001,
+	RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, SPF_PASS=-0.001]
+	autolearn=unavailable autolearn_force=no
+Received: from mail2.ietf.org ([166.84.6.31])
+	by localhost (mail2.ietf.org [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id cR9awbRChRv0 for <tsvwg@mail2.ietf.org>;
+	Thu, 12 Feb 2026 04:09:02 -0800 (PST)
+Received: from smtp-out.a.misk.com (smtp-out.a.misk.com [199.47.128.30])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (P-256))
+	(No client certificate requested)
+	by mail2.ietf.org (Postfix) with ESMTPS id 951E3B62DD99
+	for <tsvwg@ietf.org>; Thu, 12 Feb 2026 04:09:02 -0800 (PST)
+X-Authenticated-User: randall@lakerest.net
+Received: from 10.1.1.13 (syn-142-197-074-091.res.spectrum.com
+ [142.197.74.91])
+	by smtp.misk.com (MiskSMTP) with ESMTPSA id 2e261448e3ef4263ac53255d261a4461
+	for <tsvwg@ietf.org>; Thu, 12 Feb 2026 12:08:55 +0000
+Message-ID: <e10158e6-ffed-47da-ae94-ededd9753472@lakerest.net>
+Date: Thu, 12 Feb 2026 07:08:54 -0500
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+To: RFC Errata System <rfc-editor@rfc-editor.org>, ibc@aliax.net,
+ tuexen@fh-muenster.de, kee@kamstrup.com
+References: <20260212081317.17B2BC000CC0@rfcpa.rfc-editor.org>
+Content-Language: en-US
+From: Randall Stewart <randall@lakerest.net>
+In-Reply-To: <20260212081317.17B2BC000CC0@rfcpa.rfc-editor.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+Message-ID-Hash: T4AB4YML4UVCSSUZHL5JHIYQXOYYGW2L
+X-Message-ID-Hash: T4AB4YML4UVCSSUZHL5JHIYQXOYYGW2L
+X-MailFrom: randall@lakerest.net
+X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency;
+ loop; banned-address; member-moderation; header-match-tsvwg.ietf.org-0;
+ nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size;
+ news-moderation; no-subject; digests; suspicious-header
+CC: gorry@erg.abdn.ac.uk, iesg@ietf.org, tsvwg@ietf.org
+X-Mailman-Version: 3.3.9rc6
+Precedence: list
+Subject: =?utf-8?q?=5Btsvwg=5D_Re=3A_=5BErrata_Rejected=5D_RFC9260_=288387=29?=
+List-Id: Transport Area Working Group <tsvwg.ietf.org>
+Archived-At: 
+ <https://mailarchive.ietf.org/arch/msg/tsvwg/vb70ake4tXee4JFXwarv9Ob8sPM>
+List-Archive: <https://mailarchive.ietf.org/arch/browse/tsvwg>
+List-Help: <mailto:tsvwg-request@ietf.org?subject=help>
+List-Owner: <mailto:tsvwg-owner@ietf.org>
+List-Post: <mailto:tsvwg@ietf.org>
+List-Subscribe: <mailto:tsvwg-join@ietf.org>
+List-Unsubscribe: <mailto:tsvwg-leave@ietf.org>
+
+I think the spec was left flexible so one *could* send the entire 
+chunk.. but is not
+
+required to do so. This, as the Verifier note says, is because you could 
+in theory have a
+
+value that would exceed the allowable MTU of a packet. Allowing the 
+sender of the unrecognized
+
+chunk to have discretion to truncate or just plain only send 8 bytes 
+gives the needed flexibility.
+
+
+R
+
+On 2/12/26 3:13 AM, RFC Errata System wrote:
+> The following errata report has been rejected for RFC9260,
+> "Stream Control Transmission Protocol".
+>
+> --------------------------------------
+> You may review the report below and at:
+> https://www.rfc-editor.org/errata/eid8387
+>
+> --------------------------------------
+> Status: Rejected
+> Type: Technical
+>
+> Reported by: Iñaki Baz Castillo <ibc@aliax.net>
+> Date Reported: 2025-04-20
+> Rejected by: G Fairhurst (IESG)
+>
+> Section: 3.3.10.6
+>
+> Original Text
+> -------------
+> Unrecognized Chunk: variable length
+>     The Unrecognized Chunk field contains the unrecognized chunk from
+>     the SCTP packet complete with Chunk Type, Chunk Flags, and Chunk
+>     Length.
+>
+> Corrected Text
+> --------------
+> Unrecognized Chunk: variable length
+>     The Unrecognized Chunk field contains the unrecognized chunk from
+>     the SCTP packet complete with Chunk Type, Chunk Flags, Chunk Length,
+>     and Chunk Value.
+>
+> Notes
+> -----
+> If the Unrecognized Chunk field of the Unrecognized Chunk Type (6) error cause only contained "Chunk Type, Chunk Flags, and Chunk Length" (as the RFC says) then the Cause Length would have fixed value 8. However, Unrecognized Chunk is defined as variable length, meaning that it must contain the entire unrecognized Chunk including its Chunk Value field.
+>   --VERIFIER NOTES--
+> The suggested text from the reporter would require the sender of the error cause to include the complete chunk with all of its chunk value. It is correct that a chunk consists of a Chunk Type, Chunk Flag, Chunk Length, and Chunk Value. However, requiring a complete chunk value might result in a packet being too large and thus requiring IP level fragmentation. The proposed text was not intended in RFC 9260, and therfore this Erratum is not applied in this form, because the specification cannot be changed.
+>
+> --------------------------------------
+> RFC9260 (draft-ietf-tsvwg-rfc4960-bis-19)
+> --------------------------------------
+> Title               : Stream Control Transmission Protocol
+> Publication Date    : June 2022
+> Author(s)           : R. Stewart, M. Tüxen, K. Nielsen
+> Category            : PROPOSED STANDARD
+> Source              : Transport and Services Working Group
+> Stream              : IETF
+> Verifying Party     : IESG
+

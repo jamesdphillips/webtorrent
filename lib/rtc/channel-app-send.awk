@@ -12,7 +12,7 @@ function app_pump(    batch,id,size,left,slot,probe,tries,result,u,seq,n){
 	app_reset_pump()
 	for(tries=0;tries<132&&batch<4;tries++){
 		if(tx["forward-pending"]){
-			n=pr_send_emit(tx,packet_out,association["source"],association["dest"],peer_tag,now,1200)
+			n=pr_send_emit(tx,packet_out,association["source"],association["dest"],peer_tag,now,channel_mtu())
 			if(!n)exit 1
 			channel_emit(packet_out,n);batch++;continue
 		}

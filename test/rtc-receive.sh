@@ -5,7 +5,7 @@ LIB_DIR=$PWD/lib;ICE_ROOT=$LIB_DIR/rtc;export LIB_DIR ICE_ROOT
 . "$ICE_ROOT/channel-reset-files.sh"
 work=$(mktemp -d /tmp/webtorrent-rtc-receive.XXXXXXXX)
 trap 'rm -rf "$work"' 0
-for check in data reset reset-late data-fallback heartbeat;do
+for check in data reset reset-late data-fallback heartbeat control errors;do
     mkdir "$work/$check"
     set -- -v app_directory="$work/$check"
     for codec in packet heartbeat pmtu message cookie dcep rx rx-unordered reassemble sack forward-trim forward-receive idata irx irx-message iforward irx-forward irx-reset send-state send-congestion send-retry send-sack send-receipt send-message send-abandon send-forward wfq;do

@@ -43,7 +43,7 @@ function app_consume(serial,    slot,before,size){
 	delete inbox[slot];delete inbox[slot,"size"]
 	before=rx["used"]+0;app_drain()
 	if(rx_ready&&association["state"]!="CLOSED"&&rx["used"]<before){
-		size=sctp_rx_sack(rx,r,association["source"],association["dest"],peer_tag,1200)
+		size=sctp_rx_sack(rx,r,association["source"],association["dest"],peer_tag,channel_mtu())
 		if(!size)exit 1
 		channel_emit(r,size)
 	}

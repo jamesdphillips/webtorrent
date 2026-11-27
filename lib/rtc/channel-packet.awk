@@ -26,21 +26,26 @@ function channel_packet(p,n,    size,at,len,type,got_data,result){
 			if(result>0)got_data=1
 		}else if(type==4||type==5){channel_hb_receive(p,at)
 		}else if(type==6)exit 1
+		else if(type>14&&type!=132){
+			channel_unrecognized(p,n,at)
+			if(type<128)break
+		}
 	}
 	if(got_data){
-		size=sctp_rx_sack(rx,r,association["source"],association["dest"],peer_tag,1200)
+		size=sctp_rx_sack(rx,r,association["source"],association["dest"],peer_tag,channel_mtu())
 		if(!size)exit 1
 		channel_emit(r,size)
 		if(association["state"]=="SHUTDOWN-SENT")channel_shutdown_repeat(7)
 	}
 }
-function channel_unrecognized(p,n,at,    len,size,i){
-	len=be_get(p,at+2,2);size=20+int((len+3)/4)*4
-	if(at+len-1>n||size>4096)return 0
-	if(!sctp_frame(r,association["source"],association["dest"],peer_tag,9,len+8))return 0
-	be_put(r,17,6,2);be_put(r,19,len+4,2)
-	for(i=0;i<len;i++)r[21+i]=p[at+i]
-	sctp_checksum(r,size);channel_emit(r,size);return 0
+function channel_unrecognized(p,n,at){if(int(p[at]/64)%2)channel_error(p,n,at,6,channel_mtu());return 0}
+function channel_error(p,n,at,cause,cap,    len,size,i,b){
+ len=be_get(p,at+2,2);if(len<4||at+len-1>n)return 0
+ if(cap&&len>cap-20)len=cap-20
+ size=sctp_frame(b,association["source"],association["dest"],peer_tag,9,len+8);if(!size)return 0
+ be_put(b,17,cause,2);be_put(b,19,len+4,2)
+ for(i=0;i<len;i++)b[21+i]=p[at+i]
+ sctp_checksum(b,size);channel_emit(b,size);return 1
 }
 function channel_abort(reason){
 	if(!sctp_frame(r,association["source"],association["dest"],peer_tag,6,8))exit 1
