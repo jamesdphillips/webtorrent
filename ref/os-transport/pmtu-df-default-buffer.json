@@ -1,0 +1,160 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "kind": "installed Python socket capability probe; loopback-only; not project protocol implementation",
+  "results": [
+    {
+      "family": "mapped-ipv4",
+      "options": [
+        {
+          "level": 0,
+          "option": 28,
+          "errno": 22
+        },
+        {
+          "level": 41,
+          "option": 62,
+          "readback": 1
+        }
+      ],
+      "payloads": [
+        {
+          "df": 1,
+          "size": 1,
+          "sent": 1,
+          "received": 1,
+          "exact": true
+        },
+        {
+          "df": 1,
+          "size": 20000,
+          "errno": 40
+        },
+        {
+          "df": 1,
+          "size": 60000,
+          "errno": 40
+        },
+        {
+          "df": 0,
+          "size": 1,
+          "sent": 1,
+          "received": 1,
+          "exact": true
+        },
+        {
+          "df": 0,
+          "size": 20000,
+          "errno": 40
+        },
+        {
+          "df": 0,
+          "size": 60000,
+          "errno": 40
+        }
+      ]
+    },
+    {
+      "family": "ipv6",
+      "options": [
+        {
+          "level": 0,
+          "option": 28,
+          "errno": 22
+        },
+        {
+          "level": 41,
+          "option": 62,
+          "readback": 1
+        }
+      ],
+      "payloads": [
+        {
+          "df": 1,
+          "size": 1,
+          "sent": 1,
+          "received": 1,
+          "exact": true
+        },
+        {
+          "df": 1,
+          "size": 20000,
+          "errno": 40
+        },
+        {
+          "df": 1,
+          "size": 60000,
+          "errno": 40
+        },
+        {
+          "df": 0,
+          "size": 1,
+          "sent": 1,
+          "received": 1,
+          "exact": true
+        },
+        {
+          "df": 0,
+          "size": 20000,
+          "errno": 40
+        },
+        {
+          "df": 0,
+          "size": 60000,
+          "errno": 40
+        }
+      ]
+    },
+    {
+      "family": "native-ipv4",
+      "options": [
+        {
+          "level": 0,
+          "option": 28,
+          "readback": 1
+        },
+        {
+          "level": 41,
+          "option": 62,
+          "errno": 22
+        }
+      ],
+      "payloads": [
+        {
+          "df": 1,
+          "size": 1,
+          "sent": 1,
+          "received": 1,
+          "exact": true
+        },
+        {
+          "df": 1,
+          "size": 20000,
+          "errno": 40
+        },
+        {
+          "df": 1,
+          "size": 60000,
+          "errno": 40
+        },
+        {
+          "df": 0,
+          "size": 1,
+          "sent": 1,
+          "received": 1,
+          "exact": true
+        },
+        {
+          "df": 0,
+          "size": 20000,
+          "errno": 40
+        },
+        {
+          "df": 0,
+          "size": 60000,
+          "errno": 40
+        }
+      ]
+    }
+  ],
+  "earlier_attempt": "Errno22 when retrying an unsupported option without consulting the supported-option list; no capability conclusions taken from that aborted attempt."
+}

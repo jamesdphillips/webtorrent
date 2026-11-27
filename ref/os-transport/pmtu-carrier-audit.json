@@ -1,0 +1,42 @@
+{
+  "date_utc": "2026-11-27T06:36:39.134352+00:00",
+  "runtime_revision": "5a2095b",
+  "source_sha256": {
+    "lib/native/datagram.c": "c6a5c0ca5446b1fedd424fb913ea240b203b36299d930f1161ac646fe722eef8",
+    "lib/native/dtls-client.c": "0e2e663311f71aad27637abeb4100c6b3e2018ff3e871c15c01909cbecead0f4",
+    "lib/rtc/browser-dtls.sh": "ebc752984412fef1def254bbd4453fbf36f54d0776aa13ec880632d412de0f6b",
+    "lib/rtc/browser-proxy.sh": "fa4e1e757ceff758e467780ab179017a3ac8b56cf6045272f6d63e464d163365",
+    "lib/rtc/base-writer.sh": "e294a9aec685835c4d6d253e8611de48e64e0b98f08eb6c2a4feaebe4c15d38d",
+    "ref/os-transport/rfc4820.txt": "c3cc524aa1b6e2441675a8b7ed4f4856eb303a193f4a1383dc7f581c33d33d53",
+    "ref/os-transport/rfc4821.txt": "30e01d01c750f53b8ba7c6502b5eb50db2429881bf8169fae5caa24947d20348",
+    "ref/os-transport/rfc8899.txt": "174304cb9fc263675a59666cd91d8e3564c25aac858509bbda5d099dcc05f889",
+    "ref/os-transport/rfc8261.txt": "881cf70aa89eb521588a6b27b74276b0b0478178c146048ace7fcae48c791730"
+  },
+  "sdk": "MacOSX27.2.sdk installed locally; exact upstream revision unknown",
+  "new_sdk_headers": {
+    "System/Library/Frameworks/Network.framework/Headers/ip_options.h": "753a0ff6d18845d312d9d6307a2203ed63309f9ce1f295b8aeef226ffa4151e8",
+    "System/Library/Frameworks/Network.framework/Headers/udp_options.h": "903f2c4082f447f46043ff540f0af475aac1a3e5d6abcfa67c07470ad51ebdd6",
+    "usr/include/netinet/in.h": "e97c1992215250067fb553af2722633a240fdeb675e7560551e872b81a90e8bd",
+    "usr/include/netinet6/in6.h": "0c5af27c35561b09b988f7eba5ace52de8f22fccfa62e3d1225fc666b2bf8119"
+  },
+  "probe_exit": 0,
+  "probe_scope": "Owned loopback only, installed Python standard socket module, no changes to routes, MTUs or sysctls. Three socket cases: AF_INET6 mapped IPv4, AF_INET6 IPv6, and AF_INET IPv4. Buffers set to131072 match production. No project C or runtime code changed.",
+  "results": {
+    "default_buffer": "ref/os-transport/pmtu-df-default-buffer.json",
+    "production_buffer": "ref/os-transport/pmtu-df-large-buffer.json"
+  },
+  "observations": [
+    "IP_DONTFRAG(28) at IPPROTO_IP is rejected with EINVAL on AF_INET6 sockets. IPV6_DONTFRAG(62) at IPPROTO_IPV6 succeeds, readback1, on both mapped-IPv4 and IPv6 sockets.",
+    "With production buffers,1200/16000-byte datagrams arrive exactly for both DF settings. At20000/60000 bytes, DF off delivers exact bytes, DF on fails with EMSGSIZE(40), on all three cases.",
+    "Initial default-buffer cases failed oversized sends under both DF settings and do not prove DF behavior. Read-only net.inet.udp.maxdgram reports9216. An earlier aborted probe retried an unsupported option; corrected runs keep only supported options.",
+    "DTLS connects only to a loopback proxy. Real network UDP is sent by the separate native datagram helper via base-writer. Network.framework IP fragmentation flags on the DTLS connection would only govern the loopback leg.",
+    "The transport currently has no outgoing DF control; probe support must reach the actual carrier socket. Reserved receive timestamps are cleared by udp_packet before addresses are reused."
+  ],
+  "requirements": [
+    "RFC8899 section6.2.3 updates RFC8261: confirmed SCTP connectivity enters BASE; probes use HEARTBEAT plus PAD and account for DTLS headers.",
+    "An unsuccessful size probe is discounted from association/path error counts; idle-heartbeat failures must remain separate.",
+    "SCTP senders MUST NOT implement the SEARCH_COMPLETE confirmation timer. Probe identity must tolerate reordering, delay and duplicates.",
+    "Keep selected-path epochs, blackhole recovery, future chunk sizing and immutable outstanding retransmissions in scope; fixed1024-byte fragments and successful small heartbeats do not constitute PMTU discovery."
+  ],
+  "implementation_status": "Not implemented. These are prerequisites and capability evidence, not an end-to-end PMTU result."
+}

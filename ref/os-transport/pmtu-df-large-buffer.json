@@ -1,0 +1,185 @@
+{
+  "kind": "131072-byte socket buffers matching project datagram helper; loopback-only",
+  "results": [
+    {
+      "family": "mapped-ipv4",
+      "df": 0,
+      "size": 1200,
+      "sent": 1200,
+      "received": 1200,
+      "exact": true
+    },
+    {
+      "family": "mapped-ipv4",
+      "df": 0,
+      "size": 16000,
+      "sent": 16000,
+      "received": 16000,
+      "exact": true
+    },
+    {
+      "family": "mapped-ipv4",
+      "df": 0,
+      "size": 20000,
+      "sent": 20000,
+      "received": 20000,
+      "exact": true
+    },
+    {
+      "family": "mapped-ipv4",
+      "df": 0,
+      "size": 60000,
+      "sent": 60000,
+      "received": 60000,
+      "exact": true
+    },
+    {
+      "family": "mapped-ipv4",
+      "df": 1,
+      "size": 1200,
+      "sent": 1200,
+      "received": 1200,
+      "exact": true
+    },
+    {
+      "family": "mapped-ipv4",
+      "df": 1,
+      "size": 16000,
+      "sent": 16000,
+      "received": 16000,
+      "exact": true
+    },
+    {
+      "family": "mapped-ipv4",
+      "df": 1,
+      "size": 20000,
+      "errno": 40
+    },
+    {
+      "family": "mapped-ipv4",
+      "df": 1,
+      "size": 60000,
+      "errno": 40
+    },
+    {
+      "family": "ipv6",
+      "df": 0,
+      "size": 1200,
+      "sent": 1200,
+      "received": 1200,
+      "exact": true
+    },
+    {
+      "family": "ipv6",
+      "df": 0,
+      "size": 16000,
+      "sent": 16000,
+      "received": 16000,
+      "exact": true
+    },
+    {
+      "family": "ipv6",
+      "df": 0,
+      "size": 20000,
+      "sent": 20000,
+      "received": 20000,
+      "exact": true
+    },
+    {
+      "family": "ipv6",
+      "df": 0,
+      "size": 60000,
+      "sent": 60000,
+      "received": 60000,
+      "exact": true
+    },
+    {
+      "family": "ipv6",
+      "df": 1,
+      "size": 1200,
+      "sent": 1200,
+      "received": 1200,
+      "exact": true
+    },
+    {
+      "family": "ipv6",
+      "df": 1,
+      "size": 16000,
+      "sent": 16000,
+      "received": 16000,
+      "exact": true
+    },
+    {
+      "family": "ipv6",
+      "df": 1,
+      "size": 20000,
+      "errno": 40
+    },
+    {
+      "family": "ipv6",
+      "df": 1,
+      "size": 60000,
+      "errno": 40
+    },
+    {
+      "family": "native-ipv4",
+      "df": 0,
+      "size": 1200,
+      "sent": 1200,
+      "received": 1200,
+      "exact": true
+    },
+    {
+      "family": "native-ipv4",
+      "df": 0,
+      "size": 16000,
+      "sent": 16000,
+      "received": 16000,
+      "exact": true
+    },
+    {
+      "family": "native-ipv4",
+      "df": 0,
+      "size": 20000,
+      "sent": 20000,
+      "received": 20000,
+      "exact": true
+    },
+    {
+      "family": "native-ipv4",
+      "df": 0,
+      "size": 60000,
+      "sent": 60000,
+      "received": 60000,
+      "exact": true
+    },
+    {
+      "family": "native-ipv4",
+      "df": 1,
+      "size": 1200,
+      "sent": 1200,
+      "received": 1200,
+      "exact": true
+    },
+    {
+      "family": "native-ipv4",
+      "df": 1,
+      "size": 16000,
+      "sent": 16000,
+      "received": 16000,
+      "exact": true
+    },
+    {
+      "family": "native-ipv4",
+      "df": 1,
+      "size": 20000,
+      "errno": 40
+    },
+    {
+      "family": "native-ipv4",
+      "df": 1,
+      "size": 60000,
+      "errno": 40
+    }
+  ]
+}
