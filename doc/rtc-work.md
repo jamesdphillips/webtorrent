@@ -6,6 +6,6 @@ The runtime has tested [SCTP](glossary.md#sctp) [receipt/reset binding](rtc-rece
 
 The [full suite](default-suite.md) passes on `a0888c8`, including [TCP candidates](ice-tcp-route.md), restart transfers and concurrent CLI pairs. Transmission is skipped. Earlier startup failures remain unexplained.
 
-Continuous payload during nomination, trusted [TLS](glossary.md#tls) redirects and independent Safari, [NAT](glossary.md#nat) and [TURN](glossary.md#turn) checks remain. External-traffic approvals are pending.
+[Duplex restart messages](ice-tcp-route.md) pass native checks. Trusted [TLS](glossary.md#tls) redirects and independent Safari, [NAT](glossary.md#nat) and [TURN](glossary.md#turn) checks remain. External-traffic approvals are pending.
 
 Run the [quota check](../test/check-project-quotas.sh) for current source/interface use. C uses 8191 bytes and must stay below 8192. [Runtime](rtc.md).

@@ -19,3 +19,4 @@ for runner in dash /bin/sh;do
 done
 ICE_PEER_SHELL=/bin/sh RTC_TCP_HOST=::1 RTC_METADATA_SHELL=/bin/sh /bin/sh test/rtc-tcp-restart-download.sh
 dash test/rtc-tcp-isolation.sh
+dash test/rtc-tcp-traffic.sh

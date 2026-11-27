@@ -445,3 +445,8 @@ b81fc111e51fb2452178274dea505d55701e933f4d6e045cba9a5c8c6bc20f71  ref/os-transpo
 53dbf3c731f7cec5992155a6eb54288ed3610c3a78a740cf093e0304edab07a0  ref/os-transport/reset-default-current-dash.log
 e79e5d090ef13c82800b814e014dc1cb5ca7dd46eedece283eb5a9be17722b60  ref/os-transport/reset-default-current-checks.log
 afc2b17f11ff9946e004d1fcd9e62ee42d1cb3ed8232407f8ace4c0e1178c85c  ref/os-transport/reset-default-current-proof.json
+6fdeaa331c522d4c230c03e396ef0622f5c6525322efd802ffa1e992740d6203  ref/os-transport/rtc-seed-concurrent.log
+69c1b44b834d56f1d714bf0165c0840f6d620cd02aadfc269331b29386be70de  ref/os-transport/rtc-seed-concurrent-live.json
+89e3302af21c0e087cbb9b08c64429a59741a54658fc7d6167f43f2724d66f7a  ref/os-transport/rtc-seed-concurrent-proof.json
+db76426081ac5b87fd412823babf666944dad99af2d84118de495397db2c6601  ref/os-transport/rtc-restart-traffic.log
+939583c9d36ba5a3ccad2281a0204f19c9fbc574091d89213faba5b405676c65  ref/os-transport/rtc-restart-traffic-proof.json

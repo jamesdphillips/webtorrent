@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "f48b7758a6d7eb47aa45e580f8af1ea4396b8a9d",
+  "library_git_tree": "32dc3d836c1893d0bf85175ddf5fce09051bbd3f",
+  "runtime_change": "None. New fixtures use the current browser-peer controller, native OS sockets/DTLS and SCTP reactor without replacing protocol code.",
+  "session": 37460,
+  "exit": 0,
+  "command": "KEEP_WORK=yes dash test/rtc-tcp-traffic.sh",
+  "cases": [
+    {
+      "shell": "dash",
+      "initial_carrier": "TCP",
+      "final_carrier": "TCP",
+      "final_family": 4,
+      "verified_stages": 4,
+      "duplex_bytes_each_stage": 1024,
+      "association_identity_unchanged": true,
+      "final_sctp_states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    {
+      "shell": "dash",
+      "initial_carrier": "UDP",
+      "final_carrier": "TCP",
+      "final_family": 4,
+      "verified_stages": 4,
+      "duplex_bytes_each_stage": 1024,
+      "association_identity_unchanged": true,
+      "final_sctp_states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    {
+      "shell": "/bin/sh",
+      "initial_carrier": "TCP",
+      "final_carrier": "TCP",
+      "final_family": 6,
+      "verified_stages": 4,
+      "duplex_bytes_each_stage": 1024,
+      "association_identity_unchanged": true,
+      "final_sctp_states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    {
+      "shell": "/bin/sh",
+      "initial_carrier": "UDP",
+      "final_carrier": "TCP",
+      "final_family": 4,
+      "verified_stages": 4,
+      "duplex_bytes_each_stage": 1024,
+      "association_identity_unchanged": true,
+      "final_sctp_states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    }
+  ],
+  "stages": [
+    "Before restart",
+    "Offerer awaits answer while original paths remain active",
+    "Answerer applies new ICE credentials/checks while offerer still awaits answer; neither side has restart.done",
+    "After new nomination and old-owner retirement"
+  ],
+  "assertions": "Exact binary512-byte messages in both directions at every stage; strict inbox sequence/type/SID/PPID/size checks and cmp, accepted app commands, stable channel IDs/key/peer tag/native DTLS actors, retained old owners before commit, removed old registries and reaped owners after commit, selected TCP endpoint/consent/DTLS agreement, CLOSED SCTP at both peers and zero coordinator exits.",
+  "file_sha256": {
+    "test/rtc-mixed-path.sh": "86499fb0534953eb942cf10fd996b7f009bcc656918bb2f4a9286b7d4a75139f",
+    "test/rtc-tcp-path.sh": "6a2601e2fe88a65f53afa5834075af07ddaf642b82882d540fdc28e40be5c5ff",
+    "test/rtc-tcp-restart-state.sh": "018fd7738ac2178d6b796aaf54c5dffc74981f8c2342c942a6ade2178aa514f4",
+    "test/rtc-tcp-restart.sh": "093a05cbfeae5643c5cbf270a95c0823ae1f986f3cb2369454f2a9533ffa91a9",
+    "test/rtc-tcp-traffic.sh": "a92d4982c8242323a8bffe2dfa05816bde6e21cb9d0c8edcdd7ded6bbf2d739a",
+    "test/rtc-traffic/exchange.sh": "a431897997355a32de6403970bad546d2395a0d385c0649eb44e54f18400cf3d",
+    "test/rtc-traffic/io.sh": "a3e627871552193eb415a95bdc5cce6cb022e0a84439f00cb56853c02d68e87d",
+    "test/rtc-traffic/run.sh": "6263c98aff4a250981a48b5b341bd7d7623449f2967a679a66d00b820e76940e"
+  },
+  "source_bytes": 558324,
+  "interface_bytes": 4730,
+  "authored_c_bytes": 8191,
+  "source_remaining": 31500,
+  "limits": "Finite staged application messages, not sustained throughput, independent browser/NAT proof, simultaneous-open TCP reuse or later SDP association updates. Default-suite success remains scoped to a0888c8; this later traffic matrix is a separate check."
+}
