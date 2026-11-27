@@ -291,3 +291,6 @@ e0e3c54613f6a38fab44718ec26be45fae4ed73145fdb72f9d18ae7f52f38235  ref/os-transpo
 2f700dc9832434461d8a2dc364fe3a2a1da23a8159c5fbc4cfa501d23299417b  ref/os-transport/shell-indent-quoted-regression.log
 e520e8ba9e749f616ea215d31d848fcac6cfef31a08b9b474b002ec14101c294  ref/os-transport/shell-indent-quoted-native.log
 24e3a3ff24d8502802b6f83d5fdc57afff94027c4c2761c0263fbc6150686af0  ref/os-transport/shell-indent-quoted-proof.json
+16c851f2ee94586e653566cc3276c6c58256f0b54f3331a68784a6d55357104b  ref/os-transport/rfc6347.txt
+1bae1e5b820aa6232fa4be905ac1bd5aa88fb8dafac0a28ab897e796522f2441  ref/os-transport/dtls-wire-proof.json
+10a01b6af2c35358072393d2c7944d621edbfa366ba6d7d9619848216f26fc56  ref/os-transport/dtls-wire-regression.log

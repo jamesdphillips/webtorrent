@@ -1,0 +1,39 @@
+{
+  "date_utc": "2026-11-27T10:18:08.452869+00:00",
+  "base_revision": "706b1d6",
+  "session": 65106,
+  "exit": 0,
+  "shells": [
+    "dash",
+    "/bin/sh"
+  ],
+  "unit_checks_per_shell": 125,
+  "carrier_cases": 4,
+  "suites": [
+    49195,
+    49196
+  ],
+  "version": 65277,
+  "plaintext_sizes": [
+    32,
+    512,
+    1024,
+    4096
+  ],
+  "encrypted_datagram_sizes": [
+    69,
+    549,
+    1061,
+    4133
+  ],
+  "source_sha256": {
+    "lib/dtls/wire.awk": "3c1ea529b963070479055f2c1ae8046d21fafc03629ff1c38fdba8f8cdff4a65",
+    "test/dtls-wire.awk": "32cc82ce0bb7fae4dcca52558091c5c46be61fe11d7152b9f837b23787866287",
+    "test/dtls-wire.sh": "2ad0a306b6fc71821b96f2bffb7bcc93d8de07f34db6d9ec2a4bd0a62ced0c81",
+    "test/dtls-probe-carrier.sh": "3d0769737f1188b577919f6a5f1ad291829964d38c4f76b068c5b86c37a76166",
+    "test/dtls-probe-records.awk": "e4dc1ad1dab9c4000d2e84ca8c75f906940f8fba9deb279ac4ea9a6c00f7afac",
+    "test/all.sh": "d5fc9f00715ab2f4f27c943da52374610d22327e511b5db9e1a7e9ec6fa71831",
+    "lib/native/dtls-client.c": "816190bd65ca7c0b5d3921b60e6e02b08df6621690b492da0d924c9cc68084ad"
+  },
+  "scope": "Local outgoing record-order prototype. Each live fixture checks ordinals against its independent record-size oracle and receives exact plaintext bytes. No production import, plaintext-message mapping, DF, relay, PMTU confirmation or browser claim. Cancellation unit check explicitly invokes the PMTU API; automatic runtime cancellation remains unimplemented."
+}

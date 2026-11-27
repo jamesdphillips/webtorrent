@@ -72,5 +72,5 @@ exec 6>&-
 wait "$client";client=
 : >"$work/proxy.stop"
 wait "$proxy";proxy=
-od -An -v -tu1 "$work/wire" | LC_ALL=C awk -f "$LIB_DIR/core/bytes.awk" -f test/dtls-probe-records.awk
+od -An -v -tu1 "$work/wire" | LC_ALL=C awk -f "$LIB_DIR/core/bytes.awk" -f "$LIB_DIR/dtls/wire.awk" -f test/dtls-probe-records.awk
 printf 'PASS: native carrier, negotiated suite %s, plaintext sizes32/512/1024/4096, exact bytes\n' "$DTLS_RECORD_SUITE"

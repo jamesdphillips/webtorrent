@@ -1,0 +1,28 @@
+CHECK dash
+PASS: local DTLS record ordinals, handshake epochs, gaps, replay, bundling and overflow (125 checks)
+PASS: plaintext 32 bytes, encrypted UDP payload 69 bytes
+PASS: plaintext 512 bytes, encrypted UDP payload 549 bytes
+PASS: plaintext 1024 bytes, encrypted UDP payload 1061 bytes
+PASS: plaintext 4096 bytes, encrypted UDP payload 4133 bytes
+PASS: native carrier, negotiated suite 49195, plaintext sizes32/512/1024/4096, exact bytes
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.63NrVeP3
+PASS: plaintext 32 bytes, encrypted UDP payload 69 bytes
+PASS: plaintext 512 bytes, encrypted UDP payload 549 bytes
+PASS: plaintext 1024 bytes, encrypted UDP payload 1061 bytes
+PASS: plaintext 4096 bytes, encrypted UDP payload 4133 bytes
+PASS: native carrier, negotiated suite 49196, plaintext sizes32/512/1024/4096, exact bytes
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.R1Enfi4H
+CHECK /bin/sh
+PASS: local DTLS record ordinals, handshake epochs, gaps, replay, bundling and overflow (125 checks)
+PASS: plaintext 32 bytes, encrypted UDP payload 69 bytes
+PASS: plaintext 512 bytes, encrypted UDP payload 549 bytes
+PASS: plaintext 1024 bytes, encrypted UDP payload 1061 bytes
+PASS: plaintext 4096 bytes, encrypted UDP payload 4133 bytes
+PASS: native carrier, negotiated suite 49195, plaintext sizes32/512/1024/4096, exact bytes
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.RKjSz6nP
+PASS: plaintext 32 bytes, encrypted UDP payload 69 bytes
+PASS: plaintext 512 bytes, encrypted UDP payload 549 bytes
+PASS: plaintext 1024 bytes, encrypted UDP payload 1061 bytes
+PASS: plaintext 4096 bytes, encrypted UDP payload 4133 bytes
+PASS: native carrier, negotiated suite 49196, plaintext sizes32/512/1024/4096, exact bytes
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.dCNoSsOu
