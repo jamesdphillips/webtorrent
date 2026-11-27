@@ -53,9 +53,9 @@ rtc_magnet_exchange() {
 	wait "$answerer";answerer=
 	awk '{n+=$1}END{print n+0}' "$seed_root"/peers/*/uploaded >"$tracker/uploaded"
 	stop_children "$seeder";seeder=
-	[ "$(cat "$tracker/client-owner.status")" -eq 0 ] && [ "$(cat "$answer/owner.status")" -eq 0 ]
-	[ -f "$tracker/client-shutdown-complete" ] && [ -f "$answer/stream/shutdown-complete" ]
-	[ -f "$tracker/pong-before-stop" ] && [ -f "$tracker/stopped" ]
+	[ "$(cat "$tracker/client-owner.status")" -eq 0 ] && [ "$(cat "$answer/owner.status")" -eq 0 ]||return 1
+	[ -f "$tracker/client-shutdown-complete" ] && [ -f "$answer/stream/shutdown-complete" ]||return 1
+	[ -f "$tracker/pong-before-stop" ] && [ -f "$tracker/stopped" ]||return 1
 	[ -z "$observer" ] || { wait "$observer";observer=; }
 	rtc_magnet_mapping
 	if [ -n "${RTC_EXPECT_INTERLEAVING-}" ];then

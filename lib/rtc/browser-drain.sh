@@ -7,6 +7,10 @@ browser_dtls_drain() {
 	case $close_sent in 0|1) ;;*) return 1;;esac
 	close_now=$(transport_now "$udp_binary") || return 1
 	[ "$close_at" -le "$close_now" ]||return 1
+	if [ -f "$root/stream/shutdown-complete" ]&&[ -s "$root/dtls-connection" ];then
+		read -r close_connection <"$root/dtls-connection"||return 1
+		[ ! -f "$root/tcp-meta/$close_connection/lost" ]||close_sent=0
+	fi
 	close_reserve=0
 	if [ -f "$root/dtls-base" ];then
 		read -r close_base <"$root/dtls-base"||return 1

@@ -36,6 +36,7 @@ while [ ! -f "$root/stop" ];do
 	ice_multi_send
 	ice_event status;[ "$event" = STATUS ]
 	if [ "$token" = Failed ];then
+		if [ "${BROWSER_DTLS-no}" = yes ]&&browser_closed_wait;then break;fi
 		[ "${restart_previous-no}" = yes ]||exit 1
 		[ "$restart_state" != checking ]||browser_restart_fail checks
 	fi
