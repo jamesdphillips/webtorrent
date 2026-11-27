@@ -1,0 +1,883 @@
+ref/aria2/COPYING: OK
+ref/os-transport/rfc7675.txt: OK
+ref/aria2/aria2c.rst: OK
+ref/bittorrent/bep_0003.rst: OK
+ref/bittorrent/bep_0023.rst: OK
+ref/dash/copyright: OK
+ref/dash/dash.1.html: OK
+ref/diataxis/colophon.html: OK
+ref/diataxis/index.html: OK
+ref/libtorrent/CMakeLists.txt: OK
+ref/libtorrent/LICENSE: OK
+ref/libtorrent/c/Jamfile: OK
+ref/libtorrent/c/bindings-CMakeLists.txt: OK
+ref/libtorrent/c/libtorrent.h: OK
+ref/libtorrent/upgrade_to_2.1.rst: OK
+ref/os-transport/Block-ABI-Apple.rst: OK
+ref/os-transport/LLVM-LICENSE.TXT: OK
+ref/os-transport/rfc3629.txt: OK
+ref/os-transport/rfc3720.txt: OK
+ref/os-transport/rfc5769.txt: OK
+ref/os-transport/rfc7983.txt: OK
+ref/os-transport/rfc8261.txt: OK
+ref/os-transport/rfc8445.txt: OK
+ref/os-transport/rfc8489.txt: OK
+ref/os-transport/rfc8831.txt: OK
+ref/os-transport/rfc8832.txt: OK
+ref/os-transport/rfc9260.txt: OK
+ref/os-transport/safari-binary-proof.json: OK
+ref/os-transport/safari-dcep-proof.json: OK
+ref/os-transport/safari-fragment-proof.json: OK
+ref/os-transport/safari-fragment-trace.hex: OK
+ref/os-transport/safari-init-ack.hex: OK
+ref/os-transport/safari-retry-proof.json: OK
+ref/os-transport/safari-retry-state.txt: OK
+ref/posix-2024/copyright.html: OK
+ref/posix-2024/definitions.html: OK
+ref/posix-2024/environment.html: OK
+ref/posix-2024/index.html: OK
+ref/posix-2024/overview.html: OK
+ref/posix-2024/shell.html: OK
+ref/rfc3986.txt: OK
+ref/sha2.html: OK
+ref/bittorrent/bep_0019.rst: OK
+ref/bittorrent/bep_0009.rst: OK
+ref/bittorrent/bep_0010.rst: OK
+ref/os-transport/socket-sdk-hashes.txt: OK
+ref/bittorrent/bep_0015.rst: OK
+ref/bittorrent/bep_0041.rst: OK
+ref/bittorrent/bep_0005.rst: OK
+ref/bittorrent/bep_0032.rst: OK
+ref/bittorrent/bep_0027.rst: OK
+ref/transmission/tr-dht.cc: OK
+ref/transmission/COPYING: OK
+ref/transmission/mit.txt: OK
+ref/apple-netcat/netcat.c: OK
+ref/apple-netcat/nc.1: OK
+ref/apple-netcat/shared-sockets-proof.txt: OK
+ref/bittorrent/bep_0011.rst: OK
+ref/bittorrent/bep_0029.rst: OK
+ref/bittorrent/bep_0052.rst: OK
+ref/libutp/utp_internal.cpp: OK
+ref/transmission/macos-4.1.3/COPYING: OK
+ref/transmission/macos-4.1.3/Controller.mm: OK
+ref/transmission/macos-4.1.3/Defaults.plist: OK
+ref/transmission/macos-4.1.3/bsd-3-clause.txt: OK
+ref/transmission/macos-4.1.3/gpl-2.0.txt: OK
+ref/transmission/macos-4.1.3/gpl-3.0.txt: OK
+ref/transmission/macos-4.1.3/mit.txt: OK
+ref/transmission/macos-4.1.3/net.cc: OK
+ref/transmission/macos-4.1.3/platform.cc: OK
+ref/libtorrent/v2-tests/test_torrent_info.cpp: OK
+ref/libtorrent/v2-tests/v2_empty_file.torrent: OK
+ref/libtorrent/v2-tests/v2_empty_filename.torrent: OK
+ref/libtorrent/v2-tests/v2_invalid_file.torrent: OK
+ref/libtorrent/v2-tests/v2_invalid_piece_layer.torrent: OK
+ref/libtorrent/v2-tests/v2_invalid_piece_layer_root.torrent: OK
+ref/libtorrent/v2-tests/v2_invalid_piece_layer_size.torrent: OK
+ref/libtorrent/v2-tests/v2_invalid_root_hash.torrent: OK
+ref/libtorrent/v2-tests/v2_multipiece_file.torrent: OK
+ref/libtorrent/v2-tests/v2_multiple_files.torrent: OK
+ref/libtorrent/v2-tests/v2_no_piece_layers.torrent: OK
+ref/libtorrent/v2-tests/v2_no_power2_piece.torrent: OK
+ref/libtorrent/v2-tests/v2_non_multiple_piece_layer.torrent: OK
+ref/libtorrent/v2-tests/v2_only.torrent: OK
+ref/libtorrent/v2-tests/v2_overlong_integer.torrent: OK
+ref/libtorrent/v2-tests/v2_piece_layer_invalid_file_hash.torrent: OK
+ref/libtorrent/v2-tests/v2_unknown_piece_layer_entry.torrent: OK
+ref/libtorrent/v2-tests/v2_unordered_files.torrent: OK
+ref/libtorrent/v2-tests/v2_zero_root.torrent: OK
+ref/libtorrent/v2-tests/v2_zero_root_small.torrent: OK
+ref/transmission/macos-4.1.4/COPYING: OK
+ref/transmission/macos-4.1.4/Controller.mm: OK
+ref/transmission/macos-4.1.4/Defaults.plist: OK
+ref/transmission/macos-4.1.4/bsd-3-clause.txt: OK
+ref/transmission/macos-4.1.4/gpl-2.0.txt: OK
+ref/transmission/macos-4.1.4/gpl-3.0.txt: OK
+ref/transmission/macos-4.1.4/mit.txt: OK
+ref/transmission/macos-4.1.4/net.cc: OK
+ref/transmission/macos-4.1.4/platform.cc: OK
+ref/transmission/macos-4.1.4/torrent-metainfo.cc: OK
+ref/os-transport/rfc8839.txt: OK
+ref/libnice/conncheck.c: OK
+ref/libnice/COPYING: OK
+ref/libnice/COPYING.LGPL: OK
+ref/libnice/COPYING.MPL: OK
+ref/macos-ifconfig/af_inet6.c: OK
+ref/macos-ifconfig/ifconfig.c: OK
+ref/macos-ifconfig/APPLE_LICENSE: OK
+ref/macos-ifconfig/installed-ifconfig.8: OK
+ref/os-transport/rfc8421.txt: OK
+ref/os-transport/safari-checklist-proof.json: OK
+ref/os-transport/safari-ice-dtls-proof.json: OK
+ref/os-transport/safari-ice-dtls-v6-proof.json: OK
+ref/os-transport/safari-ice-dtls-reject-proof.json: OK
+ref/os-transport/draft-ietf-mmusic-mdns-ice-candidates-03.txt: OK
+ref/os-transport/installed-dns-sd.1: OK
+ref/os-transport/installed-dns-sd-help.txt: OK
+ref/os-transport/APACHE-2.0.txt: OK
+ref/os-transport/safari-mdns-probe.json: OK
+ref/os-transport/safari-ice-incremental-proof.json: OK
+ref/os-transport/safari-torrent-channel-proof.json: OK
+ref/os-transport/safari-torrent-channel-v6-proof.json: OK
+ref/os-transport/safari-native-seed-proof.json: OK
+ref/os-transport/safari-sctp-window-proof.json: OK
+ref/os-transport/safari-sctp-window-v6-proof.json: OK
+ref/os-transport/rfc3758.txt: OK
+ref/os-transport/rfc7496.txt: OK
+ref/os-transport/safari-unordered-proof.json: OK
+ref/usrsctp/LICENSE.md: OK
+ref/usrsctp/sctp_output.c: OK
+ref/usrsctp/sctputil.c: OK
+ref/os-transport/safari-partial-proof.json: OK
+ref/os-transport/rfc6525.txt: OK
+ref/os-transport/rfc5061.txt: OK
+ref/os-transport/safari-reset-proof.json: OK
+ref/os-transport/rfc6455.txt: OK
+ref/webtorrent-tracker/README.md: OK
+ref/webtorrent-tracker/LICENSE: OK
+ref/webtorrent-tracker/package.json: OK
+ref/webtorrent-tracker/server.js: OK
+ref/webtorrent-tracker/lib/common.js: OK
+ref/webtorrent-tracker/lib/client/websocket-tracker.js: OK
+ref/webtorrent-tracker/lib/server/parse-websocket.js: OK
+ref/os-transport/websocket-close-code.csv: OK
+ref/os-transport/apple-secure-tcp.md: OK
+ref/os-transport/apple-receive.md: OK
+ref/webtorrent-tracker/published-docs.html: OK
+ref/os-transport/safari-tracker-signaling-proof.json: OK
+ref/os-transport/safari-tracker-pool-proof.json: OK
+ref/os-transport/safari-discovery-pool-proof.json: OK
+ref/os-transport/safari-local-lifetime-proof.json: OK
+ref/os-transport/safari-webtorrent-library-proof.json: OK
+ref/os-transport/safari-webtorrent-reverse-proof.json: OK
+ref/os-transport/native-sctp-shutdown-proof.json: OK
+ref/os-transport/apple-tls-server-name.md: OK
+ref/os-transport/rfc8656.txt: OK
+ref/os-transport/rfc8489-eid6268.html: OK
+ref/os-transport/rfc8842.txt: OK
+ref/os-transport/rfc3264.txt: OK
+ref/os-transport/rfc8835.txt: OK
+ref/os-transport/rfc4571.txt: OK
+ref/os-transport/rfc8260.txt: OK
+ref/os-transport/space-reduction-proof.json: OK
+ref/os-transport/space-reduction-runtime.sha256: OK
+ref/os-transport/rtc-metadata-runtime.sha256: OK
+ref/os-transport/rtc-metadata-proof.json: OK
+ref/os-transport/rtc-magnet-download-proof.json: OK
+ref/os-transport/rtc-magnet-tree-proof.json: OK
+ref/os-transport/dtls-startup-proof.json: OK
+ref/os-transport/idata-receipt-proof.json: OK
+ref/os-transport/idata-forward-proof.json: OK
+ref/os-transport/startup-runtime.sha256: OK
+ref/os-transport/sctp-packet-share-proof.json: OK
+ref/os-transport/sctp-serial-share-proof.json: OK
+ref/os-transport/peer-reader-eof-proof.json: OK
+ref/os-transport/irx-full-budget-proof.json: OK
+ref/os-transport/darwin-getrusage.2: OK
+ref/os-transport/irx-packed-budget-proof.json: OK
+ref/os-transport/sctp-capabilities-proof.json: OK
+ref/os-transport/sctp-profile-audit.json: OK
+ref/os-transport/sctp-reset-pair-proof.json: OK
+ref/os-transport/dcep-share-proof.json: OK
+ref/os-transport/array-clear-proof.json: OK
+ref/os-transport/interleave-default-proof.json: OK
+ref/os-transport/interleave-default-suite.log: OK
+ref/os-transport/interleave-default-files.sha256: OK
+ref/os-transport/reduced-native-proof.json: OK
+ref/os-transport/reduced-native-files.sha256: OK
+ref/os-transport/reduced-native-idata.log: OK
+ref/os-transport/reduced-native-fallback.log: OK
+ref/os-transport/stream-reset-proof.json: OK
+ref/os-transport/stream-reset-before.log: OK
+ref/os-transport/rfc8841.txt: OK
+ref/os-transport/sctp-sdp-before-cap.log: OK
+ref/os-transport/sctp-sdp-before-parser.log: OK
+ref/os-transport/sctp-sdp-before-port.log: OK
+ref/os-transport/sctp-sdp-close.log: OK
+ref/os-transport/sctp-sdp-fields.log: OK
+ref/os-transport/sctp-sdp-final.log: OK
+ref/os-transport/sctp-sdp-native-data.log: OK
+ref/os-transport/sctp-sdp-native-idata.log: OK
+ref/os-transport/sctp-sdp-proof.json: OK
+ref/os-transport/sctp-sdp-worker-dash-no.log: OK
+ref/os-transport/sctp-sdp-worker-dash-yes.log: OK
+ref/os-transport/sctp-sdp-worker-system-no.log: OK
+ref/os-transport/sctp-sdp-worker-system-yes.log: OK
+ref/os-transport/webtorrent-idle-supervision-probe.sh: OK
+ref/os-transport/webtorrent-idle-supervision-probe.awk: OK
+ref/os-transport/webtorrent-idle-supervision-before.log: OK
+ref/os-transport/webtorrent-idle-supervision-system-before.log: OK
+ref/os-transport/sctp-supervision-audit.json: OK
+ref/os-transport/rtc-loader-proof.log: OK
+ref/os-transport/rtc-loader-proof.json: OK
+ref/os-transport/sctp-heartbeat-codec.log: OK
+ref/os-transport/sctp-heartbeat-final-checks.log: OK
+ref/os-transport/sctp-heartbeat-first-pair.log: OK
+ref/os-transport/sctp-heartbeat-fixture-race.log: OK
+ref/os-transport/sctp-heartbeat-idle-after.log: OK
+ref/os-transport/sctp-heartbeat-idle-system-after.log: OK
+ref/os-transport/sctp-heartbeat-native-data.log: OK
+ref/os-transport/sctp-heartbeat-native-idata.log: OK
+ref/os-transport/sctp-heartbeat-proof.json: OK
+ref/os-transport/sctp-heartbeat-workers.log: OK
+ref/os-transport/pmtu-carrier-audit.json: OK
+ref/os-transport/pmtu-df-default-buffer.json: OK
+ref/os-transport/pmtu-df-large-buffer.json: OK
+ref/os-transport/rfc4820.txt: OK
+ref/os-transport/rfc4821.txt: OK
+ref/os-transport/rfc8899.txt: OK
+ref/os-transport/sdk-header-hashes.txt: OK
+ref/os-transport/datagram-df-before-exit.log: OK
+ref/os-transport/datagram-df-before.log: OK
+ref/os-transport/datagram-df-dash.log: OK
+ref/os-transport/datagram-df-final-checks.log: OK
+ref/os-transport/datagram-df-native.log: OK
+ref/os-transport/datagram-df-proof.json: OK
+ref/os-transport/datagram-df-stack-rejected.log: OK
+ref/os-transport/datagram-df-system.log: OK
+ref/os-transport/array-shared-proof.json: OK
+ref/os-transport/array-shared-utp.log: OK
+ref/os-transport/array-shared-ws-dash.log: OK
+ref/os-transport/array-shared-ws-system.log: OK
+ref/os-transport/df-consent-after.log: OK
+ref/os-transport/df-consent-consent-before.log: OK
+ref/os-transport/df-consent-peer-before.log: OK
+ref/os-transport/df-consent-proof.json: OK
+ref/os-transport/heartbeat-close-barrier-proof.json: OK
+ref/os-transport/pad-after-delay.log: OK
+ref/os-transport/pad-baseline.log: OK
+ref/os-transport/pad-before-delay.log: OK
+ref/os-transport/pad-initial.log: OK
+ref/os-transport/pad-native-dash.log: OK
+ref/os-transport/pad-native-system.log: OK
+ref/os-transport/pad-regressions.log: OK
+ref/os-transport/sctp-heartbeat-vector.json: OK
+ref/os-transport/pad-codec-proof.json: OK
+ref/os-transport/pad-final-checks.log: OK
+ref/os-transport/block-layout-regression.log: OK
+ref/os-transport/block-layout-proof.json: OK
+ref/os-transport/datagram-limit-audit.patch: OK
+ref/os-transport/datagram-limit-audit.sh: OK
+ref/os-transport/datagram-limit-audit.log: OK
+ref/os-transport/datagram-limit-audit.json: OK
+ref/os-transport/dtls-cipher-metadata-probe.patch: OK
+ref/os-transport/dtls-cipher-metadata-probe.sh: OK
+ref/os-transport/dtls-cipher-metadata-probe.log: OK
+ref/os-transport/dtls-cipher-metadata-probe.json: OK
+ref/os-transport/dtls-settings-regression.log: OK
+ref/os-transport/dtls-settings-native.log: OK
+ref/os-transport/dtls-settings-closed-fd.log: OK
+ref/os-transport/dtls-settings-closed-fd.sh: OK
+ref/os-transport/dtls-settings-wire.log: OK
+ref/os-transport/dtls-settings-wire.sh: OK
+ref/os-transport/dtls-settings-large-wire.log: OK
+ref/os-transport/dtls-settings-large-wire.sh: OK
+ref/os-transport/dtls-settings-large-mtu.log: OK
+ref/os-transport/dtls-settings-proof.json: OK
+ref/os-transport/probe-carrier-proof.json: OK
+ref/os-transport/probe-carrier-regression.log: OK
+ref/os-transport/probe-carrier-legacy-gate.log: OK
+ref/os-transport/shell-indent-regression.log: OK
+ref/os-transport/shell-indent-native.log: OK
+ref/os-transport/shell-indent-proof.json: OK
+ref/os-transport/send-completion-regression.log: OK
+ref/os-transport/send-completion-native.log: OK
+ref/os-transport/send-completion-error.log: OK
+ref/os-transport/send-completion-imports.txt: OK
+ref/os-transport/send-completion-proof.json: OK
+ref/os-transport/sctp-pmtu-state-regression.log: OK
+ref/os-transport/sctp-pmtu-state-proof.json: OK
+ref/os-transport/shell-indent-quoted-regression.log: OK
+ref/os-transport/shell-indent-quoted-native.log: OK
+ref/os-transport/shell-indent-quoted-proof.json: OK
+ref/os-transport/rfc6347.txt: OK
+ref/os-transport/dtls-wire-proof.json: OK
+ref/os-transport/dtls-wire-regression.log: OK
+ref/os-transport/data-mtu-regression.log: OK
+ref/os-transport/data-mtu-native.log: OK
+ref/os-transport/data-mtu-reset-recheck.log: OK
+ref/os-transport/data-mtu-proof.json: OK
+ref/os-transport/wire-map-native.log: OK
+ref/os-transport/wire-map-carrier.log: OK
+ref/os-transport/wire-map-regression.log: OK
+ref/os-transport/wire-map-rejection.log: OK
+ref/os-transport/wire-map-proof.json: OK
+ref/os-transport/shell-ops-proof.json: OK
+ref/os-transport/shell-ops-regression.log: OK
+ref/os-transport/pmtu-runtime-regression.log: OK
+ref/os-transport/pmtu-runtime-prototype-native.log: OK
+ref/os-transport/pmtu-runtime-native.log: OK
+ref/os-transport/pmtu-runtime-proof.json: OK
+ref/os-transport/pmtu-blackhole-proof.json: OK
+ref/os-transport/pmtu-blackhole-regression.log: OK
+ref/os-transport/pmtu-blackhole-native.log: OK
+ref/os-transport/rfc9260-eid8387.html: OK
+ref/os-transport/rfc9260-eid8387.eml: OK
+ref/os-transport/rfc9260-eid8387-wayback.json: OK
+ref/os-transport/rfc9260-eid8387-mail-wayback.json: OK
+ref/os-transport/control-mtu-regression.log: OK
+ref/os-transport/control-mtu-native.log: OK
+ref/os-transport/control-mtu-before-watermark.log: OK
+ref/os-transport/control-mtu-proof.json: OK
+ref/os-transport/relay-pmtu-dash.log: OK
+ref/os-transport/relay-pmtu-system.log: OK
+ref/os-transport/relay-pmtu-proof.json: OK
+ref/os-transport/rfc6544.txt: OK
+ref/os-transport/rfc6544-wayback.json: OK
+ref/os-transport/ice-tcp-stream.log: OK
+ref/os-transport/ice-tcp-stream-proof.json: OK
+ref/os-transport/ice-tcp-send.log: OK
+ref/os-transport/ice-tcp-send-proof.json: OK
+ref/os-transport/ice-tcp-core-prototype.log: OK
+ref/os-transport/ice-tcp-core-proof.json: OK
+ref/os-transport/ice-tcp-loss-prototype.log: OK
+ref/os-transport/ice-tcp-loss-proof.json: OK
+ref/os-transport/ice-tcp-agent-prototype.log: OK
+ref/os-transport/ice-tcp-agent-native-udp.log: OK
+ref/os-transport/ice-tcp-endpoint-probe.log: OK
+ref/os-transport/ice-tcp-agent-proof.json: OK
+ref/os-transport/ice-tcp-owners-wire.log: OK
+ref/os-transport/ice-tcp-owners-cancel.log: OK
+ref/os-transport/ice-tcp-owners-unit.log: OK
+ref/os-transport/ice-tcp-owners-proof.json: OK
+ref/os-transport/ice-tcp-sdp.log: OK
+ref/os-transport/ice-tcp-sdp-proof.json: OK
+ref/os-transport/ice-tcp-gather-proof.json: OK
+ref/os-transport/ice-tcp-gather-matrix.log: OK
+ref/os-transport/ice-tcp-gather-controller.log: OK
+ref/os-transport/ice-tcp-gather-udp.log: OK
+ref/os-transport/ice-tcp-route-proof.json: OK
+ref/os-transport/ice-tcp-route-dash.log: OK
+ref/os-transport/ice-tcp-route-system.log: OK
+ref/os-transport/ice-tcp-route-controller.log: OK
+ref/os-transport/ice-tcp-route-unit.log: OK
+ref/os-transport/ice-tcp-route-pmtu.log: OK
+ref/os-transport/ice-tcp-route-parallel-failure.log: OK
+ref/os-transport/ice-tcp-route-controller-expiry.log: OK
+ref/os-transport/rtc-metadata-progress-proof.json: OK
+ref/os-transport/rtc-metadata-progress-before.log: OK
+ref/os-transport/rtc-metadata-progress-after.log: OK
+ref/os-transport/peer-greeting-proof.json: OK
+ref/os-transport/peer-greeting-before.log: OK
+ref/os-transport/peer-greeting-after.log: OK
+ref/os-transport/peer-greeting-magnet.log: OK
+ref/os-transport/peer-greeting-stream.log: OK
+ref/os-transport/peer-greeting-full-suite.log: OK
+ref/os-transport/ice-tcp-golf-controller.log: OK
+ref/os-transport/ice-tcp-golf-expiry.log: OK
+ref/os-transport/ice-tcp-golf-owner.log: OK
+ref/os-transport/ice-tcp-golf-proof.json: OK
+ref/os-transport/ice-tcp-clean-proof.json: OK
+ref/os-transport/ice-tcp-clean-transfer.log: OK
+ref/os-transport/ice-tcp-clean-turn-dash.log: OK
+ref/os-transport/ice-tcp-clean-turn-system.log: OK
+ref/os-transport/ice-tcp-clean-v2.log: OK
+ref/os-transport/curl-COPYING: OK
+ref/os-transport/curl-manual.txt: OK
+ref/os-transport/curl-version.txt: OK
+ref/os-transport/openssl-LICENSE.txt: OK
+ref/os-transport/openssl-s-server-help.txt: OK
+ref/os-transport/openssl-version.txt: OK
+ref/os-transport/torrent-https-proof.json: OK
+ref/os-transport/torrent-https-dash.log: OK
+ref/os-transport/torrent-https-system.log: OK
+ref/os-transport/ice-tcp-restart-dash.log: OK
+ref/os-transport/ice-tcp-restart-proof.json: OK
+ref/os-transport/ice-tcp-restart-system.log: OK
+ref/os-transport/ice-tcp-restart-ipv6.log: OK
+ref/os-transport/od.1: OK
+ref/os-transport/clock-integer-after.log: OK
+ref/os-transport/clock-integer-before.log: OK
+ref/os-transport/clock-integer-bench-after.log: OK
+ref/os-transport/clock-integer-bench-before.log: OK
+ref/os-transport/clock-integer-proof.json: OK
+ref/os-transport/clock-integer-hashes.log: OK
+PASS: shell modes, syntax, thin bindings, doc links, and source hashes
+PASS: project quotas (src/ + lib/: source 524392 bytes; interfaces 4730 bytes)
+PASS: quota categories and limits
+PASS: 16 KiB extension budgets, separate headers, shared core, files, and ownership
+PASS: PATH entry, internal verb-object lookup, direct binding, default download, exact arguments and no advertised build command
+PASS: native cache reuse, relocation, missing compiler, corruption repair, source/compiler invalidation, failure preservation and concurrent publication
+webtorrent: fetching tiny
+webtorrent: downloaded and verified /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-library.P7DkO9lf/output/tiny
+PASS: libraries without CLI files, isolated calls, spaced paths, native builder API
+PASS: no engine adapter; build needs a file target
+PASS: restore removes added keys, preserves typed values across plist formats, rejects bad backups and stops only private-profile relaunches
+PASS: binary dictionary keys, exact ordering, no NUL alias to text keys
+PASS: local torrent JSON, binary info hash, UTF-8 paths, invalid data, cleanup
+PASS: pinned Merkle roots, 1000/1001-node padding, malformed input, I/O failures, isolated state and cancellation
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+PASS: filter TERM stops its paused hashing job and guards, clears state, and leaves its caller alive
+owner: line 4: 28418 Killed: 9               /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec 0' < "$1/input" > "$1/output"
+PASS: filter KILL stops its paused hashing job and guards, clears state, and leaves its caller alive
+PASS: v2-only info, SHA-256 identity, authenticated layers, aligned pieces, empty files, malformed metadata, URL and cleanup
+PASS: v2 piece map has contiguous storage and file-aligned wire indexes; short pieces hash to the selected layer
+PASS: published libtorrent root authenticates all 2/4/8/16-hash ranges; omitted proofs and corrupt-layer rejection
+PASS: BEP 52 whole-layer and all left/right partial proofs reach the pinned root; missing or corrupt hashes fail
+PASS: v2 transfers, rooted paths, file-aligned short pieces, TCP/uTP and offline verified resume
+PASS: tcp choked hash exchange, authenticated leaf/piece proofs, short data, padding and correlated rejections
+PASS: utp choked hash exchange, authenticated leaf/piece proofs, short data, padding and correlated rejections
+PASS: IPv4/IPv6 TCP/uTP btmh metadata and payloads, full SHA-256 identity, and offline payload resume
+PASS: TCP/uTP btmh metadata-only peer, 512-hash proofs and three published 1000/1001-node piece layers
+PASS: btmh rejects corrupt, short, mismatched and rejected hash replies; a later honest peer still resolves
+PASS: dual-topic hybrid fallback checks both digests and v2 shape without fetching unused layers; legacy, missing-tree and future metadata fail
+PASS: v2 dht discovery uses truncated wire identity with full magnet identity; IPv4/TCP, IPv6/uTP, exact payloads and torrent source discovery
+PASS: v2 udp discovery uses truncated wire identity with full magnet identity; IPv4/TCP, IPv6/uTP, exact payloads and torrent source discovery
+PASS: dash tcp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+PASS: dash utp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+PASS: /bin/sh tcp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+PASS: /bin/sh utp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+owner: line 8: 34746 Killed: 9               v2_proof 0 0 2 0 1 0000000000000000000000000000000000000000000000000000000000000000 < "$1/input" > "$1/output"
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+owner: line 8: 34794 Killed: 9               /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec 0 1 proof 0 2 0 0000000000000000000000000000000000000000000000000000000000000000' < "$1/input" > "$1/output"
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+owner: line 8: 34920 Killed: 9               v2_hash 0 < "$1/input" > "$1/output"
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+owner: line 8: 34962 Killed: 9               /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec 0 0 data' < "$1/input" > "$1/output"
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+/Users/jamesphillips/Projects/james.phillips.pub/webtorrent-cli/lib/merkle/proof.sh: line 22: 35003 Killed: 9               ( [ "$#" -eq 6 ] || exit 1; merkle_launch "$1" "$5" proof "$2" "$3" "$4" "$6" )
+PASS: proof filter SIGKILL retires its blocked input, guards and private state while its caller stays alive
+PASS: filter TERM stops its paused hashing job and guards, clears state, and leaves its caller alive
+owner: line 4: 35094 Killed: 9               /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec 0 1 proof 0 2 0 0000000000000000000000000000000000000000000000000000000000000000' < "$1/input" > "$1/output"
+PASS: filter KILL stops its paused hashing job and guards, clears state, and leaves its caller alive
+PASS: torrent URLs, redirects, verified download, seeding, invalid data, cleanup
+PASS: dash trusted HTTP/HTTPS torrent redirects and HTTPS payload; untrusted CA and hostname reject; temporary files retire
+PASS: /bin/sh trusted HTTP/HTTPS torrent redirects and HTTPS payload; untrusted CA and hostname reject; temporary files retire
+PASS: magnets, hex/base32, direct and tracker discovery, multi-block binary metadata
+PASS: rejected corrupt, wrong-part, and oversized magnet metadata
+PASS: CLI WebRTC v1 magnet info, two binary metadata blocks, verified bytes and graceful phase owners
+PASS: CLI WebRTC v1 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+PASS: selected relay in phase 1
+PASS: confirmed PMTU 1 4096 4212
+PASS: live DTLS maps 78 SCTP messages in phase 1
+PASS: remote relay keeps conservative sender budget in phase 1
+PASS: live DTLS maps 77 SCTP messages in phase 1
+PASS: selected relay in phase 2
+PASS: confirmed PMTU 1 4096 4212
+PASS: live DTLS maps 124 SCTP messages in phase 2
+PASS: remote relay keeps conservative sender budget in phase 2
+PASS: live DTLS maps 123 SCTP messages in phase 2
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+PASS: TURN v2 download, exact 40000 bytes, 4212-byte probe confirmation and graceful relay deletion
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+PASS: CLI WebRTC hybrid magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+PASS: CLI auto/forced uTP magnet lookup, multi-block binary metadata and verified hash
+Connection to 127.0.0.1 port 51537 [tcp/*] succeeded!
+Connection to 127.0.0.1 port 51538 [tcp/*] succeeded!
+PASS: webseed download, cross-file pieces, corrupt mirror, stdout, safe paths
+PASS: compact and original tracker peers, IDs, failures, invalid endpoints
+PASS: UDP tracker wire vectors, opaque cookies, 64-bit counts, IPv6, URL chunks, retry expiry
+PASS: UDP tracker discovery, verified download, magnet lookup, seed start/stop, URL data
+PASS: cancellation stops an owned UDP DNS resolver before announce
+PASS: four concurrent workers, unique piece ownership, failed-worker reassignment
+PASS: a final piece published during task assignment still completes the pool
+PASS: partial peer reads refresh activity for received bytes, while stalled reads keep their deadline
+PASS: nonblocking stream polls avoid clock helpers, preserve fairness, EOF, failure, deadlines and ring wrap (24 checks)
+PASS: exact plain/extended v2-capable handshakes reach the stream in one write despite slow header generation; preparation failures send no bytes
+PASS: transport fallback only before handshake bytes; partial, protocol, hash and ID failures stay rejected
+PASS: late stream discovery, verified pool transfer, identity rejection, release, owner survival and no PEX
+PASS: authenticated STUN response reaches controller transaction and replay is ignored; no sockets
+Agent response files: /tmp/webtorrent-agent-response.jwJfupgB
+PASS: metadata cancel, actual worker retired and FIFO writer released
+PASS: metadata progress, actual worker retired and FIFO writer released
+PASS: metadata worker-fail, actual worker retired and FIFO writer released
+PASS: metadata handshake, actual worker retired and FIFO writer released
+PASS: metadata prefix, actual worker retired and FIFO writer released
+PASS: RTC metadata stream verifies two binary blocks, rejects wrong identity/hash and malformed owners/pins, releases contact and preserves transport ownership
+PASS: metadata cancel, actual worker retired and FIFO writer released
+PASS: metadata progress, actual worker retired and FIFO writer released
+PASS: metadata worker-fail, actual worker retired and FIFO writer released
+PASS: metadata handshake, actual worker retired and FIFO writer released
+PASS: metadata prefix, actual worker retired and FIFO writer released
+PASS: RTC v2/hybrid metadata verifies full hashes and layers, rejects wrong trailing digest bytes and corrupt seed layers
+PASS: pooled byte-stream download, peer identity, owner survival, no PEX endpoint and invalid owners
+Terminated: 15
+PASS: peer closure sends EOF, bounds an unresponsive uTP driver, and stops TCP promptly
+PASS: pending peer reader releases unused send writer and preserves binary input
+PASS: tracker-only torrent, two partial TCP peers, binary blocks, cross-file pieces
+PASS: tracker-only torrent, two partial TCP peers, binary blocks, cross-file pieces
+PASS: tracker-only torrent, two partial TCP peers, binary blocks, cross-file pieces
+PASS: outgoing TCP workers, readers, sockets, and watchers stop after TERM and launcher death
+PASS: eight-request TCP pipeline, reversed replies, good, dash shell
+PASS: PEX negotiation, IPv4/IPv6, flags, source drops, update bounds, malformed rejection
+PASS: PEX update proof, live IPv4/IPv6, self/duplicate exclusion, withdrawals, bounded batches
+PASS: PEX minute deadline, changed/disabled IDs, private exclusion, send failure, socket contacts
+PASS: live PEX socket IPv4/IPv6, idle withdrawals, minute batching, changed ID, self exclusion
+PASS: tracker-only torrent, two partial TCP peers, binary blocks, cross-file pieces
+PASS: tracker-only torrent, two partial TCP peers, binary blocks, cross-file pieces
+PASS: outgoing IPv4/IPv6 PEX, dialed ports, minute-spaced withdrawal, self/private exclusion
+PASS: CLI PEX discovery, per-peer IDs, disabled/unknown IDs, metadata and payload
+PASS: resume storage proof, binary snapshots, rechecks, atomic races, invalid keys, links
+PASS: CLI TCP resume across runs, missing-only peer, offline cache, corruption rejection
+PASS: HTTP partial resume, byte ranges, ignored ranges, changed bytes, full-cache rechecks
+PASS: verified seeding (--transport=auto), cross-file output, stopped announce, corrupt data rejected
+PASS: concurrent seed peers, shared snapshot/identity, summed uploads and supervision
+PASS: verified seeding (--transport=utp), cross-file output, stopped announce, corrupt data rejected
+SKIP: set WEBTORRENT_INTEROP=yes for installed Transmission checks
+PASS: repeated tiny CLI uTP magnet downloads and stdout output
+PASS: concurrent seed peers, shared snapshot/identity, summed uploads and supervision
+PASS: CLI seed TERM/KILL closes active uTP, TCP acceptors, application workers, socket and both ports
+PASS: OS monotonic nanosecond clock, binary width and elapsed time
+PASS: exact native clock milliseconds, positive range and strict eight-byte input (14 checks)
+PASS: IPv4/IPv6 UDP, 50 KiB binary datagrams, endpoints, empty messages, clock, deadlines
+PASS: IPv4/IPv6 per-packet DF, exact binary/large UDP, dropped oversized sends, timeout tags and flag reset (loopback MTU 16384, payload 16640)
+PASS: exact IPv4/IPv6 binds, two-way binary/empty UDP, occupied endpoints and malformed bind records
+PASS: stale UDP timer records are ignored, current deadlines expire, and generations wrap
+PASS: IPv4/IPv6 socket arrival timestamps precede application delay; raw replies and normalized endpoints
+PASS: DNS first/all results, IPv4/IPv6 records, ports, and invalid mode
+PASS: one shared TCP listener, four held IPv4/IPv6 peers, all binary bytes, clean exit
+PASS: uTP header vectors, binary DATA, SACK bit order/wrap, extension chains, malformed rejection
+PASS: uTP connection IDs, non-consuming STATE, initial ACK, duplicates, wrap, reset, future-ACK rejection
+PASS: uTP IPv4/IPv6 connection proof, binary duplex, dropped first STATE, SYN replay, source binding
+PASS: uTP ordered bytes, gaps/SACKs, duplicates, bounded windows, ring wrap, FIN and EOF
+PASS: uTP IPv4/IPv6 reordered bytes, duplicate integrity, gap/FIN SACKs, EOF, window reopening
+PASS: uTP multi-packet queue, SACK/fast retry, Karn, pacing, credit, FIN, fractional deadlines, and bounds
+PASS: uTP 64 KiB stream across sequence wrap, repeated DATA/ACK loss, slow reads, bounded credit, and FIN
+PASS: uTP IPv4/IPv6 fast and timed loss recovery, retained payloads, ordered bytes, FIN acknowledgment
+PASS: uTP delay target, window gain/backoff, two-minute baseline, wrap, application limit, pacing, and bounded history
+PASS: uTP IPv4/IPv6 fast and timed loss recovery, retained payloads, ordered bytes, FIN acknowledgment
+PASS: uTP congestion feedback on IPv4/IPv6 UDP loss and recovery
+PASS: uTP IPv4/IPv6 duplex byte streams, real handshake, retained delivery, FINs, and EOF
+PASS: uTP IPv4/IPv6 duplex byte streams, real handshake, retained delivery, FINs, and EOF
+PASS: uTP stream recovers SYN, STATE, duplex DATA, FIN, and final ACK loss
+PASS: uTP IPv4/IPv6 duplex byte streams, real handshake, retained delivery, FINs, and EOF
+PASS: uTP peer waits for request EOF before sending its response
+PASS: uTP IPv4/IPv6 duplex byte streams, real handshake, retained delivery, FINs, and EOF
+PASS: uTP waits through zero receive credit, probes after 15 seconds, and completes both directions
+Killed: 9
+PASS: uTP TERM and KILL cleanup, socket, application workers, blocked read, and isolated public calls
+PASS: uTP route IDs, wrap, source separation, RESET alternate ID, malformed packets and 16-session admission bound
+PASS: simultaneous IPv4/IPv6 uTP streams on one UDP port, isolated binary bytes and EOF
+PASS: session removal stops the actual uTP controller and all blocked actors while its parent stays alive
+Killed: 9
+PASS: shared uTP listener TERM/KILL removes native socket, controller, guards, application actors and blocked read
+PASS: tracker-only torrent, two partial uTP peers, binary blocks, cross-file pieces
+PASS: CLI auto uTP download, concurrent partial peers, verified bytes, cross-file output
+PASS: tracker-only torrent, two partial uTP peers, binary blocks, cross-file pieces
+PASS: CLI utp uTP download, concurrent partial peers, verified bytes, cross-file output
+PASS: bounded shared DHT queues, binary frames, timeout, wrap, overflow drops, fair drain and socket ownership
+PASS: DHT ping, binary tokens, IPv4/IPv6 peers, implied ports, source/ID/transaction checks
+PASS: DHT buckets, verified contacts, IPv6 isolation, refresh, stale-node pings, peer bounds
+PASS: iterative DHT discovery, unverified contacts, hybrid peers, seed announce, bounded parallelism
+PASS: DHT queries and binary replies over real IPv4/IPv6 UDP sockets
+PASS: IP-bound port-independent DHT tokens, 5-minute rotation, expiry, crypto errors
+PASS: persistent DHT worker, IP-bound tokens, peer lookup, cache revalidation, clean shutdown
+PASS: persistent DHT worker, IP-bound tokens, peer lookup, cache revalidation, clean shutdown
+PASS: CLI DHT IPv4/IPv6, nodes, magnets, cache, metadata, payload, PORT probes, private exclusion, shutdown
+PASS: CLI DHT IPv4/IPv6, nodes, magnets, cache, metadata, payload, PORT probes, private exclusion, shutdown
+PASS: private tracker selection, failed-tracker fallback, stopped selection, no direct hints or DHT
+/var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.UqT6NBue/client:
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 62460.40.78)
+	/System/Library/Frameworks/Network.framework/Versions/A/Network (compatibility version 1.0.0, current version 6681.41.1)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 5027.1.8)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+Transport binary bytes: 73168
+PASS: mutual OS DTLS, payload, rejected bad identities/fingerprints
+PASS: ordinary DTLS metadata suite=49196 version=65277 before ready
+PASS: bound DTLS metadata suite=49196 version=65277 before ready
+PASS: opt-in authenticated DTLS ready notice, payload order, bound mode and rejected pin
+PASS: OS TLS rejects a local untrusted certificate despite matching DTLS pin
+PASS: numeric-IP TLS sends the distinct peer name and retains OS trust despite DTLS credentials
+PASS: bound OS UDP pipes, datagram boundaries, binary bytes, reply, bad frame
+PASS: OS plaintext TCP, IPv4/IPv6, bound endpoints, opt-in readiness and exact duplex binary bytes
+PASS: TCP peer reset during framed sends, producer pending=yes, helper status3 without a stuck write wait
+PASS: mixed STUN/DTLS routing, authenticated reply, binary framing, bad input
+PASS: OS DTLS listener 127.0.0.1 good
+PASS: OS DTLS listener 127.0.0.1 wrong-pin
+PASS: OS DTLS listener 127.0.0.1 no-certificate
+PASS: OS DTLS listener ::1 good
+PASS: OS DTLS listener ::1 wrong-pin
+PASS: OS DTLS listener ::1 no-certificate
+PASS: selected OS DTLS listener cases
+PASS: OS DTLS listener 127.0.0.1 good
+PASS: selected OS DTLS listener cases
+PASS: mutual DTLS and binary datagrams through the shared-port router
+PASS: local DTLS record ordinals, handshake epochs, gaps, replay, bundling and overflow (125 checks)
+PASS: production channel emitter bounds its plaintext queue at64 and continues after overflow
+PASS: proxy mapping, malformed states, cipher changes, lost records and safe forwarding fallback
+PASS: plaintext 32 bytes, encrypted UDP payload 69 bytes
+PASS: plaintext 512 bytes, encrypted UDP payload 549 bytes
+PASS: plaintext 1024 bytes, encrypted UDP payload 1061 bytes
+PASS: plaintext 4096 bytes, encrypted UDP payload 4133 bytes
+PASS: native carrier, negotiated suite 49196, plaintext sizes32/512/1024/4096, exact bytes
+PASS: SCTP CRC vectors, INIT encoding, rejection, and binary DTLS framing
+PASS: legacy heartbeat bytes, padded probe sizes, checksums, opaque fields and atomic argument rejection (14082 checks)
+PASS: PMTU states, confirmed packet binding, stale/path rejection, losses, recovery and raise timer (127 checks)
+PASS: PMTU input atomicity, DF requirement, path budgets, deadline and nonce bounds (55 checks)
+PASS: PMTU simulated capacities, loss patterns, path changes and separate association counters (4110 checks)
+PASS: Safari cookie, whole DATA, cumulative SACK, and malformed inputs
+PASS: 96 active/passive capability combinations, extension offers, PR downgrade, cookie commit and DATA defaults (1060 checks)
+PASS: authenticated-body mode binding, crossed startup, offered limits, invalid bits and atomic extension rejection (32 checks)
+PASS: shared RTT weights, distinct uTP/SCTP floors, ceiling, granularity, invalid samples
+PASS: SCTP retry deadlines, backoff, Karn RTT, credit, TSN wrap, and limit
+PASS: four-packet SCTP window, dropped first fragment, wire gap SACKs, fast recovery, TSN wrap and 5120 exact bytes (6207 checks)
+PASS: SCTP gap credit, reneging, duplicate HTNA, atomic rejection, wrap, slot bounds and unsent ACK abort (351 checks)
+PASS: SCTP T3, bounded retries, congestion restart, responsive probes, Karn and idle decay (69 checks)
+PASS: multiple missing ranges, one fast recovery cut, congestion avoidance and wire SACK validation (37 checks)
+PASS: timed acknowledged-prefix abandonment, skipped terminal TSN, lost FORWARD retry and later reliable delivery (46 checks)
+PASS: queued expiry, reliable protection, reversible gaps, marker ACK safety and full-ring terminal scheduling (95 checks)
+PASS: zero/one retry policies, fast plus timer accounting, whole-message abandonment and bounded FORWARD failure (28 checks)
+PASS: FORWARD stream packing, SSN wrap, budgeted prefixes, shared T3 and premature duplicate-marker ACK (217 checks)
+PASS: FORWARD/I-FORWARD delayed larger ACKs after MTU shrink, TSN-zero wrap and unannounced-tail safety (120 checks)
+PASS: FORWARD TSN wire skip, stranded delivery, partial discard, unordered survivors and TSN/SSN wrap (55 checks)
+PASS: FORWARD atomic rejection, negotiation, stale controls, pending floors and bounded serial jumps (24 checks)
+PASS: FORWARD full-cache fragmented discard, surviving stream, exact credit and wire SACK (72 checks)
+PASS: unordered wire fragments, ignored SSNs, TSN wrap/gaps, duplicates and mixed ordered streams (73 checks)
+PASS: unordered list retirement, reneging, fragment conflicts, bounds and default compatibility (61 checks)
+PASS: deferred DATA receipt, exact SACK credit, old/new generations, release checks and TSN wrap (22 checks)
+PASS: deferred unordered indexing, gap reneging, independent streams, atomic conflicts and default behavior (27 checks)
+PASS: full-cache held fragments, every 64 KiB byte, exact credit and reversed unordered release (65679 checks)
+PASS: explicit zero-window probes, backoff, responsive-peer errors and resumed credit (54 checks)
+PASS: saved retry bytes, precise deadlines, SACK duplicates, ACK stop, bad SACK
+PASS: ordered receive, fragments, duplicates, gap SACKs, wraps, bounded buffers
+PASS: I-DATA vectors, flags, MID/FSN/PPID, payload bounds, bundling and malformed chunks (66 checks)
+I-DATA receive checks: 88
+I-DATA total checks: 382
+I-DATA budget checks: 131866
+PASS: reordered 60000-byte decoded fragment, every binary value, 64 KiB message limit and restored credit (197410 checks)
+PASS: I-DATA shares atomic TSN receipts, gap/duplicate SACKs, bounded credit and interleaved MID/FSN delivery
+PASS: full 4 MiB budget, 64 nearly-complete messages, one-byte tails and exact binary delivery (4198537 checks)
+PASS: zero-credit prefix reclaim, full 4 MiB future cache, receipt revocation, TSN wrap and retransmission (4198605 checks)
+PASS: multi-stream prefix reservations, no receipt on refusal, retransmission, credit and reserve bounds (26 checks)
+PASS: 64 streams, two MID spaces and two generations retain prefix capacity at 1024 message slots (2121 checks)
+PASS: I-DATA reset generations, exact old/new bytes, deferred SACK credit and TSN wrap (35 checks)
+PASS: generation-aware I-FORWARD, stale skips, held partial abandonment and stranded delivery (27 checks)
+PASS: held-fragment eviction, retransmission, retained receipts and bounded repeated resets (410 checks)
+PASS: I-FORWARD vectors, 32-bit ordered/unordered entries, reserved bits and malformed bounds (22 checks)
+I-FORWARD receive assertions: 45
+I-FORWARD total receive assertions: 74
+I-FORWARD final receive assertions: 110
+PASS: I-FORWARD receipt, byte-credit, stranded delivery and late-fragment handling
+PASS: interleaved sender, same-stream exclusion, binary reassembly, TSN/MID wrap and retry (25 checks)
+PASS: interleaved expiry, ordered/unordered I-FORWARD, clipped budgets and simultaneous pending terminal markers (96 checks)
+PASS: I-FORWARD MID-space packing and wrap, limits, unsent expiry and terminal ACK safety (36 checks)
+PASS: weighted byte shares, packet lengths, idle return, cancellation, stable selection and bounded state (131686 checks)
+PASS: dash heartbeat reactors survive 12 idle rounds, deliver binary bytes, then abort a blackholed peer (yes interleaving)
+PASS: runtime PMTU challenge, wire report, ACK, growth, path invalidation and loss isolation (21 checks)
+PASS: route budget, path epochs, pause invalidation, exact probe-only DF, IPv4/IPv6 sizes, stale records and relay fallback
+PASS: 24 TURN route profiles, exact wrapper budgets, negotiated DF gates and conservative fallback
+PASS: SDP ports, message limits, defaults, unbounded values, CRLF and atomic rejection (33 cases)
+PASS: dash binds peer SCTP port, enforces asymmetric message caps and DCEP bound, preserves exact/empty payloads (yes interleaving)
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+PASS: MTU disable immediately resizes cached DATA/I-DATA service before the next tick (8360 checks)
+PASS: production weighted queue, I-DATA fragments, flow-limited FSNs, metadata retirement and DATA fallback (20578 checks)
+PASS: production immutable retry, blocked allocation and scheduled-message expiry (2088 checks)
+PASS: production DCEP priorities, control MIDs, ordered/unordered counters and wrap (41 checks)
+PASS: MTU shrink preserves immutable retries; new DATA and I-DATA fit budget (8440 checks)
+PASS: production DATA T3 blackhole trigger, immutable retries, smaller new fragments and exact recovery (8556 checks)
+PASS: production FORWARD and I-FORWARD split64 stream summaries across MTU-sized prefixes (1022 checks)
+PASS: production I-DATA receipt, I-FORWARD, inbox delivery and mixed-mode rejection (30 checks)
+PASS: production RE-CONFIG, deferred old/new messages, binary inbox notices, channel reuse and both MID resets (72 checks)
+PASS: production reset of a stream discovered after its request, empty generation and unaffected channel (50 checks)
+PASS: production DATA fallback, unordered receipt and I-FORWARD mode rejection (21 checks)
+PASS: SCTP idle probes, correlated ACKs, malformed requests, retry backoff, shared errors and shutdown (110 checks)
+PASS: production SACK MTU clipping, ordered gaps, retained state, receive-credit updates and growth (589 checks)
+PASS: production bounded chunk errors, action bits, prior DATA acknowledgment and required opaque echoes (123 checks)
+PASS: production receive/reset notice files preserve binary payloads
+PASS: dash live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 1)
+PASS: dash stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+PASS: actual Safari fragments, every binary byte, duplicates, incremental ACK
+PASS: all DCEP OPEN modes, policy parameters, parity, UTF-8 and legacy fields (36 checks)
+PASS: channel OPEN, role parity, lengths, and UTF-8 scalar bounds
+PASS: RFC STUN requests, IPv4/IPv6 addresses, CRC, HMAC input, and rejection
+PASS: authenticated STUN reply, mapped peer, request binding, and rejection
+PASS: published STUN request/IPv4/IPv6 authentication, exact role fields, request signing, mapped responses, correlated role errors and bad credentials
+PASS: wrong MAC with fresh CRC, bad fingerprint, unsupported-algorithm downgrade, authenticated bad ICE fields, post-integrity role injection and bounded input rejection
+PASS: dash exec packet cancellation retires filter, input and observed guards
+PASS: dash public packet cancellation retires filter, input and observed guards
+Killed: 9
+PASS: dash cancel packet cancellation retires filter, input and observed guards
+Killed: 9
+PASS: dash filter packet cancellation retires filter, input and observed guards
+PASS: /bin/sh exec packet cancellation retires filter, input and observed guards
+PASS: /bin/sh public packet cancellation retires filter, input and observed guards
+owner: line 8: 62296 Killed: 9               ice_auth "$ICE_KEY" < "$1/input" > "$1/output"
+PASS: /bin/sh cancel packet cancellation retires filter, input and observed guards
+owner: line 8: 62344 Killed: 9               /bin/sh -c '. "$LIB_DIR/ice/packet.sh";ice_crypto_exec auth "$ICE_KEY"' < "$1/input" > "$1/output"
+PASS: /bin/sh filter packet cancellation retires filter, input and observed guards
+PASS: dash packet filter TERM retires paused native job and leaves caller alive
+Killed: 9
+PASS: dash packet filter KILL retires paused native job and leaves caller alive
+PASS: /bin/sh packet filter TERM retires paused native job and leaves caller alive
+owner: line 4: 62729 Killed: 9               /bin/sh -c '. "$LIB_DIR/ice/packet.sh";ice_crypto_exec auth "$ICE_KEY"' < "$1/input" > "$1/output"
+PASS: /bin/sh packet filter KILL retires paused native job and leaves caller alive
+PASS: host address parsing, forbidden hosts, zones and prefix boundaries (12 checks)
+PASS: host filtering, privacy-prefix overlap, family interleaving, exact unique priorities, shared foundations and bounded plans
+PASS: candidate/endpoint encoding, scoped IPv6, exact address identity, port and malformed record rejection
+PASS: ICE host candidates match bound sockets; binary/empty self-UDP on 2 families; occupied slot and forbidden hosts rejected
+PASS: ICE roles, exact tie breakers, negotiated pacing and restart generations (26 checks)
+PASS: ICE redundant pairs, foundations, components and configurable check bounds (254 checks)
+PASS: ICE checklist pacing, triggered FIFO and canceled transaction retention (317 checks)
+PASS: STUN retry timeline, endpoint binding, cancellation and transaction collection (27 checks)
+PASS: ICE response correlation, peer reflexive mapping and role recovery (524 checks)
+PASS: ICE valid lists, regular nomination, selection and canceled response handling (28 checks)
+PASS: controlled ICE chooses the highest accepted nomination (35 checks)
+PASS: ICE nomination failure, selected-path cleanup and role-conflict recovery (41 checks)
+PASS: ICE mapped candidates keep distinct bases and stream priorities (14 checks)
+PASS: ICE remote peer-reflexive identity, priority and bounded triggered pairs (20 checks)
+PASS: ICE candidate cross products, priority pruning, families, scopes and admission bounds (627 checks)
+PASS: ICE bounded admission matches full-list reference pruning (1075 checks)
+PASS: ICE foundation identity and learned-pair scheduling (10 checks)
+PASS: ICE wire attribute bounds and required error metadata (9 checks)
+PASS: published RFC 5769 credentials, ICE role/priority and IPv4/IPv6 mapped-address fields
+PASS: consent pacing, one-shot transactions, endpoint binding, renewal, replay, revocation and expiry (53 checks)
+PASS: DF metadata preserves consent target identity, port/address/scope checks, expiry and STUN renewal (32 checks)
+PASS: TURN UNKNOWN-ATTRIBUTES uses aligned 16-bit entries, rejects bad lengths and clears capability hints
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF signed, exact Send indication sizes, flag propagation and normal send reset
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF unsigned, exact Send indication sizes, flag propagation and normal send reset
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF redirect, exact Send indication sizes, flag propagation and normal send reset
+PASS: redirected allocation reoffers DF and binds capability to the final server
+PASS: TURN UNKNOWN-ATTRIBUTES uses aligned 16-bit entries, rejects bad lengths and clears capability hints
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF signed, exact Send indication sizes, flag propagation and normal send reset
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF unsigned, exact Send indication sizes, flag propagation and normal send reset
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF redirect, exact Send indication sizes, flag propagation and normal send reset
+PASS: redirected allocation reoffers DF and binds capability to the final server
+PASS: TCP packet lengths, null/max frames, split/coalesced input, queue bounds and malformed EOF
+PASS: TCP send vectors, null/max frames, IPC boundaries and wrong-peer/oversize rejection across both address families
+PASS: native TCP 127.0.0.1 default, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+PASS: native TCP 127.0.0.1 bound, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+PASS: native TCP ::1 default, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+PASS: native TCP ::1 bound, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+TURN TCP: dash control=127.0.0.1 relay=127.0.0.1
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+TURN TCP: dash control=127.0.0.1 relay=::1
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+TURN TCP: dash control=::1 relay=127.0.0.1
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+TURN TCP: dash control=::1 relay=::1
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+PASS: TCP packet lengths, null/max frames, split/coalesced input, queue bounds and malformed EOF
+PASS: TCP send vectors, null/max frames, IPC boundaries and wrong-peer/oversize rejection across both address families
+PASS: native TCP 127.0.0.1 default, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+PASS: native TCP 127.0.0.1 bound, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+PASS: native TCP ::1 default, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+PASS: native TCP ::1 bound, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+TURN TCP: /bin/sh control=127.0.0.1 relay=127.0.0.1
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+TURN TCP: /bin/sh control=127.0.0.1 relay=::1
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+TURN TCP: /bin/sh control=::1 relay=127.0.0.1
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+TURN TCP: /bin/sh control=::1 relay=::1
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+PASS: dash repeated TERM preserves uTP cleanup and retires socket actors
+PASS: /bin/sh repeated TERM preserves uTP cleanup and retires socket actors
+PASS: eight-request TCP pipeline, reversed replies, duplicate, dash shell
+PASS: eight-request TCP pipeline, reversed replies, unsolicited, dash shell
+PASS: eight-request TCP pipeline, reversed replies, unaligned, dash shell
+PASS: eight-request TCP pipeline, reversed replies, wrong-index, dash shell
+PASS: eight-request TCP pipeline, reversed replies, wrong-size, dash shell
+PASS: eight-request TCP pipeline, reversed replies, corrupt, dash shell
+PASS: eight-request TCP pipeline, reversed replies, short, dash shell
+PASS: eight-request TCP pipeline, reversed replies, oversized, dash shell
+PASS: eight-request TCP pipeline, reversed replies, flood, dash shell
+PASS: eight-request TCP pipeline, reversed replies, duplicate, system shell
+PASS: UDP tracker discovery, verified download, magnet lookup, seed start/stop, URL data
+PASS: UDP tracker discovery, verified download, magnet lookup, seed start/stop, URL data
+PASS: UDP tracker discovery, verified download, magnet lookup, seed start/stop, URL data
+PASS: pending UDP tracker request stops promptly under the system shell
+PASS: CLI auto/forced uTP magnet lookup, multi-block binary metadata and verified hash
+PASS: pooled byte-stream download, peer identity, owner survival, no PEX endpoint and invalid owners
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+PASS: dash live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 0)
+PASS: dash stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+PASS: dash stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+PASS: dash stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+PASS: /bin/sh stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+PASS: /bin/sh stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+PASS: /bin/sh stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+PASS: /bin/sh stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+PASS: dash binds peer SCTP port, enforces asymmetric message caps and DCEP bound, preserves exact/empty payloads (no interleaving)
+PASS: SDP ports, message limits, defaults, unbounded values, CRLF and atomic rejection (33 cases)
+PASS: /bin/sh binds peer SCTP port, enforces asymmetric message caps and DCEP bound, preserves exact/empty payloads (yes interleaving)
+PASS: /bin/sh binds peer SCTP port, enforces asymmetric message caps and DCEP bound, preserves exact/empty payloads (no interleaving)
+PASS: dash heartbeat reactors survive 12 idle rounds, deliver binary bytes, then abort a blackholed peer (no interleaving)
+PASS: /bin/sh heartbeat reactors survive 12 idle rounds, deliver binary bytes, then abort a blackholed peer (yes interleaving)
+PASS: /bin/sh heartbeat reactors survive 12 idle rounds, deliver binary bytes, then abort a blackholed peer (no interleaving)
+PASS: IPv4/IPv6 per-packet DF, exact binary/large UDP, dropped oversized sends, timeout tags and flag reset (loopback MTU 16384, payload 16640)
+PASS: DF metadata preserves consent target identity, port/address/scope checks, expiry and STUN renewal (32 checks)
+PASS: legacy heartbeat bytes, padded probe sizes, checksums, opaque fields and atomic argument rejection (14082 checks)
+PASS: plaintext 32 bytes, encrypted UDP payload 69 bytes
+PASS: plaintext 512 bytes, encrypted UDP payload 549 bytes
+PASS: plaintext 1024 bytes, encrypted UDP payload 1061 bytes
+PASS: plaintext 4096 bytes, encrypted UDP payload 4133 bytes
+PASS: native carrier, negotiated suite 49196, plaintext sizes32/512/1024/4096, exact bytes
+PASS: plaintext 32 bytes, encrypted UDP payload 69 bytes
+PASS: plaintext 512 bytes, encrypted UDP payload 549 bytes
+PASS: plaintext 1024 bytes, encrypted UDP payload 1061 bytes
+PASS: plaintext 4096 bytes, encrypted UDP payload 4133 bytes
+PASS: native carrier, negotiated suite 49195, plaintext sizes32/512/1024/4096, exact bytes
+PASS: plaintext 32 bytes, encrypted UDP payload 69 bytes
+PASS: plaintext 512 bytes, encrypted UDP payload 549 bytes
+PASS: plaintext 1024 bytes, encrypted UDP payload 1061 bytes
+PASS: plaintext 4096 bytes, encrypted UDP payload 4133 bytes
+PASS: native carrier, negotiated suite 49195, plaintext sizes32/512/1024/4096, exact bytes
+PASS: TCP peer reset during framed sends, producer pending=yes, helper status3 without a stuck write wait
+PASS: PMTU states, confirmed packet binding, stale/path rejection, losses, recovery and raise timer (127 checks)
+PASS: PMTU input atomicity, DF requirement, path budgets, deadline and nonce bounds (55 checks)
+PASS: PMTU simulated capacities, loss patterns, path changes and separate association counters (4110 checks)
+PASS: local DTLS record ordinals, handshake epochs, gaps, replay, bundling and overflow (125 checks)
+PASS: production channel emitter bounds its plaintext queue at64 and continues after overflow
+PASS: proxy mapping, malformed states, cipher changes, lost records and safe forwarding fallback
+PASS: runtime PMTU challenge, wire report, ACK, growth, path invalidation and loss isolation (21 checks)
+PASS: route budget, path epochs, pause invalidation, exact probe-only DF, IPv4/IPv6 sizes, stale records and relay fallback
+PASS: 24 TURN route profiles, exact wrapper budgets, negotiated DF gates and conservative fallback
+PASS: exact plain/extended v2-capable handshakes reach the stream in one write despite slow header generation; preparation failures send no bytes
+PASS: metadata cancel, actual worker retired and FIFO writer released
+PASS: metadata progress, actual worker retired and FIFO writer released
+PASS: metadata worker-fail, actual worker retired and FIFO writer released
+PASS: metadata handshake, actual worker retired and FIFO writer released
+PASS: metadata prefix, actual worker retired and FIFO writer released
+PASS: nonblocking stream polls avoid clock helpers, preserve fairness, EOF, failure, deadlines and ring wrap (24 checks)
