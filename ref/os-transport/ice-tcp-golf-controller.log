@@ -1,0 +1,5 @@
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (163 checks)
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (163 checks)
+PASS: unbound TCP check abort retires a failed connect without waiting for reliable-check expiry
+PASS: TCP controller frames crossed real 127.0.0.1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (185 checks)

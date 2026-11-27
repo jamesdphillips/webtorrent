@@ -1,0 +1,6 @@
+PASS: native TCP owner 127.0.0.1 connection 1, endpoint identity, 65556 binary bytes each direction and EOF
+PASS: native TCP owner 127.0.0.1 connection 2, endpoint identity, 65556 binary bytes each direction and EOF
+PASS: listener and owned connection processes retire and release the original port
+PASS: native TCP owner ::1 connection 1, endpoint identity, 65556 binary bytes each direction and EOF
+PASS: native TCP owner ::1 connection 2, endpoint identity, 65556 binary bytes each direction and EOF
+PASS: listener and owned connection processes retire and release the original port

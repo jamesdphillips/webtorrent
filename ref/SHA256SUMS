@@ -364,3 +364,7 @@ f99082e36e031e4539582580b15a5909dbcc2b4226808a8b3a7c07f1e7fe47f3  ref/os-transpo
 46152f34ecb20233f2d2ed500979b2da5c320f436d0aeccaa7143ad789bc256e  ref/os-transport/peer-greeting-magnet.log
 4609f2f38f4a6d92536d663d21f9bfa0b6e6278af246d6140ffedf0377965ec2  ref/os-transport/peer-greeting-stream.log
 fce516b31088ebd76ce73143d4e64589b7ba1a97cedb2dd716c30d3b08f536d3  ref/os-transport/peer-greeting-full-suite.log
+3c426dcf489629f213214b7fed3b8d016e0469b5f57ba017e98090c1ddf15dd7  ref/os-transport/ice-tcp-golf-controller.log
+9f254f0c27f1c4ab0e6b419ad0001686a071f69104706723fde30248331997f3  ref/os-transport/ice-tcp-golf-expiry.log
+48954b55d45a0a505ee4c04ecb86b87746404030418803abe3cec181206b3630  ref/os-transport/ice-tcp-golf-owner.log
+d7f4a5f8744534326c9be3f7760cee7baad02ae09e1a5ec6cf699b9e8e34640c  ref/os-transport/ice-tcp-golf-proof.json

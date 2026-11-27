@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-27",
+  "prototype_root": "/private/tmp/webtorrent-tcp-golf.g735knbt",
+  "prototype_commit": "10aea2e",
+  "prototype_parent": "9890727",
+  "loaded_by_cli": false,
+  "source_before": 558917,
+  "source_after": 558741,
+  "saved_bytes": 176,
+  "cap": 589824,
+  "remaining_bytes": 31083,
+  "authored_c_bytes": 8191,
+  "changes": [
+    "Share active/passive endpoint discovery",
+    "Share UDP/TCP input lane selection while retaining UDP drops and TCP backpressure",
+    "Share connection validation for current and retained-generation TCP request/receive events",
+    "Initialize the three TCP counters together"
+  ],
+  "checks": {
+    "owner_session": 84154,
+    "owner_exit": 0,
+    "controller_session": 67266,
+    "controller_exit": 0,
+    "cancellation_session": 39443,
+    "cancellation_exit": 0
+  },
+  "scope": [
+    "IPv4 dash and IPv6 system-shell owners: two connections each, 65556 binary bytes in each direction, control/data queues, EOF and listener port release",
+    "Both-shell authenticated controller: 163 checks each; native IPv4 controller: 185 checks, reconnect and retained restart",
+    "Blocked native writer consent expiry and child/listener retirement (before final counter-loop-only edit; final owner tests cover the counter loop)"
+  ],
+  "limits": [
+    "This is a modest reduction in the private draft; no runtime promotion",
+    "Broader browser restart, concurrent instances, mixed carriers and full-suite failures remain separate work",
+    "The standalone agent-restart.sh helper was initially invoked incorrectly; its missing harness caused exit127. Correct agent.sh entry point subsequently passed the included restart cases."
+  ],
+  "sha256": {
+    "lib/rtc/tcp-active-owner.sh": "ef8c2f449f70c9e54a0f698cb7a2cba3970f86239b1a31cf3fb32c53ca51315c",
+    "lib/rtc/tcp-passive-owner.sh": "7cb420d5c8f1e3897ead78046776e911c72b384738352f5a1f84598acb8fcf9d",
+    "lib/rtc/tcp-owner.sh": "cde848c56744cafc594aa9e22f64845bb9428a7cb6334c89a1d977e709842e0b",
+    "lib/rtc/base-input.sh": "d8c15b7e8513518e283e6ff58b904f167f6732fe2a8a9dbf2b200ecbdbe0ec54",
+    "lib/rtc/tcp-owner-loop.sh": "91418dd535ea9dc636ba7e941bae14683d47eb5108f1aeec95fcec4285405cda",
+    "lib/rtc/tcp-agent.awk": "4dd3ea93984bc333350abdda731953badc6bbd5a9667d6bb947b03bc15a95105"
+  },
+  "before_sha256": {
+    "lib/rtc/tcp-active-owner.sh": "9412efeba584960afd83bdbda11106e9821040b972d70e5cf39c8700b777966c",
+    "lib/rtc/tcp-passive-owner.sh": "790f3058aa067cfcc77cf57271cf8e5965772f53b4b3af0abef7bb957115707f",
+    "lib/rtc/tcp-owner.sh": "89c6fbab4dbc42f2b4f4fd5763ebac00f9709c990b23d73527ddb278bd8a100d",
+    "lib/rtc/base-input.sh": "f5516543b3edb927f966ec1fe89286bb3c01d660870055c407a051e681f8e373",
+    "lib/rtc/tcp-owner-loop.sh": "6269179efe4f9c28ce825b21935696c8613d2e9953073e47651044b1ae4e51c9",
+    "lib/rtc/tcp-agent.awk": "9ebfd84f6a5df5dfe344766cbee7e2436b4e2b6ddaf6ab1aa11bdac8bc91a672"
+  }
+}
