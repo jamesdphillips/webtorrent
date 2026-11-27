@@ -1,7 +1,7 @@
 {
   "date_utc": "2026-11-27T07:51:12.429887+00:00",
   "base_revision": "ddd9f56",
-  "status": "Validated candidate before implementation commit",
+  "status": "Implemented with the recorded runtime hashes",
   "runtime_sha256": {
     "lib/rtc/channel-heartbeat.awk": "fbf077c5b33426815c976e28f9fdbdb0405c7382090b2a1381253a571bde2e7b",
     "lib/rtc/channel-worker.sh": "37f936d44c085759eff46b284711859abf8c20b9f2ae58167bbb5582f276c801",
@@ -83,5 +83,19 @@
       "path": "ref/os-transport/pad-native-system.log",
       "sha256": "aa606089b27a478ea05eea73f4bcee750b8e6c3e7b6e88b7fa5741524ea574f1"
     }
+  },
+  "implementation_parent": "3e9c93b48454033aff097845d4416145b059ce30",
+  "final_checks": {
+    "session": 65623,
+    "exit": 0,
+    "checks": [
+      "contrib",
+      "check-project-quotas",
+      "git diff --check"
+    ],
+    "log": "ref/os-transport/pad-final-checks.log",
+    "sha256": "89fc3b8a7e19493ee8fd125953a0f1ebedabbfbe1f2cc8dbc1f1bb4554afcbbe",
+    "owned_actor_pids_queried": 48,
+    "all_owned_actors_retired": true
   }
 }

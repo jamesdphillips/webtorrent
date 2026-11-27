@@ -11,11 +11,10 @@ function channel_hb_tick(    n){
 		hb["last"]=now;hb["next"]=channel_hb_next()
 	}
 	if(hb["pending"]||now<hb["next"])return
-	n=sctp_frame(r,association["source"],association["dest"],peer_tag,4,20)
-	be_put(r,17,1,2);be_put(r,19,16,2);be_put(r,21,now,8)
-	hb["serial"]=(hb["serial"]+1)%4294967296;be_put(r,29,hb["serial"],4)
+	hb["serial"]=(hb["serial"]+1)%4294967296
+	n=sctp_heartbeat(r,association["source"],association["dest"],peer_tag,now,hb["serial"],32)
 	hb["token"]=bytes_hex(r,17,16);hb["sent"]=now;hb["due"]=now+tx["rto"];hb["pending"]=1
-	sctp_checksum(r,n);channel_emit(r,n)
+	channel_emit(r,n)
 }
 function channel_hb_receive(p,at,    len,pos,size,n,i){
 	len=be_get(p,at+2,2)

@@ -34,6 +34,13 @@ BEGIN{
 	check(!request(8,2,4),"wrong heartbeat parameter discarded")
 	check(!request(8,1,3),"short parameter discarded")
 	check(!request(8,1,8),"parameter overrun discarded")
+	n=sctp_heartbeat(p,5001,5000,101,now,123,1200);before=emitted;deliver(p,n)
+	check(emitted==before+1&&out_type[emitted]==5&&length(out_hex[emitted])==64&&!inbox["count"],"padded probe yields only a small heartbeat ACK")
+	for(i=1;i<=20;i++)h[i]=p[12+i]
+	for(i=13;i<=1180;i++)p[i]=p[i+20]
+	for(i=1;i<=20;i++)p[1180+i]=h[i]
+	p[14]=255;p[17]=255;sctp_checksum(p,n);before=emitted;deliver(p,n)
+	check(emitted==before+1&&out_type[emitted]==5&&length(out_hex[emitted])==64&&!inbox["count"],"PAD first, arbitrary flags and bytes discarded; following heartbeat handled")
 	association["state"]="COOKIE-ECHOED"
 	check(request(8,1,4)==1,"heartbeat replied before COOKIE ACK")
 	before=emitted;tick(now+100000);check(emitted==before,"no idle send before established")

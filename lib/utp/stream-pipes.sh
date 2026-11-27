@@ -54,13 +54,14 @@ utp_stream_close() {
 }
 utp_step() {
 	utp_now=$(transport_now "$udp_binary") || return 1
-	awk -v action="$1" -v role="$utp_role" -v now="$utp_now" -v id="$utp_id" -v first="$utp_first" \
+	set -- -v action="$1" -f "$LIB_DIR/core/bytes.awk" -f "$LIB_DIR/core/rto.awk"
+	for utp_codec in wire session receive send congestion stream-io stream-step;do
+		set -- "$@" -f "$LIB_DIR/utp/$utp_codec.awk"
+	done
+	awk "$@" -v role="$utp_role" -v now="$utp_now" -v id="$utp_id" -v first="$utp_first" \
 		-v have_input="$utp_have_input" -v want_finish="$utp_want_finish" -v can_drain="$utp_can_drain" \
 		-v receipt="${udp_received-0}" \
 		-v dir="$utp_root" -v saved="$utp_root/state-next" \
-		-f "$LIB_DIR/core/bytes.awk" -f "$LIB_DIR/core/rto.awk" -f "$LIB_DIR/utp/wire.awk" \
-		-f "$LIB_DIR/utp/session.awk" -f "$LIB_DIR/utp/receive.awk" -f "$LIB_DIR/utp/send.awk" \
-		-f "$LIB_DIR/utp/congestion.awk" -f "$LIB_DIR/utp/stream-io.awk" -f "$LIB_DIR/utp/stream-step.awk" \
 		"$utp_root/state" "$utp_root/bytes" || return 1
 	mv "$utp_root/state-next" "$utp_root/state" || return 1
 	IFS=' ' read -r utp_phase utp_pending utp_fin utp_eof utp_ready utp_activity utp_rto < "$utp_root/status"
