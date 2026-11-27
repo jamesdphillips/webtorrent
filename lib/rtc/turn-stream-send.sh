@@ -6,7 +6,11 @@ turn_stream_send() {
 	stream_write "$turn_stream" "$2"
 }
 turn_stream_read() {
-	stream_limit=$(($(transport_now "$udp_binary")+$1)) || return 1
+	stream_limit=0
+	if [ "$1" -ne 0 ];then
+		stream_limit=$(transport_now "$udp_binary")||return 1
+		stream_limit=$((stream_limit+$1))
+	fi
 	while :;do
 		[ ! -f "$turn_stream/failed" ]||return 1
 		stream_lane=control
@@ -23,7 +27,9 @@ turn_stream_read() {
 			return 0
 		fi
 		[ ! -f "$turn_stream/ended" ]&&kill -0 "$udp_pid"&&kill -0 "$turn_stream_reader"||return 1
-		[ "$(transport_now "$udp_binary")" -lt "$stream_limit" ]||return 2
+		[ "$1" -ne 0 ]||return 2
+		stream_now=$(transport_now "$udp_binary")||return 1
+		[ "$stream_now" -lt "$stream_limit" ]||return 2
 		sleep .01
 	done
 }
