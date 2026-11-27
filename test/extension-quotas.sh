@@ -15,9 +15,11 @@ rejects() {
 }
 bytes 4096 > src/main.sh
 for extension in alpha beta; do
-    for i in 1 2 3 4; do
+    i=1
+    while [ "$i" -le 64 ];do
         bytes 4096 > "extensions/$extension/source$i.sh"
         bytes 4096 > "extensions/$extension/api$i.h"
+        i=$((i+1))
     done
 done
 passes
@@ -50,4 +52,4 @@ mkdir lib/another-module
 bytes 1 > lib/another-module/extra.sh
 rejects 'new internal directory creates no allowance' 'FAIL: src/ + lib/:'
 rm lib/another-module/extra.sh
-printf 'PASS: 16 KiB extension budgets, separate headers, shared core, files, and ownership\n'
+printf 'PASS: 256 KiB extension budgets, separate headers, shared core, files, and ownership\n'
