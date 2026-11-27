@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "cfee7b6",
+  "fixture_commit": "68b6701",
+  "session": 50462,
+  "exit": 0,
+  "command": "KEEP_WORK=yes RTC_METADATA_SHELL=dash ICE_PEER_SHELL=dash dash test/rtc-reset-download.sh",
+  "scope": "Production CLI v2 magnet metadata and payload sessions over owned-loopback UDP ICE/native DTLS. CHANNEL_STREAM_RESET is unset; both peers negotiate default reset1 in both phases. Exact40000-byte v2 payload and strict graceful phase owners pass.",
+  "phases": [
+    {
+      "phase": 1,
+      "negotiated_reset": {
+        "client": 1,
+        "answer": 1
+      },
+      "owner_status": {
+        "client": 0,
+        "answer": 0
+      }
+    },
+    {
+      "phase": 2,
+      "negotiated_reset": {
+        "client": 1,
+        "answer": 1
+      },
+      "owner_status": {
+        "client": 0,
+        "answer": 0
+      }
+    }
+  ],
+  "uploaded": 40000,
+  "assertions": "The fixture copies actual negotiated app.metrics after transport readiness. Existing full binary verification, authenticated v2 hash-layer and graceful ownership/shutdown assertions run unchanged.",
+  "limits": "dash native run only; current system-shell native and independent browser checks remain. The peer uses the existing fixture seed worker, not CLI seed-manager discovery. This run overlapped full integration suite8861; that suite later failed TURN phase-two consent/startup and cannot be counted as passing. No causal inference or overall profile-completion claim.",
+  "source_bytes": 558316,
+  "c_bytes": 8191,
+  "sha256": {
+    "lib/rtc/channel-worker.sh": "7fd8da9fba5ecfc674f41be50d66699cd6ff0a61400638479d734e9c32e3f2ad",
+    "test/rtc-reset-download.sh": "7ea66e934f353ed98cafa1d30871ed2c63fb68b49bd3adebc897f69f9d4f4fa1",
+    "test/rtc-reset-expect.sh": "0ee7843b83eed78e5eb7a8dda0cab79e2ba3828ed71364cf30cb630227649e9c",
+    "test/rtc-magnet-exchange.sh": "707dbd33bdc63172f773090d699eb3c2d364b7b114b842374e67d21b662147c9"
+  }
+}

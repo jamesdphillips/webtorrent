@@ -420,3 +420,5 @@ e911ef2214c3267f5d94997150afca98d21407c6d3f76367b6cf1bbf29a3a144  ref/os-transpo
 38ed582e257630500a9ce9faa88924871bb6b77241a41953f7495f5661415c60  ref/os-transport/reset-default-reactors.log
 4f5298d6f3b777433cedf3cc5b3a799a26a31b52aea88ae6097199bcbefeb868  ref/os-transport/reset-default-streams.log
 f077b7196686fa943a22f3bba9e8458b4975e7a881dfb1b5c796d81ae9501224  ref/os-transport/reset-default-wire.log
+1743c4dfe229ace6cc9055cbf67188d25449023992dc6337c186f0cb3e71d692  ref/os-transport/reset-default-dtls-proof.json
+ba59fe419bd2f25bb33dade50a65134651f98d890ef006a02bb559b32b01752c  ref/os-transport/reset-default-dtls.log
