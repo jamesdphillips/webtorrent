@@ -9,6 +9,11 @@ base=$(mktemp -d /tmp/webtorrent-rtc-magnet.XXXXXXXX)
 server=;handler=;client=;answerer=;seeder=;observer=;turn_jobs=
 clean(){
     result=$?;trap '' INT HUP TERM
+    if [ "$result" -ne 0 ];then
+        . "$project/test/rtc-failure-snapshot.sh"
+        [ -z "${contact-}" ]||rtc_failure_snapshot "$contact" "$base/client-failure"||:
+        [ -z "${answer-}" ]||rtc_failure_snapshot "$answer" "$base/peer-failure"||:
+    fi
     stop_children "$observer" "$client" "$seeder" "$answerer" "$handler" "$server" $turn_jobs
     exec 9>&-
     if [ "$result" -eq 0 ] && [ "${KEEP_WORK-no}" != yes ];then rm -rf "$base"
