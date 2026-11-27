@@ -9,7 +9,7 @@ magnet_resolve() {
 	acquired=no
 	while :; do
 	while read -r host port expected_id; do
-		if metadata_peer; then acquired=yes; break; fi
+		if (metadata_peer_exec); then acquired=yes; break; fi
 	done < "$work/peers"
 	[ "$acquired" = no ]&&{ pex_next||dht_peers; }||break
 	done

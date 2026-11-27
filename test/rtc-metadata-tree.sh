@@ -11,9 +11,9 @@ project=$PWD;LIB_DIR=$project/lib;export LIB_DIR
 . "$LIB_DIR/peer/metadata-client.sh"
 . "$LIB_DIR/rtc/metadata.sh"
 root=$(mktemp -d /tmp/webtorrent-rtc-metadata-tree.XXXXXXXX)
-seed=;rtc_metadata_job=;rtc_metadata_watcher=
+seed=;rtc_job=;rtc_watch=
 clean(){
-    stop_children "$seed" "$rtc_metadata_job" "$rtc_metadata_watcher"
+    stop_children "$seed" "$rtc_job" "$rtc_watch"
     exec 7>&- 8>&-;rm -rf "$root"
 }
 trap clean 0
@@ -62,7 +62,7 @@ for mode in v2-good hybrid-good v2-bad-full hybrid-bad-full bad-layer;do
             fi ;;
         *) [ "$result" -ne 0 ] ;;
     esac
-    [ -f "$path/release" ] && [ -z "$rtc_metadata_job" ] && [ -z "$rtc_metadata_watcher" ]
+    [ -f "$path/release" ] && [ -z "$rtc_job" ] && [ -z "$rtc_watch" ]
     stop_children "$seed";seed=
     exec 7>&- 8>&-
 done

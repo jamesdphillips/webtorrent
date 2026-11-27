@@ -1,5 +1,15 @@
 . "$LIB_DIR/peer/hash-fetch.sh"
-metadata_peer() (
+metadata_next() {
+ while :;do
+  messages=$((messages+1));[ "$messages" -le 128 ]||return 1
+  peer_frame||return 1
+  if [ "$type" -eq 21 ];then [ "$length" -eq 49 ]&&peer_hash_packet 23 "$work/message"||return 1;continue;fi
+  [ "$type" -eq 20 ]||continue
+  event=$(metadata_event)||return 1
+  return 0
+ done
+}
+metadata_peer_exec() {
 	net= read_child=
 	trap peer_disconnect 0
 	trap 'exit 1' INT HUP TERM
@@ -12,11 +22,7 @@ metadata_peer() (
 	: > "$work/metadata"
 	while :; do
 		if [ "$remote_id" -eq 0 ]; then
-			messages=$((messages+1)); [ "$messages" -le 128 ]||exit 1
-			peer_frame||exit 1
-			if [ "$type" -eq 21 ];then [ "$length" -eq 49 ]&&peer_hash_packet 23 "$work/message"||exit 1;continue;fi
-			[ "$type" -eq 20 ]||continue
-			event=$(metadata_event) || exit 1
+			metadata_next||exit 1
 			set -- $event
 			[ "$1" = hello ]||continue
 			remote_id=$2; metadata_size=$3
@@ -26,11 +32,7 @@ metadata_peer() (
 		peer_extended "$remote_id" "$work/extension"||exit 1
 		messages=0
 		while :; do
-			messages=$((messages+1)); [ "$messages" -le 128 ]||exit 1
-			peer_frame||exit 1
-			if [ "$type" -eq 21 ];then [ "$length" -eq 49 ]&&peer_hash_packet 23 "$work/message"||exit 1;continue;fi
-			[ "$type" -eq 20 ]||continue
-			event=$(metadata_event) || exit 1
+			metadata_next||exit 1
 			set -- $event
 			case $1 in
 				hello) remote_id=$2; metadata_size=$3; [ "$remote_id" -ne 0 ]||exit 1 ;;
@@ -58,4 +60,5 @@ metadata_peer() (
 	fi
 	if [ "$digest" = sha256 ];then hash_fetch_layers
 	else od -An -v -tu1 "$work/metadata"|awk -f "$LIB_DIR/core/bencode.awk" -f "$LIB_DIR/peer/metadata-v1.awk";fi
-)
+	exit
+}

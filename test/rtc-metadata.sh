@@ -1,5 +1,6 @@
 set -eu
 cd "$(dirname "$0")/.."
+"${RTC_METADATA_SHELL-dash}" test/rtc-metadata-control.sh
 LIB_DIR=$PWD/lib;export LIB_DIR
 . "$LIB_DIR/core/children.sh"
 . "$LIB_DIR/core/clock.sh"
@@ -11,8 +12,8 @@ LIB_DIR=$PWD/lib;export LIB_DIR
 . "$LIB_DIR/peer/metadata-client.sh"
 . "$LIB_DIR/rtc/metadata.sh"
 base=$(mktemp -d /tmp/webtorrent-rtc-metadata.XXXXXXXX)
-seed=;rtc_metadata_job=;rtc_metadata_watcher=
-clean(){ stop_children "$seed" "$rtc_metadata_job" "$rtc_metadata_watcher";exec 7>&- 8>&-;rm -rf "$base"; }
+seed=;rtc_job=;rtc_watch=
+clean(){ stop_children "$seed" "$rtc_job" "$rtc_watch";exec 7>&- 8>&-;rm -rf "$base"; }
 trap clean 0
 trap 'exit 143' INT HUP TERM
 build_datagram "$base/clock"
@@ -55,7 +56,7 @@ for mode in good wrong-peer corrupt;do
     else [ "$result" -ne 0 ];fi
     kill -0 "$seed"
     [ -f "$path/release" ] && [ -f "$path/metadata-attached" ]
-    [ -z "$rtc_metadata_job" ] && [ -z "$rtc_metadata_watcher" ]
+    [ -z "$rtc_job" ] && [ -z "$rtc_watch" ]
     [ ! -s "$work/pex-state" ]
     stop_children "$seed";seed=
     exec 7>&- 8>&-
@@ -65,12 +66,12 @@ for owner in '' 0 1 invalid;do
     printf '%s\n' "$owner" >"$path/stream.owner"
     printf '6162636465666768696a6b6c6d6e6f7071727374\n' >"$path/peer-id"
     if rtc_metadata_contact "$path";then exit 1;fi
-    [ -z "$rtc_metadata_job" ] && [ -z "$rtc_metadata_watcher" ]
+    [ -z "$rtc_job" ] && [ -z "$rtc_watch" ]
 done
 printf '%s\n' "$$" >"$path/stream.owner"
 for identity in '' invalid ABCDEF 1234;do
     printf '%s\n' "$identity" >"$path/peer-id"
     if rtc_metadata_contact "$path";then exit 1;fi
-    [ -z "$rtc_metadata_job" ] && [ -z "$rtc_metadata_watcher" ]
+    [ -z "$rtc_job" ] && [ -z "$rtc_watch" ]
 done
 printf 'PASS: RTC metadata stream verifies two binary blocks, rejects wrong identity/hash and malformed owners/pins, releases contact and preserves transport ownership\n'
