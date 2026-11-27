@@ -1,7 +1,7 @@
-# TCP transport checkpoint
+# ICE over TCP
 
-The private [ICE](glossary.md#ice)-TCP prototype binds owned sockets to checks, replies, consent and [DTLS](glossary.md#dtls)/[SCTP](glossary.md#sctp). TCP-only descriptions prevent UDP fallback. CLI tests verify v2 metadata, hash layers, 40000 payload bytes and graceful shutdown. Selected sockets must match consent and DTLS endpoints.
+The CLI gathers active/passive [TCP](glossary.md#tcp) candidates alongside [UDP](glossary.md#udp). [ICE](glossary.md#ice) ties owned sockets to checks, consent and [DTLS](glossary.md#dtls)/[SCTP](glossary.md#sctp). TCP-only descriptions prevent UDP fallback; selected sockets must match consent and DTLS endpoints.
 
-The [route proof](../ref/os-transport/ice-tcp-route-proof.json) records an earlier parallel failure. [Reduction checks](../ref/os-transport/ice-tcp-clean-proof.json) pass with the polling fix. [Restart checks](../ref/os-transport/ice-tcp-restart-proof.json) pass in both shells and over IPv6: old sockets survive signaling, new sockets are selected, association identity stays fixed and old owners retire.
+Run `dash test/rtc-tcp.sh` for model, listener, cancellation, mixed-carrier restart and concurrent CLI checks. [Staging evidence](../ref/os-transport/tcp-stage-proof.json) covers an IPv6 restart and verified40000-byte download, including old registry retirement. [Reductions](../ref/os-transport/ice-tcp-clean-proof.json) retain earlier private results.
 
-TCP stays private. A [registry cleanup fix](../ref/os-transport/tcp-retire-proof.json) awaits live checks. Mixed carriers, concurrent pairs, continuous payload during nomination and independent browser checks remain. [Gathering](ice-tcp-gather.md).
+Continuous payload during nomination and independent browser/NAT checks remain unproved. Native gathering does not advertise simultaneous-open reuse; later association changes remain unsupported. [Gathering](ice-tcp-gather.md) · [Descriptions](ice-tcp-sdp.md).

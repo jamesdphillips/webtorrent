@@ -1,7 +1,7 @@
 # TCP checklist prototype
 
-The private [ICE](glossary.md#ice) model separates [UDP](glossary.md#udp) and [TCP](glossary.md#tcp) roles in candidate, pair and learned-address keys. Checks bind to actual endpoints and owned connections. Reliable checks send once; retained connections can validate matching candidates across restart.
+The [ICE](glossary.md#ice) model separates [UDP](glossary.md#udp) and [TCP](glossary.md#tcp) roles in candidate, pair and learned-address keys. Checks bind to actual endpoints and owned connections. Reliable checks send once; retained connections can validate matching candidates across restart.
 
-The [proof](../ref/os-transport/ice-tcp-core-proof.json) pins private files and base. Both shells pass 184 TCP and 3007 existing ICE assertions each. These are file-only checks. The CLI does not load the prototype and still offers UDP candidates.
+The [checkpoint proof](../ref/os-transport/ice-tcp-core-proof.json) pins the private base: both shells passed 184 TCP and 3007 existing ICE assertions each. These were file-only checks.
 
-The [loss follow-up](ice-tcp-loss.md) adds socket closure and fresh reconnect checks. Before promotion: integrate [SDP](glossary.md#sdp), live owners, routing and [DTLS](glossary.md#dtls); prove live transfers; reduce source under quota. [Stream boundary](ice-tcp-stream.md) · [Wire writes](ice-tcp-frame.md).
+The [loss model](ice-tcp-loss.md) adds socket closure and fresh reconnect checks. The CLI now loads the model through the [integrated transport](ice-tcp-route.md). [Stream boundary](ice-tcp-stream.md) · [Wire writes](ice-tcp-frame.md).
