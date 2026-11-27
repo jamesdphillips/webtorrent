@@ -1,5 +1,5 @@
 # Bound retained pairs before publishing a checklist. Reserve every matched component.
-function ice_admit(s,p,q,c,v,limit,    i,list,component,groups,total,counts,minimum,keep,best,key,id,worst,selected,chosen,j,local_id,remote_id) {
+function ice_admit(s,p,q,c,v,limit,    i,list,component,groups,total,counts,minimum,keep,best,key,id,worst,selected,chosen,j) {
 	for(i=1;i<=v["n"];i++){
 		list=v[i,"list"];component=v[i,"component"];counts[list]++;total++
 		key=list SUBSEP component
@@ -26,7 +26,12 @@ function ice_admit(s,p,q,c,v,limit,    i,list,component,groups,total,counts,mini
 	# Publish in original order; priority comparison, not an AWK map's order, schedules work.
 	for(list in keep)for(j=1;j<=selected[list,"n"];j++)chosen[selected[list,j]]=2
 	for(i=1;i<=v["n"];i++)if(chosen[i]==2&&!ice_pair(s,p,v[i,"list"],v[i,"component"],v[i,"base"],v[i,"remote"],v[i,"foundation"],v[i,"local-priority"],v[i,"remote-priority"]))return 0
-	for(local_id=1;local_id<=c["local","n"];local_id++)if(!ice_local(s,c["local",local_id,"address"],c["local",local_id,"priority"],c["local",local_id,"base"],c["local",local_id,"list"],c["local",local_id,"component"],c["local",local_id,"foundation"],c["local",local_id,"type"]))return 0
-	for(remote_id=1;remote_id<=c["remote","n"];remote_id++)if(!ice_remote(s,c["remote",remote_id,"list"],c["remote",remote_id,"component"],c["remote",remote_id,"address"],c["remote",remote_id,"priority"],c["remote",remote_id,"foundation"],c["remote",remote_id,"type"]))return 0
+	if(!ice_register(s,c))return 0
 	return ice_prepare(s,p,q,limit)
+}
+
+function ice_register(s,c,    i) {
+	for(i=1;i<=c["local","n"];i++)if(!ice_local(s,c["local",i,"address"],c["local",i,"priority"],c["local",i,"base"],c["local",i,"list"],c["local",i,"component"],c["local",i,"foundation"],c["local",i,"type"]))return 0
+	for(i=1;i<=c["remote","n"];i++)if(!ice_remote(s,c["remote",i,"list"],c["remote",i,"component"],c["remote",i,"address"],c["remote",i,"priority"],c["remote",i,"foundation"],c["remote",i,"type"]))return 0
+	return 1
 }
