@@ -30,8 +30,8 @@ function sctp_irx_forget(s,t,revoke,keep,    k,fsn,bits,previous,following){
 	if(revoke)delete s["seen",t]
 }
 function sctp_irx_ready(s,k){return s["i-begin",k]&&(("i-end",k) in s)&&s["i-size",k]==s["i-end",k]+1}
-function sctp_irx_take(s,sid,u,out,    key,k,mid,fsn,last,t,j,total,next_mid){
-	for(key in out)delete out[key]
+function sctp_irx_take(s,sid,u,out,    k,mid,fsn,last,t,j,total,next_mid){
+	array_clear(out)
 	if(!s["idata"]||s["failed"]||!uint(sid,s["streams"]-1)||!uint(u,1))return -1
 	mid=s["i-next",sid,u]+0;k=sctp_irx_key(sid,u,mid,s["i-gen",sid])
 	if(u){

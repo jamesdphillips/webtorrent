@@ -36,8 +36,8 @@ function sctp_rx_unordered_length(s,sid,first,    i,t,want){
 	}
 	return -1
 }
-function sctp_rx_take_unordered(s,sid,out,    key,first,count,i,j,t,total){
-	for(key in out)delete out[key]
+function sctp_rx_take_unordered(s,sid,out,    first,count,i,j,t,total){
+	array_clear(out)
 	if(s["failed"]||sid<0||sid>=s["streams"]||sid!=int(sid))return -1
 	if(!(("u-head",sid) in s))return 0
 	first=s["u-head",sid]

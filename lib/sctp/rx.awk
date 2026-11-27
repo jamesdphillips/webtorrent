@@ -1,7 +1,7 @@
 # Ordered DATA receipt; call only after packet CRC/tag validation.
-function sctp_rx_init(s,first,streams,capacity,    key) {
+function sctp_rx_init(s,first,streams,capacity) {
 	if (first<0 || first>4294967295 || first!=int(first) || streams<1 || streams>65535 || streams!=int(streams) || capacity<1 || capacity>65536 || capacity!=int(capacity)) return 0
-	for (key in s) delete s[key]
+	array_clear(s)
 	s["cum"]=u32_delta(first,1); s["high"]=s["cum"]
 	s["streams"]=streams; s["capacity"]=capacity; s["used"]=0
 	return 1

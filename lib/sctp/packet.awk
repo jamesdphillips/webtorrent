@@ -25,7 +25,7 @@ function sctp_valid(bytes,n,tag,    i,crc,at,len,count) {
 function sctp_frame(bytes,source,dest,tag,type,len,    i,n){
 	if(!uint(source,65535)||!source||!uint(dest,65535)||!dest||!uint(tag,4294967295)||!uint(type,255)||!uint(len,4084)||len<4)return 0
 	n=12+4*int((len+3)/4)
-	for(i in bytes)delete bytes[i]
+	array_clear(bytes)
 	for(i=1;i<=n;i++)bytes[i]=0
 	be_put(bytes,1,source,2);be_put(bytes,3,dest,2);be_put(bytes,5,(type==1?0:tag),4)
 	bytes[13]=type;be_put(bytes,15,len,2);return n

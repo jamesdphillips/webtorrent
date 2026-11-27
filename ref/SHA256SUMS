@@ -181,3 +181,4 @@ b4f4ed265c063282cb851254a5c903f9c1bc484f4e6bb720703c758583eff8b9  ref/os-transpo
 8a231f27f680f407c8da29397111809635492d028f42dc789c797b266ed10dff  ref/os-transport/sctp-profile-audit.json
 4ea0dd5ec187869ff8968f29506b5082228c40c2681ed9ecc94434bf599e6412  ref/os-transport/sctp-reset-pair-proof.json
 26eb8860af3615099fa24f5d951517303a68d3d87891052f0933fb1f3fe1f7f6  ref/os-transport/dcep-share-proof.json
+d8050e7b455dd902f06e2c1fbfd05a81c220f3ea9a67ea2a2b0e9e499471331b  ref/os-transport/array-clear-proof.json

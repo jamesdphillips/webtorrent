@@ -1,6 +1,6 @@
 function app_init(){aq["head"]=aq["send-head"]=1;return length(app_directory)>0}
-function app_hex(hex,b,    i,key,n){
-	for(key in b)delete b[key]
+function app_hex(hex,b,    i,n){
+	array_clear(b)
 	if(hex=="-")return 0
 	n=length(hex)/2
 	if(n<1||n>65536||n!=int(n)||hex!~/^[0-9a-f]+$/)return -1

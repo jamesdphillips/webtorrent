@@ -1,6 +1,6 @@
 # RFC 8832 OPEN decoding; optional all_modes enables unordered and partial modes.
 function dcep_open(b,n,stream,peer_client,fields,all_modes,    i,label,protocol,kind) {
-	for (i in fields) delete fields[i]
+	array_clear(fields)
 	if (stream<0 || stream>65534 || stream!=int(stream) || stream%2!=(peer_client ? 0 : 1)) return 0
 	if (n<12 || n!=int(n)) return 0
 	for (i=1; i<=n; i++)

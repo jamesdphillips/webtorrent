@@ -1,7 +1,7 @@
 # The caller negotiates RE-CONFIG support and freezes affected SSN assignment.
-function sr_init(s,first,peer,outbound,inbound,now,    key){
+function sr_init(s,first,peer,outbound,inbound,now){
 	if(!uint(first,4294967295)||!uint(peer,4294967295)||!uint(outbound,65535)||!outbound||!uint(inbound,65535)||!inbound||!uint(now,9007199254680991))return 0
-	for(key in s)delete s[key]
+	array_clear(s)
 	s["ready"]=1;s["next"]=first;s["peer-next"]=peer;s["outbound"]=outbound;s["inbound"]=inbound;s["clock"]=now
 	return 1
 }
@@ -27,12 +27,12 @@ function sr_blocked(s,sid,    i){
 	for(i=1;i<=s["count"];i++)if(s["id",i]==sid)return 1
 	return 0
 }
-function sr_emit(s,out,source,dest,tag,now,    d,i,n,key){
+function sr_emit(s,out,source,dest,tag,now,    d,i,n){
 	if(!sr_time(s,now)||!s["pending"]||!s["emit"]||s["peer-local"])return 0
 	if(s["wire-size"]){
 		if(source!=s["source"]||dest!=s["dest"]||tag!=s["tag"])return 0
 		n=s["wire-size"]
-		for(key in out)delete out[key]
+		array_clear(out)
 		for(i=1;i<=n;i++)out[i]=s["wire",i]
 	}else{
 		d["count"]=1;d[1,"type"]=s["type"];d[1,"seq"]=s["seq"]

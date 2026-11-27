@@ -1,8 +1,8 @@
 # One outstanding DATA chunk; millisecond clock, RFC 9260 6.2/6.3.
 # This conservative sender is not a full congestion or multi-path manager.
-function sctp_tx_init(s,first,window,now,    key) {
+function sctp_tx_init(s,first,window,now) {
 	if (first<0 || first>4294967295 || first!=int(first) || window<0 || window>4294967295 || window!=int(window) || now<0 || now!=int(now)) return 0
-	for (key in s) delete s[key]
+	array_clear(s)
 	s["ack"]=u32_delta(first,1)
 	s["window"]=window; s["clock"]=now; s["rto"]=1000
 	return 1

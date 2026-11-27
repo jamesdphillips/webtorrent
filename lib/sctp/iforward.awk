@@ -11,8 +11,8 @@ function sctp_iforward(r,source,dest,tag,cum,streams,count,    size,i,at){
     sctp_checksum(r,size);return size
 }
 # Reserved flags/entry bits are ignored, as RFC 8260 requires.
-function sctp_iforward_fields(p,n,at,f,    key,len,i,pos){
-    for(key in f)delete f[key]
+function sctp_iforward_fields(p,n,at,f,    len,i,pos){
+    array_clear(f)
     if(at<13||at!=int(at)||at+7>n||p[at]!=194)return 0
     len=be_get(p,at+2,2);if(len<8||(len-8)%8||at+len-1>n)return 0
     f["cum"]=be_get(p,at+4,4);f["count"]=(len-8)/8

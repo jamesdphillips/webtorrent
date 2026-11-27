@@ -1,6 +1,6 @@
 # Parse one INIT/INIT-ACK Supported Extensions parameter without publishing partial state.
-function idata_extensions(p,n,out,    key,at,len,end,found,start,size,i){
-	for(key in out)delete out[key]
+function idata_extensions(p,n,out,    at,len,end,found,start,size,i){
+	array_clear(out)
 	if(n<32||(p[13]!=1&&p[13]!=2))return 0
 	end=12+be_get(p,15,2)
 	if(end<32||12+int((end-12+3)/4)*4!=n)return 0

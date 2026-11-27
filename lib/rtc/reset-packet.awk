@@ -17,11 +17,11 @@ function sr_parse(p,n,at,out,    d,key,end,pos,len,type,k,scanned,unknown){
 	}
 	if(!unknown&&k==2&&!sr_pair(d[1,"type"],d[2,"type"]))return -1
 	d["count"]=k+0
-	for(key in out)delete out[key]
+	array_clear(out)
 	for(key in d)out[key]=d[key]
 	return k+0
 }
-function sr_encode(out,source,dest,tag,d,    p,key,n,at,i,len,size){
+function sr_encode(out,source,dest,tag,d,    p,n,at,i,len,size){
 	if((d["count"]!=1&&d["count"]!=2)||(d["count"]==2&&!sr_pair(d[1,"type"],d[2,"type"])))return 0
 	n=16
 	for(i=1;i<=d["count"];i++){
@@ -34,7 +34,7 @@ function sr_encode(out,source,dest,tag,d,    p,key,n,at,i,len,size){
 	len=size[d["count"]];be_put(p,15,n-12-4*int((len+3)/4)+len,2);at=17
 	for(i=1;i<=d["count"];i++){sr_put_parameter(p,at,d,i,size[i]);at+=4*int((size[i]+3)/4)}
 	sctp_checksum(p,n)
-	for(key in out)delete out[key]
+	array_clear(out)
 	for(i=1;i<=n;i++)out[i]=p[i]
 	return n
 }

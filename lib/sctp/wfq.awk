@@ -1,5 +1,5 @@
 # Relative finish tags avoid an ever-growing virtual clock. One head per stream.
-function sctp_wfq_init(s,    key){for(key in s)delete s[key];s["ready"]=1;s["count"]=0}
+function sctp_wfq_init(s){array_clear(s);s["ready"]=1;s["count"]=0}
 function sctp_wfq_offer(s,sid,size,weight){
 	if(!s["ready"]||!uint(sid,65534)||!uint(size,1024)||!size||!uint(weight,65535)||!weight)return 0
 	sid+=0

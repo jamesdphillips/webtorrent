@@ -12,8 +12,8 @@ function sctp_rx_forget(s,t,revoke,    i,sid,seq) {
 	if (revoke) delete s["seen",t]
 }
 # Returns bytes, 0 if incomplete/out of stream order, -1 on bad fragment layout.
-function sctp_rx_take(s,sid,out,    key,seq,first,last,count,i,t,want,total,j) {
-	for (key in out) delete out[key]
+function sctp_rx_take(s,sid,out,    seq,first,last,count,i,t,want,total,j) {
+	array_clear(out)
 	if (s["failed"] || sid<0 || sid>=s["streams"] || sid!=int(sid)) return -1
 	seq=s["next",sid]+0
 	if (!(("begin",sid,seq) in s) || !(("end",sid,seq) in s)) return 0

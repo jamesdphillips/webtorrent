@@ -1,6 +1,6 @@
 function channel_cookie_request(mode,b,size,    i){
 	if(pending!=""||!length(cookie_request))return 0
-	for(i in cookie_payload)delete cookie_payload[i]
+	array_clear(cookie_payload)
 	printf "%s","">cookie_input
 	for(i=1;i<=size;i++){cookie_payload[i]=b[i];printf "%c",b[i]>cookie_input}
 	close(cookie_input)
@@ -11,8 +11,8 @@ function channel_cookie_result(mode,hex,    i,size,action,was_open,c){
 	if(mode=="rejected"){
 		if(pending!="auth"||length(hex))exit 1
 		pending=""
-		for(i in cookie_packet)delete cookie_packet[i]
-		for(i in cookie_payload)delete cookie_payload[i]
+		array_clear(cookie_packet)
+		array_clear(cookie_payload)
 		return
 	}
 	size=(mode=="signed"?84:52)
@@ -33,6 +33,6 @@ function channel_cookie_result(mode,hex,    i,size,action,was_open,c){
 			channel_packet(cookie_packet,cookie_packet_size)
 		}
 	}
-	for(i in cookie_packet)delete cookie_packet[i]
-	for(i in cookie_payload)delete cookie_payload[i]
+	array_clear(cookie_packet)
+	array_clear(cookie_payload)
 }

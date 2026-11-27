@@ -1,9 +1,9 @@
 # Listener configuration is per DTLS transport, not per received INIT.
-function assoc_listen(s,source,dest,outbound,inbound,now,pr,reset,idata,    key,h){
+function assoc_listen(s,source,dest,outbound,inbound,now,pr,reset,idata,    h){
 	if(idata=="")idata=0
 	if((pr!=0&&pr!=1)||(reset!=0&&reset!=1)||!uint(idata,1))return 0
 	if(!assoc_time(now)||outbound<1||outbound>65535||outbound!=int(outbound)||inbound<1||inbound>65535||inbound!=int(inbound)||!sctp_init(h,source,dest,1,0))return 0
-	for(key in s)delete s[key]
+	array_clear(s)
 	s["state"]="LISTEN";s["source"]=source;s["dest"]=dest
 	s["outbound"]=outbound;s["inbound"]=inbound;s["clock"]=now
 	s["offered-outbound"]=outbound;s["offered-inbound"]=inbound
@@ -29,7 +29,7 @@ function assoc_offer(s,p,n,tag,tsn,now,b,    i,outbound,inbound,h,flags){
 	if(s["state"]!="LISTEN"){tag=s["tag"];tsn=s["tsn"]}
 	if(!assoc_time(now)||now<s["clock"]||!assoc_init_valid(p,n)||be_get(p,1,2)!=s["dest"]||be_get(p,3,2)!=s["source"]||!sctp_init(h,s["source"],s["dest"],tag,tsn))return 0
 	flags=assoc_capabilities(s,p,n);if(flags<0)return 0
-	for(i in b)delete b[i]
+	array_clear(b)
 	for(i=1;i<=52;i++)b[i]=0
 	b[1]=87;b[2]=84;b[3]=83;b[4]=50
 	be_put(b,5,now,8);be_put(b,13,flags,2);be_put(b,15,60000,2)
@@ -56,7 +56,7 @@ function assoc_offer_packet(s,c,n,r,    i,size){
 }
 function assoc_cookie_extract(p,n,c,    i){
 	if(!sctp_valid(p,n,-1)||p[13]!=10||be_get(p,15,2)!=88)return 0
-	for(i in c)delete c[i]
+	array_clear(c)
 	for(i=1;i<=84;i++)c[i]=p[16+i]
 	return 84
 }

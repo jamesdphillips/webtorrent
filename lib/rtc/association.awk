@@ -1,6 +1,6 @@
 # Active SCTP setup over one DTLS transport. Passive setup/restart remain separate.
 function assoc_time(now){return now>=0&&now<=9007199254680991&&now==int(now)}
-function assoc_start(s,h,source,dest,tag,tsn,outbound,inbound,now,pr,reset,idata,    key,n){
+function assoc_start(s,h,source,dest,tag,tsn,outbound,inbound,now,pr,reset,idata,    n){
 	if(idata=="")idata=0
 	if((pr!=0&&pr!=1)||(reset!=0&&reset!=1)||!uint(idata,1))return 0
 	if(!assoc_time(now)||outbound<1||outbound>65535||outbound!=int(outbound)||inbound<1||inbound>65535||inbound!=int(inbound))return 0
@@ -8,7 +8,7 @@ function assoc_start(s,h,source,dest,tag,tsn,outbound,inbound,now,pr,reset,idata
 	be_put(h,25,outbound,2);be_put(h,27,inbound,2);sctp_checksum(h,n)
 	if(pr)n=assoc_pr_append(h,n)
 	n=idata_extensions_append(h,n,reset,idata,idata&&pr)
-	for(key in s)delete s[key]
+	array_clear(s)
 	s["source"]=source;s["dest"]=dest;s["tag"]=tag;s["tsn"]=tsn
 	s["outbound"]=outbound;s["inbound"]=inbound;s["clock"]=now
 	s["offered-outbound"]=outbound;s["offered-inbound"]=inbound
@@ -34,7 +34,7 @@ function assoc_receive(s,h,p,n,now,r,    size,i,streams,flags){
 		s["local-tie"]=s["tag"];s["peer-tie"]=s["peer-tag"]
 		streams=be_get(p,27,2);if(streams<s["outbound"])s["outbound"]=streams
 		s["inbound"]=be_get(p,25,2)
-		for(i in h)delete h[i]
+		array_clear(h)
 		for(i=1;i<=size;i++)h[i]=r[i]
 		s["size"]=size;s["state"]="COOKIE-ECHOED";s["clock"]=now
 		s["due"]=now+s["rto"];s["retries"]=0

@@ -25,7 +25,7 @@ function channel_packet(p,n,    size,at,len,type,i,sid,got_data,result,expected)
 			if(result>0)got_data=1
 		}else if(type==4){
 			# Echo HEARTBEAT information unchanged, with the peer verification tag.
-			for(i in r)delete r[i]
+			array_clear(r)
 			size=12+int((len+3)/4)*4
 			for(i=1;i<=12;i++)r[i]=p[i]
 			be_put(r,1,association["source"],2);be_put(r,3,association["dest"],2)
@@ -49,7 +49,7 @@ function channel_unrecognized(p,n,at,    len,size,i){
 	for(i=0;i<len;i++)r[21+i]=p[at+i]
 	sctp_checksum(r,size);channel_emit(r,size);return 0
 }
-function channel_abort(reason,    i){
+function channel_abort(reason){
 	if(!sctp_frame(r,association["source"],association["dest"],peer_tag,6,8))exit 1
 	be_put(r,17,13,2);be_put(r,19,4,2)
 	sctp_checksum(r,20);channel_emit(r,20);association["state"]="CLOSED";stage="closed"

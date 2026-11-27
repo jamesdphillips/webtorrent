@@ -1,7 +1,7 @@
 function sctp_send_time(s,now){return s["ready"]&&!s["failed"]&&uint(now,9007199254680991)&&now>=s["clock"]}
-function sctp_send_init(s,first,window,now,    key){
+function sctp_send_init(s,first,window,now){
 	if(!uint(first,4294967295)||!uint(window,4294967295)||!uint(now,9007199254680991))return 0
-	for(key in s)delete s[key]
+	array_clear(s)
 	s["ready"]=1;s["ack"]=u32_delta(first,1);s["next"]=first
 	s["clock"]=now;s["rto"]=1000;s["window"]=s["advertised"]=window
 	s["pmdcs"]=1040;s["cwnd"]=4160;s["ssthresh"]=4294967295;s["tail"]=63

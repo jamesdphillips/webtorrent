@@ -37,3 +37,4 @@ function bytes_hex(b,at,n,    out,i) {
 	for(i=0;i<n;i++)out=out sprintf("%02x",b[at+i])
 	return out
 }
+function array_clear(a,    key){for(key in a)delete a[key]}

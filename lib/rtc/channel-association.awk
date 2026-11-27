@@ -22,7 +22,7 @@ function channel_receive(p,n,    action,i,c,at){
 	if(length(cookie_request)&&p[13]==10){
 		action=assoc_cookie_extract(p,n,c)
 		if(action){
-			for(i in cookie_packet)delete cookie_packet[i]
+			array_clear(cookie_packet)
 			for(i=1;i<=n;i++)cookie_packet[i]=p[i]
 			cookie_packet_size=n;channel_cookie_request("auth",c,action)
 		}

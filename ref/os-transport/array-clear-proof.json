@@ -1,0 +1,126 @@
+{
+  "date_utc": "2026-11-27T04:42:14Z",
+  "base_revision": "749632e",
+  "change": "Share29 function-local array-clearing loops in20 SCTP/RTC files through core array_clear; remove private loop variables only when unused afterward. Leave top-level reactor loops and TURN layout unchanged.",
+  "changed_runtime_sha256": {
+    "lib/core/bytes.awk": "71f59c35fac844a5a576d2cb07a71fa8c6539cc1e55a0a0df2878811a9d5e5c9",
+    "lib/rtc/association.awk": "5c53a38205c667077fcf781b08c9bf124dca104f6969e050f6a477f22d2e7c05",
+    "lib/rtc/channel-app-control.awk": "ac181d7e0177b3c4fbb9262bd3a5e90e21ffb57e76879ddf19c8b4460d0c6617",
+    "lib/rtc/channel-association.awk": "7dd322f10db72da04b8314487cfdd1927113cd805d2c265efd22a8087962ba39",
+    "lib/rtc/channel-cookie.awk": "a38588c309934773e17570f861408bc4c3f8af734e1019b626f605d967dd8230",
+    "lib/rtc/channel-packet.awk": "8a69f25ba10a52f79b64fbfd5aa865558a2ae951379014d79afd4948dcb216ca",
+    "lib/rtc/idata-negotiate.awk": "2eb0603bf071b8f9de5358aa422e15ae039e9f964fac65060b48de8eecef18f3",
+    "lib/rtc/passive.awk": "0080cd4eb5fca5b8c43376f75e165453c760adc8e6dca6126890661d40a2a5ce",
+    "lib/rtc/reset-packet.awk": "890ec20047dbda66737d24faaabd977e2cfb0de9bccbb90c0b9d5ac7f218a3b6",
+    "lib/rtc/reset-send.awk": "184eeb9dd8c88e80573df9fc04f61f9923ae71709fea275110f66262f0164f0f",
+    "lib/sctp/dcep.awk": "b8888b8e49686152ee24ba3a8a2a96f8e4af8197bfa14d294d7067fa1c8cd906",
+    "lib/sctp/idata.awk": "3864515070d7bfbee48659218472ff412c9355e207f308c80170a354cd4685a1",
+    "lib/sctp/iforward.awk": "11467192226a675f530da140f63df5b2670a8bc5595db8759de7dc8f255796a9",
+    "lib/sctp/irx-message.awk": "72a315047972e3055289fb1827cfa9751c03e30b26927e5048d68e77efd2f57d",
+    "lib/sctp/packet.awk": "59421b7f944244e0c685fb719ed2000bf2084e3a57e36089a9215c9c92d3a378",
+    "lib/sctp/reassemble.awk": "52fd591f614be51510d446f747aa5c8ce517e474be4906b0f1a8322c5b85dfdb",
+    "lib/sctp/rx-unordered.awk": "433be2ad85143fb9863df5dcd95da0309419a7cda5e365ff65667721685e7ed6",
+    "lib/sctp/rx.awk": "22863075b4a3af4a1023c7f8773f9a8acbaf44606ecc123e56d3764f40798667",
+    "lib/sctp/send-state.awk": "34c95dbfa1ae0fab7c2e679c6c413bb7875ecb6c5ccf2fd146b6e267a53c5e17",
+    "lib/sctp/tx.awk": "9b2a7dbd06e57ca789c036940a42735f7ea4de4888ca5ca66693ca3993a545bd",
+    "lib/sctp/wfq.awk": "537f41c016010c5304dce7be0bebaf56ee34b197589fb57638a5058266134265"
+  },
+  "source_bytes_before": 523269,
+  "source_bytes_after": 522833,
+  "source_bytes_saved": 436,
+  "interfaces_bytes": 4389,
+  "c_bytes": 8168,
+  "regression": {
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "exit": 0,
+    "checks": [
+      "sctp",
+      "sctp-session",
+      "sctp-capabilities",
+      "sctp-tx",
+      "sctp-send",
+      "sctp-partial",
+      "sctp-defer",
+      "sctp-probe",
+      "sctp-retry",
+      "sctp-rx",
+      "sctp-idata",
+      "sctp-irx",
+      "sctp-irx-slots",
+      "sctp-irx-reset",
+      "sctp-iforward",
+      "sctp-isend",
+      "sctp-wfq",
+      "rtc-sender",
+      "rtc-receive",
+      "browser-receive",
+      "dcep",
+      "rtc-agent"
+    ],
+    "log_sha256": "c011a994b23e9e9e1ca0f598442b6707feac4298193bf521b96b94dcdada04af"
+  },
+  "storage_and_compatibility": {
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "exit": 0,
+    "full_budget_assertions_per_shell": [
+      4198537,
+      4198605
+    ],
+    "dcep_cases_per_shell": 16437,
+    "dcep_assertions_per_shell": 33264,
+    "log_sha256": "e5fe244236276da090a21a50169a6557c7221cc9a0b847970c8c9ccf20124cdb"
+  },
+  "reactor_pairs": [
+    {
+      "case": "dash-idata",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-rtc-reset.XiSdjA9m",
+      "log_sha256": "3c5a954039ccf03405327594aca66542db0ed9f52591423e809ddc12622a4ab9",
+      "interleaving": 1,
+      "owners_zero": true,
+      "closed_channels_per_side": 2,
+      "queues_empty": true,
+      "graceful_sctp_shutdown": true
+    },
+    {
+      "case": "dash-data",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-rtc-reset.s3MEfvod",
+      "log_sha256": "88792715110cbd2366ed485495499072bd980f8783fd3128ff293c947beaa64b",
+      "interleaving": 0,
+      "owners_zero": true,
+      "closed_channels_per_side": 2,
+      "queues_empty": true,
+      "graceful_sctp_shutdown": true
+    },
+    {
+      "case": "system-idata",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-rtc-reset.MfAdHCTe",
+      "log_sha256": "7160848d96d52cbc9d2011e6bf7675c183ce8be442f9975f23f47c46f3395593",
+      "interleaving": 1,
+      "owners_zero": true,
+      "closed_channels_per_side": 2,
+      "queues_empty": true,
+      "graceful_sctp_shutdown": true
+    },
+    {
+      "case": "system-data",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-rtc-reset.D04YK8fZ",
+      "log_sha256": "e35c16144b9929d2f773a8ceed63152b1dec7f4f6b80e8ab26f489641afd1839",
+      "interleaving": 0,
+      "owners_zero": true,
+      "closed_channels_per_side": 2,
+      "queues_empty": true,
+      "graceful_sctp_shutdown": true
+    }
+  ],
+  "scope": "Offline and regular-file reactor checks including real cookie jobs. No new native DTLS/network or independent-browser proof. The original full suite remains on unchanged runtime88a042f."
+}
