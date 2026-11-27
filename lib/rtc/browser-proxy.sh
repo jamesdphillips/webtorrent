@@ -1,3 +1,4 @@
+. "$ICE_ROOT/browser-pmtu.sh"
 . "$ICE_ROOT/browser-wire.sh"
 browser_proxy_send() {
 	read -r proxy_index < "$root/proxy/controller-out"
@@ -22,6 +23,7 @@ browser_proxy_tick() {
 	read -r dtls_base < "$root/dtls-base"
 	browser_wire_tick
 	[ ! -f "$root/restart-data-paused" ]||return 0
+	browser_pmtu_wire
 	[ -f "$root/dtls-out-first" ]||cp "$udp_dir/body" "$root/dtls-out-first"
-	ice_base_send "$dtls_base" "$root/dtls-remote" "$udp_dir/body"
+	ice_base_send "$dtls_base" "$pmtu_to" "$udp_dir/body"
 }

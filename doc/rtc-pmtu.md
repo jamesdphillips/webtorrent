@@ -1,9 +1,9 @@
-# Path MTU work
+# Path MTU discovery
 
-[Path MTU](glossary.md#path-mtu) discovery has a [state prototype](sctp-pmtu-state.md), pending runtime wiring. [Probe encoding](sctp-heartbeat.md) exists. [RFC 8899 §6.2.3](../ref/os-transport/rfc8899.txt) updates [SCTP](glossary.md#sctp) over [DTLS](glossary.md#dtls) probing: use HEARTBEAT plus [PAD](../ref/os-transport/rfc4820.txt), account for encryption headers and discount failed size probes from peer-failure counts. Idle heartbeat loss remains separate.
+Direct [UDP](glossary.md#udp) [SCTP](glossary.md#sctp) paths use [HEARTBEAT plus PAD](sctp-heartbeat.md) probes. The [DTLS mapper](dtls-mapping.md) identifies their encrypted datagrams. Only those packets get [fragmentation control](datagram-df.md); the worker learns a size only after a full packet report and matching acknowledgment on the current path.
 
-DTLS uses a loopback proxy; the separate native UDP helper owns the network socket. [Per-packet fragmentation control](datagram-df.md) now exists there. It is not yet wired to SCTP size probes. The [carrier audit](../ref/os-transport/pmtu-carrier-audit.json) records the kernel capability checks.
+The interface MTU bounds search. DTLS payloads gain 28 bytes for IPv4/UDP or 48 for IPv6/UDP. Base/minimum targets fit 1200/576 IP bytes with SCTP alignment. [States and timers](sctp-pmtu-state.md) follow [RFC 8899 §6.2.3](../ref/os-transport/rfc8899.txt).
 
-Next: carrier control, path epochs, probe loss, blackholes and limits for new chunks, with intact outstanding retransmissions. [RFC 4821](../ref/os-transport/rfc4821.txt).
+Path changes and consent pauses invalidate probes. New paths reset congestion credit. [New DATA chunks](sctp-data-mtu.md) shrink; old TSNs retain their bytes and allow fragmentation. Probe losses do not charge peer-failure counters.
 
-[Large-probe carrier check](rtc-probe-carrier.md).
+Relay probing, DATA-triggered blackhole recovery and control-packet limits remain open. [Checks](../test/rtc-pmtu.sh).

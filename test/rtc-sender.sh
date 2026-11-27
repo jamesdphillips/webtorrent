@@ -3,7 +3,7 @@ cd "$(dirname "$0")/.."
 LC_ALL=C;export LC_ALL
 for check in queue retry control mtu;do
     awk -f lib/core/bytes.awk -f lib/core/rto.awk -f lib/core/utf8.awk \
-        -f lib/sctp/packet.awk -f lib/sctp/heartbeat.awk -f lib/sctp/message.awk -f lib/sctp/idata.awk \
+        -f lib/sctp/packet.awk -f lib/sctp/pmtu.awk -f lib/sctp/heartbeat.awk -f lib/sctp/message.awk -f lib/sctp/idata.awk \
         -f lib/sctp/rx.awk -f lib/sctp/rx-unordered.awk -f lib/sctp/reassemble.awk -f lib/sctp/rx-defer.awk \
         -f lib/sctp/sack.awk -f lib/sctp/irx.awk -f lib/sctp/irx-message.awk \
         -f lib/sctp/forward-trim.awk -f lib/sctp/forward-receive.awk \
@@ -13,6 +13,6 @@ for check in queue retry control mtu;do
         -f lib/sctp/wfq.awk -f lib/sctp/dcep.awk \
         -f lib/rtc/channel-policy.awk -f lib/rtc/channel-app-queue.awk \
         -f lib/rtc/channel-app-control.awk -f lib/rtc/channel-app-schedule.awk \
-        -f lib/rtc/channel-heartbeat.awk -f lib/rtc/channel-app-send.awk -f lib/rtc/channel-reset-close.awk \
+        -f lib/rtc/channel-pmtu.awk -f lib/rtc/channel-heartbeat.awk -f lib/rtc/channel-app-send.awk -f lib/rtc/channel-reset-close.awk \
         -f test/rtc-sender-common.awk -f "test/rtc-sender-$check.awk"
 done

@@ -1,0 +1,10 @@
+PASS: confirmed PMTU 1 4096 4161
+PASS: live DTLS maps 67 SCTP messages in phase 1
+PASS: confirmed PMTU 1 4096 4161
+PASS: live DTLS maps 66 SCTP messages in phase 1
+PASS: confirmed PMTU 1 4096 4161
+PASS: live DTLS maps 90 SCTP messages in phase 2
+PASS: confirmed PMTU 1 4096 4161
+PASS: live DTLS maps 89 SCTP messages in phase 2
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+RTC magnet files: /tmp/webtorrent-rtc-magnet.OxW1Gg3I

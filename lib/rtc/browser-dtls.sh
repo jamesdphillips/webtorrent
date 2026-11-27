@@ -10,6 +10,7 @@ browser_dtls_open() {
 	fi
 	printf '%s\n' "$1" > "$root/dtls-base"
 	ice_route "$2" "$root/dtls-remote"
+	browser_pmtu_route "$1" "$route_host"
 	awk '/^a=fingerprint:sha-256 /{
         gsub(/[:\r]/,"",$2);if(length($2)!=64||$2~/[^0-9A-F]/)exit 1
         for(i=1;i<=64;i+=2){n=0;for(j=i;j<i+2;j++)n=n*16+index("0123456789ABCDEF",substr($2,j,1))-1;printf "%c",n}exit
@@ -50,9 +51,10 @@ browser_dtls_update() {
 	ice_route "$2" "$root/dtls-next"
 	if [ "$1" != "$dtls_base" ]||! cmp -s "$root/dtls-next" "$root/dtls-remote";then
 		mv "$root/dtls-next" "$root/dtls-remote"
+		browser_pmtu_route "$1" "$route_host"
 		printf '%s\n' "$1" > "$root/dtls-base"
 		printf '%s %s\n' "$1" "$2" >> "$root/path-updates"
-	else rm "$root/dtls-next";fi
+	else rm "$root/dtls-next";[ ! -f "$root/restart-data-paused" ]||browser_pmtu_route "$1" "$route_host";fi
 }
 browser_dtls_tick() {
 	if ! kill -0 "$client" 2>/dev/null;then
@@ -69,6 +71,7 @@ browser_dtls_tick() {
 		printf '%s\n' "$(transport_now "$udp_binary")" >"$root/dtls-ready"
 		printf '%s\n' "$client" "$dtls_guard" "$proxy" "$channel" "$channel_guard" >"$root/dtls-actors"
 	fi
+	browser_pmtu_tick
 	channel_tick
 	if [ "${CHANNEL_APP_MODE-general}" = general ];then
 		channel_application_step

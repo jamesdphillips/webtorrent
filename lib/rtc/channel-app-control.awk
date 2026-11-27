@@ -38,7 +38,10 @@ function app_send(sid,ppid,hex,    size,data,wire){
 }
 function app_command(){
 	if($1=="consume")return NF==3&&app_consume($3)
+	if($1=="pmtu-off")return NF==2&&(!pmtu["ready"]||sctp_pmtu_disable(pmtu,now))
 	if(association["state"]!="ESTABLISHED")return 0
+	if($1=="pmtu-path")return NF==6&&channel_pmtu_path($3,$4,$5,$6)
+	if($1=="pmtu-wire")return NF==6&&sctp_pmtu_wire(pmtu,$3,$4,$5,$6,now)
 	if($1=="data-mtu")return NF==3&&sctp_send_mtu(tx,$3)
 	if($1=="open")return (NF>=5&&NF<=7)&&app_open($3,$4,$5,$6,$7)
 	if($1=="send")return NF==5&&app_send($3,$4,$5)

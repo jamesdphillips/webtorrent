@@ -4,6 +4,6 @@
 
 The state tracks cipher epoch, 48-bit record sequence and application-record count. Handshake records may share a datagram. Epoch-zero cookie mirroring and older handshake epochs do not consume application ordinals. Gaps, replay, unsupported layouts and application-record bundling latch failure. Reset only for a new DTLS association, not an ICE path change.
 
-Record order alone does not identify plaintext messages. The [proxy mapper](dtls-mapping.md) also checks queued lengths and the negotiated cipher. [PMTU](glossary.md#path-mtu) confirmation still needs runtime wiring.
+Record order alone does not identify plaintext messages. The [proxy mapper](dtls-mapping.md) also checks queued lengths and the negotiated cipher. [Direct UDP probes](rtc-pmtu.md) use this mapping for [PMTU](glossary.md#path-mtu) confirmation.
 
 [Checks](../test/dtls-wire.sh) · [Live carrier check](rtc-probe-carrier.md).

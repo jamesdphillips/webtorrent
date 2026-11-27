@@ -6,4 +6,4 @@ The mapper requires sequential records, one application record per datagram, DTL
 
 Overflow, missing entries, record gaps, unsupported ciphers or a new cipher epoch disable mapping for that association. Ordinary forwarding continues. ICE path changes retain record order. The `wire-map/result` file reports the current ordinal and UDP payload size; control records report ordinal zero.
 
-[Checks](../test/dtls-map.sh) · [Native proof](../ref/os-transport/wire-map-proof.json). This does not yet confirm [PMTU probes](rtc-pmtu.md).
+[Checks](../test/dtls-map.sh) · [Native proof](../ref/os-transport/wire-map-proof.json). [Direct UDP PMTU probes](rtc-pmtu.md) use this binding.

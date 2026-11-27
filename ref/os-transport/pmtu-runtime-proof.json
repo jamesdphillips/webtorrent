@@ -1,0 +1,123 @@
+{
+  "date_utc": "2026-11-27T11:00:18.253755+00:00",
+  "base_revision": "98d6665",
+  "source_bytes": 523902,
+  "interface_bytes": 4730,
+  "c_bytes": 8191,
+  "regression_session": 2941,
+  "regression_exit": 0,
+  "regressions": "Both shells: PMTU reactor21 checks, read-only IPv4/IPv6 route and parent descriptor tests, DATA/I-DATA sender and immutable-retry checks, core PMTU model4292 checks, receive/reset and idle heartbeat tests.",
+  "initial_attempt": {
+    "session": 13575,
+    "exit": 2,
+    "cause": "The standalone receive wrapper omitted the new helper; fixture4145 bytes also exceeded its4096-byte limit. Fixed wrapper imports and token-preserving test indentation before final checks."
+  },
+  "source_sha256": {
+    "lib/rtc/browser-pmtu.sh": "7f54d81ce568ef71970dca45a798db67371bce04d860fd03167c23399e384110",
+    "lib/rtc/browser-dtls.sh": "37bb1c0f498a05d1321d1372b1dbffcacdf47d3a2ff495b2cc2eeb47bbc0cddd",
+    "lib/rtc/browser-proxy.sh": "8df1052e17eb98a2d35f6c04d2167093a53036164af86644faf82e3d75363b2a",
+    "lib/rtc/channel-pmtu.awk": "9ba8945ae3e667da3613fa3f96e25460e051213da44e599dffdaa5efeb81e6e2",
+    "lib/rtc/channel-worker.sh": "10e95674d6464e3f83c52628b64700c9df35ca98e31409c2430954ab00a7f44e",
+    "lib/rtc/channel-app-send.awk": "c51bc3202fc9321d575f6d673fb9b5a239349d79bb264d11bd12a65361f08f3b",
+    "lib/rtc/channel-app-control.awk": "04eaff20d18bdd94704ecde912e8a0ad42caa00a5d3e05cef9d0a83be37b98a5",
+    "lib/rtc/channel-heartbeat.awk": "18c15f9be936753cacd040eb1441b6fc306ecf4013e1401777abf29d2dffc216",
+    "lib/rtc/channel.awk": "43055ce1069633618016f60447aa9866a28c57c2864f1f3ae62d6cf4be51c179",
+    "lib/sctp/pmtu.awk": "aa5041a6ac5c6ddbfea7a6ca2de8f2ada8363153fc3a5a331eb1e6f66285d888",
+    "lib/sctp/send-state.awk": "0975dc94804eae326ff79f39ec879d373c1270e033a8131860f5cb3fa243a7ee",
+    "lib/sctp/heartbeat.awk": "dc7637ca0ad3fb0945c66fd5ee3c2d6e368b376646dd72b2d52dd9e376077fa1",
+    "lib/dtls/map.awk": "ab8783e9ff9b5a341690fb72d9c14577bc8d0410e3acf8fe023a88ef387368f4",
+    "lib/dtls/wire.awk": "3c1ea529b963070479055f2c1ae8046d21fafc03629ff1c38fdba8f8cdff4a65",
+    "lib/native/datagram.c": "dda18736599be6899782ee2a0f53009b0ae21d24bf5b4dbc87f79f4443c48a99",
+    "lib/native/dtls-client.c": "816190bd65ca7c0b5d3921b60e6e02b08df6621690b492da0d924c9cc68084ad",
+    "test/rtc-pmtu.sh": "ca28997cd5a71e3ce65455a08df121dbe7ed6029c0b1bf679a580bcdfbb53ebd",
+    "test/rtc-pmtu.awk": "2e24706d22b730c4186f4c0db345ad9084390b8213cb703e856f3f6ac40f6e6b",
+    "test/rtc-pmtu-parent.sh": "a7887f25ddda764f3716c80580ff5ac2005e6b61b2082428737ae606f5687b4a",
+    "test/rtc-magnet-exchange.sh": "241f1697de790cb0b4285dd06ca12765cf906d8cad553b5f787dd1e6d5a24a85",
+    "test/rtc-receive.sh": "660c4c52daa7643e9c3c011835fcdb6865b428f2cf0efc4c3f307ab947dfc5ed",
+    "test/rtc-sender.sh": "d4eb20c6fa18a042e36914b0b927030976c27e240f07c24dac882dfbf25724a0"
+  },
+  "native": [
+    {
+      "mode": "I-DATA",
+      "session": 70751,
+      "exit": 0,
+      "bytes": 40000,
+      "sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "prototype_overlay": true,
+      "phases": [
+        {
+          "phase": 1,
+          "owners": {
+            "owner": 0,
+            "client_owner": 0,
+            "handler": 0
+          },
+          "association": "CLOSED",
+          "mapped_and_emitted": [
+            67,
+            66
+          ],
+          "confirmed_sctp_bytes": 4096,
+          "confirmed_full_ipv4_bytes": 4161
+        },
+        {
+          "phase": 2,
+          "owners": {
+            "owner": 0,
+            "client_owner": 0,
+            "handler": 0
+          },
+          "association": "CLOSED",
+          "mapped_and_emitted": [
+            90,
+            89
+          ],
+          "confirmed_sctp_bytes": 4096,
+          "confirmed_full_ipv4_bytes": 4161
+        }
+      ]
+    },
+    {
+      "mode": "DATA fallback",
+      "session": 42167,
+      "exit": 0,
+      "bytes": 40000,
+      "sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "prototype_overlay": false,
+      "phases": [
+        {
+          "phase": 1,
+          "owners": {
+            "owner": 0,
+            "client_owner": 0,
+            "handler": 0
+          },
+          "association": "CLOSED",
+          "mapped_and_emitted": [
+            67,
+            66
+          ],
+          "confirmed_sctp_bytes": 4096,
+          "confirmed_full_ipv4_bytes": 4161
+        },
+        {
+          "phase": 2,
+          "owners": {
+            "owner": 0,
+            "client_owner": 0,
+            "handler": 0
+          },
+          "association": "CLOSED",
+          "mapped_and_emitted": [
+            85,
+            84
+          ],
+          "confirmed_sctp_bytes": 4096,
+          "confirmed_full_ipv4_bytes": 4161
+        }
+      ]
+    }
+  ],
+  "limits": "Direct UDP only, DTLS1.2 and the two supported AES-GCM suites. IPv4 native proof, IPv4/IPv6 header/route unit checks. Every confirmation requires same-path pending nonce plus mapped measured payload and DF descriptor report. Kernel DF behavior is covered by the existing datagram-df proof with unchanged datagram.c; this run has no independent IP packet capture. Relays, DATA-triggered blackhole recovery, bounded control packets, fresh Safari/NAT/TURN proof and the final full suite remain open.",
+  "prototype_scope": "The first native run used a separate RTC overlay while whitespace regressions ran. Every modified runtime file was compared byte-for-byte to the integrated files above. Its scratch harness requires the same PMTU, exact-payload, mapped-count and shutdown checks; the committed fixture now offers RTC_EXPECT_PMTU=yes. Other runtime helpers used the identical formatting-only base. The fallback run uses the integrated worktree and committed test paths."
+}

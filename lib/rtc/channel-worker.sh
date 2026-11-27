@@ -9,7 +9,7 @@ channel_worker_open() {
 			for channel_codec in rx reassemble rx-unordered forward-trim forward-receive send-state send-congestion send-retry send-sack send-receipt send-message send-abandon send-forward wfq;do
 				set -- "$@" -f "$LIB_DIR/sctp/$channel_codec.awk"
 			done
-			for channel_module in channel-app-schedule channel-policy channel-app-control channel-app-queue channel-app-send channel-heartbeat channel-app-inbox channel-shutdown-ack;do
+			for channel_module in channel-app-schedule channel-policy channel-app-control channel-app-queue channel-app-send channel-heartbeat channel-pmtu channel-app-inbox channel-shutdown-ack;do
 				set -- "$@" -f "$ICE_ROOT/$channel_module.awk"
 			done
 			case ${CHANNEL_STREAM_RESET-no} in yes) channel_reset=1;;no) ;;*) return 1;;esac
@@ -18,7 +18,7 @@ channel_worker_open() {
 		*) return 1 ;;
 	esac
 	case ${CHANNEL_DTLS_CLIENT-yes} in yes) channel_client=1 ;; no) channel_client=0 ;; *) return 1 ;; esac
-	for channel_codec in heartbeat idata irx irx-message iforward irx-forward irx-reset;do set -- "$@" -f "$LIB_DIR/sctp/$channel_codec.awk";done
+	for channel_codec in heartbeat pmtu idata irx irx-message iforward irx-forward irx-reset;do set -- "$@" -f "$LIB_DIR/sctp/$channel_codec.awk";done
 	mkdir "$root/messages"
 	mkfifo "$root/channel.events";exec 4<>"$root/channel.events"
 	for channel_module in channel-packet channel-cookie channel-association channel passive-cookie passive channel-shutdown shutdown shutdown-wire association association-pr idata-negotiate;do
@@ -28,7 +28,7 @@ channel_worker_open() {
 		-f "$LIB_DIR/sctp/message.awk" \
 		-f "$LIB_DIR/sctp/sack.awk" -f "$LIB_DIR/core/utf8.awk" -f "$LIB_DIR/sctp/dcep.awk" \
 		-f "$LIB_DIR/core/rto.awk" -f "$LIB_DIR/sctp/tx.awk" \
-		-v wire_queue="${channel_wire-}" -v output="$root/channel.out" -v ready="$root/channel.ready" -v stats="$root/channel.stats" \
+		-v pmtu_probe="$root/pmtu.probe" -v wire_queue="${channel_wire-}" -v output="$root/channel.out" -v ready="$root/channel.ready" -v stats="$root/channel.stats" \
 		-v closed="$root/channel.closed" -v shutdown_closed="$root/channel.shutdown" \
 		-v local_tag="$channel_tag" -v first_tsn="$channel_first" -v association_mode="${CHANNEL_ASSOC_MODE-active}" \
 		-v local_port="${CHANNEL_LOCAL_PORT-5000}" -v peer_port="$channel_port" -v peer_max="$channel_max" \

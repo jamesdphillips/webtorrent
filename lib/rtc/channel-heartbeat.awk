@@ -23,6 +23,7 @@ function channel_hb_receive(p,at,    len,pos,size,n,i){
 		size=be_get(p,pos+2,2);if(size<4||pos+size>at+len)return 0
 	}
 	if(p[at]==5){
+		if(channel_pmtu_ack(p,at,len))return 1
 		if(!hb["pending"]||len!=20||bytes_hex(p,at+4,16)!=hb["token"])return 0
 		hb["pending"]=0
 		if(!tx["count"])tx["errors"]=0
