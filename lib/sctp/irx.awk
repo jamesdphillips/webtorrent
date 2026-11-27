@@ -57,8 +57,8 @@ function sctp_irx_put(s,p,at,n,    f,len,t,delta,k,u,sid,mid,fsn,old,i,freed,dro
 	head=s["i-fragment",k];s["i-frag-next",t]=head;if(length(head))s["i-frag-prev",head]=t
 	s["i-fragment",k]=t
 	s["i-key",t]=k;if(held)s["held",t]=1
-	s["len",t]=len;s["sid",t]=sid;s["i-mid",t]=mid;s["i-u",t]=u;s["i-fsn",t]=fsn;s["i-flags",t]=2*f["begin"]+f["end"]
-	for(i=1;i<=len;i++)s["b",t,i]=p[f["offset"]+i-1]
+	s["len",t]=len;s["sid",t]=sid;s["i-fsn",t]=fsn;s["i-flags",t]=2*f["begin"]+f["end"]
+	s["i-data",t]=bytes_hex(p,f["offset"],len)
 	s["i-x",k,fsn]=t;s["i-size",k]++;if(fsn>s["i-high",k])s["i-high",k]=fsn
 	if(f["begin"]){s["i-begin",k]=1;s["i-ppid",k]=f["ppid"]}
 	if(f["end"])s["i-end",k]=fsn

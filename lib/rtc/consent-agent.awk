@@ -35,5 +35,5 @@ $1=="consent-send" {
 	}
 	n=ice_stun_request(packet,$3,name,role,tie,priority,0)
 	if(!n)exit 1
-	answer("CONSENT SEND " ice_hex(packet,1,n));next
+	answer("CONSENT SEND " bytes_hex(packet,1,n));next
 }

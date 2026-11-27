@@ -11,7 +11,7 @@ END{
 		for(i=1;i<=28;i++)printf "%c",b[i]
 		exit
 	}
-	if(!stun_layout(b,n,a)||"x"ice_hex(b,9,12)!="x"nonce||((32808 in a)&&!stun_fingerprint(b,n,a)))exit 1
+	if(!stun_layout(b,n,a)||"x"bytes_hex(b,9,12)!="x"nonce||((32808 in a)&&!stun_fingerprint(b,n,a)))exit 1
 	if(be_get(b,1,2)!=257&&be_get(b,1,2)!=273)exit 1
 	if(ice_unknown(a,out))exit 1
 	if(be_get(b,1,2)==273){

@@ -13,16 +13,16 @@ function sctp_irx_drop(s,k,    previous,following,i,keys){
 	s["i-count"]--
 }
 # Delivered gaps retain receipt markers. Only non-cumulative payload is evicted.
-function sctp_irx_forget(s,t,revoke,keep,    k,fsn,i,bits,previous,following){
+function sctp_irx_forget(s,t,revoke,keep,    k,fsn,bits,previous,following){
 	if(!(("len",t) in s))return
 	k=s["i-key",t];fsn=s["i-fsn",t];bits=s["i-flags",t]
 	previous=s["i-frag-prev",t];following=s["i-frag-next",t]
 	if(length(previous))s["i-frag-next",previous]=following;else s["i-fragment",k]=following
 	if(length(following))s["i-frag-prev",following]=previous
 	delete s["i-frag-prev",t];delete s["i-frag-next",t]
-	for(i=1;i<=s["len",t];i++)delete s["b",t,i]
+	delete s["i-data",t]
 	s["i-bytes",k]-=s["len",t];s["used"]-=s["len",t];s["i-size",k]--;delete s["i-x",k,fsn]
-	delete s["len",t];delete s["sid",t];delete s["i-mid",t];delete s["i-u",t];delete s["i-fsn",t];delete s["i-flags",t]
+	delete s["len",t];delete s["sid",t];delete s["i-fsn",t];delete s["i-flags",t]
 	delete s["i-key",t];delete s["held",t]
 	if(bits>=2)delete s["i-begin",k]
 	if(bits%2)delete s["i-end",k]
@@ -42,7 +42,7 @@ function sctp_irx_take(s,sid,u,out,    key,k,mid,fsn,last,t,j,total,next_mid){
 	out["stream"]=sid;out["mid"]=mid;out["unordered"]=u;out["ppid"]=s["i-ppid",k]
 	for(fsn=0;fsn<=last;fsn++){
 		t=s["i-x",k,fsn]
-		for(j=1;j<=s["len",t];j++)out[++total]=s["b",t,j]
+		for(j=1;j<=s["len",t];j++)out[++total]=hex_byte(s["i-data",t],2*j-1)
 		sctp_irx_forget(s,t,0,1)
 	}
 	if(!u){sctp_irx_drop(s,k);sctp_irx_next_set(s,sid,u,(mid+1)%4294967296)}

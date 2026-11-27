@@ -30,7 +30,7 @@ function channel_emit(b,n,    i,size){
 		if(!started||NF!=3||length($3)%2||length($3)>131070||$3!~/^[0-9a-f]+$/)exit 1
 		for(i in packet)delete packet[i]
 		n=length($3)/2
-		for(i=1;i<=n;i++)packet[i]=ice_hex_byte($3,i*2-1)
+		for(i=1;i<=n;i++)packet[i]=hex_byte($3,i*2-1)
 		frames++
 		channel_receive(packet,n)
 	}else if($1=="shutdown"){

@@ -33,12 +33,12 @@ $1=="request" {
 	split($3,ep,":")
 	count=ice_stun_response(response,packet,n,code,ep[2],ep[3],unknown)
 	if(!count){answer("IGNORE");next}
-	answer("REPLY " code " " ice_hex(response,1,count));next
+	answer("REPLY " code " " bytes_hex(response,1,count));next
 }
 function agent_packet(hex,    i,key){
 	for(key in packet)delete packet[key]
 	n=length(hex)/2
 	if(n<20||n>65552||n!=int(n)||hex!~/^[0-9a-f]+$/)return 0
-	for(i=1;i<=n;i++)packet[i]=ice_hex_byte(hex,i*2-1)
+	for(i=1;i<=n;i++)packet[i]=hex_byte(hex,i*2-1)
 	return 1
 }

@@ -19,13 +19,13 @@ function ice_request_fields(b,n,a,out,local_ufrag,remote_ufrag,    key,at,i,name
 	role=(32810 in a?32810:32809)
 	if(be_get(b,a[role]+2,2)!=8||((37 in a)&&(be_get(b,a[37]+2,2)!=0||role!=32810)))return 400
 	if(ice_unknown(a,out))return 420
-	out["role"]=(role==32810?"controlling":"controlled");out["tie"]=ice_hex(b,a[role]+4,8)
-	out["remote-ufrag"]=parts[2];out["nominate"]=(37 in a);out["transaction"]=ice_hex(b,9,12)
+	out["role"]=(role==32810?"controlling":"controlled");out["tie"]=bytes_hex(b,a[role]+4,8)
+	out["remote-ufrag"]=parts[2];out["nominate"]=(37 in a);out["transaction"]=bytes_hex(b,9,12)
 	return 0
 }
 function ice_response_fields(b,n,a,out,transaction,    key,kind,at,i,port,address) {
 	for(key in out)delete out[key]
-	if(!stun_layout(b,n,a)||"x"ice_hex(b,9,12)!="x"tolower(transaction))return 0
+	if(!stun_layout(b,n,a)||"x"bytes_hex(b,9,12)!="x"tolower(transaction))return 0
 	if((6 in a)||ice_unknown(a,out))return 0
 	kind=be_get(b,1,2)
 	if(kind==257){

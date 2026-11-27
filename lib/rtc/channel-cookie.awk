@@ -17,7 +17,7 @@ function channel_cookie_result(mode,hex,    i,size,action,was_open,c){
 	}
 	size=(mode=="signed"?84:52)
 	if((mode!="signed"&&mode!="verified")||pending!=(mode=="signed"?"seal":"auth")||length(hex)!=size*2||hex!~/^[0-9a-f]+$/)exit 1
-	for(i=1;i<=size;i++)c[i]=ice_hex_byte(hex,i*2-1)
+	for(i=1;i<=size;i++)c[i]=hex_byte(hex,i*2-1)
 	for(i=1;i<=52;i++)if(c[i]!=cookie_payload[i])exit 1
 	pending=""
 	if(mode=="signed"){

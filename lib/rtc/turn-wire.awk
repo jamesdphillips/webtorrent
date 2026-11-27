@@ -4,7 +4,7 @@ function turn_attribute(r,at,type,hex,    size,i){
 	size=length(hex)/2
 	if(size>65535||at+4+int((size+3)/4)*4>65553)return 0
 	be_put(r,at,type,2);be_put(r,at+2,size,2)
-	for(i=1;i<=int((size+3)/4)*4;i++)r[at+3+i]=(i<=size?ice_hex_byte(hex,2*i-1):0)
+	for(i=1;i<=int((size+3)/4)*4;i++)r[at+3+i]=(i<=size?hex_byte(hex,2*i-1):0)
 	return at+4+int((size+3)/4)*4
 }
 BEGIN{

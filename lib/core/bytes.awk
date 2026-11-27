@@ -30,3 +30,10 @@ function be_get(bytes,at,width,    i,value) {
 # Unsigned 32-bit serial distance; callers supply bounded words.
 function u32_delta(a,b){return (a-b+4294967296)%4294967296}
 function uint(n,max){return n>=0&&n<=max&&n==int(n)}
+function hex_byte(hex,at) {
+	return (index("0123456789abcdef",tolower(substr(hex,at,1)))-1)*16+index("0123456789abcdef",tolower(substr(hex,at+1,1)))-1
+}
+function bytes_hex(b,at,n,    out,i) {
+	for(i=0;i<n;i++)out=out sprintf("%02x",b[at+i])
+	return out
+}

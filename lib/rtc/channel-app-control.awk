@@ -4,7 +4,7 @@ function app_hex(hex,b,    i,key,n){
 	if(hex=="-")return 0
 	n=length(hex)/2
 	if(n<1||n>65536||n!=int(n)||hex!~/^[0-9a-f]+$/)return -1
-	for(i=1;i<=n;i++)b[i]=ice_hex_byte(hex,i*2-1)
+	for(i=1;i<=n;i++)b[i]=hex_byte(hex,i*2-1)
 	return n
 }
 function app_sid(sid){return sid>=0&&sid<65535&&sid==int(sid)&&sid<association["outbound"]&&sid<association["inbound"]}
@@ -60,8 +60,8 @@ function app_message(b,n,sid,    ppid,fields,label,protocol,data){
 		channels[sid,"unordered"]=fields["unordered"]
 		channels[sid,"policy"]=fields["policy"];channels[sid,"value"]=fields["reliability"]
 		channels[sid,"priority"]=fields["priority"]
-		channels[sid,"label"]=(label?ice_hex(b,13,label):"-")
-		channels[sid,"protocol"]=(protocol?ice_hex(b,13+label,protocol):"-")
+		channels[sid,"label"]=(label?bytes_hex(b,13,label):"-")
+		channels[sid,"protocol"]=(protocol?bytes_hex(b,13+label,protocol):"-")
 		return app_notice("OPEN",sid,50,data,0)
 	}
 	if(!(sid in channels)||(ppid!=51&&ppid!=53&&ppid!=56&&ppid!=57))return 0

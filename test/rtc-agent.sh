@@ -24,7 +24,7 @@ request=$payload;request_token=$token
 ice_event bind 781854000 "$request_token" abcdef0123456789abcdef01;[ "$event" = BOUND ]
 ice_check_awk -v request="$request" -f - >"$root/unsigned" <<'AWK'
 BEGIN{
-    for(i=1;i<=length(request);i+=2)b[(i+1)/2]=ice_hex_byte(request,i)
+    for(i=1;i<=length(request);i+=2)b[(i+1)/2]=hex_byte(request,i)
     n=ice_stun_response(r,b,length(request)/2,0,"7f000001",31001,unknown)
     if(!n)exit 1
     for(i=1;i<=n;i++)printf "%c",r[i]

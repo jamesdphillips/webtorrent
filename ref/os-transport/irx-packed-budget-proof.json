@@ -1,0 +1,67 @@
+{
+  "date_utc": "2026-11-27",
+  "base_revision": "ab9508c",
+  "changed_runtime_sha256": {
+    "lib/core/bytes.awk": "b81fd5b1f70bb998295e787e553acd9ea87eefa31aac3ad7b73891f3f54d9c55",
+    "lib/ice/check/fields.awk": "351e0a572485ce369b69f99571041d837ccc7f174b3233093b29b755f0877573",
+    "lib/ice/check/wire.awk": "62d398a7e481c57c6af5e17d51c8bc29e6c57b3c59435f5cfb7c9afd7fe6e2a4",
+    "lib/rtc/channel-app-control.awk": "c112d89d336d70c81e16b41deefeee4d76cfdaee715814cea2ab7a9a28ba579e",
+    "lib/rtc/channel-cookie.awk": "14ba091297d31ac7f9ab968c5130192da4765a9531af6085f1c548693ec402d2",
+    "lib/rtc/channel.awk": "50edfbe25171efaf6d66b02d36218bbb3a937023d4f92d78d50a7674c0160fc3",
+    "lib/rtc/consent-agent.awk": "7d34dd314ce83607d4038f34ff16a78ca6d9b949437d000e720f09fee981e207",
+    "lib/rtc/multi-agent.awk": "75fc2668b2767a55ad1626fe2040d0af3541dddec6cc42bad522fc72b951084f",
+    "lib/rtc/multi-incoming.awk": "f9360c63ce26cac84dd374add61f82b616faadd8dfe44ae596ccaaf1c7c73570",
+    "lib/rtc/restart-agent.awk": "354f14926bb7070eb5f438b35bf349c31acebd55a2d840f9e256236b8c6bd0e5",
+    "lib/rtc/srflx-wire.awk": "b2bbe0094eaae22a7af564096972ca45aad014157af59c1362c622e850d265bb",
+    "lib/rtc/turn-address.awk": "fc4785e8fd91cc82b6853a025d3a50f9253cbfd669b5021cfdcc79780b32c30e",
+    "lib/rtc/turn-challenge.awk": "694f52a3d2c9cd7d8567ea5574b8ee79cfcecaedd327c4e3de7ecf0e397cec35",
+    "lib/rtc/turn-fields.awk": "33afde3a42a0d55f67fdbb7a3c33219ee19dad8bc2fa43abb314cecab9c292ea",
+    "lib/rtc/turn-follow.awk": "bd8d288118cec07e4aa627f546c869432c8146704517e37c1722359a93ddc603",
+    "lib/rtc/turn-security.awk": "ce004f15f5101ad6147ab5deed1b1da043e4c0873dc8211a48f8820425fcfcec",
+    "lib/rtc/turn-wire.awk": "17ee76fe740b05849402bc1fa1b6ea369ddd078b7938c5c541ba499410b81581",
+    "lib/sctp/irx-message.awk": "d13526e0956d86a6256a608d721deed076aa5a4afbd00c35f1f926fb5bf94eba",
+    "lib/sctp/irx.awk": "9e3252c88303d7531717ec2947c38e0156d37045f2d1d3c646be0c5a7cecd512"
+  },
+  "scope": "Decoded chunk admission and delivery only; packet CRC/tag checks and transport are separate. Not a full-reactor or browser interoperability claim.",
+  "baseline": "ref/os-transport/irx-full-budget-proof.json",
+  "unchanged_stress_test_sha256": {
+    "test/sctp-irx-full.sh": "2cd4a1e08d91b8e35aae6e2db0f7003b62f8449014202b1b47c199cd9284ac69",
+    "test/sctp-irx-full-common.awk": "4b0fdc208d972a2d43435261a239b9143ac1fd0acd9e4a430a56785161122dd6",
+    "test/sctp-irx-full-partial.awk": "d6723359320ca2be8699768336c3cf70897ca1872c579d7e7cadb2ad7457c314",
+    "test/sctp-irx-full-reclaim.awk": "d1d4c4b96fea9919dcfd3c266f697bd974e4d9e87774bcb1a06c205779f524bf"
+  },
+  "packed_storage": "One lowercase hexadecimal string per retained I-DATA fragment; reconstruct decoded byte arrays on delivery. Shared hex helper bodies were relocated unchanged, apart from names, into core/bytes.awk. Remove unused per-fragment MID/unordered aliases.",
+  "dash": {
+    "exit": 0,
+    "assertions": [
+      4198537,
+      4198605
+    ],
+    "profile": {
+      "command": "/usr/bin/time -l dash test/sctp-irx-full.sh",
+      "wall_seconds": 19.88,
+      "user_seconds": 19.86,
+      "system_seconds": 0.01,
+      "max_resident_bytes": 24117248,
+      "log": "/private/tmp/webtorrent-packed-budget-profile.log"
+    }
+  },
+  "system_shell": {
+    "exit": 0,
+    "assertions": [
+      4198537,
+      4198605
+    ],
+    "log": "/private/tmp/webtorrent-packed-budget-sh.log"
+  },
+  "memory_reduction_percent": 93.62384128909295,
+  "timing_scope": "Single local runs, not a universal performance comparison.",
+  "validation": {
+    "sctp_checks": "sctp-irx, sctp-irx-slots, sctp-irx-reset, sctp-iforward, sctp-isend, rtc-receive and rtc-sender in both shells; reordered 60000-byte decoded fragment checks also pass in both shells",
+    "ice_checks": "stun, stun-reply, ice-check, ice-consent and rtc-agent in both shells",
+    "loopback": "Native CLI v2 WebRTC download verifies exact bytes and graceful phase owners; /tmp/webtorrent-rtc-magnet.HeKkdb1P"
+  },
+  "source_bytes": 523952,
+  "source_limit": 524288,
+  "remaining": "Startup capability binding and broader admission/independent-peer coverage. I-DATA remains disabled; full-budget stress checks join the default suite."
+}

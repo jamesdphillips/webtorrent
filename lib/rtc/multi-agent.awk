@@ -33,7 +33,7 @@ $1=="send" {
 	n=ice_stun_request(packet,$3,remote_ufrag ":" s["ufrag"],t[token,"role"],s["tie"],priority,t[token,"nominate"]!="")
 	if(!n)exit 1
 	t[token,"offer-priority"]=priority
-	answer("SEND " token " " ice_hex(packet,1,n));next
+	answer("SEND " token " " bytes_hex(packet,1,n));next
 }
 $1=="bind" {
 	id=t[$3,"pair"];split(p[id,"base"],ep,":")
@@ -46,7 +46,7 @@ $1=="destination" {
 $1=="tick" {token=ice_tick(s,p,t,$2);answer(token!=""?"RETRY " token:"WAIT");next}
 $1=="receive" {
 	if(!agent_packet($5)){answer("INVALID");next}
-	transaction=ice_hex(packet,9,12)
+	transaction=bytes_hex(packet,9,12)
 	if(!ice_response_fields(packet,n,attributes,reply,transaction)){answer("INVALID");next}
 	if(cs["generation"]==s["generation"]&&("t" transaction) in ct){
 		result=ice_consent_reply(cs,ct,$2,transaction,$3,$4,reply["code"])

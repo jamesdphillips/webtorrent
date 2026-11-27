@@ -27,7 +27,7 @@ $1=="restart-commit" {
 $1=="generation" {answer("GENERATION " s["generation"] " " restart_pending+0 " " previous["live"]+0);next}
 $1=="old-receive" {
 	if(NF!=6||!previous["live"]||cs["generation"]!=previous["generation"]||!agent_packet($5)){answer("IGNORE");next}
-	transaction=ice_hex(packet,9,12)
+	transaction=bytes_hex(packet,9,12)
 	if(!ice_response_fields(packet,n,attributes,reply,transaction)){answer("IGNORE");next}
 	result=ice_consent_reply(cs,ct,$2,transaction,$3,$4,reply["code"])
 	answer(consent_report() " " result);next
@@ -41,5 +41,5 @@ $1=="old-request" {
 	split($3,ep,":")
 	count=ice_stun_response(response,packet,n,0,ep[2],ep[3],unknown)
 	if(!count){answer("IGNORE");next}
-	answer("REPLY 0 " ice_hex(response,1,count));next
+	answer("REPLY 0 " bytes_hex(response,1,count));next
 }
