@@ -16,11 +16,11 @@ function channel_pmtu_tick(    n,id){
  hb["serial"]=(hb["serial"]+1)%4294967296
  if(!sctp_heartbeat(r,association["source"],association["dest"],peer_tag,now,hb["serial"],n))exit 1
  pmtu["nonce"]=bytes_hex(r,17,16)
- printf "%.0f %.0f %.0f %d\n",pmtu["epoch"],id,emitted+1,n >pmtu_probe;close(pmtu_probe)
+ printf "%.0f %.0f %.0f %d\n",pmtu["epoch"],id,emitted+1,n>pmtu_probe;close(pmtu_probe)
  channel_emit(r,n)
 }
 function channel_pmtu_ack(p,at,len,    file){
  if(association["state"]!="ESTABLISHED"||!pmtu["ready"]||len!=20||bytes_hex(p,at+4,16)!=pmtu["nonce"]||!sctp_pmtu_ack(pmtu,pmtu["epoch"],pmtu["pending"],now))return 0
- file=pmtu_probe ".confirmed";print pmtu["epoch"],pmtu["mtu"],pmtu["mtu-wire"] >file;close(file)
+ file=pmtu_probe ".confirmed";print pmtu["epoch"],pmtu["mtu"],pmtu["mtu-wire"]>file;close(file)
  sctp_send_mtu(tx,pmtu["mtu"]);return 1
 }

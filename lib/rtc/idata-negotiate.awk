@@ -26,7 +26,7 @@ function idata_extensions_append(p,n,reset,interleave,forward,    offered,count,
 }
 # Cookie bits: partial reliability=1, stream reset=2, interleaving=4.
 function assoc_capabilities(s,p,n,    peer,pr,idata){
-	pr=assoc_pr_offer(p,n);if(pr<0||!idata_extensions(p,n,peer))return -1
+	pr=assoc_pr_offer(p,n);if(pr<0||!idata_extensions(p,n,peer))return-1
 	idata=s["idata-offered"]&&peer[64]
 	return (s["pr-offered"]&&pr&&(!idata||peer[194])?1:0)+2*(s["reset-offered"]&&peer[130])+4*idata
 }

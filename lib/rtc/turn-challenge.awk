@@ -4,7 +4,7 @@ $1=="ALGORITHMS"{algorithms=$2;present=1}
 END{
 	if(realm==""||nonce=="")exit 1
 	features=turn_nonce_features(nonce)
-	if(features== -2)exit 1
+	if(features==-2)exit 1
 	if(features>=0){
 		if(features>=32&&!present)exit 1
 		anonymous=int(features/16)%2

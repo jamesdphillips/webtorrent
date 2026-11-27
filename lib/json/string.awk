@@ -1,9 +1,9 @@
 function json_u4(j,b,    i,c,d,value){
-	if(j["at"]+3>j["n"]){json_bad(j,"unicode");return -1}
+	if(j["at"]+3>j["n"]){json_bad(j,"unicode");return-1}
 	for(i=0;i<4;i++){
 		c=b[j["at"]++]
 		d=(c>=48&&c<=57?c-48:(c>=65&&c<=70?c-55:(c>=97&&c<=102?c-87:-1)))
-		if(d<0){json_bad(j,"unicode");return -1}
+		if(d<0){json_bad(j,"unicode");return-1}
 		value=value*16+d
 	}
 	return value

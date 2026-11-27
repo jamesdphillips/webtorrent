@@ -8,7 +8,7 @@ function ws_groups(text,tail,    a,n,i,count){
 	n=split(text,a,":")
 	for(i=1;i<=n;i++){
 		if(index(a[i],".")){
-			if(!tail||i!=n||!ws_ipv4(a[i]))return -1
+			if(!tail||i!=n||!ws_ipv4(a[i]))return-1
 			count+=2
 		}else{
 			if(length(a[i])<1||length(a[i])>4||a[i]~/[^0-9a-fA-F]/)return -1

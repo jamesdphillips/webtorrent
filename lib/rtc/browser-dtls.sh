@@ -12,8 +12,8 @@ browser_dtls_open() {
 	ice_route "$2" "$root/dtls-remote"
 	browser_pmtu_route "$1" "$route_host"
 	awk '/^a=fingerprint:sha-256 /{
-        gsub(/[:\r]/,"",$2);if(length($2)!=64||$2~/[^0-9A-F]/)exit 1
-        for(i=1;i<=64;i+=2){n=0;for(j=i;j<i+2;j++)n=n*16+index("0123456789ABCDEF",substr($2,j,1))-1;printf "%c",n}exit
+	gsub(/[:\r]/,"",$2);if(length($2)!=64||$2~/[^0-9A-F]/)exit 1
+	for(i=1;i<=64;i+=2){n=0;for(j=i;j<i+2;j++)n=n*16+index("0123456789ABCDEF",substr($2,j,1))-1;printf "%c",n}exit
     }' "${remote_sdp-$root/offer.sdp}" > "$root/fingerprint"
 	[ "$(wc -c < "$root/fingerprint")" -eq 32 ]
 	openssl pkcs12 -export -inkey "$root/key.pem" -in "$root/cert.pem" -passout pass:probe -out "$root/identity.p12"

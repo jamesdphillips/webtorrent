@@ -5,8 +5,8 @@
 	enabled[interface]=($0~/<([^>]*,)?UP(,|>)/&&$0!~/(<|,)LOOPBACK(,|>)/)
 	next
 }
-$1=="status:"&&$2=="inactive" {enabled[interface]=0;next}
-$1=="inet"||$1=="inet6" {
+$1=="status:"&&$2=="inactive"{enabled[interface]=0;next}
+$1=="inet"||$1=="inet6"{
 	if(interface==""||!enabled[interface]||$0~/(^|[ \t])(deprecated|tentative|duplicated|detached|anycast|optimistic)([ \t]|$)/)next
 	family=($1=="inet"?4:6);text=$2;hex=(family==4?host_v4(text):host_v6(text))
 	if(hex=="")next

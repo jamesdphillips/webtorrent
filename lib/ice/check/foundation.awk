@@ -9,6 +9,6 @@ function ice_local_foundation(s,base,type,foundation,    parts,key) {
 		if(!(key in s))s[key]=foundation
 		return foundation
 	}
-	if(!(key in s))s[key]="_" ++s["foundation-serial"]
+	if(!(key in s))s[key]="_"++s["foundation-serial"]
 	return s[key]
 }

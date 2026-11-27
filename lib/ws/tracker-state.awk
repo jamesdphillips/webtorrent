@@ -13,7 +13,7 @@ function wt_init(s,hash,peer){
 	return 1
 }
 function wt_expire(s,now,    k,count){
-	if(!wt_uint(now,9007199254690991))return -1
+	if(!wt_uint(now,9007199254690991))return-1
 	now+=0
 	for(k in s){
 		if((index(k,"pending" SUBSEP)==1||index(k,"seen" SUBSEP)==1)&&s[k]<=now){
@@ -31,7 +31,7 @@ function wt_pending(s,id,now){
 	if(s["pending-count"]>=5||(("pending" SUBSEP id) in s))return 0
 	s["pending",id]=now+50000;s["pending-count"]++;return 1
 }
-function wt_bad(out,why){array_clear(out);out["error"]=why;return -1}
+function wt_bad(out,why){array_clear(out);out["error"]=why;return-1}
 function wt_sdp(t,id,kind,    type,value,hex,i){
 	type=wt_field(t,id,"type");value=wt_field(t,id,"sdp")
 	if(t[type,"type"]!="string"||t[type,"value"]!=kind||t[value,"type"]!="string")return ""

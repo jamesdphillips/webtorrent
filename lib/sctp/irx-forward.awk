@@ -18,15 +18,15 @@ function sctp_irx_advance(s,sid,u,    origin,limit,best,mid,k,following,d){
 # Caller validates CRC/tag and negotiates PR/I-DATA before this entry point.
 # 1 applied; 2 stale (send a SACK); -1 invalid, without publishing state.
 function sctp_irx_forward(s,p,n,at,    f,i,sid,u,mid,next_mid,d,key,want,cum,k,following,t,parts,chunk_next){
-	if(!("idata" in s)||!s["idata"]||!("pr" in s)||!s["pr"]||(("failed" in s)&&s["failed"])||!sctp_iforward_fields(p,n,at,f))return -1
+	if(!("idata" in s)||!s["idata"]||!("pr" in s)||!s["pr"]||(("failed" in s)&&s["failed"])||!sctp_iforward_fields(p,n,at,f))return-1
 	cum=f["cum"];d=u32_delta(cum,s["cum"])
-	if(d==2147483648)return -1
+	if(d==2147483648)return-1
 	if(!d||d>=2147483648)return 2
 	for(i=1;i<=f["count"];i++){
 		sid=f[i,"sid"];u=f[i,"unordered"];mid=f[i,"mid"]
-		if(sid>=s["streams"])return -1
+		if(sid>=s["streams"])return-1
 		key=sid SUBSEP u;next_mid=sctp_irx_next(s,sid,u);d=u32_delta(mid,next_mid)
-		if(d==2147483648)return -1
+		if(d==2147483648)return-1
 		if(d<2147483648&&(!(key in want)||d>u32_delta(want[key],next_mid)))want[key]=mid
 	}
 	for(key in want){split(key,parts,SUBSEP);sid=parts[1];u=parts[2]

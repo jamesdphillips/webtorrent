@@ -9,10 +9,10 @@ function channel_emit(b,n,    i,size,file,line){
 		file=wire_queue "/failed";wire_lost=((getline line <file)>=0);close(file)
 		if(!wire_lost){
 			file=wire_queue "/" ((emitted+1)%64)
-			wire_lost=((getline line <file)>=0);close(file)
+			wire_lost=((getline line<file)>=0);close(file)
 			if(wire_lost)file=wire_queue "/failed"
-			if(wire_lost)print 1 >file
-			else printf "%.0f %d\n",emitted+1,n >file
+			if(wire_lost)print 1>file
+			else printf "%.0f %d\n",emitted+1,n>file
 			if(close(file))exit 1
 		}
 	}

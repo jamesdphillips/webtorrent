@@ -20,6 +20,6 @@ END{
   if(found!=1||split(line,f," ")!=2||f[1]!=id||!uint(f[2],4096)||!f[2]||n!=f[2]+37)exit 1
   s["suite"]=suite
  }
- printf "%.0f %.0f %.0f %.0f\n",s["epoch"],s["seq"],s["count"],s["suite"] >path;close(path)
+ printf "%.0f %.0f %.0f %.0f\n",s["epoch"],s["seq"],s["count"],s["suite"]>path;close(path)
  printf "%.0f %d\n",id,n
 }

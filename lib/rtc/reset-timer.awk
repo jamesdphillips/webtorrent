@@ -1,10 +1,10 @@
 # The caller adds error-increment to the association/path timeout counters.
 function sr_tick(s,now,errors){
-	if(!sr_time(s,now)||!uint(errors,4294967295))return -1
+	if(!sr_time(s,now)||!uint(errors,4294967295))return-1
 	s["clock"]=now;s["error-increment"]=0
 	if(!s["pending"]||!s["due"]||now<s["due"])return 0
 	if(!s["in-progress"]){
-		if(errors>=10){s["failed"]=1;s["due"]=0;return -1}
+		if(errors>=10){s["failed"]=1;s["due"]=0;return-1}
 		s["error-increment"]=1
 	}
 	s["retries"]++;s["rto"]*=2;if(s["rto"]>60000)s["rto"]=60000

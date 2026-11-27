@@ -38,21 +38,21 @@ function shutdown_receive(s,p,n,at,now,pending,cum,rto,out,    type,state,size){
 		s["state"]="CLOSED";s["clock"]=now;s["sh-due"]=0;s["sh-complete"]=1;s["sh-final-sent"]=1;return size
 	}
 	if(type==14&&state=="SHUTDOWN-ACK-SENT"){
-		s["state"]="CLOSED";s["clock"]=now;s["sh-due"]=0;s["sh-complete"]=1;return -2
+		s["state"]="CLOSED";s["clock"]=now;s["sh-due"]=0;s["sh-complete"]=1;return-2
 	}
 	return 0
 }
 function shutdown_tick(s,now,cum,out,    type,n){
-	if(!assoc_time(now)||now<s["clock"])return -1
+	if(!assoc_time(now)||now<s["clock"])return-1
 	s["clock"]=now
 	if(s["state"]!~/^SHUTDOWN-/)return 0
-	if(now>=s["sh-guard"]){s["state"]="CLOSED";s["sh-due"]=0;return -1}
+	if(now>=s["sh-guard"]){s["state"]="CLOSED";s["sh-due"]=0;return-1}
 	if(s["state"]=="SHUTDOWN-SENT")type=7
 	else if(s["state"]=="SHUTDOWN-ACK-SENT")type=8
 	else return 0
 	if(now<s["sh-due"])return 0
-	if(s["sh-retries"]>=s["sh-limit"]){s["state"]="CLOSED";s["sh-due"]=0;return -1}
-	n=shutdown_packet(s,type,cum,-1,out);if(!n)return -1
+	if(s["sh-retries"]>=s["sh-limit"]){s["state"]="CLOSED";s["sh-due"]=0;return-1}
+	n=shutdown_packet(s,type,cum,-1,out);if(!n)return-1
 	s["sh-retries"]++;s["sh-rto"]*=2;if(s["sh-rto"]>60000)s["sh-rto"]=60000
 	s["sh-due"]=now+s["sh-rto"];return n
 }

@@ -10,14 +10,14 @@ function pr_send_queue(s,m,policy,value,now){
 function pr_send_expired(s,m,now){return s["m",m,"policy"]==2&&now>=s["m",m,"queued"]+s["m",m,"value"]}
 # -2: abandoned; -1: wait/invalid; otherwise an immutable DATA slot 0..63.
 function pr_send_start(s,m,size,now,probe,sid,seq,ordered,last,    slot,building){
-	if(!sctp_send_time(s,now)||!(("m",m,"policy") in s)||!uint(size,1024)||!size||(probe!=0&&probe!=1)||!uint(sid,65534)||!uint(seq,(s["idata"]?4294967295:65535))||(ordered!=0&&ordered!=1)||(last!=0&&last!=1))return -1
-	if(s["m",m,"cancelled"])return -2
-	if(s["m",m,"finished"])return -1
-	if(pr_send_expired(s,m,now)){pr_send_cancel(s,m,now);return -2}
+	if(!sctp_send_time(s,now)||!(("m",m,"policy") in s)||!uint(size,1024)||!size||(probe!=0&&probe!=1)||!uint(sid,65534)||!uint(seq,(s["idata"]?4294967295:65535))||(ordered!=0&&ordered!=1)||(last!=0&&last!=1))return-1
+	if(s["m",m,"cancelled"])return-2
+	if(s["m",m,"finished"])return-1
+	if(pr_send_expired(s,m,now)){pr_send_cancel(s,m,now);return-2}
 	building="building" (s["idata"]?SUBSEP sid:"")
-	if((building in s)&&s[building]&&s[building]!=m+1)return -1
-	if(s["m",m,"started"]&&(sid!=s["m",m,"sid"]||seq!=s["m",m,"seq"]||ordered!=s["m",m,"ordered"]))return -1
-	slot=sctp_send_start(s,size,now,probe);if(slot<0)return -1
+	if((building in s)&&s[building]&&s[building]!=m+1)return-1
+	if(s["m",m,"started"]&&(sid!=s["m",m,"sid"]||seq!=s["m",m,"seq"]||ordered!=s["m",m,"ordered"]))return-1
+	slot=sctp_send_start(s,size,now,probe);if(slot<0)return-1
 	s[slot,"bound"]=1;s[slot,"message"]=m;s["m",m,"issued"]++
 	s["m",m,"started"]=1;s["m",m,"sid"]=sid;s["m",m,"seq"]=seq;s["m",m,"ordered"]=ordered
 	s["m",m,"finished"]=last

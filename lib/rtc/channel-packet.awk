@@ -52,5 +52,5 @@ function channel_abort(reason){
 	be_put(r,17,13,2);be_put(r,19,4,2)
 	sctp_checksum(r,20);channel_emit(r,20);association["state"]="CLOSED";stage="closed"
 	if(length(closed)){print (length(reason)?reason:"unsent ACK")>closed;close(closed)}
-	return -1
+	return-1
 }

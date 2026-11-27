@@ -24,7 +24,7 @@ END{
 	}
 	if(21 in a){
 		features=turn_nonce_features(bytes_hex(b,a[21]+4,be_get(b,a[21]+2,2)))
-		if(features== -2||(features>=32&&!(32770 in a)))exit 1
+		if(features==-2||(features>=32&&!(32770 in a)))exit 1
 	}
 	print "CLASS",c;print "METHOD",m;print "TRANSACTION",tx;print "STATUS",code
 	print "INTEGRITY",(28 in a?"sha256":8 in a?"sha1":"no")

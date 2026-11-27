@@ -9,13 +9,13 @@ function answer(text,    i,valid){
 	}
 	print text>output;close(output);print "ready">ready;close(ready)
 }
-$1=="init" {
+$1=="init"{
 	if(s["generation"])exit 1
 	remote_ufrag=$7
 	if(NF!=7||!ice_reset(s,p,q,t,$3,$4,$2,50)||!ice_credentials(s,$5,$6)||!ice_credentials_valid($7,$6))exit 1
 	answer("READY");next
 }
-$1=="local"||$1=="remote" {
+$1=="local"||$1=="remote"{
 	if(s["prepared"]||NF!=8){answer("INVALID");next}
 	id=ice_candidate(c,$1,$2,$3,$4,$5,$6,$7,$8)
 	if(id&&$1=="local"){
@@ -24,9 +24,9 @@ $1=="local"||$1=="remote" {
 	}
 	answer(id?"CANDIDATE " id:"INVALID");next
 }
-$1=="start" {answer(ice_form(s,p,q,c,$2)?"FORMED " p["n"]:"INVALID");next}
-$1=="await" {answer(ice_await(s,p,q,c,$2)?"WAITING":"INVALID");next}
-$1=="send" {
+$1=="start"{answer(ice_form(s,p,q,c,$2)?"FORMED " p["n"]:"INVALID");next}
+$1=="await"{answer(ice_await(s,p,q,c,$2)?"WAITING":"INVALID");next}
+$1=="send"{
 	token=ice_next(s,p,q,t,$2)
 	if(token==""){answer("WAIT");next}
 	id=t[token,"pair"];priority=110*16777216+p[id,"local-priority"]%16777216
@@ -35,16 +35,16 @@ $1=="send" {
 	t[token,"offer-priority"]=priority
 	answer("SEND " token " " bytes_hex(packet,1,n));next
 }
-$1=="bind" {
+$1=="bind"{
 	id=t[$3,"pair"];split(p[id,"base"],ep,":")
 	answer(ice_bind(s,p,t,$3,$4,p[id,"base"],p[id,"remote"],t[$3,"offer-priority"],$2,ep[4])?"BOUND":"DROP");next
 }
-$1=="destination" {
+$1=="destination"{
 	if(!(($2 SUBSEP "generation") in t)){answer("INVALID");next}
 	answer("TARGET " p[t[$2,"pair"],"base"] " " p[t[$2,"pair"],"remote"]);next
 }
-$1=="tick" {token=ice_tick(s,p,t,$2);answer(token!=""?"RETRY " token:"WAIT");next}
-$1=="receive" {
+$1=="tick"{token=ice_tick(s,p,t,$2);answer(token!=""?"RETRY " token:"WAIT");next}
+$1=="receive"{
 	if(!agent_packet($5)){answer("INVALID");next}
 	transaction=bytes_hex(packet,9,12)
 	if(!ice_response_fields(packet,n,attributes,reply,transaction)){answer("INVALID");next}
@@ -68,12 +68,12 @@ $1=="receive" {
 	if(result==1&&s["role"]=="controlling")multi_nominate()
 	answer("STATE " s["state"] " " result);next
 }
-$1=="selected" {
+$1=="selected"{
 	id=s["selected",$2,$3]
 	answer(id!=""?"PATH " p[id,"base"] " " p[id,"remote"]:"PENDING");next
 }
-$1=="status" {ice_status(s,p);answer("STATUS " s["state"] " " s["role"] " " triggered+0 " " conflicts+0);next}
-$1=="learned" {
+$1=="status"{ice_status(s,p);answer("STATUS " s["state"] " " s["role"] " " triggered+0 " " conflicts+0);next}
+$1=="learned"{
 	learned=0;for(i=1;i<=s["remote-count"];i++)if(s["remote",i,"type"]=="prflx")learned++
 	answer("LEARNED " learned+0);next
 }

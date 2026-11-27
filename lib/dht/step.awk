@@ -1,5 +1,5 @@
 function clear_pending(t){delete pe[t];delete pm[t];delete pt[t];delete pd[t];delete pi[t]}
-function pending(e,    t,n){for(t in pe)if(e=="" || pe[t]==e)n++;return n}
+function pending(e,    t,n){for(t in pe)if(e==""||pe[t]==e)n++;return n}
 function fail_node(e){failed[e]++;asked[e]=2;if(failed[e]>=2){member[e]=0;heard[e]=now}}
 function expire(    t,k){
  for(t in pe)if(pd[t]<=now){fail_node(pe[t]);clear_pending(t)}
@@ -10,7 +10,7 @@ function choose_queries(f,    e,i,count,eligible){
  split("",chosen)
  for(i=0;i<8;i++){
   e=closest(f,search,"");if(e=="")break;chosen[e]=1
-  if(asked[e] || pending(e))continue
+  if(asked[e]||pending(e))continue
   eligible++
   if(count>=3)continue
   query(e,phase==2?"get_peers":"find_node",search,"");asked[e]=1;count++
@@ -28,11 +28,11 @@ function refresh_id(f,b,    i,d,bit,text){
 }
 function maintain(    e,k,oldest){
  while(pending("")<6){
-  oldest="";for(e in cid)if(member[e] && !good(e) && !pending(e))if(oldest=="" || last_seen(e)<last_seen(oldest))oldest=e
+  oldest="";for(e in cid)if(member[e]&&!good(e)&&!pending(e))if(oldest==""||last_seen(e)<last_seen(oldest))oldest=e
   if(oldest=="")break
   query(oldest,"ping",own,"")
  }
- for(e in cid)if(!member[e] && good(e))promote(e,cid[e])
+ for(e in cid)if(!member[e]&&good(e))promote(e,cid[e])
 }
 function schedule(    e,active,needed,i,f,b){
  expire()
@@ -40,7 +40,7 @@ function schedule(    e,active,needed,i,f,b){
  if(phase<4){
   needed=choose_queries(2)+choose_queries(30)
   active=pending("")
-  if(!needed && !active){
+  if(!needed&&!active){
    if(phase==1){phase=2;search=target;reset()}
    else if(phase==2){
 	print "ready" > (dir "/ready-next")
@@ -68,7 +68,7 @@ function outputs(    k,p,e){
  for(e in cid)if(member[e] && good(e))print cid[e],e > (dir "/routes-next")
  close(dir "/routes-next")
 }
-BEGIN {
+BEGIN{
  b_unordered=1;OFMT=CONVFMT="%.0f";load();srand(seed+counter+now);if(!counter)counter=seed+0
  while((getline line < (dir "/bootstrap"))>0){split(line,a," ");candidate(a[2],a[1])}
  close(dir "/bootstrap")
@@ -83,4 +83,4 @@ BEGIN {
  }
  close(dir "/probes")
 }
-END {if(mode=="packet")handle();schedule();outputs();save()}
+END{if(mode=="packet")handle();schedule();outputs();save()}

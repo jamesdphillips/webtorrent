@@ -24,7 +24,7 @@ function assoc_receive(s,h,p,n,now,r,    size,i,streams,flags){
 	if(p[13]==2){
 		if(s["state"]!="COOKIE-WAIT"||be_get(p,15,2)<20||n!=12+int((be_get(p,15,2)+3)/4)*4)return 0
 		if(!be_get(p,17,4)||!be_get(p,25,2)||!be_get(p,27,2)||be_get(p,25,2)>s["inbound"]){
-			s["state"]="CLOSED";s["due"]=0;return -1
+			s["state"]="CLOSED";s["due"]=0;return-1
 		}
 		if(be_get(p,21,4)<1500)return 0
 		size=sctp_cookie_echo(p,n,s["tag"],r);if(!size)return 0
@@ -41,17 +41,17 @@ function assoc_receive(s,h,p,n,now,r,    size,i,streams,flags){
 		return size
 	}
 	if(p[13]==11&&be_get(p,15,2)==4&&s["state"]=="COOKIE-ECHOED"){
-		s["state"]="ESTABLISHED";s["clock"]=now;s["due"]=0;return -2
+		s["state"]="ESTABLISHED";s["clock"]=now;s["due"]=0;return-2
 	}
 	return 0
 }
 # Positive: retransmit exactly the saved packet; -1: exhausted; 0: wait.
 function assoc_tick(s,now){
-	if(!assoc_time(now)||now<s["clock"])return -1
+	if(!assoc_time(now)||now<s["clock"])return-1
 	s["clock"]=now
 	if(s["state"]!="COOKIE-WAIT"&&s["state"]!="COOKIE-ECHOED")return 0
 	if(now<s["due"])return 0
-	if(s["retries"]>=8){s["state"]="CLOSED";s["due"]=0;return -1}
+	if(s["retries"]>=8){s["state"]="CLOSED";s["due"]=0;return-1}
 	s["retries"]++;s["rto"]*=2;if(s["rto"]>60000)s["rto"]=60000
 	s["due"]=now+s["rto"]
 	return s["size"]

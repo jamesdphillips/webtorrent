@@ -1,7 +1,7 @@
 peer_signal_decode() {
 	awk 'NR!=1||length($0)%2||length($0)<2||length($0)>131072||$0~/[^0-9a-f]/{exit 1}
-        {for(i=1;i<=length($0);i+=2){v=substr($0,i,2);if(v=="00")exit 1;printf "%c",16*(index("0123456789abcdef",substr(v,1,1))-1)+index("0123456789abcdef",substr(v,2,1))-1}}
-        END{if(NR!=1)exit 1}' "$1"
+	{for(i=1;i<=length($0);i+=2){v=substr($0,i,2);if(v=="00")exit 1;printf "%c",16*(index("0123456789abcdef",substr(v,1,1))-1)+index("0123456789abcdef",substr(v,2,1))-1}}
+	END{if(NR!=1)exit 1}' "$1"
 }
 peer_offer_due() {
 	[ "${WT_NATIVE_OFFERS-no}" = yes ]||return 1

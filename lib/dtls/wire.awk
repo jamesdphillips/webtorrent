@@ -1,7 +1,7 @@
 # Count local DTLS application records only while message mapping is unambiguous.
-function dtls_wire_lost(s){s["failed"]=1;return -1}
+function dtls_wire_lost(s){s["failed"]=1;return-1}
 function dtls_wire_track(s,b,n,    i,at,len,kind,v,e,q,epoch,seq,count,records,app){
-	if(s["failed"])return -1
+	if(s["failed"])return-1
 	if(!uint(n,65535)||n<13)return dtls_wire_lost(s)
 	for(i=1;i<=n;i++)if(!(i in b)||!uint(b[i],255))return dtls_wire_lost(s)
 	epoch=s["epoch"]+0;seq=s["seq"]+0;count=s["count"]+0

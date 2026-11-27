@@ -1,4 +1,4 @@
-$1=="request" {
+$1=="request"{
 	if($2<s["clock"]||!($4 in owned)||!ice_endpoint_valid($3)){answer("IGNORE");next}
 	if(!agent_packet($5)){answer("IGNORE");next}
 	code=ice_request_fields(packet,n,attributes,request,s["ufrag"],remote_ufrag)

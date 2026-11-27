@@ -35,7 +35,7 @@ function pr_send_tail(s,    m,id,added){
 	return added
 }
 function pr_send_expire(s,now,    m,count){
-	if(!sctp_send_time(s,now))return -1
+	if(!sctp_send_time(s,now))return-1
 	s["clock"]=now
 	for(m=0;m<128;m++)if(("m",m,"policy") in s)if(pr_send_expired(s,m,now))count+=pr_send_cancel(s,m,now)
 	return count
@@ -50,4 +50,4 @@ function pr_send_retry(s,slot,now,    m){
 	}
 	return sctp_send_retry(s,slot,now)
 }
-function pr_send_tick(s,now){if(pr_send_expire(s,now)<0)return -1;return sctp_send_tick(s,now)}
+function pr_send_tick(s,now){if(pr_send_expire(s,now)<0)return-1;return sctp_send_tick(s,now)}

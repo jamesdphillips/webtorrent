@@ -40,7 +40,7 @@ function ice_valid(s,p,t,token,mapped,    checked,list,component,key,id,priority
 	id=p["valid-key",key]
 	if(id==""){
 		if(p["valid-n"]>=4096)return ""
-		id="v" ++p["valid-n"];p["valid-list",p["valid-n"]]=id;p["valid-key",key]=id
+		id="v"++p["valid-n"];p["valid-list",p["valid-n"]]=id;p["valid-key",key]=id
 	}
 	p[id,"generation"]=s["generation"];p[id,"list"]=list;p[id,"component"]=component
 	p[id,"local"]=mapped;p[id,"remote"]=t[token,"destination"];p[id,"base"]=base;p[id,"candidate"]=candidate

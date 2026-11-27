@@ -6,7 +6,7 @@ function sctp_send_mark(s,id){
 }
 function sctp_send_retry_slot(s,    i,id){
 	for(i=0;i<s["count"];i++){id=(s["head"]+i)%64;if(s[id,"marked"])return id}
-	return -1
+	return-1
 }
 function sctp_send_retry(s,id,now,    oldest){
 	if(!sctp_send_time(s,now)||!uint(id,63)||!s[id,"marked"]||id!=sctp_send_retry_slot(s))return 0
@@ -22,10 +22,10 @@ function sctp_send_retry(s,id,now,    oldest){
 }
 # Marks a bounded retry batch; caller emits retries before any fresh DATA.
 function sctp_send_tick(s,now,    i,id,probe){
-	if(!sctp_send_time(s,now))return -1
+	if(!sctp_send_time(s,now))return-1
 	s["clock"]=now;sctp_send_idle(s,now)
 	if(!s["due"]||now<s["due"])return 0
-	if(s["errors"]>=10){s["failed"]=1;return -1}
+	if(s["errors"]>=10){s["failed"]=1;return-1}
 	s["errors"]++;s["timeouts"]++;id=sctp_send_oldest(s)
 	if(id<0&&!("forward" in s)){s["due"]=0;return 0}
 	probe=(id>=0?s[id,"probe"]:0)

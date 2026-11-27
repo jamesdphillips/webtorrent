@@ -14,7 +14,7 @@ function sctp_user_packet(r,source,dest,tag,tsn,sid,seq,value,data,n,flags,mode,
 function sctp_data(r,source,dest,tag,tsn,sid,seq,ppid,data,n){return sctp_user_packet(r,source,dest,tag,tsn,sid,seq,ppid,data,n,3,0)}
 function sctp_sack(r,source,dest,tag,tsn,window) {
 	if(!tag||!uint(tsn,4294967295)||!uint(window,4294967295)||!sctp_frame(r,source,dest,tag,3,16))return 0
-	be_put(r,17,tsn,4); be_put(r,21,window,4)
+	be_put(r,17,tsn,4);be_put(r,21,window,4)
 	sctp_checksum(r,28)
 	return 28
 }

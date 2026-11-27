@@ -12,7 +12,7 @@ function ice_tx_new(s,p,t,id,now,rto,    token,rc,rm,lifetime,head) {
 	rc=(s["rc"]?s["rc"]:7);rm=(s["rm"]?s["rm"]:16)
 	lifetime=(2^(rc-1)-1+rm)*rto
 	if(now+lifetime>9007199254740991)return ""
-	token=s["generation"] ":" ++s["serial"]
+	token=s["generation"] ":"++s["serial"]
 	t[token,"generation"]=s["generation"];t[token,"pair"]=id;t[token,"role"]=s["role"]
 	t[token,"sent"]=now;t[token,"rto"]=rto;t[token,"count"]=1;t[token,"rc"]=rc
 	t[token,"expires"]=now+lifetime;t[token,"due"]=now+(rc==1?rm*rto:rto)

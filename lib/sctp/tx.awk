@@ -1,35 +1,35 @@
 # One outstanding DATA chunk; millisecond clock, RFC 9260 6.2/6.3.
 # This conservative sender is not a full congestion or multi-path manager.
 function sctp_tx_init(s,first,window,now) {
-	if (first<0 || first>4294967295 || first!=int(first) || window<0 || window>4294967295 || window!=int(window) || now<0 || now!=int(now)) return 0
+	if(first<0||first>4294967295||first!=int(first)||window<0||window>4294967295||window!=int(window)||now<0||now!=int(now)) return 0
 	array_clear(s)
 	s["ack"]=u32_delta(first,1)
-	s["window"]=window; s["clock"]=now; s["rto"]=1000
+	s["window"]=window;s["clock"]=now;s["rto"]=1000
 	return 1
 }
 function sctp_tx_start(s,tsn,bytes,now,probe) {
-	if (s["active"] || s["failed"] || now<s["clock"] || now!=int(now)) return 0
-	if ((probe!=0 && probe!=1) || (probe && s["window"]!=0)) return 0
-	if (tsn!=(s["ack"]+1)%4294967296 || bytes<1 || bytes>1024 || bytes!=int(bytes) || (bytes>s["window"] && !probe)) return 0
-	s["clock"]=now; s["tsn"]=tsn; s["bytes"]=bytes; s["sent"]=now
+	if(s["active"]||s["failed"]||now<s["clock"]||now!=int(now)) return 0
+	if((probe!=0&&probe!=1)||(probe&&s["window"]!=0)) return 0
+	if(tsn!=(s["ack"]+1)%4294967296||bytes<1||bytes>1024||bytes!=int(bytes)||(bytes>s["window"]&&!probe)) return 0
+	s["clock"]=now;s["tsn"]=tsn;s["bytes"]=bytes;s["sent"]=now
 	s["window"]=(s["window"]>bytes?s["window"]-bytes:0)
-	s["active"]=1; s["retries"]=0; s["probe"]=probe+0; s["resent"]=0
+	s["active"]=1;s["retries"]=0;s["probe"]=probe+0;s["resent"]=0
 	s["due"]=now+s["rto"]
 	return 1
 }
-function sctp_tx_sample(s,rtt) { return rto_sample(s,rtt,1000,60000,1) }
+function sctp_tx_sample(s,rtt) { return rto_sample(s,rtt,1000,60000,1)}
 # 0: stale/invalid, 1: window update, 2: current DATA acknowledged.
 function sctp_tx_ack(s,cum,window,now,    delta,left,rtt) {
-	if (s["failed"] || now<s["clock"] || now!=int(now) || cum<0 || cum>4294967295 || cum!=int(cum) || window<0 || window>4294967295 || window!=int(window)) return 0
+	if(s["failed"]||now<s["clock"]||now!=int(now)||cum<0||cum>4294967295||cum!=int(cum)||window<0||window>4294967295||window!=int(window)) return 0
 	delta=u32_delta(cum,s["ack"])
-	if (delta>1 || (delta==1 && !s["active"])) return 0
+	if(delta>1||(delta==1&&!s["active"])) return 0
 	s["clock"]=now
-	if (s["probe"] && delta==0) s["retries"]=0
-	if (window>0) s["probe"]=0
-	if (delta==1) {
+	if(s["probe"]&&delta==0) s["retries"]=0
+	if(window>0) s["probe"]=0
+	if(delta==1){
 		rtt=now-s["sent"]
-		if (!s["resent"] && !s["retries"] && rtt>0) sctp_tx_sample(s,rtt)
-		s["ack"]=cum; s["active"]=0; s["due"]=0; s["probe"]=0
+		if(!s["resent"]&&!s["retries"]&&rtt>0) sctp_tx_sample(s,rtt)
+		s["ack"]=cum;s["active"]=0;s["due"]=0;s["probe"]=0
 	}
 	left=s["active"] ? s["bytes"] : 0
 	s["window"]=(window>left) ? window-left : 0
@@ -37,12 +37,12 @@ function sctp_tx_ack(s,cum,window,now,    delta,left,rtt) {
 }
 # 0: wait, 1: retransmit the same chunk, -1: retry limit or bad clock.
 function sctp_tx_tick(s,now) {
-	if (s["failed"] || now<s["clock"] || now!=int(now)) return -1
+	if(s["failed"]||now<s["clock"]||now!=int(now)) return-1
 	s["clock"]=now
-	if (!s["active"] || now<s["due"]) return 0
-	if (s["retries"]>=10) { s["failed"]=1; return -1 }
-	s["retries"]++; s["resent"]=1
-	s["rto"]*=2; if (s["rto"]>60000) s["rto"]=60000
+	if(!s["active"]||now<s["due"]) return 0
+	if(s["retries"]>=10){s["failed"]=1;return-1}
+	s["retries"]++;s["resent"]=1
+	s["rto"]*=2;if(s["rto"]>60000) s["rto"]=60000
 	s["due"]=now+s["rto"]
 	return 1
 }

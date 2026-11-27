@@ -1,10 +1,10 @@
 function hash_decode(bytes,n,h,    i,at,value,count,levels,extra){
-	if(n<49 || (bytes[1]!=21 && bytes[1]!=22 && bytes[1]!=23))return 0
+	if(n<49||(bytes[1]!=21&&bytes[1]!=22&&bytes[1]!=23))return 0
 	h["kind"]=bytes[1];h["root"]=""
 	for(i=2;i<=33;i++)h["root"]=h["root"] sprintf("%02x",bytes[i])
 	h["base"]=be_get(bytes,34,4);h["index"]=be_get(bytes,38,4)
 	h["length"]=be_get(bytes,42,4);h["proof"]=be_get(bytes,46,4)
-	if(h["base"]>52 || h["proof"]>52 || h["length"]<2 || h["length"]>512 || h["index"]%h["length"])return 0
+	if(h["base"]>52||h["proof"]>52||h["length"]<2||h["length"]>512||h["index"]%h["length"])return 0
 	count=h["length"];levels=0
 	while(count>1 && count%2==0){count/=2;levels++}
 	if(count!=1)return 0

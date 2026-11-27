@@ -11,14 +11,14 @@ function utp_decode(b,n,h,    at,ext,following,len){
 		following=b[at];len=b[at+1]
 		if(at+1+len>n)return 0
 		if(ext==1){
-			if(h["sack_len"] || len<4 || len%4)return 0
+			if(h["sack_len"]||len<4||len%4)return 0
 			h["sack_at"]=at+2;h["sack_len"]=len
 		}
-		if(ext==2 && len!=8)return 0
+		if(ext==2&&len!=8)return 0
 		at+=len+2;ext=following
 	}
 	h["body"]=at;h["size"]=n-at+1
-	return !(h["type"]==0 && !h["size"]) && !(h["type"]>=2 && h["size"])
+	return !(h["type"]==0&&!h["size"])&&!(h["type"]>=2&&h["size"])
 }
 function utp_sacked(h,b,seq,    offset){
 	offset=utp_delta(seq,h["ack"])-2
@@ -28,12 +28,12 @@ function utp_encode(h,data,size,b,    keys,count,i,key,len,at){
 	count=split("type id time delay window seq ack",keys," ")
 	for(i=1;i<=count;i++){
 		key=keys[i]
-		if(!(key in h) || !uint(h[key],key=="type"?4:(key=="id" || key=="seq" || key=="ack"?65535:4294967295)))return 0
+		if(!(key in h)||!uint(h[key],key=="type"?4:(key=="id"||key=="seq"||key=="ack"?65535:4294967295)))return 0
 	}
 	len=h["sack_len"]+0
-	if(!uint(len,252) || (len && (len<4 || len%4)) || !uint(size,65515))return 0
+	if(!uint(len,252)||(len&&(len<4||len%4))||!uint(size,65515))return 0
 	at=21+(len?len+2:0)
-	if(at+size-1>65535 || (h["type"]==0 && !size) || (h["type"]>=2 && size))return 0
+	if(at+size-1>65535||(h["type"]==0&&!size)||(h["type"]>=2&&size))return 0
 	for(i=1;i<=size;i++)if(!uint(data[i],255))return 0
 	for(i=1;i<=len;i++)if(!uint(h["sack",i],255))return 0
 	b[1]=h["type"]*16+1;b[2]=(len?1:0)

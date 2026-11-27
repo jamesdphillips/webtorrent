@@ -19,13 +19,13 @@ function save(    e,k,a){
 }
 function bucket(id,f,    p){p=prefix(own,id);return p<depth[f]?p:depth[f]}
 function last_seen(e){return seen[e]>heard[e]?seen[e]:heard[e]}
-function good(e){return seen[e]>0 && failed[e]<2 && now-last_seen(e)<900000}
+function good(e){return seen[e]>0&&failed[e]<2&&now-last_seen(e)<900000}
 function metric(id){return id=="-"?"xffffffffffffffffffffffffffffffffffffffff":distance(id,target)}
 function candidate(e,id,    k,count,victim){
- if((e in cid) && failed[e]>=2 && now-heard[e]>=900000){delete cid[e];delete token[e]}
+ if((e in cid)&&failed[e]>=2&&now-heard[e]>=900000){delete cid[e];delete token[e]}
  if(!valid_endpoint(e) || (e in cid) || id==own || (id!="-" && (length(id)!=41 || id!~/^x[0-9a-f]+$/)))return
- for(k in cid){count++;if(!member[k] && !pending(k) && (failed[k]>=2 || (!seen[k] && metric(id)<metric(cid[k]))))if(victim=="" || metric(cid[k])>metric(cid[victim]))victim=k}
- if(count>=256 && victim!=""){
+ for(k in cid){count++;if(!member[k]&&!pending(k)&&(failed[k]>=2||(!seen[k]&&metric(id)<metric(cid[k]))))if(victim==""||metric(cid[k])>metric(cid[victim]))victim=k}
+ if(count>=256&&victim!=""){
   delete cid[victim];delete seen[victim];delete heard[victim];delete failed[victim];delete member[victim];delete asked[victim];delete announced[victim];delete token[victim];count--
  }
  if(count<256){cid[e]=id;seen[e]=heard[e]=failed[e]=member[e]=asked[e]=announced[e]=0;if(phase==4){phase=1;search=own;since=now;reset()}}
@@ -33,26 +33,26 @@ function candidate(e,id,    k,count,victim){
 function promote(e,id,    f,k,b,count,victim){
  if(id==own)return
  f=fam(e);cid[e]=id;seen[e]=now;failed[e]=0
- for(k in cid)if(k!=e && fam(k)==f && member[k] && cid[k]==id){if(good(k))return;member[k]=0}
+ for(k in cid)if(k!=e&&fam(k)==f&&member[k]&&cid[k]==id){if(good(k))return;member[k]=0}
  if(member[e]){changed[f,bucket(id,f)]=now;return}
  while(1){
   b=bucket(id,f);count=0;victim=""
-  for(k in cid)if(member[k] && fam(k)==f && bucket(cid[k],f)==b){count++;if(failed[k]>=2)victim=k}
+  for(k in cid)if(member[k]&&fam(k)==f&&bucket(cid[k],f)==b){count++;if(failed[k]>=2)victim=k}
   if(victim!=""){member[victim]=0;count--}
   if(count<8){member[e]=1;changed[f,b]=now;return}
-  if(b!=depth[f] || depth[f]>=159)return
+  if(b!=depth[f]||depth[f]>=159)return
   depth[f]++
  }
 }
 function closest(f,target,kind,    e,d,best,best_d){
  best="";best_d=""
  for(e in cid){
-  if(fam(e)!=f || (kind=="" && asked[e]==2) || failed[e]>=2)continue
-  if(kind=="routes" && (!member[e] || !good(e)))continue
-  if(kind=="announce" && (!good(e) || token[e]=="" || token[e]=="-" || announced[e]))continue
+  if(fam(e)!=f||(kind==""&&asked[e]==2)||failed[e]>=2)continue
+  if(kind=="routes"&&(!member[e]||!good(e)))continue
+  if(kind=="announce"&&(!good(e)||token[e]==""||token[e]=="-"||announced[e]))continue
   if(chosen[e])continue
   d=(cid[e]=="-"?"xffffffffffffffffffffffffffffffffffffffff":distance(cid[e],target))
-  if(best=="" || d<best_d || (d==best_d && e<best)){best=e;best_d=d}
+  if(best==""||d<best_d||(d==best_d&&e<best)){best=e;best_d=d}
  }
  return best
 }
@@ -65,7 +65,7 @@ function remember(hash,p,    k,count,oldest){
  if(!valid_endpoint(endpoint(p)))return
  k=hash "|" p
  if(!(k in store)){
-  for(k in store){count++;if(oldest=="" || expires[k]<expires[oldest])oldest=k}
+  for(k in store){count++;if(oldest==""||expires[k]<expires[oldest])oldest=k}
   if(count>=1024){delete store[oldest];delete expires[oldest]}
  }
  k=hash "|" p;store[k]=p;expires[k]=now+1800000

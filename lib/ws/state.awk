@@ -9,7 +9,7 @@ function ws_bad(s,m,code,    key){
 	s["failed"]=code;s["phase"]="failed";s["message-size"]=s["message-op"]=0
 	array_clear(m)
 	for(key in s)if(index(key,"control" SUBSEP)==1)delete s[key]
-	return -1
+	return-1
 }
 function ws_status(code){return uint(code,4999)&&((code>=1000&&code<=1014&&code!=1004&&code!=1005&&code!=1006)||code>=3000)}
 function ws_header(s,m,out){
@@ -19,4 +19,4 @@ function ws_header(s,m,out){
 	if(!s["masked"]&&!s["length"])return ws_finish(s,m,out)
 	return 0
 }
-function ws_eof(s,m){if(s["failed"])return -1;return s["got-close"]&&s["sent-close"]?1:ws_bad(s,m,1006)}
+function ws_eof(s,m){if(s["failed"])return-1;return s["got-close"]&&s["sent-close"]?1:ws_bad(s,m,1006)}

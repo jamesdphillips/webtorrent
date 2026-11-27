@@ -11,6 +11,6 @@ END{
 	if(family==4)ip=b[33] "." b[34] "." b[35] "." b[36]
 	else for(i=1;i<=32;i+=4)ip=ip (i>1?":":"") substr(hex,i,4)
 	priority=126*16777216+preference*256+256-component
-	print family ":" hex ":" port ":" scope+0 > endpoint;close(endpoint)
+	print family ":" hex ":" port ":" scope+0>endpoint;close(endpoint)
 	printf "candidate:%s %d udp %.0f %s %d typ host\n",foundation,component,priority,ip,port
 }

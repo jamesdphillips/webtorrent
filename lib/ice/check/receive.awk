@@ -10,7 +10,7 @@ function ice_deliver(s,p,q,t,transaction,source,destination,reply,now,newtie,   
 	code=reply["code"]
 	if(code!=0&&(code<300||code>699||code!=int(code)))return 0
 	if("x"source!="x"t[token,"destination"]||"x"destination!="x"t[token,"source"]){
-		ice_tx_fail(s,p,t,token,1);ice_tx_drop(t,token);ice_status(s,p);return -1
+		ice_tx_fail(s,p,t,token,1);ice_tx_drop(t,token);ice_status(s,p);return-1
 	}
 	if(code==487){
 		if(!ice_tie_valid(newtie)||"x"tolower(newtie)=="x"s["tie"])return 0
@@ -21,7 +21,7 @@ function ice_deliver(s,p,q,t,transaction,source,destination,reply,now,newtie,   
 		return 487
 	}
 	s["clock"]=now
-	if(code){ice_tx_fail(s,p,t,token,1);ice_tx_drop(t,token);ice_status(s,p);return -1}
+	if(code){ice_tx_fail(s,p,t,token,1);ice_tx_drop(t,token);ice_status(s,p);return-1}
 	scope=0
 	if(reply["family"]==6&&tolower(substr(reply["address"],1,3))~/^fe[89ab]$/)scope=t[token,"source-scope"]
 	mapped=ice_endpoint(reply["family"],reply["address"],reply["port"],scope)

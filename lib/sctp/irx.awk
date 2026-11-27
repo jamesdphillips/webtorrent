@@ -23,7 +23,7 @@ function sctp_irx_receipt(s,t,delta){
 # 1 stored, 2 duplicate TSN, 0 no capacity/window, -1 malformed identity.
 function sctp_irx_put(s,p,at,n,    f,len,t,delta,k,u,sid,mid,fsn,old,i,freed,drop,new,head,held,generation,next_mid){
 	len=sctp_idata_fields(p,n,at,f)
-	if(!s["idata"]||s["failed"]||!len)return -1
+	if(!s["idata"]||s["failed"]||!len)return-1
 	t=f["tsn"];delta=u32_delta(t,s["cum"])
 	if(!delta||delta>=2147483648||(("seen",t) in s)){
 		if(s["dups"]<16)s["dup",++s["dups"]]=t
@@ -31,18 +31,18 @@ function sctp_irx_put(s,p,at,n,    f,len,t,delta,k,u,sid,mid,fsn,old,i,freed,dro
 	}
 	if(delta>65535)return 0
 	sid=f["sid"];u=f["unordered"];mid=f["mid"];fsn=f["fsn"]
-	if(sid>=s["streams"]||(!f["begin"]&&!fsn))return -1
+	if(sid>=s["streams"]||(!f["begin"]&&!fsn))return-1
 	held=(("defer",sid) in s)&&u32_delta(t,s["defer",sid])>0&&u32_delta(t,s["defer",sid])<2147483648
 	generation=(s["i-gen",sid]+held)%2;next_mid=(held&&!s["i-reset",sid]?0:sctp_irx_next(s,sid,u))
 	if((!held||s["i-reset",sid])&&(("i-abandoned",sid,u) in s)&&u32_delta(s["i-abandoned",sid,u],mid)<2147483648){sctp_irx_receipt(s,t,delta);return 1}
-	if(fsn>=s["capacity"])return -1
+	if(fsn>=s["capacity"])return-1
 	if(len>s["capacity"])return 0
-	if(u32_delta(mid,next_mid)>=2147483648)return -1
+	if(u32_delta(mid,next_mid)>=2147483648)return-1
 	k=sctp_irx_key(sid,u,mid,generation);new=!(("i-size",k) in s)
-	if(fsn>=65536||len>65536-(new?0:s["i-bytes",k]))return -1
+	if(fsn>=65536||len>65536-(new?0:s["i-bytes",k]))return-1
 	if(!new){
-		if(s["i-delivered",k]||(("i-x",k,fsn) in s))return -1
-		if((("i-end",k) in s&&fsn>s["i-end",k])||(f["end"]&&s["i-high",k]>fsn))return -1
+		if(s["i-delivered",k]||(("i-x",k,fsn) in s))return-1
+		if((("i-end",k) in s&&fsn>s["i-end",k])||(f["end"]&&s["i-high",k]>fsn))return-1
 	}
 	if(new&&(s["i-count"]>=s["i-slots"]||(s["i-count"]>=s["i-slots"]-s["i-reserve"]&&mid!=next_mid)))return 0
 	# Plan all evictions before changing either receipt or payload state.

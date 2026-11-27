@@ -27,23 +27,23 @@ function sctp_rx_unordered_length(s,sid,first,    i,t,want){
 		t=(first+i)%4294967296
 		if(!(("len",t) in s)){
 			if(u32_delta(t,s["cum"])<2147483648&&t!=s["cum"])return 0
-			return -1
+			return-1
 		}
 		if(("held",t) in s)return 0
 		want=(i?0:2)+s["flags",t]%2+4
-		if(s["sid",t]!=sid||s["flags",t]!=want)return -1
+		if(s["sid",t]!=sid||s["flags",t]!=want)return-1
 		if(s["flags",t]%2)return i+1
 	}
-	return -1
+	return-1
 }
 function sctp_rx_take_unordered(s,sid,out,    first,count,i,j,t,total){
 	array_clear(out)
-	if(s["failed"]||sid<0||sid>=s["streams"]||sid!=int(sid))return -1
+	if(s["failed"]||sid<0||sid>=s["streams"]||sid!=int(sid))return-1
 	if(!(("u-head",sid) in s))return 0
 	first=s["u-head",sid]
 	while(1){
 		count=sctp_rx_unordered_length(s,sid,first)
-		if(count<0){s["failed"]=1;return -1}
+		if(count<0){s["failed"]=1;return-1}
 		if(count)break
 		if(!(("u-next",first) in s))return 0
 		first=s["u-next",first]

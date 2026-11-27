@@ -2,8 +2,8 @@ function us_check(ok,text){if(!ok){print "webtorrent: uTP " text > "/dev/stderr"
 function us_save(a,prefix,    key,name){
 	for(key in a){
 		name=key;gsub(SUBSEP,":",name)
-		if(key=="phase")print prefix,name,a[key] > saved
-		else printf "%s %s %.17g\n",prefix,name,a[key] > saved
+		if(key=="phase")print prefix,name,a[key]>saved
+		else printf "%s %s %.17g\n",prefix,name,a[key]>saved
 	}
 }
 function us_emit(type,seq,body,size,    n,i){
@@ -14,7 +14,7 @@ function us_emit(type,seq,body,size,    n,i){
 	close(dir "/send")
 }
 function us_ack(    old,limited,i,seq,bound,lag,arrival){
-	old=t["ack"];limited=t["used"]>=g["window"] && g["window"]<=t["window"]
+	old=t["ack"];limited=t["used"]>=g["window"]&&g["window"]<=t["window"]
 	lag=(now*1000%4294967296-receipt+4294967296)%4294967296
 	if(lag>2147483648)lag=0
 	arrival=now-int(lag/1000)
@@ -28,10 +28,10 @@ function us_ack(    old,limited,i,seq,bound,lag,arrival){
 	close(dir "/release")
 }
 function us_queue(    size,seq,i,path,space){
-	if(!r["capacity"] || ("fin" in t) || !n)return
-	if(t["next"]!=s["next"] || ("fast" in t))return
+	if(!r["capacity"]||("fin" in t)||!n)return
+	if(t["next"]!=s["next"]||("fast" in t))return
 	seq=(t["ack"]+1)%65536
-	if(("sent",seq) in t && now>=t["due",seq])return
+	if(("sent",seq) in t&&now>=t["due",seq])return
 	size=utp_cc_size(g);if(size>n)size=n
 	space=utp_cc_window(g,t["flight"],now,us_rtt())-t["flight"]
 	if(size>space)size=space
@@ -39,7 +39,7 @@ function us_queue(    size,seq,i,path,space){
 	if(size<=0)return
 	seq=utp_tx_queue(t,0,size);if(seq<0)return
 	path=dir "/payload-" seq
-	for(i=1;i<=size;i++)print p[i] > path
+	for(i=1;i<=size;i++)print p[i]>path
 	close(path)
 	printf "%s","" > (dir "/remaining")
 	for(i=size+1;i<=n;i++)printf "%c",p[i] > (dir "/remaining")
@@ -51,9 +51,9 @@ function us_rtt(    rtt){
 	return rtt>60000?60000:rtt
 }
 function us_credit(){
-	if(t["window"] || !t["capacity"])return t["window"]
+	if(t["window"]||!t["capacity"])return t["window"]
 	if(!("probe_at" in s))s["probe_at"]=now+15000
-	return !t["flight"] && now>=s["probe_at"]?150:0
+	return !t["flight"]&&now>=s["probe_at"]?150:0
 }
 function us_poll(    seq,path,i,value,rtt){
 	if(!t["capacity"])return
@@ -63,12 +63,12 @@ function us_poll(    seq,path,i,value,rtt){
 	if(t["loss"])us_check(utp_cc_loss(g,t["timeout"],now),"loss feedback")
 	i=0;path=dir "/payload-" seq
 	if(t["len",seq]){
-		while((getline value < path)>0)v[++i]=value+0
+		while((getline value<path)>0)v[++i]=value+0
 		close(path)
 	}
 	us_check(i==t["len",seq],"retained payload")
 	us_emit(t["type",seq],seq,v,i)
-	if(!t["tries",seq] && t["type",seq]!=4)s["next"]=(seq+1)%65536
+	if(!t["tries",seq]&&t["type",seq]!=4)s["next"]=(seq+1)%65536
 	us_check(utp_cc_sent(g,i,now,rtt),"pacing feedback")
 	s["active"]=now
 }

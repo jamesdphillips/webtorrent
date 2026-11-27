@@ -28,8 +28,8 @@ function ice_prepare(s,p,q,limit,    i,list,comp,total,groups,worst,progress,f,b
 	s["checks"]=total
 	for(i=1;i<=p["n"];i++)if(p[i,"state"]!="Discarded"){
 		f=p[i,"foundation"];best=seen[f]
-		if(!best || p[i,"list"]<p[best,"list"] || (p[i,"list"]==p[best,"list"] &&
-			(p[i,"component"]<p[best,"component"] || (p[i,"component"]==p[best,"component"]&&ice_better(p,i,best)))))seen[f]=i
+		if(!best||p[i,"list"]<p[best,"list"]||(p[i,"list"]==p[best,"list"]&&
+			(p[i,"component"]<p[best,"component"]||(p[i,"component"]==p[best,"component"]&&ice_better(p,i,best)))))seen[f]=i
 	}
 	for(f in seen)p[seen[f],"state"]="Waiting"
 	s["prepared"]=1

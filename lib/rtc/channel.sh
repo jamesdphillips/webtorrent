@@ -3,13 +3,13 @@
 channel_open() {
 	openssl rand 8 > "$root/channel.seed"||return 1
 	od -An -v -tu1 "$root/channel.seed" | awk '
-        {for(i=1;i<=NF;i++)b[++n]=$i}
-        END{
-            if(n!=8)exit 1
-            for(i=1;i<=4;i++){tag=tag*256+b[i];tsn=tsn*256+b[i+4]}
-            if(!tag)exit 1
-            printf "%.0f %.0f\n",tag,tsn
-        }
+	{for(i=1;i<=NF;i++)b[++n]=$i}
+	END{
+	    if(n!=8)exit 1
+	    for(i=1;i<=4;i++){tag=tag*256+b[i];tsn=tsn*256+b[i+4]}
+	    if(!tag)exit 1
+	    printf "%.0f %.0f\n",tag,tsn
+	}
     ' > "$root/channel.ids"||return 1
 	read -r channel_tag channel_first < "$root/channel.ids"||return 1
 	(umask 077;openssl rand -hex 32 > "$root/channel.key") || return 1

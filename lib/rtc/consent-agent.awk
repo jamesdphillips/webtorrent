@@ -9,7 +9,7 @@ function consent_confirm(base,peer,now,    key){
 	key=s["generation"] SUBSEP base SUBSEP peer;confirmed[key]=now
 	if(cs["base"]==base&&cs["peer"]==peer&&cs["generation"]==s["generation"]&&consent_current(now))cs["expires"]=now+30000
 }
-$1=="consent-start" {
+$1=="consent-start"{
 	if(NF!=3){answer("INVALID");next}
 	id=s["selected",1,1];key=s["generation"] SUBSEP p[id,"base"] SUBSEP p[id,"remote"]
 	if(!id||!(key in confirmed)){answer("PENDING");next}
@@ -19,11 +19,11 @@ $1=="consent-start" {
 	if(restart_pending&&cs["generation"]==s["generation"]&&cs["state"]=="active"){previous["live"]=0;restart_pending=0}
 	consent_current($2);answer(consent_report());next
 }
-$1=="consent-state" {
+$1=="consent-state"{
 	if(NF!=2){answer("INVALID");next}
 	consent_current($2);answer(consent_report());next
 }
-$1=="consent-send" {
+$1=="consent-send"{
 	if(NF!=4){answer("INVALID");next}
 	if(!consent_current($2)){answer(consent_report());next}
 	if(("wire" SUBSEP s["generation"] SUBSEP $3) in t){answer("WAIT");next}

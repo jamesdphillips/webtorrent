@@ -26,7 +26,7 @@ function ice_pair(s,p,list,component,base,remote,foundation,lp,rp,    key,id,old
 	id=p["key",key]
 	if(id){
 		oldhi=p[id,"hi"];oldlo=p[id,"lo"]
-		if((lp<rp?lp:rp)<oldhi || ((lp<rp?lp:rp)==oldhi && 2*(lp>rp?lp:rp)+(s["role"]=="controlling"?lp>rp:rp>lp)<=oldlo))return id
+		if((lp<rp?lp:rp)<oldhi||((lp<rp?lp:rp)==oldhi&&2*(lp>rp?lp:rp)+(s["role"]=="controlling"?lp>rp:rp>lp)<=oldlo))return id
 	}else{
 		if(p["n"]>=4096)return 0
 		id=++p["n"];p["key",key]=id

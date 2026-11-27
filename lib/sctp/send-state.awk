@@ -10,7 +10,7 @@ function sctp_send_init(s,first,window,now){
 }
 function sctp_send_oldest(s,    i,id){
 	for(i=0;i<s["count"];i++){id=(s["head"]+i)%64;if(!s[id,"gap"]&&!s[id,"abandoned"])return id}
-	return -1
+	return-1
 }
 function sctp_send_forget(s,id,    keys,n,i){
 	pr_send_slot_free(s,id)
@@ -19,12 +19,12 @@ function sctp_send_forget(s,id,    keys,n,i){
 }
 # Returns slot 0..63, or -1 if new DATA must wait. Caller retains immutable bytes.
 function sctp_send_start(s,size,now,probe,    id){
-	if(!sctp_send_time(s,now)||!uint(size,s["payload"])||!size||(probe!=0&&probe!=1)||s["count"]>=64||s["marked"]||s["timeout-hold"])return -1
-	if(s["count"]&&s[(s["head"]+0)%64,"probe"])return -1
+	if(!sctp_send_time(s,now)||!uint(size,s["payload"])||!size||(probe!=0&&probe!=1)||s["count"]>=64||s["marked"]||s["timeout-hold"])return-1
+	if(s["count"]&&s[(s["head"]+0)%64,"probe"])return-1
 	s["clock"]=now;sctp_send_idle(s,now)
-	if(s["flight"]>=s["cwnd"])return -1
-	if(probe){if(s["count"]||s["advertised"]||s["window"]||now<s["probe-due"])return -1}
-	else if(size>s["window"])return -1
+	if(s["flight"]>=s["cwnd"])return-1
+	if(probe){if(s["count"]||s["advertised"]||s["window"]||now<s["probe-due"])return-1}
+	else if(size>s["window"])return-1
 	id=(s["tail"]+1)%64;s["tail"]=id;s["count"]++;s["active"]=1
 	s[id,"tsn"]=s["next"];s["next"]=(s["next"]+1)%4294967296
 	s[id,"size"]=size;s[id,"wire"]=16+4*s["idata"]+4*int((size+3)/4);s[id,"sent"]=now

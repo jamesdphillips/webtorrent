@@ -6,9 +6,9 @@ turn_base_record() {
 	printf '%s\n%s\n' "$relay_endpoint" "$mapped_endpoint" | awk -F: -v priority="$((preference*256+255))" -v foundation="T$record_foundation" '
     function byte(hex,at){return (index("0123456789abcdef",substr(hex,at,1))-1)*16+index("0123456789abcdef",substr(hex,at+1,1))-1}
     function address(family,hex,    i,out){
-        if(family==4)for(i=1;i<=8;i+=2)out=out (i>1?".":"") byte(hex,i)
-        else for(i=1;i<=32;i+=4)out=out (i>1?":":"") substr(hex,i,4)
-        return out
+	if(family==4)for(i=1;i<=8;i+=2)out=out (i>1?".":"") byte(hex,i)
+	else for(i=1;i<=32;i+=4)out=out (i>1?":":"") substr(hex,i,4)
+	return out
     }
     NF!=4{exit 1}
     NR==1{relay_address=address($1,$2);relay_port=$3;next}

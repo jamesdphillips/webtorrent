@@ -19,7 +19,7 @@ function sctp_pmtu_disable(s,now){if(!sctp_pmtu_time(s,now))return 0;sctp_pmtu_b
 function sctp_pmtu_grow(s,    n){n=s["mtu"]+4*int((s["mtu"]+15)/16);return n<s["max"]?n:s["max"]}
 function sctp_pmtu_complete(s,now){s["state"]="SEARCH_COMPLETE";s["next"]=now+600000}
 function sctp_pmtu_tick(s,now){
-	if(!sctp_pmtu_time(s,now))return -1
+	if(!sctp_pmtu_time(s,now))return-1
 	s["clock"]=now
 	if(s["pending"]){
 		if(now<s["due"])return 0

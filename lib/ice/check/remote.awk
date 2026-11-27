@@ -35,7 +35,7 @@ function ice_learn_check(s,p,list,component,base,source,priority,    local_parts
 }
 function ice_remote_foundation(s,    foundation,i,collision) {
 	do{
-		foundation="peer" ++s["remote-foundation"];collision=0
+		foundation="peer"++s["remote-foundation"];collision=0
 		for(i=1;i<=s["remote-count"];i++)if("x"foundation=="x"s["remote",i,"foundation"]){collision=1;break}
 	}while(collision)
 	return foundation

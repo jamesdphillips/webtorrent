@@ -9,9 +9,9 @@ peer_schedule_tick() {
             peer_update=$peer_sequence
             if [ "$peer_seconds" != - ];then
                 peer_interval=$(awk -v seconds="$peer_seconds" 'BEGIN{
-                    if(seconds!~/^[0-9]+([.][0-9]+)?([eE][+-]?[0-9]+)?$/||seconds+0<1)exit 1
-                    printf "%.0f\n",(seconds>9007199254740?9007199254740991:seconds*1000)
-                }') || return 1
+		    if(seconds!~/^[0-9]+([.][0-9]+)?([eE][+-]?[0-9]+)?$/||seconds+0<1)exit 1
+		    printf "%.0f\n",(seconds>9007199254740?9007199254740991:seconds*1000)
+		}') || return 1
             fi
         fi
     fi

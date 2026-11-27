@@ -5,7 +5,7 @@ function wsh_init(s,accept){
 	s["expected"]=accept;s["ready"]=1
 	return 1
 }
-function wsh_bad(s,why){s["failed"]=why;return -1}
+function wsh_bad(s,why){s["failed"]=why;return-1}
 function wsh_trim(v){sub(/^[ \t]+/,"",v);sub(/[ \t]+$/,"",v);return v}
 function wsh_field(s,    at,name,value,parts,n,i){
 	if(s["field"]=="")return 1
@@ -36,14 +36,14 @@ function wsh_line(s,    line){
 		if(s["field"]=="")return wsh_bad(s,"fold")
 		s["field"]=s["field"]" "wsh_trim(line);return 0
 	}
-	if(wsh_field(s)<0)return -1
+	if(wsh_field(s)<0)return-1
 	if(line!=""){s["field"]=line;return 0}
 	if(!s["accept"]||!s["upgrade"]||!s["connection"])return wsh_bad(s,"missing")
 	s["done"]=1;return 1
 }
 # Stop on 1 at the exact header boundary; remaining bytes belong to ws_byte.
 function wsh_byte(s,b){
-	if(s["failed"])return -1
+	if(s["failed"])return-1
 	if(!s["ready"]||s["done"]||b<0||b>255||b!=int(b))return wsh_bad(s,"state")
 	if(++s["bytes"]>16384)return wsh_bad(s,"header-size")
 	if(s["cr"]){s["cr"]=0;if(b!=10)return wsh_bad(s,"crlf");return wsh_line(s)}
@@ -52,4 +52,4 @@ function wsh_byte(s,b){
 	if(length(s["line"])>=4096)return wsh_bad(s,"line-size")
 	s["line"]=s["line"]sprintf("%c",b);return 0
 }
-function wsh_eof(s){if(s["failed"])return -1;return s["done"]?1:wsh_bad(s,"eof")}
+function wsh_eof(s){if(s["failed"])return-1;return s["done"]?1:wsh_bad(s,"eof")}

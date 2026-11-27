@@ -24,7 +24,7 @@ function assoc_cookie_commit(s,b,p,n,now,r,    i,age,staleness,duplicate,matched
 		for(i=17;i<=24;i++)r[i]=0
 		be_put(r,15,12,2);be_put(r,17,3,2);be_put(r,19,8,2)
 		staleness=(age-60000)*1000;if(staleness>4294967295)staleness=4294967295
-		be_put(r,21,staleness,4);sctp_checksum(r,24);return -3
+		be_put(r,21,staleness,4);sctp_checksum(r,24);return-3
 	}
 	if(!matched){
 		s["tag"]=be_get(b,21,4);s["peer-tag"]=be_get(b,25,4)

@@ -21,10 +21,10 @@ function sr_parameter(p,at,len,d,k,    type,i,count){
 	if(type<13||type>18)return 0
 	if(type==13||type==14){
 		count=(len-(type==13?16:8))/2
-		if(count<0||count!=int(count))return -1
+		if(count<0||count!=int(count))return-1
 		d[k,"count"]=count
 		for(i=1;i<=count;i++)d[k,i]=be_get(p,at+(type==13?16:8)+2*(i-1),2)
-	}else if((type==15&&len!=8)||(type==16&&len!=12&&len!=20)||(type>=17&&len!=12))return -1
+	}else if((type==15&&len!=8)||(type==16&&len!=12&&len!=20)||(type>=17&&len!=12))return-1
 	d[k,"seq"]=be_get(p,at+4,4)
 	if(type==13){d[k,"response"]=be_get(p,at+8,4);d[k,"last"]=be_get(p,at+12,4)}
 	if(type==16){

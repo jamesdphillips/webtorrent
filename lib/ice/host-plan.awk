@@ -9,7 +9,7 @@ function host_finish(h,components,    i,j,n,key,foundation,serial,rank,pref,comp
 	for(i=1;i<=n;i++){
 		key=h[i,"family"] SUBSEP h[i,"hex"]
 		if(substr(h[i,"hex"],1,3)~/^fe[89ab]$/&&h[i,"family"]==6)key=key SUBSEP h[i,"interface"]
-		if(!(key in foundation))foundation[key]="h" ++serial
+		if(!(key in foundation))foundation[key]="h"++serial
 		h[i,"foundation"]=foundation[key]
 	}
 	for(privacy=2;privacy>=0;privacy--)for(i=1;i<=n;i++)if(h[i,"privacy"]==privacy)h[h[i,"family"],"order",++h[h[i,"family"],"count"]]=i

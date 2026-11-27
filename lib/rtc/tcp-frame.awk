@@ -1,14 +1,14 @@
 BEGIN{need=-1}
 function fail(){bad=1;exit 1}
-function present(path,    line,result){result=(getline line <path)>0;close(path);return result}
+function present(path,    line,result){result=(getline line<path)>0;close(path);return result}
 function packet(    kind,slot,path,j){
 	kind=(b[1]<2?"control":"data");slot=out[kind]%32;path=directory "/" kind slot
 	if(present(path ".ready")){
 		if(kind=="control")fail()
 		print ++dropped >(directory "/dropped");close(directory "/dropped");return
 	}
-	for(j=1;j<=count;j++)printf "%c",b[j] >(path ".body")
-	close(path ".body");print stamp >(path ".ready");close(path ".ready");out[kind]++
+	for(j=1;j<=count;j++)printf "%c",b[j]>(path ".body")
+	close(path ".body");print stamp>(path ".ready");close(path ".ready");out[kind]++
 }
 $1=="time"{
 	if(ended||NF!=2||$2!~/^[0-9]+$/||$2+0<stamp||$2+0>9007199254740991)fail()

@@ -1,12 +1,12 @@
 # Return -1 for malformed support parameters, otherwise the peer support bit.
 function assoc_pr_offer(p,n,    at,size,end,found){
 	end=12+be_get(p,15,2)
-	if(end>n||end<32)return -1
+	if(end>n||end<32)return-1
 	for(at=33;at<=end;at+=int((size+3)/4)*4){
-		if(at+3>end)return -1
+		if(at+3>end)return-1
 		size=be_get(p,at+2,2)
-		if(size<4||at+size-1>end)return -1
-		if(be_get(p,at,2)==49152){if(size!=4||found)return -1;found=1}
+		if(size<4||at+size-1>end)return-1
+		if(be_get(p,at,2)==49152){if(size!=4||found)return-1;found=1}
 	}
 	return found+0
 }

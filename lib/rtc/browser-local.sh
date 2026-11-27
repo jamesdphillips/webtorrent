@@ -1,7 +1,7 @@
 browser_local_open() {
 	own_ufrag=$(openssl rand -hex 4);own_password=$(openssl rand -hex 16);own_tie=$(openssl rand -hex 8)
 	ice_gather_plan 1 | awk -v family="${BROWSER_FAMILY:-dual}" '
-        {f=index($5,":")?6:4;if((family=="dual"||family==f)&&!seen[f]++)print $5,$1}
+	{f=index($5,":")?6:4;if((family=="dual"||family==f)&&!seen[f]++)print $5,$1}
     ' > "$root/hosts"
 	[ -s "$root/hosts" ]
 	id=0

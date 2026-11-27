@@ -2,7 +2,7 @@ function ice_tie_valid(tie) {return length(tie)==16 && tie~/^[0-9A-Fa-f]+$/}
 function ice_ta(local_ta,remote_ta) {
 	if(local_ta==0)local_ta=50
 	if(remote_ta==0)remote_ta=50
-	if(local_ta<5||remote_ta<5||local_ta!=int(local_ta)||remote_ta!=int(remote_ta))return -1
+	if(local_ta<5||remote_ta<5||local_ta!=int(local_ta)||remote_ta!=int(remote_ta))return-1
 	return local_ta>remote_ta?local_ta:remote_ta
 }
 function ice_reset(s,p,q,t,role,tie,now,ta,    generation) {
@@ -42,10 +42,10 @@ function ice_change_role(s,p,role,    id,key) {
 	ice_reprioritize(s,p)
 }
 function ice_role_request(s,p,remote_role,remote_tie,    compare) {
-	if(s["role"]!="controlling"&&s["role"]!="controlled")return -1
-	if(!ice_tie_valid(remote_tie)||(remote_role!="controlling"&&remote_role!="controlled"))return -1
+	if(s["role"]!="controlling"&&s["role"]!="controlled")return-1
+	if(!ice_tie_valid(remote_tie)||(remote_role!="controlling"&&remote_role!="controlled"))return-1
 	if(s["role"]!=remote_role)return 0
-	compare=("x"s["tie"] >= "x"tolower(remote_tie))
+	compare=("x"s["tie"]>="x"tolower(remote_tie))
 	if((s["role"]=="controlling"&&compare)||(s["role"]=="controlled"&&!compare))return 487
 	ice_change_role(s,p,s["role"]=="controlling"?"controlled":"controlling")
 	return 1

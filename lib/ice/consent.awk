@@ -35,7 +35,7 @@ function ice_consent_reply(s,t,now,nonce,source,destination,code,    sample,key)
 	key="t" nonce
 	if(length(nonce)!=24||nonce!~/^[0-9a-f]+$/||(code!=0&&(code<300||code>699||code!=int(code)))||!ice_consent_ready(s,t,now)||!(key in t)||"x"source!="x"s["peer"]||"x"destination!="x"s["base"])return 0
 	sample=now-t[key];ice_consent_drop(t,nonce)
-	if(code==403){ice_consent_end(s,t,"revoked");return -1}
+	if(code==403){ice_consent_end(s,t,"revoked");return-1}
 	if(code)return 0
 	rto_sample(s,sample,500,60000,1)
 	s["expires"]=now+30000

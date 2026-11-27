@@ -1,5 +1,5 @@
 function fail(){bad=1;exit 1}
-function present(path,    line,result){result=(getline line <path)>0;close(path);return result}
+function present(path,    line,result){result=(getline line<path)>0;close(path);return result}
 function packet(    kind,slot,path,i){
 	if(b[1]>=64||b[5]!=33||b[6]!=18||b[7]!=164||b[8]!=66)fail()
 	kind=(b[1]==0&&b[2]==23?"data":"control");slot=out[kind]%32
@@ -8,8 +8,8 @@ function packet(    kind,slot,path,i){
 		if(kind=="control")fail()
 		print ++dropped >(directory "/dropped");close(directory "/dropped");return
 	}
-	for(i=1;i<=count;i++)printf "%c",b[i] >(path ".body")
-	close(path ".body");print stamp >(path ".ready");close(path ".ready");out[kind]++
+	for(i=1;i<=count;i++)printf "%c",b[i]>(path ".body")
+	close(path ".body");print stamp>(path ".ready");close(path ".ready");out[kind]++
 }
 $1=="time"{
 	if(NF!=2||$2!~/^[0-9]+$/||$2+0<stamp||$2+0>9007199254740991)fail()

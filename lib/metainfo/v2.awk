@@ -13,12 +13,12 @@ function v2_info(    n,i,key){
 	print vbase > (plan_dir "/v2")
 }
 function v2_tree(node,path,depth,    i,key,value,size,hash,layer,n,j,height,width){
-	if(b_type[node]!="d" || !b_count[node])b_fail("invalid file tree")
+	if(b_type[node]!="d"||!b_count[node])b_fail("invalid file tree")
 	for(i=1;i<=b_count[node];i++){
 		key=b_key[node,i];value=b_item[node,i]
 		if(b_length[key]){vparts[depth]=key;v2_tree(value,path (path!="" ? "," : "") b_quote(key),depth+1)}
 		else{
-			if(path=="" || b_count[node]!=1 || b_type[value]!="d")b_fail("invalid file tree leaf")
+			if(path==""||b_count[node]!=1||b_type[value]!="d")b_fail("invalid file tree leaf")
 			size=b_uint(b_field[value,"length"]);n=b_field[value,"pieces root"];hash=b_hex(n)
 			if(size ? b_type[n]!="s" || b_length[n]!=32 || hash~/^0+$/ : n)b_fail("invalid pieces root")
 			n=int(size/piece_length)+(size%piece_length!=0)
@@ -35,7 +35,7 @@ function v2_tree(node,path,depth,    i,key,value,size,hash,layer,n,j,height,widt
 					}
 				}else{
 				layer=vlayers[hash]
-				if(!layer || b_length[layer]!=n*32)b_fail("invalid piece layer size")
+				if(!layer||b_length[layer]!=n*32)b_fail("invalid piece layer size")
 				if(!vused[hash]++){
 					print hash > (plan_dir "/v2-layers")
 					for(j=0;j<b_length[layer];j++)printf "%c",b_bytes[b_at[layer]+j] > (plan_dir "/layer-" hash)

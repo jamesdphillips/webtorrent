@@ -53,7 +53,7 @@ function app_reset_receive(    key,t,sid,n){
 }
 function app_data(p,n,at,    sid,tsn,result){
 	sid=be_get(p,at+8,2);tsn=be_get(p,at+4,4)
-	if(reset["ready"]&&sr_hold(reset,sid,tsn)&&!sctp_rx_defer(rx,sid,reset["receive-last"]))return -1
+	if(reset["ready"]&&sr_hold(reset,sid,tsn)&&!sctp_rx_defer(rx,sid,reset["receive-last"]))return-1
 	result=(association["idata"]?sctp_irx_put(rx,p,at,n):sctp_rx_put(rx,p,at,n))
 	if(result>=0)app_incoming(sid)
 	return result

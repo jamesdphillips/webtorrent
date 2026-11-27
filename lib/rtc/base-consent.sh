@@ -8,8 +8,8 @@ base_permitted() {
 	[ -f "$base/consent-required" ]||return 0
 	od -An -j28 -N20 -v -tu1 "$base/sending" > "$base/kind"||return 1
 	if awk -v size="$size" '
-        {for(i=1;i<=NF;i++)b[++n]=$i}
-        END{kind=b[1]*256+b[2];len=b[3]*256+b[4];exit !(n==20&&(kind==1||kind==257||kind==273)&&b[5]==33&&b[6]==18&&b[7]==164&&b[8]==66&&len%4==0&&len==size-48)}
+	{for(i=1;i<=NF;i++)b[++n]=$i}
+	END{kind=b[1]*256+b[2];len=b[3]*256+b[4];exit !(n==20&&(kind==1||kind==257||kind==273)&&b[5]==33&&b[6]==18&&b[7]==164&&b[8]==66&&len%4==0&&len==size-48)}
     ' "$base/kind";then return 0;fi
 	base_deadline||return 1
 	[ "$(transport_now "$udp_binary")" -lt "$consent_until" ]||return 1
