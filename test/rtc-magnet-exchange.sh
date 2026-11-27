@@ -50,6 +50,15 @@ rtc_magnet_exchange() {
     [ -f "$tracker/client-shutdown-complete" ] && [ -f "$answer/stream/shutdown-complete" ]
     [ -f "$tracker/pong-before-stop" ] && [ -f "$tracker/stopped" ]
     [ -z "$observer" ] || { wait "$observer";observer=; }
+    if [ "${RTC_EXPECT_WIRE_MAP-no}" = yes ];then
+        for mapped in "$contact" "$answer";do
+            [ ! -f "$mapped/wire-map/failed" ]
+            mapped_count=$(awk '{print $3}' "$mapped/wire-map/state")
+            emitted_count=$(awk '{print $2}' "$mapped/channel.stats")
+            [ "$mapped_count" -eq "$emitted_count" ]
+            printf 'PASS: live DTLS maps %s SCTP messages in phase %s\n' "$mapped_count" "$rtc_phase"
+        done
+    fi
     if [ -n "${RTC_EXPECT_INTERLEAVING-}" ];then
         awk -v expected="$RTC_EXPECT_INTERLEAVING" 'NF>=26&&$26==expected{ok=1}END{exit !ok}' "$answer/app.metrics"
     fi

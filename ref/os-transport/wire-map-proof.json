@@ -1,0 +1,81 @@
+{
+  "date_utc": "2026-11-27T10:35:17.640537+00:00",
+  "base_revision": "3f54a75",
+  "source_bytes": 522706,
+  "interface_bytes": 4730,
+  "c_bytes": 8191,
+  "native_session": 90975,
+  "native_exit": 0,
+  "carrier_session": 93155,
+  "carrier_exit": 0,
+  "regression_session": 90582,
+  "regression_exit": 0,
+  "rejection_exit": 0,
+  "unit_scope": "Both shells: ordering, bounded producer queue, overflow continuing output, gap/replay, unknown or changed cipher, malformed metadata/state, wrong queue ordinal, unsupported record version, bundled records and permanent forwarding fallback. The extended rejection cases were added after the initial regression job and run separately in both shells. Production code stayed fixed throughout.",
+  "source_sha256": {
+    "lib/dtls/wire.awk": "3c1ea529b963070479055f2c1ae8046d21fafc03629ff1c38fdba8f8cdff4a65",
+    "lib/dtls/map.awk": "ab8783e9ff9b5a341690fb72d9c14577bc8d0410e3acf8fe023a88ef387368f4",
+    "lib/rtc/browser-wire.sh": "a622bbb1c4b3bd89ac766b7de3d012030f5ef75d9ff15c372fe4e69a8b7a0089",
+    "lib/rtc/browser-proxy.sh": "ee41f2e1301f554167139131a7bebb396d634024950a54e3c17c78226280ee9c",
+    "lib/rtc/browser-dtls.sh": "6ffb6e6702f19183ea2a26ae2ea28f03a6fbe652586ba97a8c708fab7534b59b",
+    "lib/rtc/channel-worker.sh": "323e1b53670784c004a58261eb07547e5511f2290d6587896957ba1477cc869c",
+    "lib/rtc/channel.awk": "fe2b0075ba424853154067a80ea20b3de41fe6a4771af5a12ee37609c21f882b",
+    "test/dtls-map.sh": "98a929dac370e1188043f513fdcec71bfa8b0248fbe57d930ec708ebda1753cc",
+    "test/dtls-map-packet.awk": "48dc49a3d20ea8e03b65dddce4942c7afd23eb102e1e3b4e108d68d842015548",
+    "test/dtls-map-queue.awk": "1da0c6a1c72a3fbd5758b7883585d4d51f6baf858924a4adf3968ab342fdb34b",
+    "test/dtls-probe-carrier.sh": "415e7fda49c54b430c41f1c39e1a14c55f077b6c107f414acf34664f0d7dce7a",
+    "test/rtc-magnet-exchange.sh": "7b524aa1bc6f186f3302d80c9139d6134c389d40b2611d6412cd0d7d25e9b5de",
+    "test/all.sh": "2ddc4f5ad5d96d3f4d6cfaa557de9faba4b3673cdde0c64a5fe87f369104529e"
+  },
+  "native": [
+    {
+      "mode": "I-DATA",
+      "bytes": 40000,
+      "sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "phases": [
+        {
+          "phase": 1,
+          "client_mapped_and_emitted": 47,
+          "answerer_mapped_and_emitted": 46,
+          "owners_and_handler_exit": 0,
+          "association": "CLOSED",
+          "shutdown": "complete"
+        },
+        {
+          "phase": 2,
+          "client_mapped_and_emitted": 67,
+          "answerer_mapped_and_emitted": 66,
+          "owners_and_handler_exit": 0,
+          "association": "CLOSED",
+          "shutdown": "complete"
+        }
+      ]
+    },
+    {
+      "mode": "DATA fallback",
+      "bytes": 40000,
+      "sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "phases": [
+        {
+          "phase": 1,
+          "client_mapped_and_emitted": 47,
+          "answerer_mapped_and_emitted": 46,
+          "owners_and_handler_exit": 0,
+          "association": "CLOSED",
+          "shutdown": "complete"
+        },
+        {
+          "phase": 2,
+          "client_mapped_and_emitted": 67,
+          "answerer_mapped_and_emitted": 66,
+          "owners_and_handler_exit": 0,
+          "association": "CLOSED",
+          "shutdown": "complete"
+        }
+      ]
+    }
+  ],
+  "carrier": "Four owned-loopback cases: both shells and AES128/256-GCM. Production file mapper accepts every outgoing record and retires all four prequeued sizes32/512/1024/4096; independent parser and exact5664-byte plaintext receipt also pass.",
+  "limits": "Only local outgoing DTLS1.2 AES-GCM mapping is enabled. Forwarding continues on unsupported layouts or ambiguity. Queue length and OS ordered non-idempotent send completion underpin record identity. No DF application, PMTU confirmation, path-change congestion reset, relay, blackhole or fresh Safari claim.",
+  "client_state_retention": "The fixture asserts client mapped/emitted equality before client cleanup and records the result in the raw log. Client transient mapping files are then removed by the normal owner. Answerer state remains and was checked again after the job."
+}

@@ -853,3 +853,5 @@ RFC6347 record-format source,2026-11-27: exact fixed numbered RFC Editor text UR
 DTLS record-order prototype,2026-11-27: original65106 terminal0; both-shell125 checks and four native carrier cases. Unit and live ciphertext-order oracles agree. Ciphertext record ordinals alone do not prove plaintext identity; runtime correlation and automatic PMTU cancellation remain open.
 
 SCTP DATA-budget wiring,2026-11-27: original15469 and81204 terminal0; same-path shrink preserves outstanding bytes and adjusts new fragment sizes before scheduler charge. Native default-size transfers pass both formats; they do not prove live PMTU discovery. Prior reactor reset/reuse session82884 terminal0, both shells/formats, with no browser claim.
+
+Live DTLS message mapping,2026-11-27: original90975,93155,90582 terminal0; extended rejection checks terminal0 in both shells. Native metadata47/46 and payload67/66 mapped/emitted messages match in both framing modes, including circular-slot reuse. Source hashes and client-state cleanup limits are explicit. Probe DF marking, measured full-IP reports and ACK confirmation remain open.

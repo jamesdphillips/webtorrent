@@ -1,3 +1,4 @@
+. "$ICE_ROOT/browser-wire.sh"
 browser_proxy_send() {
 	read -r proxy_index < "$root/proxy/controller-out"
 	[ ! -f "$root/proxy/out/$proxy_index" ] || return 1
@@ -19,6 +20,7 @@ browser_proxy_tick() {
 	if [ -f "$root/proxy-peer" ];then udp_same_peer "$udp_dir/from" "$root/proxy-peer" || return 0
 	else cp "$udp_dir/from" "$root/proxy-peer";fi
 	read -r dtls_base < "$root/dtls-base"
+	browser_wire_tick
 	[ ! -f "$root/restart-data-paused" ] || return 0
 	[ -f "$root/dtls-out-first" ] || cp "$udp_dir/body" "$root/dtls-out-first"
 	ice_base_send "$dtls_base" "$root/dtls-remote" "$udp_dir/body"

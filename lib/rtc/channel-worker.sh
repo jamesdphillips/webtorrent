@@ -28,7 +28,7 @@ channel_worker_open() {
 		-f "$LIB_DIR/sctp/message.awk" \
 		-f "$LIB_DIR/sctp/sack.awk" -f "$LIB_DIR/core/utf8.awk" -f "$LIB_DIR/sctp/dcep.awk" \
 		-f "$LIB_DIR/core/rto.awk" -f "$LIB_DIR/sctp/tx.awk" \
-		-v output="$root/channel.out" -v ready="$root/channel.ready" -v stats="$root/channel.stats" \
+		-v wire_queue="${channel_wire-}" -v output="$root/channel.out" -v ready="$root/channel.ready" -v stats="$root/channel.stats" \
 		-v closed="$root/channel.closed" -v shutdown_closed="$root/channel.shutdown" \
 		-v local_tag="$channel_tag" -v first_tsn="$channel_first" -v association_mode="${CHANNEL_ASSOC_MODE-active}" \
 		-v local_port="${CHANNEL_LOCAL_PORT-5000}" -v peer_port="$channel_port" -v peer_max="$channel_max" \

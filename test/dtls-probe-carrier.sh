@@ -1,5 +1,7 @@
 . "$(dirname "$0")/dtls-fixture.sh"
 . "$LIB_DIR/native/datagram.sh"
+. "$LIB_DIR/rtc/browser-wire.sh"
+mkdir "$work/wire-map";ln -s metadata "$work/dtls-info"
 case ${DTLS_PROBE_BITS-256} in
     128) DTLS_RECORD_CIPHER=ECDHE-ECDSA-AES128-GCM-SHA256;DTLS_RECORD_SUITE=49195 ;;
     256) DTLS_RECORD_CIPHER=ECDHE-ECDSA-AES256-GCM-SHA384;DTLS_RECORD_SUITE=49196 ;;
@@ -21,6 +23,7 @@ relay_port=$((port+1));dtls_port=$((port+2))
     -quiet <"$work/server.in" >"$work/server.out" 2>"$work/server.err" 6>&- 9>&- & server=$!
 (
     exec 6>&- 9>&-
+    root=$work
     trap udp_close 0
     trap 'exit 143' INT HUP TERM
     udp_open "$work/relay" "$relay_port"
@@ -32,6 +35,7 @@ relay_port=$((port+1));dtls_port=$((port+2))
         received=0;udp_receive || received=$?
         case $received in 0) ;;2) continue;;*) exit 1;;esac
         if udp_same_peer "$udp_dir/from" "$work/client.addr";then
+            browser_wire_tick
             n=$(wc -c <"$udp_dir/body")
             awk -v n="$n" 'BEGIN{for(i=0;i<4;i++){printf "%c",n%256;n=int(n/256)}}' >>"$work/wire"
             cat "$udp_dir/body" >>"$work/wire"
@@ -57,7 +61,9 @@ printf '\377\377\377\377' >"$work/expected"
 cmp "$work/expected" "$work/actual"
 set -- $(od -An -v -tu2 "$work/metadata")
 [ "$#" -eq 2 ] && [ "$1" -eq "$DTLS_RECORD_SUITE" ] && [ "$2" -eq 65277 ]
+message=0
 for length in 32 512 1024 4096;do
+    message=$((message+1));printf '%s %s\n' "$message" "$length" >"$work/wire-map/$message"
     awk -v n="$length" 'BEGIN{for(i=0;i<4;i++){printf "%c",n%256;n=int(n/256)}}' >&6
     dd if=/dev/zero bs="$length" count=1 >&6 2>/dev/null
 done
@@ -73,4 +79,6 @@ wait "$client";client=
 : >"$work/proxy.stop"
 wait "$proxy";proxy=
 od -An -v -tu1 "$work/wire" | LC_ALL=C awk -f "$LIB_DIR/core/bytes.awk" -f "$LIB_DIR/dtls/wire.awk" -f test/dtls-probe-records.awk
+[ ! -f "$work/wire-map/failed" ]
+[ "$(awk '{print $3}' "$work/wire-map/state")" -eq 4 ]
 printf 'PASS: native carrier, negotiated suite %s, plaintext sizes32/512/1024/4096, exact bytes\n' "$DTLS_RECORD_SUITE"

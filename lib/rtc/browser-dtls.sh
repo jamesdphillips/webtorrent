@@ -4,6 +4,7 @@
 . "$ICE_ROOT/browser-server.sh"
 . "$ICE_ROOT/browser-drain.sh"
 browser_dtls_open() {
+	channel_wire=$root/wire-map;mkdir "$channel_wire"
 	if [ "${CHANNEL_APP_MODE-general}" = general ];then
 		mkdir "$root/commands" "$root/responses";application_request=0
 	fi

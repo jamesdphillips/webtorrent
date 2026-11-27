@@ -3,8 +3,19 @@ BEGIN{
 	if(!length(local_tag))local_tag=16909060;if(!length(first_tsn))first_tsn=1
 	if(!length(local_port))local_port=5000;if(!length(peer_port))peer_port=5000
 }
-function channel_emit(b,n,    i,size){
+function channel_emit(b,n,    i,size,file,line){
 	if(n<1||n>4096)exit 1
+	if(length(wire_queue)&&!wire_lost){
+		file=wire_queue "/failed";wire_lost=((getline line <file)>=0);close(file)
+		if(!wire_lost){
+			file=wire_queue "/" ((emitted+1)%64)
+			wire_lost=((getline line <file)>=0);close(file)
+			if(wire_lost)file=wire_queue "/failed"
+			if(wire_lost)print 1 >file
+			else printf "%.0f %d\n",emitted+1,n >file
+			if(close(file))exit 1
+		}
+	}
 	size=n
 	for(i=0;i<4;i++){printf "%c",size%256>output;size=int(size/256)}
 	for(i=1;i<=n;i++)printf "%c",b[i]>output

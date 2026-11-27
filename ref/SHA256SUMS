@@ -298,3 +298,8 @@ e520e8ba9e749f616ea215d31d848fcac6cfef31a08b9b474b002ec14101c294  ref/os-transpo
 4078f519081bd406ca55d14308b9a4c7b8feea0d9fb1cc1551f8c17ac5f71063  ref/os-transport/data-mtu-native.log
 38ed582e257630500a9ce9faa88924871bb6b77241a41953f7495f5661415c60  ref/os-transport/data-mtu-reset-recheck.log
 75ec92744b8339961247f05b0130caee763421514d56045600285da02e7b5c56  ref/os-transport/data-mtu-proof.json
+e4d4b8ce2223fb9108c8c793598c3dceecc932f852313612e8f0a574c6a63655  ref/os-transport/wire-map-native.log
+396462912483e24a668144747cf64421f0a4dd4d1e79640361e76b9a6753c296  ref/os-transport/wire-map-carrier.log
+846de22dd7039182044f0ff665aeffc05641bd8f310034e7f5b4f7c8ac116aea  ref/os-transport/wire-map-regression.log
+0ae1b384809cbc9bc1e9ec789e8d7ddebdb4111d03f71ca9abc458017d88756d  ref/os-transport/wire-map-rejection.log
+398e39854a0b0e24902cdd83230fb7f4657b1caa359f8ee3e12545b6d10d8f2f  ref/os-transport/wire-map-proof.json

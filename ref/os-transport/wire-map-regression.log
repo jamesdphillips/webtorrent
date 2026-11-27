@@ -1,0 +1,14 @@
+PASS: local DTLS record ordinals, handshake epochs, gaps, replay, bundling and overflow (125 checks)
+PASS: production channel emitter bounds its plaintext queue at64 and continues after overflow
+PASS: proxy mapping, malformed states, cipher changes, lost records and safe forwarding fallback
+PASS: production weighted queue, I-DATA fragments, flow-limited FSNs, metadata retirement and DATA fallback (20578 checks)
+PASS: production immutable retry, blocked allocation and scheduled-message expiry (2088 checks)
+PASS: production DCEP priorities, control MIDs, ordered/unordered counters and wrap (41 checks)
+PASS: MTU shrink preserves immutable retries; new DATA and I-DATA fit budget (8440 checks)
+PASS: local DTLS record ordinals, handshake epochs, gaps, replay, bundling and overflow (125 checks)
+PASS: production channel emitter bounds its plaintext queue at64 and continues after overflow
+PASS: proxy mapping, malformed states, cipher changes, lost records and safe forwarding fallback
+PASS: production weighted queue, I-DATA fragments, flow-limited FSNs, metadata retirement and DATA fallback (20578 checks)
+PASS: production immutable retry, blocked allocation and scheduled-message expiry (2088 checks)
+PASS: production DCEP priorities, control MIDs, ordered/unordered counters and wrap (41 checks)
+PASS: MTU shrink preserves immutable retries; new DATA and I-DATA fit budget (8440 checks)

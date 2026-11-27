@@ -1,0 +1,12 @@
+PASS: live DTLS maps 47 SCTP messages in phase 1
+PASS: live DTLS maps 46 SCTP messages in phase 1
+PASS: live DTLS maps 67 SCTP messages in phase 2
+PASS: live DTLS maps 66 SCTP messages in phase 2
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+RTC magnet files: /tmp/webtorrent-rtc-magnet.kmOhwckI
+PASS: live DTLS maps 47 SCTP messages in phase 1
+PASS: live DTLS maps 46 SCTP messages in phase 1
+PASS: live DTLS maps 67 SCTP messages in phase 2
+PASS: live DTLS maps 66 SCTP messages in phase 2
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+RTC magnet files: /tmp/webtorrent-rtc-magnet.lmUk296f
