@@ -16,13 +16,14 @@ function app_open(sid,label,protocol,mode,value,    a,b,nl,np,i,n,data,f){
 	nl=app_hex(label,a);np=app_hex(protocol,b);n=12+nl+np
 	if(nl<0||np<0||n>65536||!utf8_valid(a,1,nl)||!utf8_valid(b,1,np)||aq["bytes"]+n>130048)return 0
 	for(i=1;i<=12;i++)data[i]=0
-	data[1]=3;data[2]=f["type"];be_put(data,5,f["value"],4);be_put(data,9,nl,2);be_put(data,11,np,2)
+	data[1]=3;data[2]=f["type"];be_put(data,3,256,2);be_put(data,5,f["value"],4);be_put(data,9,nl,2);be_put(data,11,np,2)
 	for(i=1;i<=nl;i++)data[12+i]=a[i]
 	for(i=1;i<=np;i++)data[12+nl+i]=b[i]
 	if(!app_queue_put(data,n,sid,0,50,1))return 0
 	channels[sid]="opening";channels["count"]++;channels[sid,"next"]=1
 	channels[sid,"unordered"]=(f["type"]>=128);channels[sid,"policy"]=f["policy"];channels[sid,"value"]=f["value"]
 	channels[sid,"label"]=label;channels[sid,"protocol"]=protocol;opened=1
+	channels[sid,"priority"]=256
 	return 1
 }
 function app_send(sid,ppid,hex,    size,data,wire){
@@ -58,6 +59,7 @@ function app_message(b,n,sid,    ppid,fields,label,protocol,data){
 		channels[sid]="open";channels["count"]++;channels[sid,"next"]=1;opened=1
 		channels[sid,"unordered"]=fields["unordered"]
 		channels[sid,"policy"]=fields["policy"];channels[sid,"value"]=fields["reliability"]
+		channels[sid,"priority"]=fields["priority"]
 		channels[sid,"label"]=(label?ice_hex(b,13,label):"-")
 		channels[sid,"protocol"]=(protocol?ice_hex(b,13+label,protocol):"-")
 		return app_notice("OPEN",sid,50,data,0)

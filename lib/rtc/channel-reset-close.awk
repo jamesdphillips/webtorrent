@@ -9,8 +9,9 @@ function app_reset_closed(    sid,b,i,j,n,fields,close_ids,count){
 	for(i=1;i<=count;i++){
 		sid=close_ids[i]
 		if(!app_notice("CLOSE",sid,0,b,0))return 0
-		n=split("next unordered policy value label protocol closing in-reset out-reset",fields," ")
+		n=split("next unordered policy value label protocol closing in-reset out-reset priority",fields," ")
 		for(j=1;j<=n;j++)delete channels[sid,fields[j]]
+		delete channels[sid,"mid",0];delete channels[sid,"mid",1]
 		delete channels[sid];channels["count"]--;aq["closed"]++
 		if(sid in receive_streams){delete receive_streams[sid];receive_stream_count--}
 		n=sctp_rx_release(rx,sid)

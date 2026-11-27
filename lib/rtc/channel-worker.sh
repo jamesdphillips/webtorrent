@@ -7,7 +7,7 @@ channel_worker_open() {
             -f "$LIB_DIR/sctp/forward-trim.awk" -f "$LIB_DIR/sctp/forward-receive.awk" -f "$ICE_ROOT/channel-mode.awk" \
             -f "$LIB_DIR/sctp/send-state.awk" -f "$LIB_DIR/sctp/send-congestion.awk" -f "$LIB_DIR/sctp/send-retry.awk" \
             -f "$LIB_DIR/sctp/send-sack.awk" -f "$LIB_DIR/sctp/send-receipt.awk" -f "$LIB_DIR/sctp/send-message.awk" \
-            -f "$LIB_DIR/sctp/send-abandon.awk" -f "$LIB_DIR/sctp/send-forward.awk" -f "$ICE_ROOT/channel-policy.awk" \
+            -f "$LIB_DIR/sctp/send-abandon.awk" -f "$LIB_DIR/sctp/send-forward.awk" -f "$LIB_DIR/sctp/wfq.awk" -f "$ICE_ROOT/channel-app-schedule.awk" -f "$ICE_ROOT/channel-policy.awk" \
             -f "$ICE_ROOT/channel-app-control.awk" -f "$ICE_ROOT/channel-app-queue.awk" -f "$ICE_ROOT/channel-app-send.awk" -f "$ICE_ROOT/channel-app-inbox.awk" -f "$ICE_ROOT/channel-shutdown-ack.awk"
             channel_awk=channel_reset_awk_exec
             case ${CHANNEL_STREAM_RESET-no} in yes) channel_reset=1;;no) ;;*) return 1;;esac

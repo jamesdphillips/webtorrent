@@ -1,10 +1,10 @@
 function app_emit_slot(slot,    id,offset,size,i,b,n,bits){
 	id=pieces[slot,"message"];offset=pieces[slot,"offset"];size=pieces[slot,"size"]
 	for(i=1;i<=size;i++)b[i]=aq[id,offset+i]
-	n=sctp_data(packet_out,association["source"],association["dest"],peer_tag,tx[slot,"tsn"],aq[id,"sid"],aq[id,"seq"],aq[id,"ppid"],b,size)
-	if(!n)exit 1
 	bits=(offset==0?2:0)+(offset+size==aq[id,"size"]?1:0)+4*aq[id,"unordered"]
-	packet_out[14]=bits;sctp_checksum(packet_out,n);channel_emit(packet_out,n)
+	n=sctp_user_packet(packet_out,association["source"],association["dest"],peer_tag,tx[slot,"tsn"],aq[id,"sid"],aq[id,"seq"],(association["idata"]&&offset?pieces[slot,"fsn"]:aq[id,"ppid"]),b,size,bits,association["idata"]+0)
+	if(!n)exit 1
+	channel_emit(packet_out,n)
 }
 function app_pump(    batch,id,size,left,slot,probe,tries,result,u,seq,n){
 	if(association["state"]!~/^(ESTABLISHED|SHUTDOWN-PENDING|SHUTDOWN-RECEIVED)$/)return 0
@@ -23,7 +23,8 @@ function app_pump(    batch,id,size,left,slot,probe,tries,result,u,seq,n){
 			if(!result)break
 		}else{
 			if(!aq["unsent"])break
-			id=aq["send-head"];left=aq[id,"size"]-aq[id,"sent"];size=(left>1024?1024:left);probe=0
+			id=(association["idata"]?app_schedule():aq["send-head"]);if(id<0)break
+			left=aq[id,"size"]-aq[id,"sent"];size=(association["idata"]?schedule[aq[id,"sid"],"size"]:(left>1024?1024:left));probe=0
 			if(size>tx["window"]){
 				if(!tx["advertised"]&&!tx["count"])probe=1
 				else if(tx["window"]&&!tx["count"]){
@@ -34,23 +35,28 @@ function app_pump(    batch,id,size,left,slot,probe,tries,result,u,seq,n){
 			}else delete aq["credit-due"]
 			u=aq[id,"unordered"]+0;seq=aq[id,"seq"]+0
 			if(!aq[id,"sent"]&&!aq[id,"control"]){u=channels[aq[id,"sid"],"unordered"]&&channels[aq[id,"sid"]]=="open";seq=(u?0:channels[aq[id,"sid"],"next"])}
+			if(association["idata"]&&!aq[id,"sent"])seq=channels[aq[id,"sid"],"mid",u]+0
 			slot=pr_send_start(tx,id,size,now,probe,aq[id,"sid"],seq,!u,aq[id,"sent"]+size==aq[id,"size"])
 			if(slot==-2){app_partial_sync();continue}
 			if(slot<0)break
+			if(association["idata"])app_schedule_sent(aq[id,"sid"])
 			if(!aq[id,"sent"]){
 				aq[id,"unordered"]=u;aq[id,"seq"]=seq
-				if(!aq[id,"control"]&&!u)channels[aq[id,"sid"],"next"]=(seq+1)%65536
+				if(association["idata"])channels[aq[id,"sid"],"mid",u]=(seq+1)%4294967296
+				else if(!aq[id,"control"]&&!u)channels[aq[id,"sid"],"next"]=(seq+1)%65536
 			}
 			pieces[slot,"message"]=id;pieces[slot,"offset"]=aq[id,"sent"]+0;pieces[slot,"size"]=size
+			if(association["idata"])pieces[slot,"fsn"]=aq[id,"fsn"]++
 			aq[id,"sent"]+=size
-			if(aq[id,"sent"]==aq[id,"size"]){aq["send-head"]=(aq["send-head"]+1)%128;aq["unsent"]--}
+			if(aq[id,"sent"]==aq[id,"size"]){aq["send-head"]=(id+1)%128;aq["unsent"]--}
 		}
 		app_emit_slot(slot);batch++
 	}
 	app_reset_pump();return batch
 }
 function app_peer_init(){
-	if(!sctp_send_init(tx,first_tsn,association["window"],now))return 0
+	if(!(association["idata"]?sctp_isend_init(tx,first_tsn,association["window"],now):sctp_send_init(tx,first_tsn,association["window"],now)))return 0
+	sctp_wfq_init(wq)
 	rx["unordered"]=1;rx["pr"]=tx["pr"]=association["pr"]+0;return app_reset_init()
 }
 function app_tick(){if(tx["ready"]){if(pr_send_tick(tx,now)<0)exit 1;app_partial_sync();app_reset_tick()}}

@@ -12,7 +12,7 @@ function app_queue_put(b,n,sid,seq,ppid,control,    id,i,limit,policy,value){
 }
 function app_queue_release(slot,id){
 	if((slot,"message") in pieces)aq[id,"acked"]+=pieces[slot,"size"]
-	delete pieces[slot,"message"];delete pieces[slot,"offset"];delete pieces[slot,"size"]
+	delete pieces[slot,"message"];delete pieces[slot,"offset"];delete pieces[slot,"size"];delete pieces[slot,"fsn"]
 }
 function app_queue_collect(    id,size,i,keys,n){
 	while(aq["count"]){
@@ -20,7 +20,7 @@ function app_queue_collect(    id,size,i,keys,n){
 		size=aq[id,"size"]
 		if(!aq[id,"payload-freed"]){for(i=1;i<=size;i++)delete aq[id,i];aq["bytes"]-=size}
 		aq["count"]--;if(!aq[id,"control"])aq["applications"]--
-		n=split("size sid seq ppid control sent acked unordered cancelled payload-freed",keys," ")
+		n=split("size sid seq ppid control sent acked unordered cancelled payload-freed fsn",keys," ")
 		for(i=1;i<=n;i++)delete aq[id,keys[i]]
 		aq["head"]=(aq["head"]+1)%128
 	}

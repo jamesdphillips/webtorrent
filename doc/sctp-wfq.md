@@ -4,4 +4,4 @@ The [SCTP](glossary.md#sctp) scheduler accepts one pending fragment per stream, 
 
 Call `sctp_wfq_sent` only after credit and transmission-number allocation succeed. It spends service and removes that head; retries do not spend service again. `sctp_wfq_cancel` removes an abandoned head without spending service. Idle streams bank no credit. Tags are relative to the last selected finish, keeping the virtual clock bounded.
 
-Run `dash test/sctp-wfq.sh`. Tests cover 128/256/512/1024 byte shares, unequal fragment sizes, extreme weights, idle return and limits. The live queue still needs binding; its adapter must map zero priority to a positive weight. [Rules](../ref/os-transport/rfc8260.txt), §3.6; [channel priorities](../ref/os-transport/rfc8831.txt), §6.4.
+Run `dash test/sctp-wfq.sh`. Tests cover 128/256/512/1024 byte shares, unequal fragment sizes, extreme weights, idle return and limits. The [queue](rtc-sender.md) maps zero priority to weight 1 and defaults local OPEN to 256. [Rules](../ref/os-transport/rfc8260.txt), §3.6; [channel priorities](../ref/os-transport/rfc8831.txt), §6.4.
