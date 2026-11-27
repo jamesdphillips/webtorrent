@@ -1,6 +1,6 @@
 function ice_header(r,kind,transaction,    i) {
 	if(length(transaction)!=24||transaction!~/^[A-Fa-f0-9]+$/)return 0
-	for(i in r)delete r[i]
+	array_clear(r)
 	for(i=1;i<=20;i++)r[i]=0
 	be_put(r,1,kind,2);be_put(r,5,554869826,4)
 	for(i=1;i<=12;i++)r[8+i]=hex_byte(transaction,i*2-1)

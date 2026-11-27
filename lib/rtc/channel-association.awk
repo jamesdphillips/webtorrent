@@ -37,6 +37,6 @@ function channel_receive(p,n,    action,i,c,at){
 		if(!channel_peer_init())exit 1
 		stage="cookie";channel_emit(r,action)
 	}else if(action==-2)stage="open"
-	if((association["state"]=="ESTABLISHED"||association["state"]~/^SHUTDOWN-/)&&p[13]!=2)channel_packet(p,n)
+	if((association["state"]~/^(ESTABLISHED|COOKIE-ECHOED|SHUTDOWN-)/)&&p[13]!=2)channel_packet(p,n)
 	return 1
 }

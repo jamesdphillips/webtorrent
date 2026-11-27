@@ -2,7 +2,7 @@
 function ice_prepare(s,p,q,limit,    i,list,comp,total,groups,worst,progress,f,best,count,seen) {
 	if(limit==0)limit=100
 	if(limit<1||limit>4096||limit!=int(limit))return 0
-	for(i in q)delete q[i]
+	array_clear(q)
 	for(i=1;i<=p["n"];i++){
 		p[i,"state"]="Frozen";total++
 		list=p[i,"list"];comp=p[i,"component"]

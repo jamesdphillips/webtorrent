@@ -56,10 +56,10 @@ function app_pump(    batch,id,size,left,slot,probe,tries,result,u,seq,n){
 }
 function app_peer_init(){
 	if(!(association["idata"]?sctp_isend_init(tx,first_tsn,association["window"],now):sctp_send_init(tx,first_tsn,association["window"],now)))return 0
-	sctp_wfq_init(wq)
+	sctp_wfq_init(wq);channel_hb_init()
 	rx["unordered"]=1;rx["pr"]=tx["pr"]=association["pr"]+0;return app_reset_init()
 }
-function app_tick(){if(tx["ready"]){if(pr_send_tick(tx,now)<0)exit 1;app_partial_sync();app_reset_tick()}}
+function app_tick(){if(tx["ready"]){if(pr_send_tick(tx,now)<0)exit 1;app_partial_sync();app_reset_tick();channel_hb_tick()}}
 function app_sack(p,n,at,    result,head,i,owners){
 	for(i=0;i<tx["count"];i++)owners[i]=tx[(tx["head"]+i)%64,"message"]
 	head=tx["head"];result=sctp_send_packet(tx,p,n,at,now)

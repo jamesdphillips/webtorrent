@@ -1,4 +1,4 @@
-# SCTP byte codec, RFC 9260. No association state or retransmission logic yet.
+# SCTP byte codec, RFC 9260.
 function crc32c(bytes,n,zero_checksum) {
 	return crc32(bytes,n,2197175160,zero_checksum)
 }

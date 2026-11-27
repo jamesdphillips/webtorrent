@@ -249,3 +249,5 @@ os-transport/sctp-sdp-proof.json and sctp-sdp-*.log: local authored initial SDP 
 os-transport/sctp-supervision-audit.json and webtorrent-idle-supervision-* files: local authored review and synthetic idle probe at0cf2e67. Primary requirements remain saved RFC8831 section6.2 and RFC9260 section8. Existing receive harness supplies controlled association state; this is not a live network peer. Exact files and limits are pinned in the audit.
 
 os-transport/rtc-loader-proof.json and rtc-loader-proof.log: local authored ordered-module reduction evidence on base204c6bd, with exact changed source hashes and both-shell checks. No new upstream source or network proof.
+
+os-transport/sctp-heartbeat-proof.json and sctp-heartbeat-*.log: local authored idle supervision implementation and evidence on base9d65586. Saved RFC9260 sections3.3.5/3.3.6/8 and RFC8831 section6.2 supply requirements. Exact runtime/tests, controlled-clock real reactors, both-shell checks and loopback native regressions are pinned. Failed fixture race and targeted cancellation are recorded separately from protocol results.

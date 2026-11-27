@@ -5,7 +5,7 @@ function channel_shutdown_handle(p,n,at){return 0}
 function channel_shutdown_repeat(type){}
 function channel_emit(p,n,    d,k){
 	check(sctp_valid(p,n,202),"emitted packet checksum/tag")
-	emitted++;out_type[emitted]=p[13]
+	emitted++;out_type[emitted]=p[13];out_hex[emitted]=bytes_hex(p,1,n)
 	if(p[13]==64){
 		check(sctp_idata_fields(p,n,13,d)>0,"emitted I-DATA header")
 		out_mid=d["mid"];out_u=d["unordered"];out_ppid=d["ppid"]

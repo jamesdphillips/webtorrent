@@ -1,7 +1,7 @@
 # STUN wire codec, RFC 8489. Layout and fingerprint checks do not authenticate.
 # Load lib/core/bytes.awk first. Callers must verify the HMAC before using attributes.
 function stun_layout(b,n,attrs,    i,at,len,type,after_mac) {
-	for (i in attrs) delete attrs[i]
+	array_clear(attrs)
 	if (n<20 || n>65552 || n%4) return 0
 	for (i=1; i<=n; i++)
 		if (!(i in b) || b[i]<0 || b[i]>255 || b[i]!=int(b[i])) return 0
@@ -37,7 +37,7 @@ function stun_hmac_input(b,n,attrs,    at,old,i) {
 }
 # Decode XOR-MAPPED-ADDRESS; return port or -1, put family in address[0].
 function stun_mapped(b,attrs,address,    at,len,family,i) {
-	for (i in address) delete address[i]
+	array_clear(address)
 	at=attrs[32]
 	if (!at) return -1
 	len=be_get(b,at+2,2); family=b[at+5]

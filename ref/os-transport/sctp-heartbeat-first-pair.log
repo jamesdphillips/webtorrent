@@ -1,0 +1,2 @@
+PASS: dash heartbeat reactors survive 12 idle rounds, deliver binary bytes, then abort a blackholed peer (yes interleaving)
+Heartbeat files: /tmp/webtorrent-heartbeat-pair.q7v4gPHv

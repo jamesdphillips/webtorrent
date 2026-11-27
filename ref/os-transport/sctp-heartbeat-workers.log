@@ -1,0 +1,38 @@
+PASS: dash heartbeat reactors survive 12 idle rounds, deliver binary bytes, then abort a blackholed peer (no interleaving)
+Heartbeat files: /tmp/webtorrent-heartbeat-pair.5TvMLHRb
+PASS: /bin/sh heartbeat reactors survive 12 idle rounds, deliver binary bytes, then abort a blackholed peer (yes interleaving)
+Heartbeat files: /tmp/webtorrent-heartbeat-pair.0froIzzg
+PASS: /bin/sh heartbeat reactors survive 12 idle rounds, deliver binary bytes, then abort a blackholed peer (no interleaving)
+Heartbeat files: /tmp/webtorrent-heartbeat-pair.lZXV8ftd
+PASS: dash binds peer SCTP port, enforces asymmetric message caps and DCEP bound, preserves exact/empty payloads (yes interleaving)
+Message limit files: /tmp/webtorrent-message-limit.d21RpirZ
+PASS: dash live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 1)
+Reset pair files: /tmp/webtorrent-rtc-reset.kI1Khc0I
+PASS: dash stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+Stream reset files: /tmp/webtorrent-stream-reset.rV9gsmmT
+PASS: dash stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+Stream reset files: /tmp/webtorrent-stream-reset.pg4L3Uk2
+PASS: dash binds peer SCTP port, enforces asymmetric message caps and DCEP bound, preserves exact/empty payloads (no interleaving)
+Message limit files: /tmp/webtorrent-message-limit.jNMf4CLk
+PASS: dash live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 0)
+Reset pair files: /tmp/webtorrent-rtc-reset.VYhaQ8yN
+PASS: dash stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+Stream reset files: /tmp/webtorrent-stream-reset.I7t65OfY
+PASS: dash stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+Stream reset files: /tmp/webtorrent-stream-reset.Y56Tc6uU
+PASS: /bin/sh binds peer SCTP port, enforces asymmetric message caps and DCEP bound, preserves exact/empty payloads (yes interleaving)
+Message limit files: /tmp/webtorrent-message-limit.c8sVFxHQ
+PASS: /bin/sh live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 1)
+Reset pair files: /tmp/webtorrent-rtc-reset.Ls0oltLs
+PASS: /bin/sh stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+Stream reset files: /tmp/webtorrent-stream-reset.MyGINjB5
+PASS: /bin/sh stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+Stream reset files: /tmp/webtorrent-stream-reset.VjNcBmD4
+PASS: /bin/sh binds peer SCTP port, enforces asymmetric message caps and DCEP bound, preserves exact/empty payloads (no interleaving)
+Message limit files: /tmp/webtorrent-message-limit.8nkfDqzn
+PASS: /bin/sh live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 0)
+Reset pair files: /tmp/webtorrent-rtc-reset.DpQ1VrYS
+PASS: /bin/sh stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+Stream reset files: /tmp/webtorrent-stream-reset.Mu2Zj7Ud
+PASS: /bin/sh stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+Stream reset files: /tmp/webtorrent-stream-reset.Z02HyaZq

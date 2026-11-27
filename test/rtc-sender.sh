@@ -13,6 +13,6 @@ for check in queue retry control;do
         -f lib/sctp/wfq.awk -f lib/sctp/dcep.awk \
         -f lib/rtc/channel-policy.awk -f lib/rtc/channel-app-queue.awk \
         -f lib/rtc/channel-app-control.awk -f lib/rtc/channel-app-schedule.awk \
-        -f lib/rtc/channel-app-send.awk -f lib/rtc/channel-reset-close.awk \
+        -f lib/rtc/channel-heartbeat.awk -f lib/rtc/channel-app-send.awk -f lib/rtc/channel-reset-close.awk \
         -f test/rtc-sender-common.awk -f "test/rtc-sender-$check.awk"
 done

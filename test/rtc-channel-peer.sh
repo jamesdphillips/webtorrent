@@ -21,11 +21,20 @@ watch_parent "$owner" "$$" & guard=$!;jobs=$guard
 application_request=0
 exec 6>>"$root/wire"
 : >"$root/app.out"
+if [ -n "${RTC_CHANNEL_CLOCK-}" ];then
+    [ -f "$RTC_CHANNEL_CLOCK" ]
+    transport_now() { cat "$RTC_CHANNEL_CLOCK"; }
+fi
 channel_open
 printf '%s\n' "$channel" "$channel_guard" "$guard" >"$root/actors"
 while [ ! -f "$root/stop" ];do
     kill -0 "$channel"
+    peer_step_time=$(transport_now "$udp_binary")
     channel_tick
+    if [ -n "${RTC_CHANNEL_CLOCK-}" ];then
+        printf '%s\n' "$peer_step_time" >"$root/clock-seen.next"
+        mv "$root/clock-seen.next" "$root/clock-seen"
+    fi
     channel_application_step
     sleep .01
 done

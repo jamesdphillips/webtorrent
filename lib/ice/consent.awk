@@ -1,16 +1,16 @@
 # One selected five-tuple per state. Callers supply authenticated replies only.
 function ice_consent_time(now){return now>=0&&now<=9007199254710991&&now==int(now)}
 function ice_consent_interval(delay){return delay>=4000&&delay<=6000&&delay==int(delay)}
-function ice_consent_begin(s,t,base,peer,confirmed,now,delay,generation,    key){
+function ice_consent_begin(s,t,base,peer,confirmed,now,delay,generation){
 	if(!ice_endpoint_valid(base)||!ice_endpoint_valid(peer)||substr(base,1,2)!=substr(peer,1,2)||!ice_consent_time(confirmed)||!ice_consent_time(now)||confirmed>now||now-confirmed>=30000||!ice_consent_interval(delay)||generation<1||generation>9007199254740991||generation!=int(generation)||generation<=s["generation"])return 0
-	for(key in s)delete s[key]
-	for(key in t)delete t[key]
+	array_clear(s)
+	array_clear(t)
 	s["generation"]=generation;s["state"]="active";s["base"]=base;s["peer"]=peer
 	s["clock"]=now;s["expires"]=confirmed+30000;s["due"]=now+delay;s["rto"]=500
 	return 1
 }
-function ice_consent_end(s,t,state,    key){
-	for(key in t)delete t[key]
+function ice_consent_end(s,t,state){
+	array_clear(t)
 	s["state"]=state
 }
 function ice_consent_drop(t,nonce,    key){key="t" nonce;delete t[key];delete t[key,"until"];t["n"]--}

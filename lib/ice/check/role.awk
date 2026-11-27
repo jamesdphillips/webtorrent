@@ -5,13 +5,13 @@ function ice_ta(local_ta,remote_ta) {
 	if(local_ta<5||remote_ta<5||local_ta!=int(local_ta)||remote_ta!=int(remote_ta))return -1
 	return local_ta>remote_ta?local_ta:remote_ta
 }
-function ice_reset(s,p,q,t,role,tie,now,ta,    key,generation) {
+function ice_reset(s,p,q,t,role,tie,now,ta,    generation) {
 	if((role!="controlling"&&role!="controlled")||!ice_tie_valid(tie)||now<0||now>9007199254740991||now!=int(now)||ta<5||ta>9007199254740991||ta!=int(ta))return 0
 	generation=s["generation"]+1
-	for(key in s)delete s[key]
-	for(key in p)delete p[key]
-	for(key in q)delete q[key]
-	for(key in t)delete t[key]
+	array_clear(s)
+	array_clear(p)
+	array_clear(q)
+	array_clear(t)
 	s["generation"]=generation;s["role"]=role;s["tie"]=tolower(tie)
 	s["clock"]=now;s["due"]=now;s["ta"]=ta
 	return 1

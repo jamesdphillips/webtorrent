@@ -4,8 +4,8 @@ function ice_unknown(a,out,    key,n) {
 	out["unknown-count"]=n+0
 	return n+0
 }
-function ice_request_fields(b,n,a,out,local_ufrag,remote_ufrag,    key,at,i,name,parts,role,unknown) {
-	for(key in out)delete out[key]
+function ice_request_fields(b,n,a,out,local_ufrag,remote_ufrag,    at,i,name,parts,role) {
+	array_clear(out)
 	if(!stun_layout(b,n,a)||be_get(b,1,2)!=1)return 400
 	at=a[6];if(!at)return 400
 	if(be_get(b,at+2,2)>513)return 401
@@ -23,8 +23,8 @@ function ice_request_fields(b,n,a,out,local_ufrag,remote_ufrag,    key,at,i,name
 	out["remote-ufrag"]=parts[2];out["nominate"]=(37 in a);out["transaction"]=bytes_hex(b,9,12)
 	return 0
 }
-function ice_response_fields(b,n,a,out,transaction,    key,kind,at,i,port,address) {
-	for(key in out)delete out[key]
+function ice_response_fields(b,n,a,out,transaction,    kind,at,i,port,address) {
+	array_clear(out)
 	if(!stun_layout(b,n,a)||"x"bytes_hex(b,9,12)!="x"tolower(transaction))return 0
 	if((6 in a)||ice_unknown(a,out))return 0
 	kind=be_get(b,1,2)

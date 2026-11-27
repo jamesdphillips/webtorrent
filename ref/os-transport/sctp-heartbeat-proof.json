@@ -1,0 +1,358 @@
+{
+  "date_utc": "2026-11-27T06:28:59.810221+00:00",
+  "base_revision": "9d65586",
+  "source_bytes": 524267,
+  "source_limit": 524288,
+  "interfaces_bytes": 4389,
+  "c_bytes": 8168,
+  "runtime_sha256": {
+    "lib/ice/check/fields.awk": "217967204c09fab02e50f78cb40f204727511564b294930b21a3a25222e5b349",
+    "lib/ice/check/prepare.awk": "2ec0837c4f6a3ad9847ba3d61b0b894ef0e8465d9e87ad62c35b0615d054b47d",
+    "lib/ice/check/role.awk": "7b9dc4e6bf3b2c319b4bd5094f7564477a8f0b2da4d9ebbe6c2f65b57d3df076",
+    "lib/ice/check/wire.awk": "e651cc5af328199070f77257c33ad3cfa4a4d8143d7681660ae1b935d4239c54",
+    "lib/ice/consent.awk": "ad6c0a231e092a11db8e5032af740de57418c5ee86f4e6b071827e6552b22725",
+    "lib/ice/stun.awk": "81ce985dffe0d6a8c842115916a444b8806ade6fe0c0d00d29e80dace224e624",
+    "lib/rtc/channel-app-send.awk": "3af967ca9f52363231828d06f7278707956ed062f46d9bfd5bef8274b268999c",
+    "lib/rtc/channel-association.awk": "28a1f71ef21ae72467a745b7fa77f4afe519ed92a5a0d6c45b293b2f2f86887c",
+    "lib/rtc/channel-packet.awk": "edadb6f9b263846c58934a66abd6edf47b5025c572a0f40561024403eeb3529d",
+    "lib/rtc/channel-reset-files.sh": "300a5e401aa6bd14137b8765d9350c682aaae3ed40f9054330a4842393c83a61",
+    "lib/rtc/channel-worker.sh": "91cc5b2857f5e2cb163a7b9f8785a7175bbb7c2ba9624f42c3763d0ce19a3f3d",
+    "lib/sctp/packet.awk": "d9f6d80a67f07173bc2b55a0270452b8a2c31fc6bbc827cddccbabd5248bf861",
+    "lib/rtc/channel-heartbeat.awk": "7f849a96685ec5761adef0678d4c96a94c9fe2d204dfc76fe1459865b660f154"
+  },
+  "fixture_sha256": {
+    "test/all.sh": "2e0d6878ff9345be744bb26cd6b3d6445717b0100f72909e82d7b3ffe3474198",
+    "test/rtc-channel-peer.sh": "0f702ca3df206f1b1dceb5c0e793010393a880432d52ccca5ab5be44770a6ea6",
+    "test/rtc-receive-common.awk": "285c62aa458abe5129333799cd21b438cbab4de115be8065dce54760f7c1468d",
+    "test/rtc-receive.sh": "94d03fcc7e7a15c5007e0a059c7347c6ea226a32efe4defab84ba8d50c454781",
+    "test/rtc-sender.sh": "ec27e23a622953e66b4baea710a1b450af8ca97ffe9dce8fe53268792d2fefff",
+    "test/rtc-heartbeat-pair.sh": "33774c64b7dae30c74f21f3c7867bb0700b89a8f26f199546e48ea7b5699a4bb",
+    "test/rtc-heartbeat-wire.awk": "0eed24fb4b73bd1895f0801600b9f6695a0890a447c3c3bba68194337633d351",
+    "test/rtc-receive-heartbeat.awk": "ccc596a45da83ed162105c078de58f3664ab7b69e805a38e62caa6bf3dfdf0f0"
+  },
+  "sessions": {
+    "codec": {
+      "id": 58336,
+      "exit": 0
+    },
+    "first_real_pair": {
+      "id": 76472,
+      "exit": 0
+    },
+    "worker_regressions": {
+      "id": 65836,
+      "exit": 0
+    },
+    "native": {
+      "id": 33781,
+      "exit": 0
+    }
+  },
+  "logs": {
+    "codec": {
+      "path": "ref/os-transport/sctp-heartbeat-codec.log",
+      "sha256": "71316e99c7b4a44f59b4ec428632628942e63e6f91a9defbb599b378a98e014f"
+    },
+    "first-pair": {
+      "path": "ref/os-transport/sctp-heartbeat-first-pair.log",
+      "sha256": "fc1451a975f7c359b7d3e94be1680435707020817bb37eed16343f9cb22e808d"
+    },
+    "workers": {
+      "path": "ref/os-transport/sctp-heartbeat-workers.log",
+      "sha256": "3bb35cf3f05274c62b12a502d42a40e0ba62e73eeaa78dfd0520180f013f14cf"
+    },
+    "native-idata": {
+      "path": "ref/os-transport/sctp-heartbeat-native-idata.log",
+      "sha256": "1ec1a8bc6f4dbe5b345a83065cdde63cdffaab1d12919183a9b1e50e1163a51c"
+    },
+    "native-data": {
+      "path": "ref/os-transport/sctp-heartbeat-native-data.log",
+      "sha256": "1151e3a19008f68a903e4e3f6a1487bc212535beddd16e7e0e285acff8093493"
+    },
+    "fixture-race": {
+      "path": "ref/os-transport/sctp-heartbeat-fixture-race.log",
+      "sha256": "fe870c69a0b29dfeafb68ffe013a7d87606e6807b31b045360ef89b3faad239b"
+    },
+    "idle-after": {
+      "path": "ref/os-transport/sctp-heartbeat-idle-after.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "idle-system-after": {
+      "path": "ref/os-transport/sctp-heartbeat-idle-system-after.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "real_pairs": [
+    {
+      "shell": "dash",
+      "root": "/tmp/webtorrent-heartbeat-pair.q7v4gPHv",
+      "sides": {
+        "a": {
+          "interleaving": 1,
+          "heartbeat_requests": 23,
+          "heartbeat_acks": 12,
+          "aborts": 1,
+          "owner_status": 1,
+          "state": "CLOSED",
+          "failure": "peer timeout",
+          "wire_sha256": "78a16f5429b92dbdc59fdbed80ab8eca0d90a5177ab2531caa89be0718d63c3e",
+          "actors": [
+            "51653",
+            "51654",
+            "51630"
+          ]
+        },
+        "b": {
+          "interleaving": 1,
+          "heartbeat_requests": 23,
+          "heartbeat_acks": 12,
+          "aborts": 1,
+          "owner_status": 1,
+          "state": "CLOSED",
+          "failure": "peer timeout",
+          "wire_sha256": "efd79e8977ba49fd6567bf5beb86b510cb174617ee2ce8dbcdbb680539999448",
+          "actors": [
+            "51652",
+            "51655",
+            "51629"
+          ]
+        }
+      },
+      "successful_idle_rounds": 12,
+      "blackhole_probes": 11,
+      "delivered_binary_bytes": 11,
+      "payload_sha256": "1e4ca71448f0eb26bb103c3ffeacbbee7b1b4d1216cd3ba9d36d3b3d7a908915"
+    },
+    {
+      "shell": "dash",
+      "root": "/tmp/webtorrent-heartbeat-pair.5TvMLHRb",
+      "sides": {
+        "a": {
+          "interleaving": 0,
+          "heartbeat_requests": 23,
+          "heartbeat_acks": 12,
+          "aborts": 1,
+          "owner_status": 1,
+          "state": "CLOSED",
+          "failure": "peer timeout",
+          "wire_sha256": "e5007ebd849309ec891f60c412e81a9046b31acd1a8b6fb45675b71f3f2aa67d",
+          "actors": [
+            "22870",
+            "22886",
+            "22627"
+          ]
+        },
+        "b": {
+          "interleaving": 0,
+          "heartbeat_requests": 23,
+          "heartbeat_acks": 12,
+          "aborts": 1,
+          "owner_status": 1,
+          "state": "CLOSED",
+          "failure": "peer timeout",
+          "wire_sha256": "e98ef330e8edb142bcaf33ecd6ef59299775857abdf0a6045dafabd1f7a18252",
+          "actors": [
+            "22896",
+            "22899",
+            "22678"
+          ]
+        }
+      },
+      "successful_idle_rounds": 12,
+      "blackhole_probes": 11,
+      "delivered_binary_bytes": 11,
+      "payload_sha256": "1e4ca71448f0eb26bb103c3ffeacbbee7b1b4d1216cd3ba9d36d3b3d7a908915"
+    },
+    {
+      "shell": "/bin/sh",
+      "root": "/tmp/webtorrent-heartbeat-pair.0froIzzg",
+      "sides": {
+        "a": {
+          "interleaving": 1,
+          "heartbeat_requests": 23,
+          "heartbeat_acks": 12,
+          "aborts": 1,
+          "owner_status": 1,
+          "state": "CLOSED",
+          "failure": "peer timeout",
+          "wire_sha256": "3ce788e5d8bc7671769bfe919c12091c1117e4d64647a959d55da07eaa9dc051",
+          "actors": [
+            "67742",
+            "67746",
+            "67522"
+          ]
+        },
+        "b": {
+          "interleaving": 1,
+          "heartbeat_requests": 23,
+          "heartbeat_acks": 12,
+          "aborts": 1,
+          "owner_status": 1,
+          "state": "CLOSED",
+          "failure": "peer timeout",
+          "wire_sha256": "7da38ce005038da6cf957f25947ba1aceade022ce71d8cb643d14bb2a6253288",
+          "actors": [
+            "67748",
+            "67752",
+            "67541"
+          ]
+        }
+      },
+      "successful_idle_rounds": 12,
+      "blackhole_probes": 11,
+      "delivered_binary_bytes": 11,
+      "payload_sha256": "1e4ca71448f0eb26bb103c3ffeacbbee7b1b4d1216cd3ba9d36d3b3d7a908915"
+    },
+    {
+      "shell": "/bin/sh",
+      "root": "/tmp/webtorrent-heartbeat-pair.lZXV8ftd",
+      "sides": {
+        "a": {
+          "interleaving": 0,
+          "heartbeat_requests": 23,
+          "heartbeat_acks": 12,
+          "aborts": 1,
+          "owner_status": 1,
+          "state": "CLOSED",
+          "failure": "peer timeout",
+          "wire_sha256": "839fb3ae1fd765b5e4404c992273a699a6c164803beaad4a40791affbdf0265c",
+          "actors": [
+            "19152",
+            "19173",
+            "18985"
+          ]
+        },
+        "b": {
+          "interleaving": 0,
+          "heartbeat_requests": 23,
+          "heartbeat_acks": 12,
+          "aborts": 1,
+          "owner_status": 1,
+          "state": "CLOSED",
+          "failure": "peer timeout",
+          "wire_sha256": "429b146395ebe45a412a3203de162140b85892e71cf74cf27fd0c1a218407d49",
+          "actors": [
+            "19180",
+            "19194",
+            "19015"
+          ]
+        }
+      },
+      "successful_idle_rounds": 12,
+      "blackhole_probes": 11,
+      "delivered_binary_bytes": 11,
+      "payload_sha256": "1e4ca71448f0eb26bb103c3ffeacbbee7b1b4d1216cd3ba9d36d3b3d7a908915"
+    }
+  ],
+  "native": [
+    {
+      "mode": "idata",
+      "root": "/tmp/webtorrent-rtc-magnet.q1B5dvNF",
+      "bytes": 40000,
+      "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "phases": [
+        {
+          "phase": 1,
+          "settings": {
+            "client-sctp": "6001 512",
+            "answer-sctp": "5000 512"
+          },
+          "owner_statuses": [
+            0,
+            0
+          ],
+          "state": "CLOSED",
+          "interleaving": 1,
+          "shutdown_and_pong": true
+        },
+        {
+          "phase": 2,
+          "settings": {
+            "client-sctp": "6001 512",
+            "answer-sctp": "5000 512"
+          },
+          "owner_statuses": [
+            0,
+            0
+          ],
+          "state": "CLOSED",
+          "interleaving": 1,
+          "shutdown_and_pong": true
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "root": "/tmp/webtorrent-rtc-magnet.iIpU9zup",
+      "bytes": 40000,
+      "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "phases": [
+        {
+          "phase": 1,
+          "settings": {
+            "client-sctp": "6001 512",
+            "answer-sctp": "5000 512"
+          },
+          "owner_statuses": [
+            0,
+            0
+          ],
+          "state": "CLOSED",
+          "interleaving": 0,
+          "shutdown_and_pong": true
+        },
+        {
+          "phase": 2,
+          "settings": {
+            "client-sctp": "6001 512",
+            "answer-sctp": "5000 512"
+          },
+          "owner_statuses": [
+            0,
+            0
+          ],
+          "state": "CLOSED",
+          "interleaving": 0,
+          "shutdown_and_pong": true
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "heartbeat_assertions_per_shell": 102,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "worker_packet_modes": [
+      "DATA",
+      "I-DATA"
+    ],
+    "message_limit_cases": 4,
+    "reset_reuse_cases": 4,
+    "stream_close_cases": 8,
+    "other_checks": [
+      "ice-check",
+      "ice-consent",
+      "stun",
+      "rtc-sender",
+      "rtc-receive"
+    ]
+  },
+  "fixture_corrections": "Initial real-pair fixture advanced time before both ACKs were consumed and stalled waiting for a probe correctly deferred by timeout. Owned parent31048 was specifically canceled; original47341 is terminal143. Corrected fixture waits for receiver frame counts before the next advance. Early unit-fixture failures came from a backward clock and retained controlled association; both were corrected. A consent local-key cleanup syntax issue was caught in review and fixed before final codec/worker/native runs.",
+  "scope": "Single DTLS path idle supervision, not SCTP multihoming/address verification. Real reactor/cookie tests use file packet routing and a controlled monotonic clock; native cases use owned loopback and prove regression compatibility, without claiming observed heartbeat counts over DTLS. No fresh Safari/NAT/TURN result, PMTU implementation or new uninterrupted full suite. Before missing-probe evidence remains sctp-supervision-audit.json.",
+  "final_checks": {
+    "session": 27344,
+    "exit": 0,
+    "checks": [
+      "contrib",
+      "check-project-quotas",
+      "git diff --check"
+    ],
+    "log": "ref/os-transport/sctp-heartbeat-final-checks.log",
+    "sha256": "2be1c0490f0b01dcd54462743ee137a103d4a4fb2d8270b6cc3af747f33f63f1",
+    "owned_actor_pids_queried": 24,
+    "all_owned_actors_retired": true,
+    "c_total_verified": 8168
+  }
+}

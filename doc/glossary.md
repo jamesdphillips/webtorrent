@@ -179,3 +179,7 @@ The largest packet a network path can carry without splitting it. Probes discove
 ## SDP
 
 Session Description Protocol: text describing a connection's media, transport choices and limits.
+
+## RTO
+
+Retransmission timeout: the wait before retrying a chunk or probe. SCTP adjusts it from measured round-trip times and backs it off after loss. [RFC 9260 §6.3](../ref/os-transport/rfc9260.txt).

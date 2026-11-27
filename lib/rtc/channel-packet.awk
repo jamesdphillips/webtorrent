@@ -1,7 +1,8 @@
-function channel_packet(p,n,    size,at,len,type,i,sid,got_data,result,expected){
+function channel_packet(p,n,    size,at,len,type,got_data,result){
 	if(!peer_tag)exit 1
 	for(at=13;at<=n;at+=int((len+3)/4)*4){
 		len=be_get(p,at+2,2);type=p[at]
+		if(association["state"]=="COOKIE-ECHOED"){if(type==4)channel_hb_receive(p,at);continue}
 		if((association["idata"]?(type==0||type==192):type==64||type==194)||(type==194&&!association["pr"])){channel_abort("DATA mode");return}
 		if(type==7||type==8||type==14){
 			channel_shutdown_handle(p,n,at)
@@ -23,15 +24,7 @@ function channel_packet(p,n,    size,at,len,type,i,sid,got_data,result,expected)
 			if(stage!="open")return
 			result=app_reset_packet(p,n,at);if(result<0)return
 			if(result>0)got_data=1
-		}else if(type==4){
-			# Echo HEARTBEAT information unchanged, with the peer verification tag.
-			array_clear(r)
-			size=12+int((len+3)/4)*4
-			for(i=1;i<=12;i++)r[i]=p[i]
-			be_put(r,1,association["source"],2);be_put(r,3,association["dest"],2)
-			be_put(r,5,peer_tag,4)
-			for(i=13;i<=size;i++)r[i]=p[at+i-13]
-			r[13]=5;r[14]=0;sctp_checksum(r,size);channel_emit(r,size)
+		}else if(type==4||type==5){channel_hb_receive(p,at)
 		}else if(type==6)exit 1
 	}
 	if(got_data){
