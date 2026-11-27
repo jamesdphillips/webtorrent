@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-27",
+  "production_base": "61c5633",
+  "prototype_root": "/private/tmp/webtorrent-ice-tcp-core.wlxzieaw",
+  "prototype_is_loaded_by_cli": false,
+  "session": 69096,
+  "exit": 0,
+  "command_from_project_root": "for runner in dash /bin/sh; do \"$runner\" /private/tmp/webtorrent-ice-tcp-core.wlxzieaw/test/check.sh; done",
+  "shells": [
+    "dash",
+    "/bin/sh"
+  ],
+  "tcp_assertions_per_shell": 184,
+  "existing_ice_assertions_per_shell": 3007,
+  "observations": [
+    "UDP/TCP candidate and pair identity remain distinct on identical addresses/ports.",
+    "All 16 role combinations are tested; passive candidates do not initiate checks.",
+    "Controlled and controlling passive-only startup can wait for authenticated incoming checks.",
+    "Active connection validation uses the real interface-bound ephemeral source, not advertised port 9.",
+    "Same-address wrong-transport/wrong-connection responses cannot validate a transaction.",
+    "TCP STUN requests are one-shot, default 39500 ms and configurable; UDP retains retransmissions.",
+    "Owned connections have bounded live records and non-reusable exact serial IDs through 2^53-1; out-of-order completion is allowed.",
+    "Closed or unready sockets cannot bind or validate checks.",
+    "A retained active connection can validate matching SO candidates after ICE restart without changing its previous ownership metadata."
+  ],
+  "production_source_bytes": 524173,
+  "prototype_added_source_bytes": 3696,
+  "projected_source_bytes": 527869,
+  "projected_bytes_over_cap": 3581,
+  "c_changed": false,
+  "development_failures": [
+    {
+      "session": 5113,
+      "exit": 1,
+      "cause": "The configuration fixture tried to re-prepare a failed checklist without resetting generation/state; corrected with a fresh generation."
+    },
+    {
+      "log": "/private/tmp/webtorrent-ice-tcp-unready-before.log",
+      "exit": 1,
+      "cause": "The private registry initially allowed an empty physical source before ready. A readiness guard and permanent prototype assertion now reject it."
+    }
+  ],
+  "remaining": [
+    "Invalidate selected checks/valid paths immediately on owned connection loss.",
+    "Re-establish and freshly validate reused physical tuples before media.",
+    "Bind consent, selected routing, DTLS and PMTU policy to transport plus owned connection.",
+    "Integrate candidate SDP, active/passive workers and mixed UDP/TCP live dispatch.",
+    "Prove real active/passive transfers, reconnect and restart with owned processes.",
+    "Reduce source under the project cap before promotion; no runtime algorithm is stored in ref or tests to bypass quotas.",
+    "Independent browser/NAT/TURN and remaining goal audit."
+  ],
+  "prototype_sha256": {
+    "lib/ice/check.sh": "ac423e2fbd77366b1e52639afa36e358af2e5f400e083334a6ea479c203c5124",
+    "lib/rtc/candidate-await.awk": "81dfa375cb98b2182a55ecd7a30bb2ce9c7421e3265961341f213788b018e652",
+    "lib/ice/check/admit.awk": "fd002ac12e1f6faeafdb285b7f50d1a92b9ac5dcc45ef5f30e6dc6ad66aeca8b",
+    "lib/ice/check/transaction.awk": "b0f9c534d0f79ad5f52fe7fa1b391b881470ca5d88f1b3984d949e9f2118f0e7",
+    "lib/ice/check/receive.awk": "e087a61e37481a4e0232531a840ed9e00f11cf8e32faa462226e350b32b381c4",
+    "lib/ice/check/connection.awk": "b0a7fd423b9d0808e5210febe569bf8cc052cdcb33a2a018c5933f6450c3649f",
+    "lib/ice/check/remote.awk": "c43f83e84e7952132c9b91c0847793a96478f81fe86486b4c0a5cae0fe32050a",
+    "lib/ice/check/foundation.awk": "b3f4b55e429952a88aacab71035752f58a04081d9eb596041ce35e3c46af86e6",
+    "lib/ice/check/transport.awk": "83a36fa4b681283c0de1c23533530f41f1f9b212d97ffc3472f8a9c67cd91a6c",
+    "lib/ice/check/candidate.awk": "2f81e0167bfaa10bcc380aa8c1c107a55a570b71d979d4918e35f85618dfff17",
+    "lib/ice/check/pairs.awk": "e444cb645bfe2e0abd28e10f6ab5259373ecc3ebc1ce6bb945118c0b8ce09dc4",
+    "lib/ice/check/valid.awk": "759803060f8e00018e0765ef411f07bdb6b46fc67630f6390149695174629caf",
+    "test/reliable.awk": "ff7bf2d75f285a2fba589d124d64757fbee7e84149d75fe80fb0c6069cc11479",
+    "test/connection.awk": "c14f201fc1d50c25961dc4fc88df8951071f74aaf4627ac7c24e5182cb4e9928",
+    "test/transport.awk": "b8787f91ed223cc0d4d679311bf4cc49a0d7d1e57f2e12c72f3ee438ed0409ad",
+    "test/reuse.awk": "71427a44b79bbf9cacdc8c293fbf61f3e81151cba7195c744f8408d9ce270cf5",
+    "test/check.sh": "ea4856cbef590130bcddd8f1f55585575a2eb80cb4448f200f4cef231beced16"
+  }
+}
