@@ -10,9 +10,7 @@ seed_exchange() {
 		received_id=$(dd if="$work/handshake" bs=1 skip=48 count=20 2>/dev/null|od -An -v -tx1|tr -d ' \n')
 		[ "$received_id" = "$expected_id" ]||return 1
 	fi
-	{ peer_header extended
-	  cat "$work/info-sha" "$work/peer-id"
-	} >&3
+	peer_greeting extended||return 1
 	peer_dht||return 1
 	awk -v count="$num_pieces" '
 		BEGIN {

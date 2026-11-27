@@ -358,3 +358,9 @@ ef392ff6e6bfe8b2b177e7e0f964ab843c167a3944b6a01da8e693b9afbe82e5  ref/os-transpo
 9f4f26cb698b73244c05f0505a61f9688141b3290609878ca5e0e77271e20df2  ref/os-transport/rtc-metadata-progress-proof.json
 4000b8d877a245a74c5fe83610b5a8e2ca753815c31023c480acd248a6023293  ref/os-transport/rtc-metadata-progress-before.log
 89ed05705889b277d2d3b38d1ee9a28ae08a0f947920a7a454aba73382a52738  ref/os-transport/rtc-metadata-progress-after.log
+c9d17bd6bad35cae604fd55a2c9623e3446aa6e2301e0f6cd7dd23ec2da15e13  ref/os-transport/peer-greeting-proof.json
+e84198f384a44083108a5796dda0900d48a1030f0c3c86b580041de0835c2228  ref/os-transport/peer-greeting-before.log
+f99082e36e031e4539582580b15a5909dbcc2b4226808a8b3a7c07f1e7fe47f3  ref/os-transport/peer-greeting-after.log
+46152f34ecb20233f2d2ed500979b2da5c320f436d0aeccaa7143ad789bc256e  ref/os-transport/peer-greeting-magnet.log
+4609f2f38f4a6d92536d663d21f9bfa0b6e6278af246d6140ffedf0377965ec2  ref/os-transport/peer-greeting-stream.log
+fce516b31088ebd76ce73143d4e64589b7ba1a97cedb2dd716c30d3b08f536d3  ref/os-transport/peer-greeting-full-suite.log

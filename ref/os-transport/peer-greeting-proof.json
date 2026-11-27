@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-27",
+  "base": "aeec5c1",
+  "sha256": {
+    "lib/peer/hello.sh": "bca5e2f8515c6a9ff2621ef62da14d36c2933aa31507a505e3bc145daf7b8608",
+    "lib/peer/seed.sh": "7796f2fc43027b0a8053a74f8106ffd4c5761d583c86ef686b99b16c663c66e2",
+    "test/peer-greeting.sh": "63f245c556c7bc9d4b8a222d70136ad8f9f2605e3f39d144b8abb4e1b3439c62",
+    "test/all.sh": "787a1c852dbf013be4ca8544b4bac118016d6bdc3be57e7f190681de1da53328"
+  },
+  "before": {
+    "exit": 1,
+    "log": "peer-greeting-before.log",
+    "scope": "Exact plain/extended greeting fixture, forced slow header generation; old peer_hello exposes one byte in first pipe read instead of68."
+  },
+  "after": {
+    "session": 90232,
+    "exit": 0,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "scope": "Exact68-byte plain/extended v2-capable handshakes in one stream chunk; missing identity file and header-producer failures send no bytes."
+  },
+  "local_regression": {
+    "session": 66228,
+    "exit": 0,
+    "scope": "Local CLI magnet direct/tracker lookup with multiblock binary metadata and both-shell pooled byte-stream payload/identity/owner checks. Precedes final one-byte header-failure guard; valid greeting behavior unchanged."
+  },
+  "full_suite": {
+    "session": 55986,
+    "exit": 1,
+    "scope": "Full repository suite attempt on greeting coalescing before final header-failure guard. Passed quota, binding, native cache, library, metainfo/Merkle, v2 transfers/discovery and TCP hash checks; stopped in dash uTP outgoing-hash case. No full-suite pass claimed."
+  },
+  "utp_followup": [
+    {
+      "session": 28167,
+      "exit": 1,
+      "root": "/tmp/webtorrent-v2-outgoing-hash.tOV5Fpvq",
+      "scope": "Exact case retained a timed-out marker after30-second watchdog. Watchdog stopped client/server but blocked command-substitution reader kept server alive. Verified driverPID2432 was terminated to finish cleanup."
+    },
+    {
+      "session": 74090,
+      "exit": 1,
+      "root": "/tmp/webtorrent-v2-outgoing-hash.YQRbjNPZ",
+      "base": "3d7ae86",
+      "scope": "Clean older worktree, before greeting change, reproduces timed uTP failure. Fixture copy adds driver to watchdog cleanup; protocol assertions and30-second bound unchanged."
+    }
+  ],
+  "private_tcp_metadata": {
+    "first_pair": [
+      {
+        "session": 97363,
+        "exit": 0,
+        "root": "/private/tmp/webtorrent-rtc-magnet.V2zOR6tv"
+      },
+      {
+        "session": 43789,
+        "exit": 0,
+        "root": "/private/tmp/webtorrent-rtc-magnet.GUcTkZNw"
+      }
+    ],
+    "confirmation_pair": [
+      {
+        "session": 43557,
+        "exit": 2,
+        "root": "/private/tmp/webtorrent-rtc-magnet.U9gmDY90"
+      },
+      {
+        "session": 20328,
+        "exit": 0,
+        "root": "/private/tmp/webtorrent-rtc-magnet.rWSqPrCW"
+      }
+    ],
+    "scope": "Private TCP carrier plus shipped progress counter and greeting coalescing. Confirmation still fails one metadata attempt; this change is not proof that parallel stalls are fixed."
+  },
+  "source_delta": 54,
+  "source_total": 524269,
+  "source_limit": 524288,
+  "interfaces": 4730,
+  "C_bytes": 8191,
+  "limits": [
+    "Final header-failure guard is covered by focused FIFO tests; broad/local checks precede it. No complete current suite pass.",
+    "Private tracing and bounded carrier-batch investigation are separate from this greeting change.",
+    "Timed uTP fixture failure and its watchdog cleanup remain to fix; parallel TCP metadata reliability remains open."
+  ]
+}

@@ -1,0 +1,2 @@
+PASS: exact plain/extended v2-capable handshakes reach the stream in one write despite slow header generation; preparation failures send no bytes
+PASS: exact plain/extended v2-capable handshakes reach the stream in one write despite slow header generation; preparation failures send no bytes

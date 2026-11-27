@@ -16,10 +16,11 @@ peer_dht() {
 	flag=$(od -An -j27 -N1 -tu1 "$work/handshake")
 	[ "$local_dht" -eq 0 ]||[ "$((flag%2))" -eq 0 ]||peer_send 9 "$local_dht"
 }
+peer_greeting() {
+	{ peer_header "${1-}"&&cat "$work/info-sha" "$work/peer-id"; } >"$work/greeting"&&cat "$work/greeting" >&3
+}
 peer_hello() {
-	{ peer_header "${1-}"
-	  cat "$work/info-sha" "$work/peer-id"
-	} >&3
+	peer_greeting "${1-}"||return 1
 	peer_read 68 "$work/handshake"||return 1
 	peer_got_hello=yes
 	dd if="$work/handshake" bs=1 count=20 2>/dev/null > "$work/protocol"
