@@ -1,0 +1,6 @@
+PASS: only the selected TCP EOF after completed stream shutdown ends the retransmission drain early
+PASS: completed SCTP/stream shutdown survives selected TCP EOF and failed ICE status
+PASS: incomplete stream shutdown still rejects failed ICE paths
+PASS: only the selected TCP EOF after completed stream shutdown ends the retransmission drain early
+PASS: completed SCTP/stream shutdown survives selected TCP EOF and failed ICE status
+PASS: incomplete stream shutdown still rejects failed ICE paths

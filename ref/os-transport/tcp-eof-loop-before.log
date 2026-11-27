@@ -1,0 +1,2 @@
+PASS: only the selected TCP EOF after completed stream shutdown ends the retransmission drain early
+exit 1

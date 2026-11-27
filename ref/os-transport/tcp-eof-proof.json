@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "e5d6ee5",
+  "regression_commit": "f31a752",
+  "change": "A completed SCTP/stream shutdown ends its retransmission drain when the selected TCP owner reports EOF. Failed ICE status may enter the completed shutdown wait; unfinished stream shutdown remains an error. Fixture owner and shutdown assertions explicitly return failure.",
+  "before": {
+    "session": 12444,
+    "exit": 143,
+    "termination": "Owned driver was deliberately stopped after capturing phase-one client owner failures; this is not a completed isolation result.",
+    "phase_one_owners": [
+      {
+        "phase": 1,
+        "client": 1,
+        "answer": 0
+      },
+      {
+        "phase": 1,
+        "client": 1,
+        "answer": 0
+      }
+    ],
+    "filtered_observation": "Before termination, both client component.status files reported browser1; stream.status reported0 shutdown, channel.shutdown complete, and dtls-drained was absent. Client working directories were removed during cleanup; this observation is not a raw retained trace."
+  },
+  "models": {
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "after_exit": 0,
+    "old_drain_exit": 1,
+    "old_loop_exit": 1,
+    "scope": "Selected versus unrelated EOF, unfinished stream rejection, and failed ICE status after completed shutdown."
+  },
+  "native": {
+    "session": 1710,
+    "exit": 0,
+    "command": "KEEP_WORK=yes dash test/rtc-tcp-isolation.sh",
+    "scope": "Concurrent independent dash and system-shell CLI pairs; each explicitly selects its runtime shell. TCP-only metadata and40000-byte v2 downloads, distinct owned endpoint paths, exact verified output and strict graceful phase owners.",
+    "cases": [
+      {
+        "shell": "dash",
+        "phase_owners": [
+          {
+            "client": 0,
+            "answer": 0
+          },
+          {
+            "client": 0,
+            "answer": 0
+          }
+        ],
+        "uploaded": 40000
+      },
+      {
+        "shell": "/bin/sh",
+        "phase_owners": [
+          {
+            "client": 0,
+            "answer": 0
+          },
+          {
+            "client": 0,
+            "answer": 0
+          }
+        ],
+        "uploaded": 40000
+      }
+    ]
+  },
+  "gather": {
+    "session": 21185,
+    "exit": 0,
+    "scope": "dash IPv4 and system-shell IPv6: concurrent native acceptance, capacity, EOF, slot acknowledgment/reuse and authentication expiry."
+  },
+  "source_bytes": 558315,
+  "source_cap": 589824,
+  "source_remaining": 31509,
+  "c_bytes": 8191,
+  "interfaces": 4730,
+  "remaining": "Full integration default suite, continuous payload through nomination and independent browser/NAT checks remain. No advertised native simultaneous-open reuse or later association update support is claimed."
+}

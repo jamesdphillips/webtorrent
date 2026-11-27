@@ -407,3 +407,11 @@ f4d1a99997707f1b78bf9a24539e0a023827ea32071a12c34095113363426502  ref/os-transpo
 7a70ff596dc8f6389b8406557e9f5368e64bbc5c40239e2996622cf91a3cd830  ref/os-transport/tcp-stage-prior-group.log
 6e4f66ad033f46d7a2466017c7a6d9cda0641f18583bc42a307c62f9e1adc58d  ref/os-transport/tcp-stage-proof.json
 7b634b153fe36d79ecee71f296faf3097247534a5e694066f6309a82898fa6d5  ref/os-transport/tcp-stage-v6.log
+79820e11ec5f30cb0eefe521f418cf749ff440c7474a7daa93d0a4dd6054972f  ref/os-transport/tcp-eof-dash.log
+0c6868c2c44f053619cef1cc383e1d530743b574ca192ace9168a9ccf46a86e3  ref/os-transport/tcp-eof-drain-before.log
+c446cbfea5e5e7d914e0ffa61b9fc2ba2add301fdcc8d45a68fc099c28dab6c0  ref/os-transport/tcp-eof-gather.log
+33246851c6794a5a9726da222b06a8f4d7fc5788791a5a6f8916d5818d43ac68  ref/os-transport/tcp-eof-isolation.log
+84293c628640b86e67eb1737c2b2c23c89ec954cf234717ff587926710d3e104  ref/os-transport/tcp-eof-loop-before.log
+b1d57440f08e44d2693b0b945e699ff4dc3143eb010027b03c4d75fc006f5d24  ref/os-transport/tcp-eof-models.log
+4f33d0b914b336cda4e52f7e3dc53c2df3ce80c53e4d946e4e09d4b645110243  ref/os-transport/tcp-eof-proof.json
+1287999339e8c32aac00d38e88066992c60b8b9149b8adaabf0446325a758068  ref/os-transport/tcp-eof-system.log
