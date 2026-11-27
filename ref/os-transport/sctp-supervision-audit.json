@@ -1,0 +1,51 @@
+{
+  "date_utc": "2026-11-27T06:07:05.275730+00:00",
+  "revision": "0cf2e67",
+  "source_sha256": {
+    "lib/rtc/channel.awk": "47dca66ce343da00b5d42f6b49c6af6af636fc4d876cc62f5bf41194fab66064",
+    "lib/rtc/channel-packet.awk": "8a69f25ba10a52f79b64fbfd5aa865558a2ae951379014d79afd4948dcb216ca",
+    "lib/rtc/channel-app-send.awk": "0d0066f3b9403473c1044559ee782cfd5c3ab2b52593fbbe224fc5ece15e7190",
+    "lib/rtc/association.awk": "5c53a38205c667077fcf781b08c9bf124dca104f6969e050f6a477f22d2e7c05",
+    "lib/sctp/send-retry.awk": "00dd2cfcc6dc629716ad448fac991b2ebd9d4eb538e312dc463bdc478564e288",
+    "lib/sctp/send-receipt.awk": "3e78d1ad53881719bfe843ce5850639952002cc414c8baa8977b3a86b98a3f7b",
+    "lib/rtc/channel-reset.awk": "1246566817ad61389aae2ff2438f7d8e7670a5d45964b86d4cb848683c4e0cfa",
+    "ref/os-transport/rfc9260.txt": "04bdd3255e9e5ddf1e401e9d5d726ec2750e5269cb52485db3f7f4fe77500354",
+    "ref/os-transport/rfc8831.txt": "86bec13ce9ebb28dfea37ad2ea2ccd771ab7adb9a95668ed8736eee2b028ea5c"
+  },
+  "records": [
+    {
+      "path": "ref/os-transport/webtorrent-idle-supervision-probe.sh",
+      "sha256": "b38d1d702cffbad84c10e8ffc99cf32fe7624bc9189fa3ffdd68318de1f85011"
+    },
+    {
+      "path": "ref/os-transport/webtorrent-idle-supervision-probe.awk",
+      "sha256": "1240d13e283efd85c70aff44a231dd941d60deec7423f651404e7a33dbbd2ed5"
+    },
+    {
+      "path": "ref/os-transport/webtorrent-idle-supervision-before.log",
+      "sha256": "9c66e4b387163100b21dbefa36e6dc1b445b3f2a4b8748ec465b49466879d3dd"
+    },
+    {
+      "path": "ref/os-transport/webtorrent-idle-supervision-system-before.log",
+      "sha256": "9c66e4b387163100b21dbefa36e6dc1b445b3f2a4b8748ec465b49466879d3dd"
+    }
+  ],
+  "findings": [
+    {
+      "requirement": "RFC8831 section6.2 and RFC9260 sections8.1/8.3: continued association reachability supervision",
+      "status": "missing_idle_probes",
+      "evidence": "Production app_tick with an established, idle association and synthetic monotonic time3600000 emits no packet. Both dash and /bin/sh probe assertions exit1. assoc_tick returns immediately for ESTABLISHED; reactor tick has no other liveness sender. Existing HEARTBEAT branch only echoes incoming requests; no HEARTBEAT ACK correlation or timer exists."
+    },
+    {
+      "requirement": "DATA retransmission supervision",
+      "status": "bounded_local_sender",
+      "evidence": "sctp_send_tick increments shared tx errors on timeout, caps exponential RTO at60000 and returns failure after10 errors. Valid new DATA acknowledgements clear the counter in sctp_send_receipt. RE-CONFIG retries share the counter. This code review does not add a complete blackhole owner test."
+    },
+    {
+      "requirement": "Initial peer SDP SCTP port and maximum message-size",
+      "status": "implemented_local_checks",
+      "evidence": "0cf2e67 and sctp-sdp-proof.json; later attribute changes remain open."
+    }
+  ],
+  "scope": "Synthetic file-only probe uses the existing receive harness and production app_tick, with controlled established association and packet transport. It does not run the whole reactor event loop or ICE/DTLS. Static call-chain review supplies the whole-tick absence finding. The first relocated probe attempt failed before loading modules because its relative cd pointed outside the repo; corrected pinned driver is recorded. No network traffic."
+}

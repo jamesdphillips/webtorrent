@@ -205,3 +205,8 @@ e625b9049984ff53f837c33efb7ff00db1caebef747a9616475a0affc346e723  ref/os-transpo
 6034c90a3c6a926d078cc09a71a44256a37b291ca06d217ed88d3069a7036b98  ref/os-transport/sctp-sdp-worker-dash-yes.log
 144756f0bb7094b269742d1be2a091798bf499f464f2367fc95d400ea9e85da6  ref/os-transport/sctp-sdp-worker-system-no.log
 37107a7b981ff5d1e9e4883e3ff1a0c695ba0c5de7d3dfb811b615a4563d4361  ref/os-transport/sctp-sdp-worker-system-yes.log
+b38d1d702cffbad84c10e8ffc99cf32fe7624bc9189fa3ffdd68318de1f85011  ref/os-transport/webtorrent-idle-supervision-probe.sh
+1240d13e283efd85c70aff44a231dd941d60deec7423f651404e7a33dbbd2ed5  ref/os-transport/webtorrent-idle-supervision-probe.awk
+9c66e4b387163100b21dbefa36e6dc1b445b3f2a4b8748ec465b49466879d3dd  ref/os-transport/webtorrent-idle-supervision-before.log
+9c66e4b387163100b21dbefa36e6dc1b445b3f2a4b8748ec465b49466879d3dd  ref/os-transport/webtorrent-idle-supervision-system-before.log
+c3b990b2fdab5ab72b624b9a69709d15785f36ecb6bbc533bfa793978244ce47  ref/os-transport/sctp-supervision-audit.json
