@@ -21,9 +21,9 @@ udp_open() {
 	cp "$udp_dir/from" "$udp_dir/local"
 }
 udp_close() {
+	exec 7>&- 8<&-
 	stop_children "$udp_reader" "$udp_pid"
 	udp_reader= udp_pid=
-	exec 7>&- 8<&-
 }
 udp_read() {
 	dd bs=1 count="$1" <&8 > "$2" 2>/dev/null & udp_reader=$!
