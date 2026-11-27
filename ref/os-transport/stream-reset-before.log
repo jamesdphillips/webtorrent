@@ -1,0 +1,2 @@
+FAIL: adapter exited before graceful reset shutdown: 1 delivery
+Stream reset files: /tmp/webtorrent-stream-reset.FxZyU8yn

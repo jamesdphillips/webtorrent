@@ -1,14 +1,14 @@
 channel_stream_shutdown_tick() {
     [ -f "$stream/shutdown" ] || [ -f "$root/channel.shutdown" ] || return 0
     stream_check=shutdown
-    if [ -f "$root/channel.shutdown" ] && [ ! -f "$stream/remote-eof" ];then
+    if { [ -f "$root/channel.shutdown" ] || [ -f "$stream/channel-closed" ]; } && [ ! -f "$stream/remote-eof" ];then
         if [ -f "$stream/input-eof" ];then wait "$reader" || return 1
         else stop_children "$reader";fi
         reader=
         if [ -s "$stream/input" ] || [ -s "$stream/input-next" ];then : >"$stream/input-abandoned";fi
         : >"$stream/remote-eof"
     fi
-    if [ -f "$stream/shutdown" ] && [ -f "$stream/input-drained" ] && [ ! -f "$stream/shutdown-requested" ] && [ ! -f "$root/channel.shutdown" ];then
+    if [ -f "$stream/shutdown" ] && { [ -f "$stream/input-drained" ] || [ -f "$stream/channel-closed" ]; } && [ ! -f "$stream/shutdown-requested" ] && [ ! -f "$root/channel.shutdown" ];then
         shutdown_status=0;channel_stream_command shutdown '' || shutdown_status=$?
         case $shutdown_status in
             0) ;;

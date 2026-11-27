@@ -25,12 +25,12 @@ pair_command() {
     printf '%s\n' "$((request+1))" >"$work/$side/request"
 }
 pair_notice() {
-    notice_side=$1;notice_type=$2;notice_payload=$3
+    notice_side=$1;notice_type=$2;notice_payload=$3;notice_sid=${4-0}
     read -r notice_serial <"$work/$notice_side/notice"
     notice_path=$work/$notice_side/messages/$(((notice_serial-1)%64))
     pair_wait_file "$notice_path.ready"
     read -r seen kind sid ppid size label protocol <"$notice_path.meta"
-    [ "$seen" -eq "$notice_serial" ] && [ "$kind" = "$notice_type" ] && [ "$sid" -eq 0 ]
+    [ "$seen" -eq "$notice_serial" ] && [ "$kind" = "$notice_type" ] && [ "$sid" -eq "$notice_sid" ]
     cmp "$notice_payload" "$notice_path.data"
     printf '%s %s %s %s\n' "$notice_side" "$seen" "$kind" "$size" >>"$work/notices"
     rm "$notice_path.ready" "$notice_path.meta" "$notice_path.data"

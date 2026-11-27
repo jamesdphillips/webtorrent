@@ -66,6 +66,11 @@ channel_stream_deliver() {
         [ "$(sed -n '2p' "$root/messages/$slot.meta")" = 'mode 0 0' ] || return 1
         : > "$stream/open";rm "$root/messages/$slot.data"
         channel_stream_release
+    elif [ "$type" = CLOSE ];then
+        [ "$ppid" -eq 0 ] && [ "$size" -eq 0 ] && [ -f "$stream/open" ] && [ ! -f "$stream/channel-closed" ] || return 1
+        rm "$root/messages/$slot.data"
+        channel_stream_release || return 1
+        : >"$stream/channel-closed";: >"$stream/shutdown"
     else
         [ "$type" = MESSAGE ] && [ "$ppid" -eq 53 ] && [ -f "$stream/open" ] || return 1
         [ "$(wc -c < "$root/messages/$slot.data")" -eq "$size" ] || return 1

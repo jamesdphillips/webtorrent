@@ -8,4 +8,4 @@ The [shared receive cache](sctp-defer.md) holds post-boundary DATA and counts it
 
 Both shells pass core, timed-message and full-inbox checks. [Safari IPv4/IPv6 proof](../ref/os-transport/safari-reset-proof.json) verifies closing by both peers and SID 1 reuse. [Runs](../ref/UPSTREAM).
 
-Current opt-in: `CHANNEL_STREAM_RESET=yes`. [Reactor pair](rtc-reset-pair.md) checks reset/reuse and shutdown; default-profile and browser checks remain.
+`CHANNEL_STREAM_RESET=yes` is opt-in. [Reactor](rtc-reset-pair.md) and [stream](rtc-stream-reset.md) checks cover close/reuse; default/browser checks remain.

@@ -1,0 +1,281 @@
+{
+  "date_utc": "2026-11-27T05:14:52Z",
+  "base_revision": "9de6bd8",
+  "changed_runtime_sha256": {
+    "lib/rtc/channel-stream-io.sh": "b05e83d29953bee8e14de94627332a1baa0436b419cb8f69a804fac3744ae619",
+    "lib/rtc/channel-stream-close.sh": "13c155dbc4e6df26c666e321e2bfdc226a3f1ef557d26eaaa593e00167be1642"
+  },
+  "source_bytes_before": 522833,
+  "source_bytes_after": 523208,
+  "source_increase": 375,
+  "interfaces_bytes": 4389,
+  "c_bytes": 8168,
+  "fixture_sha256": {
+    "test/rtc-stream-reset.sh": "e359cd674f5e6626bbd8cc4a5c6e483bd5f593a7f4a785b0c77f44568a9f916e",
+    "test/rtc-channel-pair.sh": "3ea30759b07a87a21d595cc3ef384ea267baf809d5db84664d780267349c9767",
+    "test/rtc-channel-peer.sh": "ea82b4a4d97dfa2685af35dad7ec5392b52a07018a413d5fd5bcbe33c5bd4efe",
+    "test/all.sh": "54ec91301bdb8e3abec55a462764542a92c2895c7f6aed849d3ff82f678ebdb3"
+  },
+  "before": {
+    "exit": 1,
+    "log": {
+      "path": "ref/os-transport/stream-reset-before.log",
+      "sha256": "a17e809674e03984f70475c62a385248647290cf7ba0a1d78a1d8bd7cb68cef1"
+    },
+    "fixture_root": "/tmp/webtorrent-stream-reset.FxZyU8yn",
+    "runtime_override": "/private/tmp/webtorrent-stream-before.JVQsA5Ai",
+    "old_adapter_sha256": {
+      "channel-stream-io.sh": "230174bce804ea61b4ec1c3cbe8e116109ecf7b16eda955445d64fc89e0a3c99",
+      "channel-stream-close.sh": "b5528c0cc899c4218ad4e82b6c258275c29707f0baf842a90a4566f59080a38a"
+    },
+    "output_held_before_close": true,
+    "adapter_status": "1 delivery"
+  },
+  "after": [
+    {
+      "shell": "dash",
+      "interleaving": 1,
+      "closure": "reset",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-stream-reset.zeDOQ2xt",
+      "log_sha256": "44d5cf90d648a7dc7da1940cb47ae801804791e8a18724ebb5f24b3fbf881347",
+      "bytes": 4096,
+      "payload_sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+      "output_hold_verified": true,
+      "blocked_input_stopped": true,
+      "adapter_status": "0 shutdown",
+      "application_eof": true,
+      "adapter_actors_retired": true,
+      "sides": {
+        "a": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 1,
+          "stream_reset": 1
+        },
+        "b": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 1,
+          "stream_reset": 1
+        }
+      }
+    },
+    {
+      "shell": "dash",
+      "interleaving": 1,
+      "closure": "association",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-stream-reset.s0ZLXvNt",
+      "log_sha256": "aa7d690a7d1d7c0f35597cdb55b6a405fb315aeffdeea5e5a980014ae07940e9",
+      "bytes": 4096,
+      "payload_sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+      "output_hold_verified": true,
+      "blocked_input_stopped": true,
+      "adapter_status": "0 shutdown",
+      "application_eof": true,
+      "adapter_actors_retired": true,
+      "sides": {
+        "a": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 1,
+          "stream_reset": 1
+        },
+        "b": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 1,
+          "stream_reset": 1
+        }
+      }
+    },
+    {
+      "shell": "dash",
+      "interleaving": 0,
+      "closure": "reset",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-stream-reset.t9WTEkVB",
+      "log_sha256": "c11af29f5392c5b04c532cf424d964b793c0bdf9bdcfa49bafdb4e5b5691b6ba",
+      "bytes": 4096,
+      "payload_sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+      "output_hold_verified": true,
+      "blocked_input_stopped": true,
+      "adapter_status": "0 shutdown",
+      "application_eof": true,
+      "adapter_actors_retired": true,
+      "sides": {
+        "a": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 0,
+          "stream_reset": 1
+        },
+        "b": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 0,
+          "stream_reset": 1
+        }
+      }
+    },
+    {
+      "shell": "dash",
+      "interleaving": 0,
+      "closure": "association",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-stream-reset.WfgiYTIt",
+      "log_sha256": "eb9c4ce215260f223cf3079ccefb960424ab51e84a419cffa10b0e4c132738a8",
+      "bytes": 4096,
+      "payload_sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+      "output_hold_verified": true,
+      "blocked_input_stopped": true,
+      "adapter_status": "0 shutdown",
+      "application_eof": true,
+      "adapter_actors_retired": true,
+      "sides": {
+        "a": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 0,
+          "stream_reset": 1
+        },
+        "b": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 0,
+          "stream_reset": 1
+        }
+      }
+    },
+    {
+      "shell": "system",
+      "interleaving": 1,
+      "closure": "reset",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-stream-reset.BCgbvvBo",
+      "log_sha256": "c26a32cc669aea2da8f79ab60617b561504fac214cd8b08c4c561f70989f7678",
+      "bytes": 4096,
+      "payload_sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+      "output_hold_verified": true,
+      "blocked_input_stopped": true,
+      "adapter_status": "0 shutdown",
+      "application_eof": true,
+      "adapter_actors_retired": true,
+      "sides": {
+        "a": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 1,
+          "stream_reset": 1
+        },
+        "b": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 1,
+          "stream_reset": 1
+        }
+      }
+    },
+    {
+      "shell": "system",
+      "interleaving": 1,
+      "closure": "association",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-stream-reset.NZBhyoXh",
+      "log_sha256": "42034bc7d2a327f5e2b324e3d96c08414640250e03207709344f559984c47770",
+      "bytes": 4096,
+      "payload_sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+      "output_hold_verified": true,
+      "blocked_input_stopped": true,
+      "adapter_status": "0 shutdown",
+      "application_eof": true,
+      "adapter_actors_retired": true,
+      "sides": {
+        "a": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 1,
+          "stream_reset": 1
+        },
+        "b": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 1,
+          "stream_reset": 1
+        }
+      }
+    },
+    {
+      "shell": "system",
+      "interleaving": 0,
+      "closure": "reset",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-stream-reset.xwWJuBUC",
+      "log_sha256": "4223d2cf7f09f038d84a9a2e8058ed71122a28ed93a72d57fd4f3979365e80ac",
+      "bytes": 4096,
+      "payload_sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+      "output_hold_verified": true,
+      "blocked_input_stopped": true,
+      "adapter_status": "0 shutdown",
+      "application_eof": true,
+      "adapter_actors_retired": true,
+      "sides": {
+        "a": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 0,
+          "stream_reset": 1
+        },
+        "b": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 0,
+          "stream_reset": 1
+        }
+      }
+    },
+    {
+      "shell": "system",
+      "interleaving": 0,
+      "closure": "association",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-stream-reset.0A6fTcJa",
+      "log_sha256": "d5eb493515f097af90540116f165a60a5e7e83c64d2cccf7a23eb52d038ea0b7",
+      "bytes": 4096,
+      "payload_sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+      "output_hold_verified": true,
+      "blocked_input_stopped": true,
+      "adapter_status": "0 shutdown",
+      "application_eof": true,
+      "adapter_actors_retired": true,
+      "sides": {
+        "a": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 0,
+          "stream_reset": 1
+        },
+        "b": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 0,
+          "stream_reset": 1
+        }
+      }
+    }
+  ],
+  "reset_reuse_regression": {
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "packet_modes": [
+      "DATA",
+      "I-DATA"
+    ],
+    "exit": 0,
+    "log_sha256": "38ed582e257630500a9ce9faa88924871bb6b77241a41953f7495f5661415c60"
+  },
+  "scope": "Production channel workers, cookie jobs and stream adapter over regular-file SCTP routing and real application FIFOs. Pause only an owned writer; hold input open. No DTLS/ICE/browser interoperability result. Reset remains explicitly enabled for these fixtures."
+}
