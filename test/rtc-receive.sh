@@ -8,10 +8,10 @@ trap 'rm -rf "$work"' 0
 for check in data reset reset-late data-fallback;do
     mkdir "$work/$check"
     set -- -v app_directory="$work/$check"
-    for codec in packet message cookie rx rx-unordered reassemble sack forward-trim forward-receive idata irx irx-message iforward irx-forward irx-reset send-state send-congestion send-retry send-sack send-receipt send-message send-abandon send-forward wfq;do
+    for codec in packet message cookie dcep rx rx-unordered reassemble sack forward-trim forward-receive idata irx irx-message iforward irx-forward irx-reset send-state send-congestion send-retry send-sack send-receipt send-message send-abandon send-forward wfq;do
         set -- "$@" -f "$LIB_DIR/sctp/$codec.awk"
     done
-    for module in channel-mode association-pr idata-negotiate association channel-association channel-policy channel-app-control channel-app-queue channel-app-schedule channel-app-send channel-app-inbox channel-packet;do
+    for module in association-pr idata-negotiate association channel-association channel-policy channel-app-control channel-app-queue channel-app-schedule channel-app-send channel-app-inbox channel-packet;do
         set -- "$@" -f "$ICE_ROOT/$module.awk"
     done
     channel_reset_awk -f "$LIB_DIR/core/rto.awk" -f "$LIB_DIR/core/utf8.awk" "$@" \

@@ -4,7 +4,7 @@ channel_worker_open() {
     case ${CHANNEL_ASSOC_MODE-active} in active|passive) ;; *) return 1 ;; esac
     case ${CHANNEL_APP_MODE-general} in
         general) set -- -f "$LIB_DIR/sctp/rx.awk" -f "$LIB_DIR/sctp/reassemble.awk" -f "$LIB_DIR/sctp/rx-unordered.awk" \
-            -f "$LIB_DIR/sctp/forward-trim.awk" -f "$LIB_DIR/sctp/forward-receive.awk" -f "$ICE_ROOT/channel-mode.awk" \
+            -f "$LIB_DIR/sctp/forward-trim.awk" -f "$LIB_DIR/sctp/forward-receive.awk" \
             -f "$LIB_DIR/sctp/send-state.awk" -f "$LIB_DIR/sctp/send-congestion.awk" -f "$LIB_DIR/sctp/send-retry.awk" \
             -f "$LIB_DIR/sctp/send-sack.awk" -f "$LIB_DIR/sctp/send-receipt.awk" -f "$LIB_DIR/sctp/send-message.awk" \
             -f "$LIB_DIR/sctp/send-abandon.awk" -f "$LIB_DIR/sctp/send-forward.awk" -f "$LIB_DIR/sctp/wfq.awk" -f "$ICE_ROOT/channel-app-schedule.awk" -f "$ICE_ROOT/channel-policy.awk" \

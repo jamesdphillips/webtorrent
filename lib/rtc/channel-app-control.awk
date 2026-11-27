@@ -53,7 +53,7 @@ function app_message(b,n,sid,    ppid,fields,label,protocol,data){
 			channels[sid]="open"
 			return app_notice("OPEN",sid,50,data,0)
 		}
-		if(!app_sid(sid)||(sid in channels)||channels["count"]>=64||!channel_decode_open(b,n,sid,!dtls_client,fields)||(fields["policy"]&&!association["pr"]))return 0
+		if(!app_sid(sid)||(sid in channels)||channels["count"]>=64||!dcep_open(b,n,sid,!dtls_client,fields,1)||(fields["policy"]&&!association["pr"]))return 0
 		data[1]=2;if(!app_queue_put(data,1,sid,0,50,1))return 0
 		label=be_get(b,9,2);protocol=be_get(b,11,2)
 		channels[sid]="open";channels["count"]++;channels[sid,"next"]=1;opened=1

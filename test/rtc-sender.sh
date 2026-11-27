@@ -10,7 +10,7 @@ for check in queue retry control;do
         -f lib/sctp/send-state.awk -f lib/sctp/send-congestion.awk \
         -f lib/sctp/send-retry.awk -f lib/sctp/send-sack.awk -f lib/sctp/send-receipt.awk \
         -f lib/sctp/send-message.awk -f lib/sctp/send-abandon.awk -f lib/sctp/send-forward.awk \
-        -f lib/sctp/wfq.awk -f lib/rtc/channel-mode.awk \
+        -f lib/sctp/wfq.awk -f lib/sctp/dcep.awk \
         -f lib/rtc/channel-policy.awk -f lib/rtc/channel-app-queue.awk \
         -f lib/rtc/channel-app-control.awk -f lib/rtc/channel-app-schedule.awk \
         -f lib/rtc/channel-app-send.awk -f lib/rtc/channel-reset-close.awk \

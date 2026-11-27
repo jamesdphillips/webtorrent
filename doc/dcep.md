@@ -1,7 +1,7 @@
 # Channel setup
 
-`lib/sctp/dcep.awk` decodes reliable, ordered [DCEP](glossary.md#dcep) OPEN messages. Load byte helpers and `lib/core/utf8.awk` first. The decoder checks message length, stream role parity, and UTF-8 labels/protocol strings. Reliable-channel reliability fields are ignored as required. Other channel modes are unsupported.
+`dcep_open` in `lib/sctp/dcep.awk` decodes [DCEP](glossary.md#dcep) OPEN messages. Load byte helpers and `lib/core/utf8.awk` first. It checks lengths, stream role parity and UTF-8 strings. Without a sixth argument it retains reliable, ordered behavior and the original priority/label/protocol fields.
 
-`dash test/dcep.sh` covers role parity, empty labels, malformed lengths, surrogate encodings, overlong encodings, and Unicode limits. The [Safari probe](browser-check.md) uses `createDataChannel('probe')`, receives OPEN on an odd stream, and sends an ordered ACK with protocol ID 50 before binary data. No ID is set in advance.
+Pass `1` as the sixth argument for all six modes, adding unordered, policy and reliability fields. Reliable modes ignore the reliability parameter. The reactor uses this shared decoder and checks negotiated policy support itself; no RTC-specific copy remains.
 
-This is a codec and one-channel proof, not a full channel manager. Used-stream tracking, stream reset on invalid opens or closure, partial reliability, and SCTP retransmission remain pending. [Wire rules](../ref/os-transport/rfc8832.txt).
+`dash test/dcep.sh` covers modes, parity, lengths, reserved types, UTF-8 bounds and legacy fields. [Reactor reset/reuse](rtc-reset-pair.md) and [sender checks](rtc-sender.md) cover integration. Saved [Safari probe](browser-check.md) evidence is limited; current browser validation remains open. [Wire rules](../ref/os-transport/rfc8832.txt).

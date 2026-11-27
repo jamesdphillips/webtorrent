@@ -1,0 +1,142 @@
+{
+  "date_utc": "2026-11-27T04:35:45Z",
+  "base_revision": "fe8d223",
+  "change": "Share the DCEP OPEN parser in SCTP. Keep legacy reliable-ordered API behavior and fields; an optional sixth argument enables all six modes for the RTC reactor. Remove its duplicate parser and update standalone test loader dependencies.",
+  "changed_runtime_sha256": {
+    "lib/sctp/dcep.awk": "c991ec0b9cc35f0642ad878bfbb4a2c2e15123339ed3dec35e33ceed14c13400",
+    "lib/rtc/channel-app-control.awk": "c822f234ef047adbc0f37060e73c27bc54f8da5ec02ac6488602676e2da37d81",
+    "lib/rtc/channel-worker.sh": "4d7ff7924c00401542d6c4c711ee9a79ba5cd4c569e219e4b92fe8a790b5696b"
+  },
+  "removed_runtime": "lib/rtc/channel-mode.awk",
+  "source_bytes_before": 524104,
+  "source_bytes_after": 523269,
+  "source_bytes_saved": 835,
+  "interfaces_bytes": 4389,
+  "c_bytes": 8168,
+  "comparison": {
+    "scope": "Compare both old decoders from the pinned baseline with shared legacy/all-mode calls. Check statuses and every returned field over mode bytes0..255, stream parity/bounds, lengths, holes, out-of-byte values, UTF-8 labels and embedded-NUL protocol bytes.",
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "cases_per_shell": 16437,
+    "assertions_per_shell": 33264,
+    "exit": 0,
+    "temporary_corpus_sha256": "f248dedfd96c786f4340e3b8bc04b1a0cb195701b6cbab8d87efcf33afce0b8e",
+    "renamed_baseline_functions_sha256": "36ed5f18f0d7acdf192acb7fdc73dcc3a4e8a5f80763e9a6915759146e064527",
+    "log_sha256": "bd35feda75b32cd4f3efbbb3831f48a339e7eaafdc44e2acb59936fc949db335"
+  },
+  "checks": {
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "names": [
+      "dcep",
+      "rtc-sender",
+      "rtc-receive",
+      "browser-receive"
+    ],
+    "exit": 0,
+    "all_mode_api_assertions_per_shell": 36,
+    "log_sha256": "5848e4f14406bb5ee503fb9d7fb6672b79b5cdd5839bd4e606284205e458f02f",
+    "modes_log_sha256": "5209176fc14f2c644d8375633a0e22e69bd972726d477fa8fc321f33e6990cef"
+  },
+  "reactor_pairs": [
+    {
+      "case": "dash-idata",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-rtc-reset.E85wpA4R",
+      "log_sha256": "4c478e36e277bb4b436be1ea2134624a793264b302009ed5f6b08e6969bdcb52",
+      "sides": {
+        "a": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 1,
+          "closed_channels": 2,
+          "queues_empty": true
+        },
+        "b": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 1,
+          "closed_channels": 2,
+          "queues_empty": true
+        }
+      }
+    },
+    {
+      "case": "dash-data",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-rtc-reset.wRQzLUpk",
+      "log_sha256": "b7d249fd5f817bd8341294a41c4f4e541b93b467424c5db0f7535bce00703424",
+      "sides": {
+        "a": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 0,
+          "closed_channels": 2,
+          "queues_empty": true
+        },
+        "b": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 0,
+          "closed_channels": 2,
+          "queues_empty": true
+        }
+      }
+    },
+    {
+      "case": "system-idata",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-rtc-reset.6HecyoR4",
+      "log_sha256": "ee372571d742ca7c3b7bc6e4951059557826a66d0ff7d1092e5dd26e4a9bd554",
+      "sides": {
+        "a": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 1,
+          "closed_channels": 2,
+          "queues_empty": true
+        },
+        "b": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 1,
+          "closed_channels": 2,
+          "queues_empty": true
+        }
+      }
+    },
+    {
+      "case": "system-data",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-rtc-reset.skQg66P4",
+      "log_sha256": "ab383e10e98ce67cfd3013da2a5c5ad5bb2f4bc21684110876f05dbc14871015",
+      "sides": {
+        "a": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 0,
+          "closed_channels": 2,
+          "queues_empty": true
+        },
+        "b": {
+          "owner_status": 0,
+          "state": "CLOSED",
+          "interleaving": 0,
+          "closed_channels": 2,
+          "queues_empty": true
+        }
+      }
+    }
+  ],
+  "fixture_sha256": {
+    "test/dcep.sh": "a8b961cb2af7c5784a0b9c17a9fbc77da6f63787cf3b2b7b49f00c27a4f33474",
+    "test/dcep-modes.awk": "c0928e6b319f170e084abd6bf7101f07daa431223f6f0a114b91d9632fb4d61c",
+    "test/rtc-sender.sh": "922bda7a9c852c38b253541fa532b2957eb1139ee3db998f8e5f98b75b098487",
+    "test/rtc-receive.sh": "68e902ed781208a868a2a1f95cc19ff0cf46544538b00f719f31ba34696e4752"
+  },
+  "scope": "Offline/file-only checks, including real cookie jobs, reset, reuse and shutdown. No new DTLS, browser or network interoperability proof. Original full suite on runtime88a042f remains separate."
+}
