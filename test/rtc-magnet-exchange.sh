@@ -29,6 +29,7 @@ rtc_magnet_exchange() {
 	printf '%s\n' "$contact" >"$tracker/native-path"
 	wait_file "$answer/transport.ready" "$answerer"
 	wait_file "$contact/transport.ready" "$client"
+	if [ -n "${RTC_EXPECT_RESET-}" ];then . "$project/test/rtc-reset-expect.sh";rtc_expect_reset||return 1;fi
 	[ "${RTC_ICE_TCP-no}" != yes ]||rtc_tcp_path
 	if [ "${RTC_ICE_MIXED-no}" = yes ];then . "$project/test/rtc-mixed-path.sh";rtc_mixed_path;fi
 	if [ "${RTC_TCP_RESTART-no}" = yes ];then . "$project/test/rtc-tcp-restart.sh";rtc_tcp_restart;fi
