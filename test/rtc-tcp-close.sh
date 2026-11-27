@@ -10,7 +10,7 @@ printf '7\n' >"$root/dtls-connection"
 : >"$root/stream/shutdown-complete"
 transport_now(){ printf '1500\n'; }
 udp_binary=unused
-if [ "${1-}" != loop ];then
+if [ "${1-}" != loop ]&&[ "${1-}" != unfinished ];then
  browser_dtls_drain;[ ! -f "$root/dtls-drained" ]
  : >"$root/tcp-meta/8/lost"
  browser_dtls_drain;[ ! -f "$root/dtls-drained" ]
@@ -20,8 +20,11 @@ if [ "${1-}" != loop ];then
  browser_dtls_drain;[ -f "$root/dtls-drained" ]
  printf 'PASS: only the selected TCP EOF after completed stream shutdown ends the retransmission drain early\n'
  "${ICE_PEER_SHELL-dash}" "$0" loop
+ if "${ICE_PEER_SHELL-dash}" "$0" unfinished;then exit 1;fi
+ printf 'PASS: incomplete stream shutdown still rejects failed ICE paths\n'
  exit
 fi
+[ "${1-}" != unfinished ]||rm "$root/stream/shutdown-complete"
 ICE_ROOT=$root/runtime;mkdir "$ICE_ROOT"
 for file in browser-receive nomination-buffer browser-dtls browser-restart;do : >"$ICE_ROOT/$file.sh";done
 BROWSER_DTLS=yes;BROWSER_CONSENT=no;CHANNEL_APP_MODE=general
