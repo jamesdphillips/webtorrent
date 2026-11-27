@@ -3,6 +3,7 @@ cd "$(dirname "$0")/.."
 LC_ALL=C;export LC_ALL
 for runner in dash /bin/sh;do
     "$runner" test/tcp-frame-codec.sh
+    "$runner" test/tcp-frame-send.sh
     for host in 127.0.0.1 ::1;do
         for binding in default bound;do
             ICE_PEER_SHELL=$runner TCP_FRAME_HOST=$host TCP_FRAME_BIND=$binding "$runner" test/tcp-frame-native.sh

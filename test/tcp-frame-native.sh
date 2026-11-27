@@ -35,11 +35,8 @@ tcp_frame_source
 awk 'BEGIN{for(i=0;i<65535;i++)printf "%c",(i?i%256:23)}' >"$work/data"
 awk 'BEGIN{for(i=0;i<20;i++)printf "%c",i}' >"$work/control"
 printf '\027' >"$work/one"
-printf '\000\000' >"$work/null.wire"
-{ printf '\377\377';cat "$work/data"; } >"$work/data.wire"
-{ printf '\000\024';cat "$work/control"; } >"$work/control.wire"
-printf '\000\001\027' >"$work/one.wire"
-for item in null data control one null;do stream_write "$turn_stream" "$work/$item.wire";done
+: >"$work/null"
+for item in null data control one null;do tcp_frame_send "$work/server.address" "$work/$item";done
 limit=$(($(transport_now "$udp_binary")+30000))
 until [ -f "$turn_stream/data1.ready" ]&&[ -f "$turn_stream/control0.ready" ];do
     [ ! -f "$turn_stream/failed" ]&&kill -0 "$udp_pid"&&kill -0 "$turn_stream_reader"

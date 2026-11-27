@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-27",
+  "base": "9bdab9d",
+  "session": 66618,
+  "exit": 0,
+  "shells": [
+    "dash",
+    "/bin/sh"
+  ],
+  "vector_payload_sizes": [
+    0,
+    1,
+    20,
+    255,
+    256,
+    4094,
+    4095,
+    4096,
+    65535
+  ],
+  "vector_address_families": [
+    4,
+    6
+  ],
+  "vector_rejections": [
+    "wrong peer port writes no IPC bytes",
+    "65536-byte body writes no IPC bytes"
+  ],
+  "native_cases": 4,
+  "native_bind_mode": "default (explicit source binding separately verified in ice-tcp-stream-proof.json)",
+  "native_payload_bytes_each_direction": 65556,
+  "native_framed_bytes_each_direction": 65566,
+  "independent_oracles": "Fixed two-byte vector headers and the passive fixture fixed headers; decoder and active encoder use production code.",
+  "source_bytes": 524173,
+  "interface_bytes": 4730,
+  "authored_c_bytes": 8191,
+  "prototype_sessions": {
+    "fixed_vectors": 92335,
+    "live_native": 31458
+  },
+  "prototype_exit": 0,
+  "limits": [
+    "Owned loopback and shared-code tests only.",
+    "No TCP candidate selection, connection ownership, reliable ICE check scheduling, reconnect/restart support or independent browser proof is established."
+  ],
+  "sha256": {
+    "lib/rtc/tcp-frame-send.sh": "1a73a8046aacb39aac0465d6710a63b15bf194bc7ead0b56e9cca1c342edb925",
+    "lib/rtc/turn-stream.sh": "cc7d9bffa6e9e12da8e339b92083a533365674cadaf77765da81b85a262372bf",
+    "lib/rtc/stream-write.sh": "dfe46f1eca289a969aacc2bbcb59964156632898533bef8d8b2a34be3cacc6df",
+    "test/tcp-frame-send.sh": "09b0d53acc8a880a5e84ccd6c19b79f0971d043adb0eb1e8635cc203c78f0465",
+    "test/tcp-frame-native.sh": "a56f30cda4cfa983caad7e84423ae68e1a00ccf000c530a2d622701876b47bbc",
+    "test/ice-tcp-wire.sh": "b8a71d020148f0c4cd62df248a91361914f859bb44ba60cc68cb17753bcd9a82"
+  }
+}

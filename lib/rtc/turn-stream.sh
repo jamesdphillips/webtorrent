@@ -1,6 +1,7 @@
 . "$LIB_DIR/native/build-transport.sh"
 . "$LIB_DIR/core/frame.sh"
 . "$ICE_ROOT/turn-stream-send.sh"
+. "$ICE_ROOT/tcp-frame-send.sh"
 turn_stream_open() {
 	[ "$#" -ge 5 ]&&[ "$#" -le 9 ]||return 1
 	case $5 in tcp|tls) ;;*) return 1;;esac

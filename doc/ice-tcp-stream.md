@@ -6,4 +6,4 @@ The `tcp-frame.awk` parser handles [RFC 4571](../ref/os-transport/rfc4571.txt) l
 
 `dash test/ice-tcp-wire.sh` covers eight native IPv4/IPv6 cases across both shells, exact source ports, duplicate-tuple rejection, 65535-byte frames and EOF. Eight TURN/TCP cases preserve existing callers across both relay families.
 
-These shared-code loopback checks cover stream plumbing. TCP candidate roles, pairing, reliable checks, nomination and restart routing still need integration.
+[Frame writes](ice-tcp-frame.md) have separate wire-vector checks. TCP candidate roles, pairing, reliable checks, nomination and restart routing still need integration.

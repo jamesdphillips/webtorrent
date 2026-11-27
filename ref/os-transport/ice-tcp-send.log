@@ -1,0 +1,6 @@
+PASS: TCP send vectors, null/max frames, IPC boundaries and wrong-peer/oversize rejection across both address families
+PASS: native TCP 127.0.0.1 default, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+PASS: native TCP ::1 default, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+PASS: TCP send vectors, null/max frames, IPC boundaries and wrong-peer/oversize rejection across both address families
+PASS: native TCP 127.0.0.1 default, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+PASS: native TCP ::1 default, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
