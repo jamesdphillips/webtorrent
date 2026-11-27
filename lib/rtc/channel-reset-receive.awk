@@ -37,15 +37,15 @@ function app_reset_receive(    key,t,sid,n){
 		if(!(("held",t) in rx)&&sr_contains(reset,"receive",rx["sid",t]))return 0
 	}
 	for(sid in receive_streams)if(sr_contains(reset,"receive",sid)){
-		rx["next",sid]=0;delete rx["skip",sid]
+		if(!app_receive_reset(sid))return 0
 	}
 	for(sid in channels)if(sid~/^[0-9]+$/&&sr_contains(reset,"receive",sid)){
-		rx["next",sid]=0;delete rx["skip",sid]
+		if(!app_receive_reset(sid))return 0
 		channels[sid,"closing"]=channels[sid,"in-reset"]=1
 	}
 	if(!sr_receive_done(reset,rx["cum"]))return 0
 	for(sid in receive_streams)if(!(sid in channels)&&sr_contains(reset,"receive",sid)){
-		n=sctp_rx_release(rx,sid)
+		n=app_receive_release(sid)
 		if(n<0){channel_abort("invalid held DATA");exit 1}
 		if(n)app_incoming(sid)
 	}
@@ -54,10 +54,15 @@ function app_reset_receive(    key,t,sid,n){
 function app_data(p,n,at,    sid,tsn,result){
 	sid=be_get(p,at+8,2);tsn=be_get(p,at+4,4)
 	if(reset["ready"]&&sr_hold(reset,sid,tsn)&&!sctp_rx_defer(rx,sid,reset["receive-last"]))return -1
-	result=sctp_rx_put(rx,p,at,n)
+	result=(association["idata"]?sctp_irx_put(rx,p,at,n):sctp_rx_put(rx,p,at,n))
 	if(result>=0)app_incoming(sid)
 	return result
 }
+function app_receive_reset(sid){
+	if(association["idata"])return sctp_rx_defer(rx,sid,reset["receive-last"])&&sctp_irx_reset(rx,sid)==1
+	rx["next",sid]=0;delete rx["skip",sid];return 1
+}
+function app_receive_release(sid){return association["idata"]?sctp_irx_release(rx,sid):sctp_rx_release(rx,sid)}
 function app_reset_parameter_error(p,n,at,    len,size,i,b){
 	len=be_get(p,at+2,2);size=20+4*int((len+3)/4)
 	if(at+len-1>n||size>4096)return 0

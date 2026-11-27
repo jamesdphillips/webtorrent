@@ -32,7 +32,7 @@ function app_partial_sync(    i,id,j){
 }
 function app_forward(p,n,at,    result,before){
 	if(!rx["pr"])return channel_unrecognized(p,n,at)
-	before=rx["used"]+0;result=pr_rx_packet(rx,p,n,at)
+	before=rx["used"]+0;result=(association["idata"]?sctp_irx_forward(rx,p,n,at):pr_rx_packet(rx,p,n,at))
 	if(result<0)return channel_abort("invalid FORWARD TSN")
 	rx["forward-count"]++
 	rx["forward-freed"]+=before-rx["used"]

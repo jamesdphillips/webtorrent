@@ -14,7 +14,7 @@ function app_reset_closed(    sid,b,i,j,n,fields,close_ids,count){
 		delete channels[sid,"mid",0];delete channels[sid,"mid",1]
 		delete channels[sid];channels["count"]--;aq["closed"]++
 		if(sid in receive_streams){delete receive_streams[sid];receive_stream_count--}
-		n=sctp_rx_release(rx,sid)
+		n=app_receive_release(sid)
 		if(n<0){channel_abort("invalid held DATA");exit 1}
 		if(n>0)app_incoming(sid)
 	}

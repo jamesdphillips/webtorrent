@@ -1,0 +1,28 @@
+BEGIN{
+	init(1);open_body(b,1024);user(100,1,0,3,50,b,12)
+	notice(1,"OPEN",1,0);consume(1);acknowledge()
+	check(app_send(1,53,"09"),"old local unordered message");app_pump();acknowledge()
+	check(channels[1,"mid",0]==1&&channels[1,"mid",1]==1,"both old outgoing MID spaces used")
+	b[1]=0;b[2]=255;user(101,1,0,6,53,b,2)
+	check(rx["used"]==2&&inbox["next"]==1,"old binary prefix remains partial")
+	reset_request(100,102,1)
+	check(reset["receive-pending"]&&reset["pending"]&&(("defer",1) in rx),"both reset directions wait at cutoff")
+	request_seq=reset["seq"]
+	open_body(b,512);user(103,1,0,3,50,b,12)
+	b[1]=7;b[2]=0;b[3]=255;user(104,1,0,7,53,b,3)
+	check(inbox["next"]==1&&channels[1,"priority"]==1024,"held new generation cannot open early")
+	b[1]=10;b[2]=13;user(102,1,0,5,1,b,2)
+	notice(2,"MESSAGE",1,4)
+	check(!reset["receive-pending"]&&channels[1,"in-reset"]&&!channels[1,"out-reset"],"old bytes drain before incoming reset commits")
+	check(rx["used"]==15&&inbox["next"]==2&&rx["i-reset",1],"held new OPEN and binary payload wait for opposite reset")
+	consume(2);reset_response(request_seq)
+	notice(3,"CLOSE",1,0);notice(4,"OPEN",1,0);notice(5,"MESSAGE",1,3)
+	check(channels[1]=="open"&&channels[1,"priority"]==512&&!channels[1,"closing"],"released new OPEN replaces closed channel")
+	check(!rx["used"]&&!rx["i-count"]&&!(("defer",1) in rx)&&receive_stream_count==1,"release drains held storage without losing stream accounting")
+	check(out_mid==0&&!out_u&&out_ppid==50&&channels[1,"mid",0]==1&&!channels[1,"mid",1],"new acknowledgement restarts ordered MID zero")
+	acknowledge();check(app_send(1,53,"05"),"new local message");app_pump()
+	check(out_mid==0&&out_u&&out_ppid==53,"new unordered send restarts MID zero")
+	acknowledge();consume(3);consume(4);consume(5)
+	check(!inbox["count"]&&!inbox["bytes"]&&!aq["count"]&&!tx["count"]&&reset_packets>0,"reset lifecycle and all queue ownership drain")
+	print "PASS: production RE-CONFIG, deferred old/new messages, binary inbox notices, channel reuse and both MID resets ("checks" checks)"
+}

@@ -7,14 +7,14 @@ function channel_packet(p,n,    size,at,len,type,i,sid,got_data,result,expected)
 			channel_shutdown_handle(p,n,at)
 			if(association["state"]=="CLOSED")return
 		}else if(type==11){if(len!=4)exit 1}
-		else if(type==0){
+		else if(type==0||type==64){
 			if(association["state"]=="SHUTDOWN-ACK-SENT"){channel_shutdown_repeat(8);return}
-			if(stage!="open"||len<17||app_data(p,n,at)<0)exit 1
+			if(stage!="open"||len<(type==64?21:17)||app_data(p,n,at)<0)exit 1
 			got_data=1
 		}else if(type==3){
 			if(len<16||len!=16+4*be_get(p,at+12,2)+4*be_get(p,at+14,2))exit 1
 			if(app_sack(p,n,at)<0)return
-		}else if(type==192){
+		}else if(type==192||type==194){
 			if(stage!="open")return
 			result=app_forward(p,n,at)
 			if(result<0)return

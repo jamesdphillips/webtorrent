@@ -20,8 +20,8 @@ function app_report(){
 function app_drain(    sid,size){
 	for(sid in receive_streams){
 		while(inbox["count"]<64&&inbox["bytes"]<=65536&&!(((inbox["next"]+0)%64) in inbox)){
-			size=pr_rx_take(rx,sid,message)
-			if(!size)size=sctp_rx_take_unordered(rx,sid,message)
+			size=(association["idata"]?sctp_irx_forward_take(rx,sid,0,message):pr_rx_take(rx,sid,message))
+			if(!size)size=(association["idata"]?sctp_irx_forward_take(rx,sid,1,message):sctp_rx_take_unordered(rx,sid,message))
 			if(size<0)exit 1
 			if(!size)break
 			if(!app_message(message,size,sid))exit 1

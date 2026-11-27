@@ -5,6 +5,7 @@ function app_reset_pump(){return 1}
 function app_reset_tick(){}
 function app_drain(){}
 function app_reset_queued(sid){return aq["count"]>0}
+function app_receive_release(sid){return sctp_rx_release(rx,sid)}
 function app_incoming(sid){}
 function app_consume(serial){return 0}
 function app_notice(type,sid,ppid,b,n){return 1}

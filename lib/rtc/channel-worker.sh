@@ -15,6 +15,7 @@ channel_worker_open() {
         *) return 1 ;;
     esac
     case ${CHANNEL_DTLS_CLIENT-yes} in yes) channel_client=1 ;; no) channel_client=0 ;; *) return 1 ;; esac
+    for channel_codec in idata irx irx-message iforward irx-forward irx-reset;do set -- "$@" -f "$LIB_DIR/sctp/$channel_codec.awk";done
     mkdir "$root/messages"
     mkfifo "$root/channel.events";exec 4<>"$root/channel.events"
     "$channel_awk" -f "$LIB_DIR/sctp/packet.awk" -f "$LIB_DIR/sctp/cookie.awk" \

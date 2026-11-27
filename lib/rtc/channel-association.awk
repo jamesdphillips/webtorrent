@@ -2,7 +2,7 @@ function channel_peer_init(){
 	if(rx_ready&&peer_tag==association["peer-tag"]&&peer_tsn==association["peer-tsn"])return 1
 	if(opened||sent||tx["active"])return 0
 	peer_tag=association["peer-tag"];peer_tsn=association["peer-tsn"]
-	rx_ready=sctp_rx_init(rx,peer_tsn,association["inbound"],65536)&&app_peer_init()
+	rx_ready=(association["idata"]?sctp_irx_init(rx,peer_tsn,association["inbound"],4194304,1024):sctp_rx_init(rx,peer_tsn,association["inbound"],65536))&&app_peer_init()
 	return rx_ready
 }
 function channel_receive(p,n,    action,i,c,at){

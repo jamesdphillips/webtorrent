@@ -4,4 +4,4 @@
 
 Partial reliability uses the existing expiry and retry rules. Each abandoned unfinished message reserves its own terminal marker, including when the slot ring is full. `pr_send_emit` emits I-FORWARD-TSN with separate ordered/unordered skip entries and clips the cumulative point to its packet budget. DATA mode retains 16-bit sequence numbers and ordinary FORWARD-TSN.
 
-Run `dash test/sctp-isend.sh`. [Saved rules](../ref/os-transport/rfc8260.txt), §§2.2–2.3. Negotiation, receive/reset integration and receive admission remain. I-DATA stays disabled. [Queue check](rtc-sender.md).
+Run `dash test/sctp-isend.sh`. [Saved rules](../ref/os-transport/rfc8260.txt), §§2.2–2.3. Negotiation and receive admission remain. I-DATA stays disabled. [Queue check](rtc-sender.md) · [Receipt/reset check](rtc-receive.md).

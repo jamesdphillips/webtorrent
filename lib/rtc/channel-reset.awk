@@ -21,6 +21,7 @@ function app_reset_complete(    sid){
 	if(reset["result"]>1){channel_abort("stream reset denied");exit 1}
 	if(reset["apply-outgoing"])for(sid in channels)if(sid~/^[0-9]+$/&&sr_blocked(reset,sid)){
 		channels[sid,"next"]=0;channels[sid,"closing"]=channels[sid,"out-reset"]=1
+		delete channels[sid,"mid",0];delete channels[sid,"mid",1]
 	}
 	tx["errors"]=0;sr_finish(reset)
 }
