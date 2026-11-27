@@ -46,6 +46,7 @@ for limit_side in a b;do
     pair_command "$limit_side" send 0 53 "$limit_hex"
     pair_notice "$limit_peer" MESSAGE "$work/payload"
 done
+. ./test/rtc-limit-cases.sh
 label=$(awk 'BEGIN{for(i=0;i<501;i++)printf "78"}')
 pair_reject a open 2 "$label" -
 for side in a b;do
