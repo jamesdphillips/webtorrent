@@ -1,0 +1,27 @@
+{
+  "base_revision": "204c6bd",
+  "source_before": 523971,
+  "source_after": 523351,
+  "saved_bytes": 620,
+  "interfaces_bytes": 4389,
+  "c_bytes": 8168,
+  "runtime_sha256": {
+    "lib/ice/check.sh": "a50838e141795059a5ce7f4a9ecc10bc4d159db5c71677206f21d3f96fc87e61",
+    "lib/rtc/channel-worker.sh": "4620459806aeff72e8bb1a62f25169672c17cdc27d4a89b5f995991190beba2c"
+  },
+  "session": 83493,
+  "exit": 0,
+  "shells": [
+    "dash",
+    "/bin/sh"
+  ],
+  "checks": [
+    "ice-check",
+    "ice-consent",
+    "rtc-message-limit yes/no",
+    "rtc-reset-pair yes/no"
+  ],
+  "log": "ref/os-transport/rtc-loader-proof.log",
+  "log_sha256": "121bf6160e469c02e67054dbd09f840b508f3d40aab02dbb4216dbf80fcee66e",
+  "scope": "Ordered module lists replace repeated import paths. No protocol behavior change; file-only checks. No new browser/native socket evidence."
+}

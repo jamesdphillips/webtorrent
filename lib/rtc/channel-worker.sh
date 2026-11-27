@@ -5,12 +5,13 @@ channel_worker_open() {
     channel_awk=ice_check_awk_exec;channel_reset=0
     case ${CHANNEL_ASSOC_MODE-active} in active|passive) ;; *) return 1 ;; esac
     case ${CHANNEL_APP_MODE-general} in
-        general) set -- -f "$LIB_DIR/sctp/rx.awk" -f "$LIB_DIR/sctp/reassemble.awk" -f "$LIB_DIR/sctp/rx-unordered.awk" \
-            -f "$LIB_DIR/sctp/forward-trim.awk" -f "$LIB_DIR/sctp/forward-receive.awk" \
-            -f "$LIB_DIR/sctp/send-state.awk" -f "$LIB_DIR/sctp/send-congestion.awk" -f "$LIB_DIR/sctp/send-retry.awk" \
-            -f "$LIB_DIR/sctp/send-sack.awk" -f "$LIB_DIR/sctp/send-receipt.awk" -f "$LIB_DIR/sctp/send-message.awk" \
-            -f "$LIB_DIR/sctp/send-abandon.awk" -f "$LIB_DIR/sctp/send-forward.awk" -f "$LIB_DIR/sctp/wfq.awk" -f "$ICE_ROOT/channel-app-schedule.awk" -f "$ICE_ROOT/channel-policy.awk" \
-            -f "$ICE_ROOT/channel-app-control.awk" -f "$ICE_ROOT/channel-app-queue.awk" -f "$ICE_ROOT/channel-app-send.awk" -f "$ICE_ROOT/channel-app-inbox.awk" -f "$ICE_ROOT/channel-shutdown-ack.awk"
+        general) set --
+            for channel_codec in rx reassemble rx-unordered forward-trim forward-receive send-state send-congestion send-retry send-sack send-receipt send-message send-abandon send-forward wfq;do
+                set -- "$@" -f "$LIB_DIR/sctp/$channel_codec.awk"
+            done
+            for channel_module in channel-app-schedule channel-policy channel-app-control channel-app-queue channel-app-send channel-app-inbox channel-shutdown-ack;do
+                set -- "$@" -f "$ICE_ROOT/$channel_module.awk"
+            done
             channel_awk=channel_reset_awk_exec
             case ${CHANNEL_STREAM_RESET-no} in yes) channel_reset=1;;no) ;;*) return 1;;esac
             case ${CHANNEL_PARTIAL_RELIABILITY-yes} in yes) channel_pr=1;;no) channel_pr=0;;*) return 1;;esac

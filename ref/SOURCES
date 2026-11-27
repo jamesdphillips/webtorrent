@@ -247,3 +247,5 @@ os-transport/rfc8841.txt: unchanged RFC8841, January2021, fetched 2026-11-27 fro
 os-transport/sctp-sdp-proof.json and sctp-sdp-*.log: local authored initial SDP port/message-size implementation and regression evidence on base30e2370. Records pin changed runtime/tests and raw logs. Native owned-loopback v2 transfers verify distinct SCTP ports, 512-byte limits and exact40000-byte output in I-DATA and DATA modes. Normative semantics remain RFC8841. No browser or public-network proof.
 
 os-transport/sctp-supervision-audit.json and webtorrent-idle-supervision-* files: local authored review and synthetic idle probe at0cf2e67. Primary requirements remain saved RFC8831 section6.2 and RFC9260 section8. Existing receive harness supplies controlled association state; this is not a live network peer. Exact files and limits are pinned in the audit.
+
+os-transport/rtc-loader-proof.json and rtc-loader-proof.log: local authored ordered-module reduction evidence on base204c6bd, with exact changed source hashes and both-shell checks. No new upstream source or network proof.

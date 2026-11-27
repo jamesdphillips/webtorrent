@@ -210,3 +210,5 @@ b38d1d702cffbad84c10e8ffc99cf32fe7624bc9189fa3ffdd68318de1f85011  ref/os-transpo
 9c66e4b387163100b21dbefa36e6dc1b445b3f2a4b8748ec465b49466879d3dd  ref/os-transport/webtorrent-idle-supervision-before.log
 9c66e4b387163100b21dbefa36e6dc1b445b3f2a4b8748ec465b49466879d3dd  ref/os-transport/webtorrent-idle-supervision-system-before.log
 c3b990b2fdab5ab72b624b9a69709d15785f36ecb6bbc533bfa793978244ce47  ref/os-transport/sctp-supervision-audit.json
+121bf6160e469c02e67054dbd09f840b508f3d40aab02dbb4216dbf80fcee66e  ref/os-transport/rtc-loader-proof.log
+9e67d8124a445036e246f10895c02bd83b616b9e58f4c33a03114e223e91323b  ref/os-transport/rtc-loader-proof.json
