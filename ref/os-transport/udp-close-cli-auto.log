@@ -1,0 +1,2 @@
+PASS: tracker-only torrent, two partial uTP peers, binary blocks, cross-file pieces
+PASS: CLI auto uTP download, concurrent partial peers, verified bytes, cross-file output

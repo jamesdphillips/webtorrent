@@ -402,3 +402,11 @@ e56e5c9a4444e58b8da7bf4418aec20335fba3e8e33deab380a1151a4679930f  ref/os-transpo
 0aa751523f117893a0c656764caa1080a9c07d4fa7c7e04f1e1401814b523ee7  ref/os-transport/tcp-retire-proof.json
 f0bb52e581d7bacd0011b4bc34fb1ed9c7d1ba9e62b0f6fdc9823f412a4d2e00  ref/os-transport/baseline-suite-proof.json
 f4d1a99997707f1b78bf9a24539e0a023827ea32071a12c34095113363426502  ref/os-transport/baseline-suite.log
+a96d15a3e72fc6534ef2fc8182aafa8bfd946f2acdb9cc7acf1cacbd4bbbf349  ref/os-transport/udp-close-after.log
+0f5c7cff58ae6de9ee8f067d4dbeaa8c14b8ccfe05e9c2b2c3485222239a7b21  ref/os-transport/udp-close-before.log
+18db04026f8b130561b58f87eb15c08f037a296852853455a0448f0bf6238434  ref/os-transport/udp-close-cli-auto.log
+d62ba64f2b161c4a5ee26afcf1de2d369bb4586593562feabb04975a42aac6db  ref/os-transport/udp-close-controller-sample.txt
+77dfbf978e713bbf84ec512196a43bdaa69bf2ef134208a10736fce109e58352  ref/os-transport/udp-close-interrupted-suite.log
+cc53ae5302470e1ee8a29fcb9442eed19ed923d3d6ffd2a0817d4518c5251c4c  ref/os-transport/udp-close-proof.json
+8430092dcb621a231876195f1693b257f0b65c763e366f2d6637b150d507848f  ref/os-transport/udp-close-signals.log
+8e2a47ed9a627efca74f52c44b5a24738a71fb926ed14e61c0e4e30e43dbbd71  ref/os-transport/udp-close-socket-sample.txt

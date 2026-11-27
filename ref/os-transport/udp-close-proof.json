@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-27",
+  "main_fix": "48385e0",
+  "integration_fix": "b117f9f",
+  "prior_runtime": "a91e1bc",
+  "change": "Close the private UDP control/output pipe descriptors before stopping and waiting for the reader/socket helper. No source byte growth, C change, timeout increase or protocol-policy change.",
+  "observed_hang": {
+    "session": 1135,
+    "exit": 143,
+    "termination": "Operator stopped verified owned utp-peer wrapper5393 after preserving state. This is an interrupted partial suite, not a pass. Remaining tracked process IDs were absent after teardown; a subsequent TERM to socket6015 found no process.",
+    "phase": "uTP CLI transfer had both correct20000-byte pieces in its private verified store, but output publication/cleanup did not finish.",
+    "preserved_payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+    "piece_sizes": [
+      20000,
+      20000
+    ],
+    "controller": 5997,
+    "socket": 6015,
+    "samples": "Controller spends sampled time in __wait4; its sole remaining child polls. lsof shows controller FD7 still holds the input FIFO read/write and FD8 reads output; helper FD0/1 use those FIFOs.",
+    "limits": "The native helper TERM disposition was not captured. Do not claim observed TERM immunity or a sole cause beyond the preserved wait/pipe ownership; the regression deliberately models a TERM-ignoring helper."
+  },
+  "regression": {
+    "before_exit": 1,
+    "after_exit": 0,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "cases": 4,
+    "scope": "Actual EXIT-trap cleanup, with/without a blocked reader. A TERM-ignoring helper exits through input EOF; descriptors close and all owned children retire before a one-second forced-release watchdog. Watchdog closes its own inherited pipe descriptors."
+  },
+  "integration_checks": [
+    {
+      "session": 29140,
+      "exit": 0,
+      "scope": "Exact formerly hung auto TCP-to-uTP CLI transfer: two partial peers, binary payload and cross-file output."
+    },
+    {
+      "session": 14550,
+      "exit": 0,
+      "scope": "Both-shell IPv4/IPv6 datagrams,50KiB payloads, endpoints, empty packets, clock, stale/current/wrapped deadlines and forced-uTP CLI transfer."
+    },
+    {
+      "session": 27507,
+      "exit": 0,
+      "scope": "Both-shell repeated-TERM uTP cleanup, contribution rules, hashes and quotas."
+    }
+  ],
+  "main_checks": {
+    "session": 79631,
+    "exit": 0,
+    "scope": "Promoted fix on main: constructor/EXIT cleanup, actual datagrams/deadlines, auto and forced-uTP CLI transfers, contribution rules and quotas. Main pre-change datagram.sh exactly matched the interrupted integration source."
+  },
+  "source_bytes": {
+    "main": 524392,
+    "integration": 558315,
+    "datagram_before": 2981,
+    "datagram_after": 2981
+  },
+  "c_bytes": 8191,
+  "interfaces": 4730,
+  "datagram_sha256": "fbfea16dda4e619a025f0824e54ca2d85b9fc2fec5fa05304b70fb9063fb590f",
+  "remaining": "Fresh complete quiet TCP integration suite and larger feature merge remain pending. Default-reset profile, independent browser/NAT and CLI WebRTC seeding coverage remain separate."
+}
