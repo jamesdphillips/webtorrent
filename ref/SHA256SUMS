@@ -255,3 +255,5 @@ aa606089b27a478ea05eea73f4bcee750b8e6c3e7b6e88b7fa5741524ea574f1  ref/os-transpo
 d7f6a9b965cbb62895b4639d4cde88a82274729834437f722c16a41af86dae2d  ref/os-transport/sctp-heartbeat-vector.json
 19ad2075ad7f997e9b6aec97c83f75ed52441dc2e5107abe87dd5aca520a866a  ref/os-transport/pad-codec-proof.json
 89fc3b8a7e19493ee8fd125953a0f1ebedabbfbe1f2cc8dbc1f1bb4554afcbbe  ref/os-transport/pad-final-checks.log
+41bfb9b5402d176f0ab646ead4dc915ee037afe2082ba3396c06370dc148ff71  ref/os-transport/block-layout-regression.log
+e658a989bfd59135bf3a9a16bb158a4503079760d1c9edbc06e45729f8fdc4e0  ref/os-transport/block-layout-proof.json

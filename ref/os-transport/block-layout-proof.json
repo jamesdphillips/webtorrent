@@ -1,0 +1,34 @@
+{
+  "date_utc": "2026-11-27T08:09:45.367503+00:00",
+  "base_revision": "f87cdfb",
+  "runtime_sha256": {
+    "lib/native/os-block.c": "7b41a03d5fa93566588adcd328b8deb2467d87118b2ddccce819760ae06dfa75",
+    "lib/native/os-block-runtime.h": "6c00b07b6944f741f3c4f28857ff5b1c7242a0f1c99a35cae8a2025465c4bfed"
+  },
+  "source_before": 524251,
+  "source_after": 524208,
+  "c_before": 8173,
+  "c_after": 8130,
+  "interfaces_after": 4556,
+  "native_session": 87599,
+  "exit": 0,
+  "shells": [
+    "dash",
+    "/bin/sh"
+  ],
+  "checks": [
+    "tcp",
+    "udp",
+    "dtls-handshake",
+    "dtls-ready",
+    "dtls-server"
+  ],
+  "log": "ref/os-transport/block-layout-regression.log",
+  "log_sha256": "41bfb9b5402d176f0ab646ead4dc915ee037afe2082ba3396c06370dc148ff71",
+  "abi_source": "ref/os-transport/Block-ABI-Apple.rst",
+  "abi_source_sha256": "dae05df25255bde727d03d6662609bce869e93e29e55208eb91b6088c067ba87",
+  "guard": "A typedef array bound rejects a structure size other than32 at compile time. Added after functional checks; successful shcc build confirms the guard without changing emitted runtime behavior.",
+  "checked_binary_sha256": "c29fea9f7ce19cf9642a986d6ca587cac0303bc6e69f47404c1f3e72bf121b9b",
+  "checked_binary_bytes": 72928,
+  "scope": "Same process-lifetime global Blocks layout, allocation, flags, function and descriptor values. Typed fields replace byte offsets; completion type stays void(self,unsigned char). C compiles only with sibling shcc. No new protocol or datagram metadata behavior yet."
+}

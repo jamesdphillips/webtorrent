@@ -1,0 +1,34 @@
+PASS: OS plaintext TCP, IPv4/IPv6, bound endpoints, opt-in readiness and exact duplex binary bytes
+PASS: bound OS UDP pipes, datagram boundaries, binary bytes, reply, bad frame
+/var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.zH4yLwRZ/client:
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 62460.40.78)
+	/System/Library/Frameworks/Network.framework/Versions/A/Network (compatibility version 1.0.0, current version 6681.41.1)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 5027.1.8)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+Transport binary bytes: 72928
+PASS: mutual OS DTLS, payload, rejected bad identities/fingerprints
+PASS: opt-in authenticated DTLS ready notice, payload order, bound mode and rejected pin
+PASS: OS DTLS listener 127.0.0.1 good
+PASS: OS DTLS listener 127.0.0.1 wrong-pin
+PASS: OS DTLS listener 127.0.0.1 no-certificate
+PASS: OS DTLS listener ::1 good
+PASS: OS DTLS listener ::1 wrong-pin
+PASS: OS DTLS listener ::1 no-certificate
+PASS: selected OS DTLS listener cases
+PASS: OS plaintext TCP, IPv4/IPv6, bound endpoints, opt-in readiness and exact duplex binary bytes
+PASS: bound OS UDP pipes, datagram boundaries, binary bytes, reply, bad frame
+/var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.SuvwP4SD/client:
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 62460.40.78)
+	/System/Library/Frameworks/Network.framework/Versions/A/Network (compatibility version 1.0.0, current version 6681.41.1)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 5027.1.8)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+Transport binary bytes: 72928
+PASS: mutual OS DTLS, payload, rejected bad identities/fingerprints
+PASS: opt-in authenticated DTLS ready notice, payload order, bound mode and rejected pin
+PASS: OS DTLS listener 127.0.0.1 good
+PASS: OS DTLS listener 127.0.0.1 wrong-pin
+PASS: OS DTLS listener 127.0.0.1 no-certificate
+PASS: OS DTLS listener ::1 good
+PASS: OS DTLS listener ::1 wrong-pin
+PASS: OS DTLS listener ::1 no-certificate
+PASS: selected OS DTLS listener cases
