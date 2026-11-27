@@ -12,8 +12,8 @@ clean(){
 }
 trap clean 0
 trap 'exit 143' HUP INT TERM
-KEEP_WORK=yes RTC_METADATA_SHELL=dash dash test/rtc-tcp-download.sh >"$work/one.log" 2>&1 &one=$!
-KEEP_WORK=yes RTC_METADATA_SHELL=/bin/sh /bin/sh test/rtc-tcp-download.sh >"$work/two.log" 2>&1 &two=$!
+KEEP_WORK=yes ICE_PEER_SHELL=dash RTC_METADATA_SHELL=dash dash test/rtc-tcp-download.sh >"$work/one.log" 2>&1 &one=$!
+KEEP_WORK=yes ICE_PEER_SHELL=/bin/sh RTC_METADATA_SHELL=/bin/sh /bin/sh test/rtc-tcp-download.sh >"$work/two.log" 2>&1 &two=$!
 result=0;wait "$one"||result=$?;one=
 [ "$result" = 0 ]||{ cat "$work/one.log";exit 1; }
 result=0;wait "$two"||result=$?;two=
