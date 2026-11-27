@@ -26,17 +26,22 @@ turn_lifetime_apply() {
 }
 turn_allocate() {
 	case $1 in 4) family=01;;6) family=02;;*) return 1;;esac
-	printf '25 11000000\n23 %s000000\n13 00000258\n32802 776562746f7272656e742d636c69\n' "$family" >"$turn_dir/operation"||return 1
+	rm -f "$turn_dir/df"||return 1;turn_df_offer=1
 	turn_redirect_hops=0;: >"$turn_dir/redirect-history"||return 1
 	while :;do
+		printf '25 11000000\n23 %s000000\n13 00000258\n32802 776562746f7272656e742d636c69\n' "$family" >"$turn_dir/operation"||return 1
+		[ "$turn_df_offer" = 0 ]||printf '26\n' >>"$turn_dir/operation"||return 1
 		if turn_call 3 "$turn_dir/operation";then break;fi
+		if [ "$turn_response_verified:$turn_status:$turn_unknown_df:$turn_df_offer" = yes:420:1:1 ];then turn_df_offer=0;continue;fi
 		turn_follow||return 1
+		turn_df_offer=1
 	done
 	turn_lifetime_apply||return 1
 	: >"$turn_dir/allocated"||return 1
 	if [ -z "$turn_relay" ]||[ -z "$turn_mapped" ]||[ "${turn_relay%%:*}" != "$1" ];then
 		turn_refresh 0||:;return 1
 	fi
+	[ "$turn_df_offer" = 0 ]||udp_df "$turn_dir/server" "$turn_dir/df"||return 1
 	printf '%s\n' "$turn_relay" >"$turn_dir/relay"&&printf '%s\n' "$turn_mapped" >"$turn_dir/mapped"&&: >"$turn_dir/allocated"
 }
 turn_refresh() {

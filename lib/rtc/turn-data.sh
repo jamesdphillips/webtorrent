@@ -32,15 +32,17 @@ turn_permission() {
     printf '%s\n' "$permission_until" >"$permission_file"
 }
 turn_send() {
-    [ "$#" -eq 2 ] && turn_permitted "$1" || return 1
+    case $#:${3-0} in 2:0|3:0) turn_to=$turn_dir/server;;3:1) turn_to=$turn_dir/df;[ -f "$turn_to" ]||return 1;;*) return 1;;esac
+    turn_permitted "$1" || return 1
     send_transaction=$(openssl rand -hex 12) || return 1
     turn_xor_attribute "$1" "$send_transaction" 18 >"$turn_dir/indication-attributes" || return 1
     [ "$(wc -c <"$2")" -le 65460 ] || return 1
     printf '19 %s\n' "$(turn_hex "$2")" >>"$turn_dir/indication-attributes" || return 1
+    [ "${3-0}" = 0 ]||printf '26\n' >>"$turn_dir/indication-attributes"||return 1
     turn_awk -v method=6 -v class=1 -v transaction="$send_transaction" -v integrity=no \
         -f "$ICE_ROOT/turn-wire.awk" "$turn_dir/indication-attributes" >"$turn_dir/indication" || return 1
     [ "$(wc -c <"$turn_dir/indication")" -le 65507 ] || return 1
-    turn_packet_send "$turn_dir/server" "$turn_dir/indication"
+    turn_packet_send "$turn_to" "$turn_dir/indication"
 }
 turn_store_data() {
     [ -f "$turn_dir/allocated" ] || return 0

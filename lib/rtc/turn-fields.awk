@@ -15,6 +15,8 @@ END{
 	for(key in a){
 		at=a[key];len=be_get(b,at+2,2)
 		if((key==6||key==20||key==21)&&(len<1||len>763))exit 1
+		if(key==10){if(!len||len%2)exit 1;for(i=0;i<len;i+=2)if(be_get(b,at+4+i,2)==26)unknown_df=1}
+		if(key==26&&len)exit 1
 		if(key==13&&len!=4)exit 1
 		if(key==32803){endpoint[key]=turn_plain_address(b,a,key);if(endpoint[key]=="")exit 1}
 		if(key==32771){domain=turn_domain(b,at+4,len);if(domain=="")exit 1}
@@ -27,6 +29,7 @@ END{
 		if(features==-2||(features>=32&&!(32770 in a)))exit 1
 	}
 	print "CLASS",c;print "METHOD",m;print "TRANSACTION",tx;print "STATUS",code
+	print "UNKNOWNDF",unknown_df+0
 	print "INTEGRITY",(28 in a?"sha256":8 in a?"sha1":"no")
 	for(key in a){
 		at=a[key];len=be_get(b,at+2,2);name=""

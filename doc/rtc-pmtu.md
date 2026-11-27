@@ -6,4 +6,4 @@ The interface MTU bounds search. DTLS payloads gain 28 bytes for IPv4/UDP or 48 
 
 Path changes and consent pauses invalidate probes. New paths reset congestion credit. [New DATA chunks](sctp-data-mtu.md) shrink; old TSNs retain their bytes and allow fragmentation. Probe losses do not charge peer-failure counters.
 
-[DATA-loss triggers](rtc-pmtu-blackhole.md) restart search. [Control budgets](rtc-control-mtu.md) bound reports. Relay probing remains open.
+[DATA-loss triggers](rtc-pmtu-blackhole.md) restart search. [Control budgets](rtc-control-mtu.md) bound reports. [Relay work](turn-df.md) remains open.

@@ -16,7 +16,7 @@ turn_base_out() {
 	if ! base_permitted;then turn_base_advance;return;fi
 	turn_permitted "$pending_peer"||return 0
 	dd if="$base/sending" bs=1 skip=28 2>/dev/null >"$base/output-body"||return 1
-	turn_send "$pending_peer" "$base/output-body"||return 1
+	turn_send "$pending_peer" "$base/output-body" "$(od -An -N1 -tu1 "$base/target" | awk 'NF{print int($1/128);exit}')"||return 1
 	turn_base_advance
 }
 turn_base_in() {

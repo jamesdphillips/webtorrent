@@ -15,9 +15,10 @@ turn_fields() {
     turn_awk -v method="${2-}" -v transaction="${3-}" -f "$ICE_ROOT/turn-fields.awk" "$turn_dir/bytes"
 }
 turn_load_fields() {
-    turn_status= turn_integrity=no turn_lifetime= turn_relay= turn_mapped= turn_peer= turn_data= turn_class= turn_have_data=no turn_alternate= turn_alt_domain=
+    turn_unknown_df=0 turn_status= turn_integrity=no turn_lifetime= turn_relay= turn_mapped= turn_peer= turn_data= turn_class= turn_have_data=no turn_alternate= turn_alt_domain=
     while read -r field value;do
         case $field in
+            UNKNOWNDF) turn_unknown_df=$value;;
             ALTERNATE) turn_alternate=$value;;DOMAIN) turn_alt_domain=$value;;
             STATUS) turn_status=$value;;INTEGRITY) turn_integrity=$value;;CLASS) turn_class=$value;;
             LIFETIME) turn_lifetime=$value;;RELAY) turn_relay=$value;;MAPPED) turn_mapped=$value;;

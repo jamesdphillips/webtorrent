@@ -89,3 +89,6 @@ udp_timeout() {
 		for(i=0;i<4;i++){printf "%c",n%256;n=int(n/256)}
 	}' >&7
 }
+udp_df() {
+ od -An -v -tu1 "$1" | awk '{for(i=1;i<=NF;i++)b[++n]=$i}END{if(n!=28)exit 1;b[1]=b[1]%128+128;for(i=1;i<=28;i++)printf "%c",b[i]}' >"$2"
+}

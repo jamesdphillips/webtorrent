@@ -34,7 +34,7 @@ turn_exchange() {
 		turn_load_fields "$turn_dir/fields"
 		case $turn_class in 2|3) ;;*) continue;;esac
 		if [ -z "$turn_keyhex" ];then
-			case $turn_status in 401|300) ;;*) continue;;esac
+			case $turn_status in 401|300) ;;420) [ "$turn_method:$turn_class:$turn_unknown_df" = 3:3:1 ]||continue;;*) continue;;esac
 		elif [ "$turn_integrity" != no ];then
 			[ "$turn_integrity" = "$turn_mac" ]||continue
 			turn_crypto auth "$turn_keyhex" "$turn_mac" <"$udp_dir/body" >"$turn_dir/authenticated"||continue
