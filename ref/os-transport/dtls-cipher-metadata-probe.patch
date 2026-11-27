@@ -1,0 +1,26 @@
+--- a/lib/native/dtls-verify.c
++++ b/lib/native/dtls-verify.c
+@@ -15,6 +15,7 @@
+ void dtls_verify(void *self,void *meta,void *trust,char *reply){
+ 	void *ref,*chain,*der;
+ 	char sum[32];
++	unsigned short info[2];
+ 	ref=sec_trust_copy_ref(trust);
+ 	chain=0;der=0;verified=0;
+ 	if(ref) chain=SecTrustCopyCertificateChain(ref);
+@@ -24,6 +25,7 @@
+ 		CC_SHA256(CFDataGetBytePtr(der),CFDataGetLength(der),sum);
+ 		verified=timingsafe_bcmp(sum,pin,32)==0;
+ 	}
++	if(verified){info[0]=sec_protocol_metadata_get_negotiated_tls_ciphersuite(meta);info[1]=sec_protocol_metadata_get_negotiated_tls_protocol_version(meta);io(5,info,4,1);}
+ 	os_complete(reply,verified);
+ 	if(der) CFRelease(der);
+ 	if(chain) CFRelease(chain);
+--- a/lib/native/os-security.h
++++ b/lib/native/os-security.h
+@@ -23,3 +23,5 @@
+ extern void *kSecImportExportPassphrase, *kSecImportToMemoryOnly;
+ extern void *kSecImportItemIdentity, *kCFBooleanTrue;
+ void sec_protocol_options_set_tls_server_name(void *, char *);
++unsigned short sec_protocol_metadata_get_negotiated_tls_ciphersuite(void *);
++unsigned short sec_protocol_metadata_get_negotiated_tls_protocol_version(void *);

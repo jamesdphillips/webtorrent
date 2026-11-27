@@ -1,0 +1,23 @@
+{
+  "date_utc": "2026-11-27T08:17:56.143846+00:00",
+  "base_revision": "8de10e0",
+  "session": 37834,
+  "exit": 0,
+  "shell": "dash",
+  "compiler": "unchanged sibling shcc -native via copied native build helper",
+  "production_runtime": "unchanged; prototype is isolated under /private/tmp",
+  "cipher_u16_hex": "c02c",
+  "version_u16_hex": "fefd",
+  "meaning": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384, DTLS1.2 per installed SecProtocolTypes.h",
+  "observations": [
+    "Both ordinary and bound IPv4 loopback mutual-certificate peers return the same four bytes from sec_protocol_metadata getters during accepted verification.",
+    "Both modes preserve four-byte readiness, exact binary ping/pong framing and clean client exit."
+  ],
+  "scope": "Prototype only. Does not test alternate suites, rejection side effects, browser peers, native C budget compliance, final encrypted datagram sizes or path discovery. Export is unconditional for verified peers in this prototype; a shipping contract still needs opt-in/authentication handling and quota work.",
+  "binary_sha256": "ed806fa553797fbc9a0813f22d95f1bab883de8acb8daab0c0fc0348a861da58",
+  "changed_source_sha256": {
+    "lib/native/dtls-verify.c": "afc212704b7dbe4e0567b74ed5ebae2599e09d3ffb110707de7febc2ce8d79f9",
+    "lib/native/os-security.h": "223fec1bde2b88fec0e4e07098073cced60e6945de0b1f5be11b86d6c0bc2bbc"
+  },
+  "metadata_sdk_header_sha256": "ac7b56a1b318d9278176cfde67cd43ac3396d88653b8efd252f7435e02286628"
+}
