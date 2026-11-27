@@ -1,0 +1,121 @@
+{
+  "date_utc": "2026-11-27T06:54:44.477769+00:00",
+  "base_revision": "4f199e9",
+  "runtime_base": "5a2095b",
+  "source_bytes": 524272,
+  "interfaces_bytes": 4371,
+  "c_bytes": 8173,
+  "runtime_sha256": {
+    "lib/native/datagram.c": "e3d7fd9d0cac99e4d7f13fe1ae8270d73de0c43bc8972558e5ea8d00fc42cdec",
+    "lib/native/dtls-client.c": "9b137ab54791a9b85d46749eca0bd6ad2bccf4d736caa9c6059e0734cd273eb3",
+    "lib/native/dtls-verify.c": "cce05e5a476a46ed53354f1b3edc1463d6305cfecaeef49d7448c2197f746e94",
+    "lib/native/os-block.c": "85bf35cb57b528dc2b7f23fe519af7f5c404ddb438290d50ccf9f4bdce588467",
+    "lib/native/os-io.c": "004ce9073f21f1bb66a466c2f2d5c38d1d961cf417fd857db14e7c8d418bf9d4",
+    "lib/native/os.h": "0bb2b40fc059f2c9e5b06f563ad5b2999fe85657a4a01f7730d263a18441acc1"
+  },
+  "removed_declaration_headers": [
+    "lib/native/os-block.h",
+    "lib/native/os-io.h"
+  ],
+  "fixture_sha256": {
+    "test/all.sh": "5316709692d32d60968331c920d64d08ff3143ee085041e25502b75f04eee4fd",
+    "test/datagram-df.sh": "fc5d82daafd985abe20dd9eadbeda645f58539e3168d9f53284761c1e7604222"
+  },
+  "after": {
+    "session": 63000,
+    "exit": 0,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "loopback_mtu": 16384,
+    "large_payload": 16640,
+    "families": [
+      "IPv4 via AF_INET6 mapped socket",
+      "IPv6"
+    ],
+    "checks": [
+      "flagged small binary delivery",
+      "normal oversized binary delivery",
+      "flagged oversized send dropped",
+      "current timeout tag retained after dropped send",
+      "next normal oversized send succeeds",
+      "following flagged small send succeeds",
+      "DF flag rejected on bind input"
+    ]
+  },
+  "before": {
+    "fixture_exit": 1,
+    "direct_native_exit": 4,
+    "native_revision": "5a2095b",
+    "native_sha256": "2bd9822d27859a6595d3e987104eae06d0fb4d879773b86ccf03a6db43a663ff",
+    "direct_ready_output_bytes": 32
+  },
+  "native_regression": {
+    "session": 32759,
+    "exit": 0,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "checks": [
+      "datagram",
+      "datagram-bind",
+      "datagram-deadline",
+      "datagram-time",
+      "datagram-dns",
+      "udp",
+      "tcp",
+      "dtls-handshake",
+      "dtls-ready",
+      "dtls-server",
+      "tls",
+      "tls-name"
+    ]
+  },
+  "compiler": {
+    "revision": "0b3a4886c6f144abb5329507ea3d717450402cc1",
+    "array_parser_sha256": "6ffae52cfd845db34829e33167f69c9e4106d91845101171b21714293486d539",
+    "policy": "Only the installed sibling shcc compiled native code. No compiler or package changes."
+  },
+  "implementation": "High bit of output address-length byte requests IPV6_DONTFRAG on the AF_INET6 carrier socket, including mapped IPv4. Strip flag before address validation; normal descriptor explicitly resets option. Preserve timer generation in z by reusing the no-longer-needed port variable. Buffer-option loop shares identical calls. Failed send results were already silently dropped; the helper now continues to service readable input in the same poll cycle. OS shim declarations are consolidated in os.h; algorithm code stays in C.",
+  "prototype_failure": "A65564-byte stack array was rejected by the installed shcc array-bound limit. The original checked heap allocation remains. The rejected draft stayed within C/source byte caps; no unsupported compiler or fallback was used.",
+  "scope": "Backend control prerequisite only. SCTP/DTLS carrier flag propagation, PMTU state/search, congestion/chunk integration, route epochs, blackhole recovery and outstanding retransmissions remain. No complete new default suite or browser/NAT/TURN interoperability result.",
+  "logs": {
+    "dash": {
+      "path": "ref/os-transport/datagram-df-dash.log",
+      "sha256": "a80ea3574d23ff49d4eba4796ee00cdefedee05669ae4107b368675c76bce528"
+    },
+    "system": {
+      "path": "ref/os-transport/datagram-df-system.log",
+      "sha256": "80facc3a877f989faa05f23168f97689ca70abbfafdaf55c339335a97c7f4980"
+    },
+    "before": {
+      "path": "ref/os-transport/datagram-df-before.log",
+      "sha256": "f2febd36ea4e0d9641f19ca6c169d6b8fec07f2691dd5d3fc4157460ad22b741"
+    },
+    "before-exit": {
+      "path": "ref/os-transport/datagram-df-before-exit.log",
+      "sha256": "2208ccc02f531df40f4c4d543a069e3aa15eed8344d1ec0acdf19b84b1248b69"
+    },
+    "stack-rejected": {
+      "path": "ref/os-transport/datagram-df-stack-rejected.log",
+      "sha256": "daac2d64982e36e8f61ccee7b9cc3a3407986ad921421d330b181d2058bd32ed"
+    },
+    "native": {
+      "path": "ref/os-transport/datagram-df-native.log",
+      "sha256": "dd6d0b2a18bb01ea42b8864f73aec6894efd14099dbd1ff63f4526851aaed5ea"
+    }
+  },
+  "final_checks": {
+    "session": 18085,
+    "exit": 0,
+    "checks": [
+      "contrib",
+      "check-project-quotas",
+      "git diff --check"
+    ],
+    "log": "ref/os-transport/datagram-df-final-checks.log",
+    "sha256": "d1e1dfcc150071a0ecab40394d893afce3a02b1fda06cc013a1ebed7128f6c61"
+  }
+}

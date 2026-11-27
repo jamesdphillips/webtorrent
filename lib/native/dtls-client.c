@@ -1,7 +1,6 @@
-#include "os-block.h"
+#include "os.h"
 #include "dtls.h"
 #include "os-network.h"
-#include "os-io.h"
 #include "os-security.h"
 void *queue,*conn,*verify_block,*rx,*done,*state;
 int failed,ready,tcp,notify;

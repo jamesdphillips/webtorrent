@@ -1,0 +1,2 @@
+PASS: IPv4/IPv6 per-packet DF, exact binary/large UDP, dropped oversized sends, timeout tags and flag reset (loopback MTU 16384, payload 16640)
+DF files: /tmp/webtorrent-datagram-df.RPwAXVm5

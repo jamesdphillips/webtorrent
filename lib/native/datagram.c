@@ -1,5 +1,5 @@
 #include "os-datagram.h"
-#include "os-io.h"
+#include "os.h"
 int map(char *a){
  if((a[1]!=2&&a[1]!=30)||a[0]!=(a[1]==2?16:28))return 0;
  if(a[1]==2){
@@ -44,7 +44,7 @@ int main(int argc,char **argv){
  fd=socket(30,tcp?1:2,0);if(fd<0)return 2;
  sz=1;if(tcp && setsockopt(fd,65535,4,&sz,4))return 2;
  sz=131072;
- if(setsockopt(fd,65535,4097,&sz,4)||setsockopt(fd,65535,4098,&sz,4))return 2;
+ for(z=4097;z<4099;z++)if(setsockopt(fd,65535,z,&sz,4))return 2;
  z=0;if(setsockopt(fd,41,27,&z,4))return 2;
  memset(buf,0,28);buf[0]=28;buf[1]=30;
  buf[2]=port/256;buf[3]=port%256;
@@ -68,7 +68,9 @@ int main(int argc,char **argv){
    if(n!=4)return 4;
    if(sz<=0){ z=sz;if(io(0,&ms,4,0)!=4||ms< -1)return 4;continue;}
    if(sz<28||sz>65563||io(0,buf,sz,0)!=sz)return 4;
-   if(!map(buf))return 4;memset(buf+4,0,4);if(sendto(fd,buf+28,sz-28,0,buf,28)!=sz-28) continue;
+   port=(buf[0]&128)!=0;buf[0]&=127;
+   if(setsockopt(fd,41,62,&port,4))return 2;
+   if(!map(buf))return 4;memset(buf+4,0,4);sendto(fd,buf+28,sz-28,0,buf,28);
   }
   if(fds[1].returned){
    memset(buf,0,28);len=28;

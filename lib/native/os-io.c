@@ -1,4 +1,4 @@
-#include "os-io.h"
+#include "os.h"
 int io(int fd,void *data,int sz,int out){
  char *buf;int at;long n;
  buf=data;at=0;

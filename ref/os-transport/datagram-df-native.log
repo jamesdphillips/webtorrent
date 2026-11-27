@@ -1,0 +1,48 @@
+PASS: IPv4/IPv6 UDP, 50 KiB binary datagrams, endpoints, empty messages, clock, deadlines
+PASS: exact IPv4/IPv6 binds, two-way binary/empty UDP, occupied endpoints and malformed bind records
+PASS: stale UDP timer records are ignored, current deadlines expire, and generations wrap
+PASS: IPv4/IPv6 socket arrival timestamps precede application delay; raw replies and normalized endpoints
+PASS: DNS first/all results, IPv4/IPv6 records, ports, and invalid mode
+PASS: bound OS UDP pipes, datagram boundaries, binary bytes, reply, bad frame
+PASS: OS plaintext TCP, IPv4/IPv6, bound endpoints, opt-in readiness and exact duplex binary bytes
+/var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.Vq6uOiwy/client:
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 62460.40.78)
+	/System/Library/Frameworks/Network.framework/Versions/A/Network (compatibility version 1.0.0, current version 6681.41.1)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 5027.1.8)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+Transport binary bytes: 72928
+PASS: mutual OS DTLS, payload, rejected bad identities/fingerprints
+PASS: opt-in authenticated DTLS ready notice, payload order, bound mode and rejected pin
+PASS: OS DTLS listener 127.0.0.1 good
+PASS: OS DTLS listener 127.0.0.1 wrong-pin
+PASS: OS DTLS listener 127.0.0.1 no-certificate
+PASS: OS DTLS listener ::1 good
+PASS: OS DTLS listener ::1 wrong-pin
+PASS: OS DTLS listener ::1 no-certificate
+PASS: selected OS DTLS listener cases
+PASS: OS TLS rejects a local untrusted certificate despite matching DTLS pin
+PASS: numeric-IP TLS sends the distinct peer name and retains OS trust despite DTLS credentials
+PASS: IPv4/IPv6 UDP, 50 KiB binary datagrams, endpoints, empty messages, clock, deadlines
+PASS: exact IPv4/IPv6 binds, two-way binary/empty UDP, occupied endpoints and malformed bind records
+PASS: stale UDP timer records are ignored, current deadlines expire, and generations wrap
+PASS: IPv4/IPv6 socket arrival timestamps precede application delay; raw replies and normalized endpoints
+PASS: DNS first/all results, IPv4/IPv6 records, ports, and invalid mode
+PASS: bound OS UDP pipes, datagram boundaries, binary bytes, reply, bad frame
+PASS: OS plaintext TCP, IPv4/IPv6, bound endpoints, opt-in readiness and exact duplex binary bytes
+/var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.KNMvYi8R/client:
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 62460.40.78)
+	/System/Library/Frameworks/Network.framework/Versions/A/Network (compatibility version 1.0.0, current version 6681.41.1)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 5027.1.8)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+Transport binary bytes: 72928
+PASS: mutual OS DTLS, payload, rejected bad identities/fingerprints
+PASS: opt-in authenticated DTLS ready notice, payload order, bound mode and rejected pin
+PASS: OS DTLS listener 127.0.0.1 good
+PASS: OS DTLS listener 127.0.0.1 wrong-pin
+PASS: OS DTLS listener 127.0.0.1 no-certificate
+PASS: OS DTLS listener ::1 good
+PASS: OS DTLS listener ::1 wrong-pin
+PASS: OS DTLS listener ::1 no-certificate
+PASS: selected OS DTLS listener cases
+PASS: OS TLS rejects a local untrusted certificate despite matching DTLS pin
+PASS: numeric-IP TLS sends the distinct peer name and retains OS trust despite DTLS credentials
