@@ -4,4 +4,4 @@ The private [ICE](glossary.md#ice) model separates [UDP](glossary.md#udp) and [T
 
 The [proof](../ref/os-transport/ice-tcp-core-proof.json) pins private files and base. Both shells pass 184 TCP and 3007 existing ICE assertions each. These are file-only checks. The CLI does not load the prototype and still offers UDP candidates.
 
-Before promotion: handle loss and fresh reconnect checks; bind [consent](glossary.md#consent), routing and [DTLS](glossary.md#dtls) to connections; integrate [SDP](glossary.md#sdp) and socket owners; prove live transfers; reduce source under quota. [Stream boundary](ice-tcp-stream.md) · [Wire writes](ice-tcp-frame.md) · [RFC 6544](../ref/os-transport/rfc6544.txt).
+The [loss follow-up](ice-tcp-loss.md) adds socket closure and fresh reconnect checks. Before promotion: integrate [SDP](glossary.md#sdp), live owners, routing and [DTLS](glossary.md#dtls); prove live transfers; reduce source under quota. [Stream boundary](ice-tcp-stream.md) · [Wire writes](ice-tcp-frame.md).

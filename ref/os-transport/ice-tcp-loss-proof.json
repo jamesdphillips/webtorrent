@@ -1,0 +1,94 @@
+{
+  "date": "2026-11-27",
+  "production_base": "0c9c548",
+  "runtime_base": "61c5633",
+  "prior_model_root": "/private/tmp/webtorrent-ice-tcp-core.wlxzieaw",
+  "prior_model_sha256_verified_before_copy": true,
+  "prototype_root": "/private/tmp/webtorrent-ice-tcp-loss.7iakwsq9",
+  "prototype_is_loaded_by_cli": false,
+  "session": 20908,
+  "exit": 0,
+  "command_from_project_root": "set -e; for runner in dash /bin/sh; do \"$runner\" /private/tmp/webtorrent-ice-tcp-loss.7iakwsq9/test/check.sh; \"$runner\" /private/tmp/webtorrent-ice-tcp-loss.7iakwsq9/test/loss-check.sh; done",
+  "tcp_assertions_per_shell": 793,
+  "existing_ice_and_consent_assertions_per_shell": 3060,
+  "shells": [
+    "dash",
+    "/bin/sh"
+  ],
+  "loss_reconnect_roles": [
+    "active",
+    "passive",
+    "so"
+  ],
+  "ice_roles": [
+    "controlling",
+    "controlled"
+  ],
+  "observations": [
+    "Connection loss withdraws its selected path, invalidates its valid records, drops only its pending transactions and queued work, and immediately closes its consent.",
+    "Other transports and owned TCP connections retain their transactions and queued work; closing an unused connection preserves the selected path and consent.",
+    "Active/SO reconnects queue a fresh check; passive reconnects wait without dialing or failing the checklist, then check after authenticated incoming activity.",
+    "Reused physical tuples and colliding old wire transaction IDs do not inherit old validation or nomination; replies on the old socket cannot validate the new one.",
+    "Consent initialization requires matching successful ICE response evidence for the exact owned socket and ICE generation.",
+    "A newly validated reconnect may establish separate consent within the original consent expiry; expired or revoked credentials require a new ICE generation.",
+    "Original consent expiry still applies if socket closure was detected earlier.",
+    "Both owner loss callbacks and socket-aware readiness stop consent; exact expiry wins over a simultaneous closure.",
+    "Registry exhaustion rejects before consuming a serial; released slots accept fresh IDs while old IDs remain unusable.",
+    "The largest exact serial 9007199254740991 retains its identity through ICE validation, confirmation evidence, consent and closure."
+  ],
+  "production_source_bytes": 524173,
+  "prototype_added_source_bytes": 6691,
+  "projected_source_bytes": 530864,
+  "projected_bytes_over_cap": 6576,
+  "production_interface_bytes": 4730,
+  "authored_c_bytes": 8191,
+  "c_changed": false,
+  "per_file_source_limit_satisfied": true,
+  "development_failures": [
+    {
+      "log": "/private/tmp/webtorrent-ice-tcp-loss-first.log",
+      "exit": 2,
+      "cause": "Standalone loss test omitted candidate-await.awk; the explicit test import was corrected. No runtime fix was inferred from that harness failure."
+    }
+  ],
+  "remaining": [
+    "Connect the private state model to live native active/passive socket owners and actual EOF/failure notifications.",
+    "Extend controller events, ownership lookup and packet dispatch with transport and connection identity.",
+    "Integrate TCP candidate SDP and mixed UDP/TCP checklist operation.",
+    "Carry connection identity through selected routing, consent adapter, DTLS and stream-specific PMTU policy.",
+    "Exercise loss and reconnect during a pending ICE restart while preserving the prior selected connection as required.",
+    "Prove live transfer, reconnect and restart with owned processes, then independent browser/NAT/TURN cases.",
+    "Remove at least the recorded excess source bytes before runtime promotion.",
+    "Complete remaining original-goal audit and current-tip full suite."
+  ],
+  "prototype_sha256": {
+    "lib/ice/consent.awk": "b5e7673b96c0f84da54691d27f85cde1c7365293c5b3309215dbdc4bce9ba8f0",
+    "lib/ice/check.sh": "2160c2fc562315eb23d00422e9864fdc6d405210765feadd7c77f9c1c77e6d8e",
+    "lib/rtc/candidate-await.awk": "81dfa375cb98b2182a55ecd7a30bb2ce9c7421e3265961341f213788b018e652",
+    "lib/ice/check/admit.awk": "fd002ac12e1f6faeafdb285b7f50d1a92b9ac5dcc45ef5f30e6dc6ad66aeca8b",
+    "lib/ice/check/transaction.awk": "b1e5003965926c9e00567d3b22a9d9c03ff087544cf67a1149c9a7dc5a767a79",
+    "lib/ice/check/receive.awk": "b73620709ed8028eab5c09c6f595c36f944dfcdac9c5fc52d58136704c3ed6aa",
+    "lib/ice/check/connection.awk": "b6a1f074754b16b44a8c9d6edc92459757ca7b52aeb3e675a873a21c03064c25",
+    "lib/ice/check/queue.awk": "45edc30a1b32b393588aacceb588c7e8d59bc0ef13e94570397e9b42a33a6a1f",
+    "lib/ice/check/remote.awk": "c43f83e84e7952132c9b91c0847793a96478f81fe86486b4c0a5cae0fe32050a",
+    "lib/ice/check/foundation.awk": "b3f4b55e429952a88aacab71035752f58a04081d9eb596041ce35e3c46af86e6",
+    "lib/ice/check/transport.awk": "83a36fa4b681283c0de1c23533530f41f1f9b212d97ffc3472f8a9c67cd91a6c",
+    "lib/ice/check/candidate.awk": "2f81e0167bfaa10bcc380aa8c1c107a55a570b71d979d4918e35f85618dfff17",
+    "lib/ice/check/connection-loss.awk": "b389afe74376d3ef16f67240c271247db448b71516a3141df10f36d26b49250b",
+    "lib/ice/check/bind.awk": "06499624af4a73c802b1e7a516ee80fa515375a03b3d20d0be79e775d68049c1",
+    "lib/ice/check/pairs.awk": "e444cb645bfe2e0abd28e10f6ab5259373ecc3ebc1ce6bb945118c0b8ce09dc4",
+    "lib/ice/check/valid.awk": "759803060f8e00018e0765ef411f07bdb6b46fc67630f6390149695174629caf",
+    "test/reliable.awk": "ff7bf2d75f285a2fba589d124d64757fbee7e84149d75fe80fb0c6069cc11479",
+    "test/connection.awk": "c14f201fc1d50c25961dc4fc88df8951071f74aaf4627ac7c24e5182cb4e9928",
+    "test/loss.awk": "20b65cfccdfe86515fa98d70b8cad1d9160909e73bb8427162c0e98811335554",
+    "test/loss-check.sh": "2d4bf0d650736ed3a1e3018cbfdc280b77607d98f3cb0999d886c62b1c32b8d9",
+    "test/consent-helper.awk": "1369bc9e426396434cfb9446b0ab2899e4be4b65045e2c096c4b6abf0c48a01d",
+    "test/consent.awk": "aff34b7508823abcc342ddec7d3adb0602854a2b21460b16e2665e42ca5dd123",
+    "test/limits.awk": "357fe41e38a73e9d54ef0b95776a98bb09f261fe252eafbdf8aa8dfd510e953a",
+    "test/transport.awk": "b8787f91ed223cc0d4d679311bf4cc49a0d7d1e57f2e12c72f3ee438ed0409ad",
+    "test/reuse.awk": "71427a44b79bbf9cacdc8c293fbf61f3e81151cba7195c744f8408d9ce270cf5",
+    "test/check.sh": "95c035a6c88fe2d0c25044998adf4aa0e154955d1cdae55e9bc472995a3131f9",
+    "test/reconnect.awk": "2f1f6044632babb288939b22b769a98b92310aa784bce7645885ffc413f0ce79",
+    "test/loss-helper.awk": "b7f19cc842b2ebf11fd8dbf06aeafe5899be1ff1bf74ccd290e4d9e56a8fb4b0"
+  }
+}

@@ -331,3 +331,5 @@ f98eb256301f24769fcc7c0fee32fff6fd5d82396a78744aecbb306ad56b1a42  ref/os-transpo
 991d3a007b5a9ae4d735790a9e5fdaf0849db60f10f309677124eccb8c9db7dd  ref/os-transport/ice-tcp-send-proof.json
 cdcd7a0bafc76ac6599b03502c3e5a56ba05417038bae2f97489d2c2e458e287  ref/os-transport/ice-tcp-core-prototype.log
 64904a79bad40025cae16e8e0971125046b4bc1443b541492f79519cef624f67  ref/os-transport/ice-tcp-core-proof.json
+85f94428a2252835f6e9adb6e82d6ba1d3731b02d2dfbcd6e2c7b4f020c4e37e  ref/os-transport/ice-tcp-loss-prototype.log
+8835f16ac6233b74dc7ff2e2e206495d29e28b1ff49da5fb6855b38b94af7ae3  ref/os-transport/ice-tcp-loss-proof.json
