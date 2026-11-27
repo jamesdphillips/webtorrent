@@ -75,12 +75,14 @@
   },
   "source_delta": 54,
   "source_total": 524269,
-  "source_limit": 524288,
+  "source_limit": 589824,
   "interfaces": 4730,
   "C_bytes": 8191,
   "limits": [
     "Final header-failure guard is covered by focused FIFO tests; broad/local checks precede it. No complete current suite pass.",
     "Private tracing and bounded carrier-batch investigation are separate from this greeting change.",
     "Timed uTP fixture failure and its watchdog cleanup remain to fix; parallel TCP metadata reliability remains open."
-  ]
+  ],
+  "owner_quota_commit": "50583ff",
+  "quota_note": "Owner raised the shared source/interface cap from524288 to589824 in50583ff while this checkpoint was being prepared."
 }
