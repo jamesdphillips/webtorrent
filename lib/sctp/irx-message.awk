@@ -1,5 +1,5 @@
 function sctp_irx_message(s,k,sid,u,mid,    head){
-	s["i-size",k]=0;s["i-high",k]=0;s["i-sid",k]=sid;s["i-order",k]=u;s["i-id",k]=mid;s["i-fragment",k]=""
+	s["i-size",k]=0;s["i-bytes",k]=0;s["i-high",k]=0;s["i-sid",k]=sid;s["i-order",k]=u;s["i-id",k]=mid;s["i-fragment",k]=""
 	head=s["i-head"];s["i-link",k]=head;if(length(head))s["i-prev",head]=k
 	s["i-head"]=k;s["i-count"]++
 }
@@ -7,7 +7,7 @@ function sctp_irx_drop(s,k,    previous,following,i,keys){
 	previous=s["i-prev",k];following=s["i-link",k]
 	if(length(previous))s["i-link",previous]=following;else s["i-head"]=following
 	if(length(following))s["i-prev",following]=previous
-	split("i-size i-high i-sid i-order i-id i-link i-prev i-begin i-end i-ppid i-delivered i-fragment",keys," ")
+	split("i-size i-high i-sid i-order i-id i-link i-prev i-begin i-end i-ppid i-delivered i-fragment i-bytes",keys," ")
 	for(i in keys)delete s[keys[i],k]
 	s["i-count"]--
 }
@@ -20,7 +20,7 @@ function sctp_irx_forget(s,t,revoke,keep,    k,fsn,i,bits,previous,following){
 	if(length(following))s["i-frag-prev",following]=previous
 	delete s["i-frag-prev",t];delete s["i-frag-next",t]
 	for(i=1;i<=s["len",t];i++)delete s["b",t,i]
-	s["used"]-=s["len",t];s["i-size",k]--;delete s["i-x",k,fsn]
+	s["i-bytes",k]-=s["len",t];s["used"]-=s["len",t];s["i-size",k]--;delete s["i-x",k,fsn]
 	delete s["len",t];delete s["sid",t];delete s["i-mid",t];delete s["i-u",t];delete s["i-fsn",t];delete s["i-flags",t]
 	if(bits>=2)delete s["i-begin",k]
 	if(bits%2)delete s["i-end",k]

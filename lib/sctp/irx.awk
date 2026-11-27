@@ -1,6 +1,7 @@
 # I-DATA payload, receipt and credit share one state. Validate CRC/tag first.
 function sctp_irx_init(s,first,streams,capacity,slots){
-	if(!sctp_uint(slots,1024)||slots<1||!sctp_rx_init(s,first,streams,capacity))return 0
+	if(!sctp_uint(slots,1024)||slots<1||!sctp_uint(capacity,4194304)||capacity<1||!sctp_rx_init(s,first,streams,(capacity>65536?65536:capacity)))return 0
+	s["capacity"]=capacity
 	s["idata"]=1;s["pr"]=0;s["i-slots"]=slots;s["i-count"]=0;s["i-head"]="";return 1
 }
 function sctp_irx_key(sid,u,mid){return sid SUBSEP u SUBSEP sprintf("%.0f",mid)}
@@ -34,6 +35,7 @@ function sctp_irx_put(s,p,at,n,    f,len,t,delta,k,u,sid,mid,fsn,old,i,freed,dro
 	if(len>s["capacity"])return 0
 	if(u32_delta(mid,sctp_irx_next(s,sid,u))>=2147483648)return -1
 	k=sctp_irx_key(sid,u,mid);new=!(("i-size",k) in s)
+	if(fsn>=65536||len>65536-(new?0:s["i-bytes",k]))return -1
 	if(!new){
 		if(s["i-delivered",k]||(("i-x",k,fsn) in s))return -1
 		if((("i-end",k) in s&&fsn>s["i-end",k])||(f["end"]&&s["i-high",k]>fsn))return -1
@@ -55,6 +57,6 @@ function sctp_irx_put(s,p,at,n,    f,len,t,delta,k,u,sid,mid,fsn,old,i,freed,dro
 	s["i-x",k,fsn]=t;s["i-size",k]++;if(fsn>s["i-high",k])s["i-high",k]=fsn
 	if(f["begin"]){s["i-begin",k]=1;s["i-ppid",k]=f["ppid"]}
 	if(f["end"])s["i-end",k]=fsn
-	s["used"]+=len;sctp_irx_receipt(s,t,delta)
+	s["i-bytes",k]+=len;s["used"]+=len;sctp_irx_receipt(s,t,delta)
 	return 1
 }
