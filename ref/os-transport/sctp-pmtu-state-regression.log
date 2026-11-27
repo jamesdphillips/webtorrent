@@ -1,0 +1,22 @@
+CHECK dash
+PASS: PMTU states, confirmed packet binding, stale/path rejection, losses, recovery and raise timer (127 checks)
+PASS: PMTU input atomicity, DF requirement, path budgets, deadline and nonce bounds (55 checks)
+PASS: PMTU simulated capacities, loss patterns, path changes and separate association counters (4110 checks)
+PASS: legacy heartbeat bytes, padded probe sizes, checksums, opaque fields and atomic argument rejection (14082 checks)
+PASS: production I-DATA receipt, I-FORWARD, inbox delivery and mixed-mode rejection (30 checks)
+PASS: production RE-CONFIG, deferred old/new messages, binary inbox notices, channel reuse and both MID resets (72 checks)
+PASS: production reset of a stream discovered after its request, empty generation and unaffected channel (50 checks)
+PASS: production DATA fallback, unordered receipt and I-FORWARD mode rejection (21 checks)
+PASS: SCTP idle probes, correlated ACKs, malformed requests, retry backoff, shared errors and shutdown (110 checks)
+PASS: production receive/reset notice files preserve binary payloads
+CHECK /bin/sh
+PASS: PMTU states, confirmed packet binding, stale/path rejection, losses, recovery and raise timer (127 checks)
+PASS: PMTU input atomicity, DF requirement, path budgets, deadline and nonce bounds (55 checks)
+PASS: PMTU simulated capacities, loss patterns, path changes and separate association counters (4110 checks)
+PASS: legacy heartbeat bytes, padded probe sizes, checksums, opaque fields and atomic argument rejection (14082 checks)
+PASS: production I-DATA receipt, I-FORWARD, inbox delivery and mixed-mode rejection (30 checks)
+PASS: production RE-CONFIG, deferred old/new messages, binary inbox notices, channel reuse and both MID resets (72 checks)
+PASS: production reset of a stream discovered after its request, empty generation and unaffected channel (50 checks)
+PASS: production DATA fallback, unordered receipt and I-FORWARD mode rejection (21 checks)
+PASS: SCTP idle probes, correlated ACKs, malformed requests, retry backoff, shared errors and shutdown (110 checks)
+PASS: production receive/reset notice files preserve binary payloads

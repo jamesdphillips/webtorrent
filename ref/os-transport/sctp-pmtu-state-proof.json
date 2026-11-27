@@ -1,0 +1,53 @@
+{
+  "date_utc": "2026-11-27T09:43:01.380397+00:00",
+  "base_revision": "031aac5",
+  "source_sha256": {
+    "lib/sctp/pmtu.awk": "aa5041a6ac5c6ddbfea7a6ca2de8f2ada8363153fc3a5a331eb1e6f66285d888",
+    "test/sctp-pmtu.sh": "3fdc03e37ada7bd4884d46dbbcdb15b0509372372e17cfab07e3681eb46be91a",
+    "test/sctp-pmtu-common.awk": "fd15812780bd632652d7a00762bcf15af4d7e3d936aa87bc52b708507a697f21",
+    "test/sctp-pmtu-states.awk": "0a7312438b19576e11036a0b557b34ac990982600c52a12383f947e3eaebb021",
+    "test/sctp-pmtu-bounds.awk": "f11e199c0eccc5e48195ebef09cf8df947959c4c546129faafb39ccf3e44649d",
+    "test/sctp-pmtu-model.awk": "ef1b5299a82e2d24f5ab8bd8aa2406d00bd9916787c43957d8afb7458b86a2a2",
+    "test/all.sh": "934e5fda132b080fa5ff1450abfbc07a2c535a71dee61fc718ac204d3e2abdc2"
+  },
+  "normative_source": "ref/os-transport/rfc8899.txt",
+  "normative_sha256": "174304cb9fc263675a59666cd91d8e3564c25aac858509bbda5d099dcc05f889",
+  "session": 68170,
+  "exit": 0,
+  "shells": [
+    "dash",
+    "/bin/sh"
+  ],
+  "pmtu_checks_per_shell": {
+    "states": 127,
+    "bounds": 55,
+    "capacity_loss_model": 4110
+  },
+  "model": {
+    "capacity_values": 13,
+    "loss_patterns_per_capacity": 4,
+    "seed": 19,
+    "maximum_steps_per_case": 32,
+    "network_traffic": "none; deterministic delivery model"
+  },
+  "states": [
+    "BASE",
+    "SEARCHING",
+    "SEARCH_COMPLETE",
+    "ERROR",
+    "DISABLED"
+  ],
+  "policy": "SCTP byte budgets, configurable min/base/max at each path epoch,25% bounded default growth, optional caller search sizes,3 consecutive losses,16..60second probe timeout and600second raise interval. No SCTP confirmation timer. Reaching configured maximum suppresses needless raise probes. Base failure probes minimum; failed minimum disables; renewed connectivity may restart.",
+  "confirmation": "An attempt needs a current epoch, fresh pending integer token, a matching DF1 full-packet report and a timely ACK. Non-DF copies or conflicting valid size reports disable probing and invalidate the token. Tokens never wrap; path/recovery operations preserve their counter.",
+  "wire_checks": "Synthetic real heartbeat/PAD and ACK CRC checks, including a53-bit token round trip, prove codec compatibility. They are not network probes.",
+  "source_bytes": 524285,
+  "interfaces_bytes": 4730,
+  "c_bytes": 8191,
+  "scope": "Prototype library and default test registration only. No production imports or behavior enabled. Actual DTLS record correlation, final IP/relay header accounting, carrier DF control, data-chunk/cwnd adaptation and blackhole detection wiring remain open. No live PMTU, new browser/NAT/TURN or full default-suite claim.",
+  "integration_contract": [
+    "Initialize only after SCTP connectivity; translate route/interface and encapsulation constraints into SCTP-byte budgets. Recompute them for a newer path epoch.",
+    "Bind each attempt ID to a distinct opaque heartbeat nonce and the exact outgoing encrypted record. Check the complete returned nonce before calling ack.",
+    "DF1 is a transport guarantee for every relevant datagram leg, not a request to bypass capability checks. Measure full packet size and disable on ambiguous record mapping or uncontrolled copies before accepting an ACK.",
+    "Keep failed size probes separate from association failures. Preserve immutable old TSNs with ordinary fragmentation allowed, and limit only newly issued chunks to the revised budget."
+  ]
+}

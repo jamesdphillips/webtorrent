@@ -286,3 +286,5 @@ b2d3c64d2def00b7b0f90be5765a58b6f73b1366c08cc1b8491bd0a331045095  ref/os-transpo
 ad1d930db38540f7c8bdf94f646b27618cefcebdf2ff8196ec2697099767f5fc  ref/os-transport/send-completion-error.log
 90afce908b884258814f04a08f9c80e4b57be74d55e22771c977fa58fa17107d  ref/os-transport/send-completion-imports.txt
 3e3054a1bc4c824cca9ea4b7d9c6fa05974a1e004c9b596aad0b27177a55ccc9  ref/os-transport/send-completion-proof.json
+1fe574650d57c186ab7092ec1bb7f07863124d198e65a7645abba9ba559089ca  ref/os-transport/sctp-pmtu-state-regression.log
+e0e3c54613f6a38fab44718ec26be45fae4ed73145fdb72f9d18ae7f52f38235  ref/os-transport/sctp-pmtu-state-proof.json
