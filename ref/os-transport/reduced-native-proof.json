@@ -1,0 +1,107 @@
+{
+  "date_utc": "2026-11-27T05:01:54Z",
+  "runtime_revision": "56702ca",
+  "tool_session": 81677,
+  "exit": 0,
+  "manifest": {
+    "path": "ref/os-transport/reduced-native-files.sha256",
+    "sha256": "dd52ca5469e23e90c5cb063cd0ad4e88f0f971d6fae81a1f3acf53f131b72c55",
+    "files": 684
+  },
+  "cost": {
+    "source_bytes": 522833,
+    "source_limit": 524288,
+    "source_headroom": 1455,
+    "interfaces_bytes": 4389,
+    "c_bytes": 8168
+  },
+  "runs": [
+    {
+      "case": "idata",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-rtc-magnet.R0ctAz9g",
+      "peer_policy": "Default settings on both peers",
+      "payload_bytes": 40000,
+      "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "log": {
+        "path": "ref/os-transport/reduced-native-idata.log",
+        "sha256": "9111d5ac847a026b0f1d72552c4e1fa2d09524e2d505e8ed5882e190513c20fd"
+      },
+      "phases": [
+        {
+          "phase": 1,
+          "interleaving": 1,
+          "partial_reliability": 1,
+          "stream_reset": 0,
+          "owner_statuses": [
+            0,
+            0
+          ],
+          "channel_state": "CLOSED",
+          "shutdown_markers": true,
+          "pong_and_stopped": true
+        },
+        {
+          "phase": 2,
+          "interleaving": 1,
+          "partial_reliability": 1,
+          "stream_reset": 0,
+          "owner_statuses": [
+            0,
+            0
+          ],
+          "channel_state": "CLOSED",
+          "shutdown_markers": true,
+          "pong_and_stopped": true
+        }
+      ]
+    },
+    {
+      "case": "fallback",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-rtc-magnet.A6DgoK5C",
+      "peer_policy": "Local interleaving enabled; answerer explicitly declines",
+      "payload_bytes": 40000,
+      "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "log": {
+        "path": "ref/os-transport/reduced-native-fallback.log",
+        "sha256": "393170a95e5615942d7f4117eef1d33680de6a8fc4ee390628ab15d23bf02493"
+      },
+      "phases": [
+        {
+          "phase": 1,
+          "interleaving": 0,
+          "partial_reliability": 1,
+          "stream_reset": 0,
+          "owner_statuses": [
+            0,
+            0
+          ],
+          "channel_state": "CLOSED",
+          "shutdown_markers": true,
+          "pong_and_stopped": true
+        },
+        {
+          "phase": 2,
+          "interleaving": 0,
+          "partial_reliability": 1,
+          "stream_reset": 0,
+          "owner_statuses": [
+            0,
+            0
+          ],
+          "channel_state": "CLOSED",
+          "shutdown_markers": true,
+          "pong_and_stopped": true
+        }
+      ]
+    }
+  ],
+  "verification_scope": "Uninterrupted full suite on88a042f, followed by changed-module both-shell checks, full-buffer stress and reset/reuse, then sequential native default/fallback transfers on reduced runtime56702ca. No second uninterrupted full-suite run on the reduced tip or independent browser/NAT/TURN claim.",
+  "related": [
+    "interleave-default-proof.json",
+    "dcep-share-proof.json",
+    "array-clear-proof.json",
+    "sctp-reset-pair-proof.json"
+  ]
+}
