@@ -1,0 +1,8 @@
+{
+  "runtime_revision": "5a2095b",
+  "fixture": "real heartbeat pair q7v4gPHv, side a, first HEARTBEAT",
+  "source_proof": "sctp-heartbeat-proof.json",
+  "wire_hex": "13881388ae98fe7a6d5548470400001400010010000000001a0d735a3aa59c6d",
+  "wire_sha256": "6e4841d40efdbda5be10a4658b391ae2d5301d96c28c8c5a01698746bdb43037",
+  "scope": "Filtered SCTP header and opaque heartbeat info only. No IP endpoint, cookie, credentials or application bytes."
+}

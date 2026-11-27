@@ -1,0 +1,28 @@
+PASS: legacy heartbeat bytes, padded probe sizes, checksums, opaque fields and atomic argument rejection (14082 checks)
+PASS: production I-DATA receipt, I-FORWARD, inbox delivery and mixed-mode rejection (30 checks)
+PASS: production RE-CONFIG, deferred old/new messages, binary inbox notices, channel reuse and both MID resets (72 checks)
+PASS: production reset of a stream discovered after its request, empty generation and unaffected channel (50 checks)
+PASS: production DATA fallback, unordered receipt and I-FORWARD mode rejection (21 checks)
+PASS: SCTP idle probes, correlated ACKs, malformed requests, retry backoff, shared errors and shutdown (110 checks)
+PASS: production receive/reset notice files preserve binary payloads
+PASS: production weighted queue, I-DATA fragments, flow-limited FSNs, metadata retirement and DATA fallback (20578 checks)
+PASS: production immutable retry, blocked allocation and scheduled-message expiry (2088 checks)
+PASS: production DCEP priorities, control MIDs, ordered/unordered counters and wrap (41 checks)
+PASS: dash heartbeat reactors survive 12 idle rounds, deliver binary bytes, then abort a blackholed peer (yes interleaving)
+Heartbeat files: /tmp/webtorrent-heartbeat-pair.28xj76wM
+PASS: dash heartbeat reactors survive 12 idle rounds, deliver binary bytes, then abort a blackholed peer (no interleaving)
+Heartbeat files: /tmp/webtorrent-heartbeat-pair.FCrAj2KQ
+PASS: uTP IPv4/IPv6 duplex byte streams, real handshake, retained delivery, FINs, and EOF
+Kept /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-utp-stream.x83tc7Tt
+PASS: uTP IPv4/IPv6 fast and timed loss recovery, retained payloads, ordered bytes, FIN acknowledgment
+PASS: legacy heartbeat bytes, padded probe sizes, checksums, opaque fields and atomic argument rejection (14082 checks)
+PASS: production I-DATA receipt, I-FORWARD, inbox delivery and mixed-mode rejection (30 checks)
+PASS: production RE-CONFIG, deferred old/new messages, binary inbox notices, channel reuse and both MID resets (72 checks)
+PASS: production reset of a stream discovered after its request, empty generation and unaffected channel (50 checks)
+PASS: production DATA fallback, unordered receipt and I-FORWARD mode rejection (21 checks)
+PASS: SCTP idle probes, correlated ACKs, malformed requests, retry backoff, shared errors and shutdown (110 checks)
+PASS: production receive/reset notice files preserve binary payloads
+PASS: production weighted queue, I-DATA fragments, flow-limited FSNs, metadata retirement and DATA fallback (20578 checks)
+PASS: production immutable retry, blocked allocation and scheduled-message expiry (2088 checks)
+PASS: production DCEP priorities, control MIDs, ordered/unordered counters and wrap (41 checks)
+Heartbeat files: /tmp/webtorrent-heartbeat-pair.ayfqQKBb

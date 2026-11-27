@@ -1,0 +1,315 @@
+{
+  "date_utc": "2026-11-27T07:51:12.407698+00:00",
+  "base_revision": "ddd9f56",
+  "fixture_sha256": "ed0e31164ec61f911125eff3e9f73216731eee1c8e9767c1d37f496cc4a3bb28",
+  "initial_failure": {
+    "session": 24649,
+    "exit": 1,
+    "root": "/tmp/webtorrent-heartbeat-pair.ayfqQKBb",
+    "after_cleanup_owners": [
+      143,
+      1
+    ],
+    "final_packets": "Both sides later show23 heartbeats,12 ACKs and1 ABORT. The fixture failed before waiting for owners."
+  },
+  "controlled_before": {
+    "session": 30427,
+    "exit": 1,
+    "root": "/tmp/webtorrent-heartbeat-pair.SMTv6mPs",
+    "driver_sha256": "ef0ae7efd2f55b1ce0781bccd76ada527c404db87b1b1e9dd5cb7d6b458f6716",
+    "injection": "Test-only channel_abort pauses0.2seconds after close marker, before final stats/output/ready publication. Other runtime files link to the candidate.",
+    "channel_packet_sha256": "f6c53bbaa5ffbe7ddb401b493d264602377eb546fc097b7fc9addbf322c55077"
+  },
+  "controlled_after": {
+    "session": 59127,
+    "exit": 0,
+    "cases": [
+      {
+        "shell": "dash",
+        "interleaving": "yes",
+        "root": "/tmp/webtorrent-heartbeat-pair.zlSx13cG",
+        "sides": {
+          "a": {
+            "owner_status": 1,
+            "state": "CLOSED",
+            "heartbeats": 23,
+            "acks": 12,
+            "aborts": 1,
+            "actors": [
+              "7628",
+              "7630",
+              "7606"
+            ]
+          },
+          "b": {
+            "owner_status": 1,
+            "state": "CLOSED",
+            "heartbeats": 23,
+            "acks": 12,
+            "aborts": 1,
+            "actors": [
+              "7629",
+              "7631",
+              "7605"
+            ]
+          }
+        }
+      },
+      {
+        "shell": "/bin/sh",
+        "interleaving": "yes",
+        "root": "/tmp/webtorrent-heartbeat-pair.pkx5PejG",
+        "sides": {
+          "a": {
+            "owner_status": 1,
+            "state": "CLOSED",
+            "heartbeats": 23,
+            "acks": 12,
+            "aborts": 1,
+            "actors": [
+              "13299",
+              "13302",
+              "13272"
+            ]
+          },
+          "b": {
+            "owner_status": 1,
+            "state": "CLOSED",
+            "heartbeats": 23,
+            "acks": 12,
+            "aborts": 1,
+            "actors": [
+              "13300",
+              "13301",
+              "13273"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "main_rtc_after": {
+    "session": 27354,
+    "exit": 0,
+    "rtc_revision": "b0298dc",
+    "cases": [
+      {
+        "shell": "dash",
+        "interleaving": "yes",
+        "root": "/tmp/webtorrent-heartbeat-pair.8o7niuac",
+        "sides": {
+          "a": {
+            "owner_status": 1,
+            "state": "CLOSED",
+            "heartbeats": 23,
+            "acks": 12,
+            "aborts": 1,
+            "actors": [
+              "74835",
+              "74837",
+              "74811"
+            ]
+          },
+          "b": {
+            "owner_status": 1,
+            "state": "CLOSED",
+            "heartbeats": 23,
+            "acks": 12,
+            "aborts": 1,
+            "actors": [
+              "74834",
+              "74836",
+              "74810"
+            ]
+          }
+        }
+      },
+      {
+        "shell": "/bin/sh",
+        "interleaving": "yes",
+        "root": "/tmp/webtorrent-heartbeat-pair.zJj99TvS",
+        "sides": {
+          "a": {
+            "owner_status": 1,
+            "state": "CLOSED",
+            "heartbeats": 23,
+            "acks": 12,
+            "aborts": 1,
+            "actors": [
+              "80280",
+              "80282",
+              "80252"
+            ]
+          },
+          "b": {
+            "owner_status": 1,
+            "state": "CLOSED",
+            "heartbeats": 23,
+            "acks": 12,
+            "aborts": 1,
+            "actors": [
+              "80279",
+              "80281",
+              "80253"
+            ]
+          }
+        }
+      }
+    ],
+    "scope": "RTC files from unchanged main; other libraries from candidate. The ordinary heartbeat bytes match the saved legacy vector."
+  },
+  "normal_after": {
+    "session": 51738,
+    "exit": 0,
+    "cases": [
+      {
+        "shell": "dash",
+        "interleaving": "yes",
+        "root": "/tmp/webtorrent-heartbeat-pair.S5Mqraoi",
+        "sides": {
+          "a": {
+            "owner_status": 1,
+            "state": "CLOSED",
+            "heartbeats": 23,
+            "acks": 12,
+            "aborts": 1,
+            "actors": [
+              "14593",
+              "14595",
+              "14537"
+            ]
+          },
+          "b": {
+            "owner_status": 1,
+            "state": "CLOSED",
+            "heartbeats": 23,
+            "acks": 12,
+            "aborts": 1,
+            "actors": [
+              "14594",
+              "14598",
+              "14539"
+            ]
+          }
+        }
+      },
+      {
+        "shell": "dash",
+        "interleaving": "no",
+        "root": "/tmp/webtorrent-heartbeat-pair.qaH4bz8K",
+        "sides": {
+          "a": {
+            "owner_status": 1,
+            "state": "CLOSED",
+            "heartbeats": 23,
+            "acks": 12,
+            "aborts": 1,
+            "actors": [
+              "24388",
+              "24390",
+              "24365"
+            ]
+          },
+          "b": {
+            "owner_status": 1,
+            "state": "CLOSED",
+            "heartbeats": 23,
+            "acks": 12,
+            "aborts": 1,
+            "actors": [
+              "24387",
+              "24389",
+              "24364"
+            ]
+          }
+        }
+      },
+      {
+        "shell": "/bin/sh",
+        "interleaving": "yes",
+        "root": "/tmp/webtorrent-heartbeat-pair.jmpecMOd",
+        "sides": {
+          "a": {
+            "owner_status": 1,
+            "state": "CLOSED",
+            "heartbeats": 23,
+            "acks": 12,
+            "aborts": 1,
+            "actors": [
+              "45453",
+              "45455",
+              "45426"
+            ]
+          },
+          "b": {
+            "owner_status": 1,
+            "state": "CLOSED",
+            "heartbeats": 23,
+            "acks": 12,
+            "aborts": 1,
+            "actors": [
+              "45452",
+              "45454",
+              "45425"
+            ]
+          }
+        }
+      },
+      {
+        "shell": "/bin/sh",
+        "interleaving": "no",
+        "root": "/tmp/webtorrent-heartbeat-pair.rJfbS5H2",
+        "sides": {
+          "a": {
+            "owner_status": 1,
+            "state": "CLOSED",
+            "heartbeats": 23,
+            "acks": 12,
+            "aborts": 1,
+            "actors": [
+              "51228",
+              "51230",
+              "51200"
+            ]
+          },
+          "b": {
+            "owner_status": 1,
+            "state": "CLOSED",
+            "heartbeats": 23,
+            "acks": 12,
+            "aborts": 1,
+            "actors": [
+              "51227",
+              "51229",
+              "51201"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "change": "Wait for both owned workers and their expected failure exits before reading final state and emitted ABORT counts. Existence of a close marker alone does not establish that output/stat files have finished publishing.",
+  "scope": "Test fixture only. Controlled delay is not shipped in runtime. Candidate runtime hashes and codec checks are recorded in pad-codec-proof.json.",
+  "logs": {
+    "initial": {
+      "path": "ref/os-transport/pad-initial.log",
+      "sha256": "6c554dfd58f036542dd1d8c2121c58f17e25491fcaab4a2f1266d67fbc99c8ac"
+    },
+    "before-delay": {
+      "path": "ref/os-transport/pad-before-delay.log",
+      "sha256": "103d813ec4dfd3c0948c310d8ab577ad067c76c2b67e81b69eeed5e4ea994c35"
+    },
+    "after-delay": {
+      "path": "ref/os-transport/pad-after-delay.log",
+      "sha256": "3286d231b6ea581e310dc9ff8f55a237477717c3f264d7f299a25debf7b7349b"
+    },
+    "baseline": {
+      "path": "ref/os-transport/pad-baseline.log",
+      "sha256": "4369e57d025da3e5006b972a096089ac07c4828c90a44b1d80259c8fae527fff"
+    },
+    "regressions": {
+      "path": "ref/os-transport/pad-regressions.log",
+      "sha256": "879e350d5d9d05d7e93d253fd98d8d02c236be389031315b5f74a051ecde090f"
+    }
+  }
+}

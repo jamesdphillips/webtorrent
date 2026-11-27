@@ -1,0 +1,87 @@
+{
+  "date_utc": "2026-11-27T07:51:12.429887+00:00",
+  "base_revision": "ddd9f56",
+  "status": "Validated candidate before implementation commit",
+  "runtime_sha256": {
+    "lib/rtc/channel-heartbeat.awk": "fbf077c5b33426815c976e28f9fdbdb0405c7382090b2a1381253a571bde2e7b",
+    "lib/rtc/channel-worker.sh": "37f936d44c085759eff46b284711859abf8c20b9f2ae58167bbb5582f276c801",
+    "lib/utp/stream-pipes.sh": "6d840d75268f91ccc63430c61487d58be66489267dc962c207dd7c6f03b26866",
+    "lib/ws/event.awk": "9139b17cba6a978b514d7ac461a5074327a377f0506fca714b7c2e6fb106d29e",
+    "lib/sctp/heartbeat.awk": "dc7637ca0ad3fb0945c66fd5ee3c2d6e368b376646dd72b2d52dd9e376077fa1"
+  },
+  "fixture_sha256": {
+    "test/all.sh": "2585ec1d0129aeb0c6714a673ac531cd1aeeb05d38ea931199c72580152de1aa",
+    "test/rtc-heartbeat-pair.sh": "ed0e31164ec61f911125eff3e9f73216731eee1c8e9767c1d37f496cc4a3bb28",
+    "test/rtc-receive-heartbeat.awk": "35deb3aee9443aeed51c9757efba60c1225b1b8ff13ba809b1edee556e022aec",
+    "test/rtc-receive.sh": "580bccf1c51d48af62923e31e761cfb16d3a6df4e31e36a6671b107cf4229dba",
+    "test/rtc-sender.sh": "55d13d46d6b17d411a3e3b6356fe86fc1e38452d1b8ce1461f53624165dea174",
+    "test/sctp-heartbeat.sh": "6a6914df3056428cf11af1eb0888f5520dac8d9db5651bfbe6ea095596796d43",
+    "test/sctp-heartbeat.awk": "a26f7579e29610700c7724210547fe92badc3aa86dd4a1d723e830a231c63d41"
+  },
+  "source_bytes": 524251,
+  "interfaces_bytes": 4371,
+  "c_bytes": 8173,
+  "wire_checks_per_shell": 14082,
+  "receiver_heartbeat_checks_per_shell": 110,
+  "regression": {
+    "session": 51738,
+    "exit": 0,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "checks": [
+      "sctp-heartbeat",
+      "rtc-receive",
+      "rtc-sender",
+      "rtc-heartbeat-pair yes/no",
+      "utp-stream",
+      "utp-loss"
+    ]
+  },
+  "native_ws": {
+    "session": 7689,
+    "exit": 0,
+    "cases": [
+      {
+        "shell": "dash",
+        "root": "/tmp/webtorrent-rtc-magnet.5AVX4wFb",
+        "metadata_bytes": 20172,
+        "metadata_sha256": "24bb9d4ba02aa0e75856e3c7bb11c8508a4f491339f295fb5223cfa9266cb618",
+        "owners": [
+          0,
+          0
+        ],
+        "state": "CLOSED",
+        "shutdown_and_pong": true
+      },
+      {
+        "shell": "system",
+        "root": "/tmp/webtorrent-rtc-magnet.K0A7DiBw",
+        "metadata_bytes": 20172,
+        "metadata_sha256": "24bb9d4ba02aa0e75856e3c7bb11c8508a4f491339f295fb5223cfa9266cb618",
+        "owners": [
+          0,
+          0
+        ],
+        "state": "CLOSED",
+        "shutdown_and_pong": true
+      }
+    ]
+  },
+  "scope": "Padded HEARTBEAT wire encoding and normal heartbeat sharing only. Target counts SCTP bytes, not final IP size. PATH/DTLS/UDP overhead must be accounted by the eventual probing owner. No PMTU state/search/recovery implementation or fresh browser/NAT/TURN claim. \u00b5TP import order is preserved; WebSocket event clearing shares the existing byte helper.",
+  "logs": {
+    "regressions": {
+      "path": "ref/os-transport/pad-regressions.log",
+      "sha256": "879e350d5d9d05d7e93d253fd98d8d02c236be389031315b5f74a051ecde090f"
+    },
+    "native-dash": {
+      "path": "ref/os-transport/pad-native-dash.log",
+      "sha256": "0f43bb743649c86d821823bcb3b0722b55bb72aca2be01cffff7ef44ecbf172d"
+    },
+    "native-system": {
+      "path": "ref/os-transport/pad-native-system.log",
+      "sha256": "aa606089b27a478ea05eea73f4bcee750b8e6c3e7b6e88b7fa5741524ea574f1"
+    }
+  }
+}

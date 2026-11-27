@@ -1,7 +1,7 @@
 set -eu
 LC_ALL=C;export LC_ALL
 cd "$(dirname "$0")/.."
-LIB_DIR=$PWD/lib;ICE_ROOT=$LIB_DIR/rtc;export LIB_DIR ICE_ROOT
+LIB_DIR=$PWD/lib;ICE_ROOT=${RTC_HB_RUNTIME-$LIB_DIR/rtc};export LIB_DIR ICE_ROOT
 . "$LIB_DIR/native/build-datagram.sh"
 . "$LIB_DIR/core/clock.sh"
 . "$LIB_DIR/core/children.sh"
@@ -67,11 +67,11 @@ for turn in $(awk 'BEGIN{for(i=1;i<=32;i++)print i}');do
     advance 200000
     [ ! -f "$work/a/channel.closed" ] || [ ! -f "$work/b/channel.closed" ] || break
 done
+result=0;wait "$left" || result=$?;left=;[ "$result" -eq 1 ]
+result=0;wait "$right" || result=$?;right=;[ "$result" -eq 1 ]
 for target in a b;do
     [ "$(cat "$work/$target/channel.closed")" = 'peer timeout' ]
     awk '$7=="CLOSED"{ok=1}END{exit !ok}' "$work/$target/channel.stats"
     [ "$(count "$target" 6)" -eq 1 ]
 done
-result=0;wait "$left" || result=$?;left=;[ "$result" -eq 1 ]
-result=0;wait "$right" || result=$?;right=;[ "$result" -eq 1 ]
 printf 'PASS: %s heartbeat reactors survive 12 idle rounds, deliver binary bytes, then abort a blackholed peer (%s interleaving)\n' "$peer_shell" "$CHANNEL_INTERLEAVING"
