@@ -43,7 +43,7 @@ browser_tcp_poll() {
    browser_receive_base||return 1
   fi
   tcp_died=no
-  if [ -f "$tcp_receive_base/owner.status" ]||[ -f "$tcp_receive_base/reaped" ];then tcp_died=yes
+  if [ ! -d "$tcp_receive_base" ]||[ -f "$tcp_receive_base/owner.status" ]||[ -f "$tcp_receive_base/reaped" ];then tcp_died=yes
   elif [ -f "$tcp_meta/process" ];then
    read -r tcp_child <"$tcp_meta/process"||return 1
    kill -0 "$tcp_child" 2>/dev/null||tcp_died=yes
@@ -59,7 +59,7 @@ browser_tcp_poll() {
 browser_tcp_retire() {
  tcp_retire_serial=${tcp_meta##*/}
  tcp_retire_path=$root/tcp/$tcp_retire_serial
- if [ ! -f "$tcp_meta/process" ]&&[ ! -f "$tcp_retire_path/reaped" ];then return 0;fi
+ if [ -d "$tcp_retire_path" ]&&[ ! -f "$tcp_meta/process" ]&&[ ! -f "$tcp_retire_path/reaped" ];then return 0;fi
  tcp_retire_directory=$(readlink "$tcp_retire_path")||return 1
  rm "$tcp_retire_path"||return 1
  rm -rf "$tcp_retire_directory" "$tcp_meta"
