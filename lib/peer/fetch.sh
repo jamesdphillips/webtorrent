@@ -18,7 +18,7 @@ peer_fetch_exec() {
 	trap peer_fetch_close 0
 	trap 'exit 143' INT HUP TERM
 	trap ':' USR1
-	launcher=$(ps -o ppid= -p "$$" | tr -d '[:space:]')
+	launcher=$(ps -o ppid= -p "$$"|tr -d '[:space:]')
 	[ "$launcher" -gt 1 ]||exit 1
 	while [ ! -f "$work/launched" ];do
 		[ -d "$work" ]&&kill -0 "$launcher" 2>/dev/null||exit 1

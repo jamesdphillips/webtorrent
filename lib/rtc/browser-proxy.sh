@@ -16,7 +16,7 @@ browser_proxy_tick() {
 	udp_packet
 	first=$(od -An -N1 -tu1 "$udp_dir/body")
 	[ "$first" -ge 20 ]&&[ "$first" -le 63 ]||return 0
-	endpoint=$(od -An -v -tu1 "$udp_dir/from" | awk -f "$ICE_ROOT/endpoint.awk")
+	endpoint=$(od -An -v -tu1 "$udp_dir/from"|awk -f "$ICE_ROOT/endpoint.awk")
 	case $endpoint in 4:7f000001:*:0) ;; *) return 0 ;; esac
 	if [ -f "$root/proxy-peer" ];then udp_same_peer "$udp_dir/from" "$root/proxy-peer"||return 0
 	else cp "$udp_dir/from" "$root/proxy-peer";fi

@@ -42,12 +42,12 @@ udp_task() {
 	trap 'exit 1' INT HUP TERM
 	udp_binary=$work/datagram
 	directory=$(mktemp -d "$work/udp-tracker.XXXXXXXX") || exit 1
-	printf '%s\n' "$1" | awk -v directory="$directory" -f "$LIB_DIR/core/udp-url.awk"||exit 1
+	printf '%s\n' "$1"|awk -v directory="$directory" -f "$LIB_DIR/core/udp-url.awk"||exit 1
 	udp_open "$directory/socket" 0||exit 1
 	"$udp_binary" resolve "$(cat "$directory/host")" "$(cat "$directory/port")" > "$udp_dir/to" & resolver=$!
 	if ! wait "$resolver"; then resolver=;exit 1;fi
 	resolver=
-	family=$(od -An -j1 -N1 -tu1 "$udp_dir/to" | tr -d ' ')
+	family=$(od -An -j1 -N1 -tu1 "$udp_dir/to"|tr -d ' ')
 	[ -f "$work/tracker-key" ]||openssl rand 4 > "$work/tracker-key"||exit 1
 	openssl rand 4 > "$udp_dir/announce-id"||exit 1
 	udp_now=$(transport_now "$udp_binary") || exit 1
@@ -57,7 +57,7 @@ udp_task() {
 		if [ "$issued" -eq 0 ]||! udp_codec /dev/null -v mode=valid -v now="$udp_now" -v issued="$issued"; then
 			issued=0
 			openssl rand 4 > "$udp_dir/transaction"||exit 1
-			transaction=$(od -An -v -tu1 "$udp_dir/transaction" | awk '{for(i=1;i<=NF;i++) n=n*256+$i} END{printf "%.0f",n}')
+			transaction=$(od -An -v -tu1 "$udp_dir/transaction"|awk '{for(i=1;i<=NF;i++) n=n*256+$i} END{printf "%.0f",n}')
 			udp_codec "$udp_dir/transaction" -v mode=connect > "$udp_dir/request"||exit 1
 			action=0; status=0; udp_exchange||status=$?
 			if [ "$status" -eq 0 ]; then issued=$(transport_now "$udp_binary")
@@ -66,7 +66,7 @@ udp_task() {
 		fi
 		if [ "$issued" -gt 0 ]; then
 			{ cat "$udp_dir/cookie" "$udp_dir/announce-id" "$work/info-sha" "$work/peer-id" "$work/tracker-key"; } > "$udp_dir/fields"
-			transaction=$(od -An -v -tu1 "$udp_dir/announce-id" | awk '{for(i=1;i<=NF;i++) n=n*256+$i} END{printf "%.0f",n}')
+			transaction=$(od -An -v -tu1 "$udp_dir/announce-id"|awk '{for(i=1;i<=NF;i++) n=n*256+$i} END{printf "%.0f",n}')
 			udp_codec "$udp_dir/fields" -v mode=announce -v event="$2" -v left="$3" -v uploaded="$4" \
 				-v port="$5" -v url="$(cat "$directory/url-data")" > "$udp_dir/request"||exit 1
 			action=1; status=0; udp_exchange||status=$?

@@ -22,7 +22,7 @@ utp_pool_poll() {
 }
 # 1 means this is not a valid uTP packet; the caller may dispatch it elsewhere.
 utp_pool_packet() {
-	od -An -v -tu1 "$udp_dir/packet" | awk -f "$LIB_DIR/core/bytes.awk" -f "$LIB_DIR/utp/wire.awk" -f "$LIB_DIR/utp/route.awk" > "$utp_pool/route"||return 1
+	od -An -v -tu1 "$udp_dir/packet"|awk -f "$LIB_DIR/core/bytes.awk" -f "$LIB_DIR/utp/wire.awk" -f "$LIB_DIR/utp/route.awk" > "$utp_pool/route"||return 1
 	[ -s "$utp_pool/route" ]||return 1
 	IFS=' ' read -r pool_kind pool_key pool_alternate < "$utp_pool/route"
 	utp_root=$utp_pool/slots/$pool_key
@@ -37,7 +37,7 @@ utp_pool_packet() {
 		mkdir "$utp_root"||return 1
 		cp "$udp_dir/from" "$utp_root/to"||return 1
 		cp "$utp_root/to" "$udp_dir/to"||return 1
-		utp_first=$(od -An -N2 -tu2 /dev/urandom | tr -d ' ')
+		utp_first=$(od -An -N2 -tu2 /dev/urandom|tr -d ' ')
 		: > "$utp_root/state";: > "$utp_root/bytes"
 		utp_step start||return 1
 		printf '%s\n' "$utp_now" > "$utp_root/started"

@@ -34,7 +34,7 @@ udp_read() {
 udp_receive() {
 	while :;do
 	udp_read 4 "$udp_dir/size"||return 1
-	udp_size=$(od -An -v -tu1 "$udp_dir/size" | awk '{for(i=1;i<=NF;i++){n+=$i*p;p*=256}} BEGIN{p=1} END{print n+0}')
+	udp_size=$(od -An -v -tu1 "$udp_dir/size"|awk '{for(i=1;i<=NF;i++){n+=$i*p;p*=256}} BEGIN{p=1} END{print n+0}')
 	[ "$udp_size" -ne 0 ]||return 2
 	if [ "$udp_size" -ge 2147483648 ];then
 		[ "$((4294967296-udp_size))" -ne "$udp_generation" ]||return 2
@@ -46,7 +46,7 @@ udp_receive() {
 	done
 }
 udp_packet() {
-	udp_received=$(od -An -v -N28 -tu1 "$udp_dir/packet" | LC_ALL=C awk -v address="$udp_dir/from" '
+	udp_received=$(od -An -v -N28 -tu1 "$udp_dir/packet"|LC_ALL=C awk -v address="$udp_dir/from" '
 		{for(i=1;i<=NF;i++)b[++n]=$i}
 		END{
 			if(n!=28)exit 1
@@ -68,7 +68,7 @@ udp_send() {
 	} >&7
 }
 udp_same_peer() {
-	od -An -v -tu1 "$1" "$2" | awk '
+	od -An -v -tu1 "$1" "$2"|awk '
 		{for(i=1;i<=NF;i++) b[++n]=$i}
 		END {
 			if(n!=56 || b[2]!=b[30]) exit 1
@@ -90,5 +90,5 @@ udp_timeout() {
 	}' >&7
 }
 udp_df() {
- od -An -v -tu1 "$1" | awk '{for(i=1;i<=NF;i++)b[++n]=$i}END{if(n!=28)exit 1;b[1]=b[1]%128+128;for(i=1;i<=28;i++)printf "%c",b[i]}' >"$2"
+ od -An -v -tu1 "$1"|awk '{for(i=1;i<=NF;i++)b[++n]=$i}END{if(n!=28)exit 1;b[1]=b[1]%128+128;for(i=1;i<=28;i++)printf "%c",b[i]}' >"$2"
 }

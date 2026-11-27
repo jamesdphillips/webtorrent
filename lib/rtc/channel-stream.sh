@@ -53,7 +53,7 @@ while [ ! -f "$stream/stop" ];do
 	stream_check=delivery
 	channel_stream_deliver
 	if [ -f "$stream/input" ]&&[ -f "$stream/open" ]&&[ ! -f "$stream/remote-eof" ];then
-		hex=$(od -An -v -tx1 "$stream/input" | tr -d ' \n')
+		hex=$(od -An -v -tx1 "$stream/input"|tr -d ' \n')
 		stream_check=send;status=0;channel_stream_command send "$sid" 53 "$hex"||status=$?
 		case $status in
 			0) rm "$stream/input";printf '\n' >&5 ;;

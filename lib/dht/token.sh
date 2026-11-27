@@ -12,7 +12,7 @@ dht_tokens() {
 		secret=$(openssl rand -hex 32) || return 1
 		issued=$2
 	fi
-	od -An -v -tu1 "$1" | awk '
+	od -An -v -tu1 "$1"|awk '
 		{for(i=1;i<=NF;i++)b[++n]=$i}
 		END {
 			if(n!=28 || (b[2]!=2 && b[2]!=30))exit 1

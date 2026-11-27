@@ -20,7 +20,7 @@ hash_fetch_one() {
 	dd if="$work/hash-request" of="$work/expected-fields" bs=1 skip=1 count=48 2>/dev/null||return 1
 	dd if="$work/message" of="$work/received-fields" bs=1 skip=1 count=48 2>/dev/null||return 1
 	cmp -s "$work/expected-fields" "$work/received-fields"||return 1
-	od -An -v -tu1 "$work/message" | awk -f "$LIB_DIR/core/bytes.awk" -f "$LIB_DIR/peer/hashes.awk" -f "$LIB_DIR/peer/hash-check.awk"||return 1
+	od -An -v -tu1 "$work/message"|awk -f "$LIB_DIR/core/bytes.awk" -f "$LIB_DIR/peer/hashes.awk" -f "$LIB_DIR/peer/hash-check.awk"||return 1
 	dd if="$work/message" of="$work/hash-response" bs=1 skip=49 2>/dev/null||return 1
 	v2_proof "$layer_base" "$layer_index" "$layer_width" "$layer_proof" "$layer_top" "$layer_root" < "$work/hash-response"||return 1
 	layer_take=$((layer_count-layer_index));[ "$layer_take" -le "$layer_width" ]||layer_take=$layer_width

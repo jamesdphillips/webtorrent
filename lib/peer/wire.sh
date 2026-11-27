@@ -31,10 +31,10 @@ peer_read() {
 	[ "$(wc -c < "$2")" -eq "$1" ]
 }
 peer_number() {
-	od -An -v -tu1 "$1" | awk '{ for(i=1;i<=NF;i++) n=n*256+$i } END { printf "%.0f\n",n }'
+	od -An -v -tu1 "$1"|awk '{ for(i=1;i<=NF;i++) n=n*256+$i } END { printf "%.0f\n",n }'
 }
 peer_values() {
-	od -An -v -j1 -N"$(($2*4))" -tu1 "$1" | awk '
+	od -An -v -j1 -N"$(($2*4))" -tu1 "$1"|awk '
 		{for(i=1;i<=NF;i++){v=v*256+$i;if(++n%4==0){printf "%.0f ",v;v=0}}}'
 }
 peer_send() {
@@ -61,7 +61,7 @@ peer_frame() {
 	type=-1
 	[ "$length" -ne 0 ]||return 0
 	peer_read "$length" "$work/message"||return 1
-	type=$(od -An -N1 -tu1 "$work/message" | tr -d ' ')
+	type=$(od -An -N1 -tu1 "$work/message"|tr -d ' ')
 	if [ "$type" -eq 20 ]&&[ "${pex_ready-no}" = yes ]; then pex_event||return 1; fi
 	if [ "$type" -eq 9 ]; then
 		[ "$length" -eq 3 ]||return 1
@@ -85,7 +85,7 @@ peer_message() {
 			printf '%s\n' "$have" >> "$work/available" ;;
 		5)
 			[ "$length" -eq "$(((num_pieces+7)/8+1))" ]||return 1
-			od -An -v -tu1 "$work/message" | awk -v count="$num_pieces" '
+			od -An -v -tu1 "$work/message"|awk -v count="$num_pieces" '
 				{ for(i=1;i<=NF;i++) bytes[++n]=$i }
 				END {
 					for(i=0;i<count;i++) if(int(bytes[2+int(i/8)]/(2^(7-i%8)))%2) print i

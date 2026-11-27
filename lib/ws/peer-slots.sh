@@ -45,7 +45,7 @@ peer_slot_step() {
 		return
 	fi
 	if [ -f "$path/answer-ready" ]&&[ ! -f "$path/answered" ];then
-		od -An -v -tx1 "$path/answer.sdp" | tr -d ' \n' >"$work/signal$peer_slot.answer"
+		od -An -v -tx1 "$path/answer.sdp"|tr -d ' \n' >"$work/signal$peer_slot.answer"
 		printf '\n' >>"$work/signal$peer_slot.answer"
 		if peer_emit answer "$peer_slot";then : >"$path/answered"
 		else : >"$path/release";: >"$path/answered";fi

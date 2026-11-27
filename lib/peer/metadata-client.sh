@@ -57,5 +57,5 @@ metadata_peer() (
 		hash_fetch_plan||exit 1
 	fi
 	if [ "$digest" = sha256 ];then hash_fetch_layers
-	else od -An -v -tu1 "$work/metadata" | awk -f "$LIB_DIR/core/bencode.awk" -f "$LIB_DIR/peer/metadata-v1.awk";fi
+	else od -An -v -tu1 "$work/metadata"|awk -f "$LIB_DIR/core/bencode.awk" -f "$LIB_DIR/peer/metadata-v1.awk";fi
 )

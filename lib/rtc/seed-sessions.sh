@@ -13,8 +13,8 @@ rtc_seed_prepare() {
 		[ ! -f "$rtc_seed_layer" ]||ln "$rtc_seed_layer" "$rtc_seed_data/${rtc_seed_layer##*/}"
 	done
 	: >"$rtc_seed_data/pex-live";: >"$rtc_seed_data/dht-pid"
-	rtc_seed_hash=$(od -An -v -tx1 "$root/info-sha" | tr -d ' \n')
-	rtc_seed_identity=$(od -An -v -tx1 "$root/peer-id" | tr -d ' \n')
+	rtc_seed_hash=$(od -An -v -tx1 "$root/info-sha"|tr -d ' \n')
+	rtc_seed_identity=$(od -An -v -tx1 "$root/peer-id"|tr -d ' \n')
 	rtc_seed_sessions=;rtc_seed_serial=0
 	while IFS= read -r rtc_seed_url;do
 		case $rtc_seed_url in ws://*|wss://*) ;;*) continue;;esac

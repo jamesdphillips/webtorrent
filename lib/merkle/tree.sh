@@ -35,7 +35,7 @@ hash_node() (
 			hash_data "$((hash_file_offset+start))" "$size" > "$work/hash-node"||exit 1
 			[ "$(wc -c < "$work/hash-node")" -eq "$size" ]||exit 1
 			v2_hash "$level" < "$work/hash-node"
-		else awk 'BEGIN{for(i=0;i<32;i++)printf "%c",0}' | merkle_root 0 "$level"
+		else awk 'BEGIN{for(i=0;i<32;i++)printf "%c",0}'|merkle_root 0 "$level"
 		fi
 	fi
 )

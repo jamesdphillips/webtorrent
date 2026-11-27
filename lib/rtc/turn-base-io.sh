@@ -4,7 +4,7 @@ turn_base_parse() {
 	size=$(wc -c <"$base/sending") || return 1
 	[ "$size" -ge 28 ]&&[ "$size" -le 65563 ]||return 1
 	dd if="$base/sending" bs=28 count=1 2>/dev/null >"$base/target"||return 1
-	pending_peer=$(od -An -v -tu1 "$base/target" | awk -f "$ICE_ROOT/endpoint.awk") || return 1
+	pending_peer=$(od -An -v -tu1 "$base/target"|awk -f "$ICE_ROOT/endpoint.awk") || return 1
 }
 turn_base_advance() {
 	rm "$base/out/$turn_out_index"||return 1

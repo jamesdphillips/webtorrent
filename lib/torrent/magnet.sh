@@ -1,5 +1,5 @@
 magnet_resolve() {
-	printf '%s\n' "$source" | awk -v directory="$work" -f "$LIB_DIR/metainfo/magnet.awk"||exit 1
+	printf '%s\n' "$source"|awk -v directory="$work" -f "$LIB_DIR/metainfo/magnet.awk"||exit 1
 	. "$LIB_DIR/tracker/client.sh"
 	. "$LIB_DIR/peer/wire.sh"
 	. "$LIB_DIR/peer/hello.sh"

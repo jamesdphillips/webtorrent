@@ -34,7 +34,7 @@ seed_accept_exec() {
 	seed_udp_guard=;utp_retired=0;udp_pid=;udp_reader=;rtc_seed_pid=
 	trap seed_accept_close 0
 	trap 'stopping=yes' INT TERM HUP
-	launcher=$(ps -o ppid= -p "$$" | tr -d '[:space:]')
+	launcher=$(ps -o ppid= -p "$$"|tr -d '[:space:]')
 	[ "$launcher" -gt 1 ]||exit 1
 	binary=$root/udp-pipe
 	listen_port=$(cat "$root/listen-port")

@@ -10,13 +10,13 @@ pex_contact() {
 	if [ "${peer_dial-tcp}" = utp ];then
 		cp "${peer_address:-$work/utp/socket/to}" "$work/pex-address"||return 0
 	else
-	pex_host=$(/usr/sbin/lsof -nP -a -p "$net" -iTCP -Fn 2>/dev/null | awk '/^n.*->/{
+	pex_host=$(/usr/sbin/lsof -nP -a -p "$net" -iTCP -Fn 2>/dev/null|awk '/^n.*->/{
 		sub(/^.*->/,"");if(substr($0,1,1)=="["){sub(/^\[/,"");sub(/\]:[0-9]+$/,"")}else sub(/:[0-9]+$/,"")
 		print;exit}')
 	case $pex_host in ''|*%*) return 0 ;; esac
 	"$pex_root/udp-pipe" resolve "$pex_host" "$pex_port" > "$work/pex-address"||return 0
 	fi
-	pex_compact=$(od -An -v -tu1 "$work/pex-address" | awk -v port="$pex_port" -f "$LIB_DIR/pex/contact.awk") || return 0
+	pex_compact=$(od -An -v -tu1 "$work/pex-address"|awk -v port="$pex_port" -f "$LIB_DIR/pex/contact.awk") || return 0
 	printf '%s %s\n' "$$" "$pex_compact" > "$work/contact-next"
 	mv "$work/contact-next" "$work/contact"
 	pex_listen=$pex_port

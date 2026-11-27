@@ -6,7 +6,7 @@ browser_resolve_plan() {
 		[ "$code" -eq 0 ]||continue
 		records=$(($(wc -c <"$root/addresses")/28));index=0
 		while [ "$index" -lt "$records" ];do
-			endpoint=$(dd if="$root/addresses" bs=28 skip="$index" count=1 2>/dev/null | od -An -v -tu1 | awk -f "$ICE_ROOT/endpoint.awk") || return 1
+			endpoint=$(dd if="$root/addresses" bs=28 skip="$index" count=1 2>/dev/null|od -An -v -tu1|awk -f "$ICE_ROOT/endpoint.awk") || return 1
 			printf '%s %s %s %s\n' "$foundation" "$priority" "$endpoint" "$type" >>"$root/resolved.next"||return 1
 			index=$((index+1))
 		done

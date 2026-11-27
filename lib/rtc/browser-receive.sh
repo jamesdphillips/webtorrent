@@ -1,7 +1,7 @@
 . "$ICE_ROOT/consent-helper.sh"
 browser_receive_packet() {
 	udp_packet||return 1
-	kind=$(od -An -N2 -tx1 "$udp_dir/body" | tr -d ' \n') || return 1
+	kind=$(od -An -N2 -tx1 "$udp_dir/body"|tr -d ' \n') || return 1
 	case $kind in 0001|0101|0111) ;; *)
 		if [ -f "$root/dtls-started" ];then browser_dtls_in "$local_endpoint"||return 1;fi
 		return 0 ;;
@@ -14,7 +14,7 @@ browser_receive_packet() {
 		ice_auth "$key" < "$udp_dir/body" > "$root/accepted"||return 0
 		previous_key=yes
 	fi
-	source_endpoint=$(od -An -v -tu1 "$udp_dir/from" | awk -f "$ICE_ROOT/endpoint.awk") || return 1
+	source_endpoint=$(od -An -v -tu1 "$udp_dir/from"|awk -f "$ICE_ROOT/endpoint.awk") || return 1
 	command=receive;[ "$kind" != 0001 ]||command=request
 	[ "$previous_key" != yes ]||command=old-$command
 	if [ "$command" = request ];then

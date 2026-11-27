@@ -5,7 +5,7 @@ srflx_record() {
 	# Cross-family mappings need an address translator; no such route exists here.
 	[ "${mapped_endpoint%%:*}" = "${base_endpoint%%:*}" ]||return 0
 	[ "$mapped_endpoint" != "$base_endpoint" ]||return 0
-	gather_foundation=$(printf '%s %s\n' "$host" "$gather_endpoint" | shasum -a 256 | cut -c1-24) || return 1
+	gather_foundation=$(printf '%s %s\n' "$host" "$gather_endpoint"|shasum -a 256|cut -c1-24) || return 1
 	gather_priority=$((100*16777216+preference*256+255))
 	printf '%s %s %s S%s srflx\n' "$mapped_endpoint" "$base_endpoint" "$gather_priority" "$gather_foundation" >"$base/srflx.plan"||return 1
 	read -r ignored ignored ignored ignored related_host related_port ignored <"$base/host/candidate"||return 1

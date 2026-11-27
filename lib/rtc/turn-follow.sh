@@ -1,6 +1,6 @@
 turn_follow() {
 	[ "${turn_response_verified-no}" = yes ]&&[ "$turn_method:${turn_class-}:$turn_status" = 3:3:300 ]&&[ ! -f "$turn_dir/allocated" ]||return 1
-	redirect_source=$(od -An -v -tu1 "$turn_dir/server" | awk -f "$ICE_ROOT/endpoint.awk") || return 1
+	redirect_source=$(od -An -v -tu1 "$turn_dir/server"|awk -f "$ICE_ROOT/endpoint.awk") || return 1
 	redirect_now=$(transport_now "$udp_binary") || return 1
 	turn_awk -v source="$redirect_source" -v target="$turn_alternate" -v hops="${turn_redirect_hops-0}" \
 		-v now="$redirect_now" -f "$ICE_ROOT/turn-follow.awk" \
@@ -10,7 +10,7 @@ turn_follow() {
 		[ -z "$turn_alt_domain" ]||redirect_name=$turn_alt_domain
 		[ -n "$redirect_name" ]||return 1
 	fi
-	printf '%s\n' "$turn_alternate" | turn_awk -v base_endpoint="$redirect_source" \
+	printf '%s\n' "$turn_alternate"|turn_awk -v base_endpoint="$redirect_source" \
 		-f "$ICE_ROOT/srflx-server.awk" >"$turn_dir/redirect-plan"||return 1
 	read -r redirect_endpoint redirect_ip redirect_port <"$turn_dir/redirect-plan"||return 1
 	"$udp_binary" resolve "$redirect_ip" "$redirect_port" >"$turn_dir/server.next"||return 1

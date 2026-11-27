@@ -21,7 +21,7 @@ dht_start() {
 	(umask 077; mkdir -p "$state") || return 1
 	udp_binary=$work/udp-pipe
 	[ -x "$udp_binary" ]||build_datagram "$udp_binary"||return 1
-	dht_hash=x$(od -An -v -tx1 "$work/info-sha" | tr -d ' \n')
+	dht_hash=x$(od -An -v -tx1 "$work/info-sha"|tr -d ' \n')
 	[ "${#dht_hash}" -eq 41 ]||return 1
 	dht_worker "$dht" "$state/dht-routes" "x$(openssl rand -hex 20)" "$dht_hash" "$1" 0 "${2-}" & dht_pid=$!
 	dht_listening=$1
@@ -52,9 +52,9 @@ dht_port() {
 dht_hint() {
 	[ "${local_dht-0}" -gt 0 ]&&[ "${dht_hinted-no}" = no ]&&[ "$1" -gt 0 ]||return 0
 	if [ "${peer_dial-tcp}" = utp ];then
-		remote=$(od -An -v -tu1 "${peer_address:-$work/utp/socket/to}" | awk -v format=host -f "$LIB_DIR/pex/contact.awk") || return 0
+		remote=$(od -An -v -tu1 "${peer_address:-$work/utp/socket/to}"|awk -v format=host -f "$LIB_DIR/pex/contact.awk") || return 0
 	else
-	remote=$(/usr/sbin/lsof -nP -a -p "$net" -iTCP -Fn 2>/dev/null | awk '/^n.*->/{
+	remote=$(/usr/sbin/lsof -nP -a -p "$net" -iTCP -Fn 2>/dev/null|awk '/^n.*->/{
 		sub(/^.*->/,"");if(substr($0,1,1)=="["){sub(/^\[/,"");sub(/\]:[0-9]+$/,"")}else sub(/:[0-9]+$/,"")
 		gsub(/%/,"%25");if(index($0,":"))print "[" $0 "]";else print;exit}')
 	fi

@@ -14,7 +14,7 @@ while frame_read "$WS_WORK/rx";do
 	if [ "${WT_CLOCK-no}" = yes ];then printf 'time %s\n' "$(transport_now "$WS_WORK/pipe")";fi
 	[ "${WT_HANDLER-}" != peer-receive.awk ]||cat "$WS_WORK/rx/pending"
 	od -An -v -tu1 "$WS_WORK/rx/payload"
-done |
+done|
 {
 set --
 [ "${WT_HANDLER-}" != peer-receive.awk ]||set -- -f "$WS_ROOT/peer-outgoing.awk"

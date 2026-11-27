@@ -10,7 +10,7 @@ ice_event() {
 	read -r event token payload < "$root/output"
 }
 ice_hex_file() {
-	od -An -v -tx1 "$1" | tr -d ' \n'
+	od -An -v -tx1 "$1"|tr -d ' \n'
 }
 ice_write_hex() {
 	awk -v hex="$1" 'BEGIN{
@@ -21,7 +21,7 @@ ice_write_hex() {
 	}'
 }
 ice_route() {
-	printf '%s\n' "$1" | awk -F: '
+	printf '%s\n' "$1"|awk -F: '
 	function byte(hex,at){return (index("0123456789abcdef",substr(hex,at,1))-1)*16+index("0123456789abcdef",substr(hex,at+1,1))-1}
 	{
 		if($1==4){for(i=1;i<=8;i+=2)printf "%s%d",(i==1?"":"."),byte($2,i)}

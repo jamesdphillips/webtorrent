@@ -18,7 +18,7 @@ ice_multi_send() {
 	ice_event send "$(transport_now "$udp_binary")" "$(openssl rand -hex 12)"
 	[ "$event" = SEND ]||return 0
 	request_token=$token
-	request_nonce=$(printf '%s' "$payload" | cut -c17-40)
+	request_nonce=$(printf '%s' "$payload"|cut -c17-40)
 	ice_write_hex "$payload" > "$root/unsigned"
 	ice_seal "$password" < "$root/unsigned" > "$root/$request_token"
 	ice_event bind "$(transport_now "$udp_binary")" "$request_token" "$request_nonce"

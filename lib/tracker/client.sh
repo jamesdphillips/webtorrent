@@ -1,6 +1,6 @@
 . "$LIB_DIR/tracker/udp.sh"
 percent_bytes() {
-	od -An -v -tu1 "$1" | awk '{ for (i=1;i<=NF;i++) printf "%%%02X",$i }'
+	od -An -v -tu1 "$1"|awk '{ for (i=1;i<=NF;i++) printf "%%%02X",$i }'
 }
 tracker_identity() {
 	if [ ! -f "$work/info-sha" ]; then

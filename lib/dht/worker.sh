@@ -1,13 +1,13 @@
 dht_resolve() {
 	mkdir -p resolve
-	printf '%s\n' "$1" | awk -v directory=resolve -f "$LIB_DIR/core/udp-url.awk"||return 1
+	printf '%s\n' "$1"|awk -v directory=resolve -f "$LIB_DIR/core/udp-url.awk"||return 1
 	"$udp_binary" resolve "$(cat "resolve/host")" "$(cat "resolve/port")" all > resolved & resolver=$!
 	while kill -0 "$resolver" 2>/dev/null; do
 		kill -0 "$$" 2>/dev/null||exit 0
 		sleep .1
 	done
 	if wait "$resolver"; then
-		od -An -v -tx1 resolved | awk -v dir=. -v probe="${2-}" '
+		od -An -v -tx1 resolved|awk -v dir=. -v probe="${2-}" '
 		{for(i=1;i<=NF;i++){s=s $i;if(length(s)==56){if(n++<32){print "- x" s >> (dir "/bootstrap");if(probe)print "x" s >> (dir "/probes")};s=""}}}'
 	fi
 	resolver=
@@ -36,10 +36,10 @@ dht_worker() {
 	if [ -f urls ]; then
 		while IFS= read -r url; do [ -z "$url" ]||dht_resolve "$url"||:; done < urls
 	fi
-	seed=$(od -An -N4 -tu4 /dev/urandom | tr -d ' \n')
+	seed=$(od -An -N4 -tu4 /dev/urandom|tr -d ' \n')
 	udp_open socket "${6-0}"||exit 1
 	printf '%s\n' "$udp_pid" > native-pid
-	od -An -v -tu1 "$udp_dir/local" | awk '{for(i=1;i<=NF;i++)b[++n]=$i}END{print b[3]*256+b[4]}' > port
+	od -An -v -tu1 "$udp_dir/local"|awk '{for(i=1;i<=NF;i++)b[++n]=$i}END{print b[3]*256+b[4]}' > port
 	mode=tick;: > input
 	secret= previous_token= current_token= issued=0
 	while :; do
@@ -64,8 +64,8 @@ dht_worker() {
 			mv probes-next probes
 			if [ -s ready-next ]; then mv ready-next ready; fi
 			while read -r address message; do
-				printf '%s\n' "$address" | dht_unhex > to
-				printf '%s\n' "$message" | dht_unhex > send-packet
+				printf '%s\n' "$address"|dht_unhex > to
+				printf '%s\n' "$message"|dht_unhex > send-packet
 				udp_send to send-packet||exit 1
 			done < send
 		fi

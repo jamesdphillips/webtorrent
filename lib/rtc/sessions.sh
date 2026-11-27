@@ -1,8 +1,8 @@
 rtc_sessions_open() {
 	rtc_jobs=;rtc_count=0;rtc_root=$1
 	mkdir "$rtc_root"||return 1
-	rtc_hash=$(od -An -v -tx1 "$work/info-sha" | tr -d ' \n')
-	rtc_peer=$(od -An -v -tx1 "$work/peer-id" | tr -d ' \n')
+	rtc_hash=$(od -An -v -tx1 "$work/info-sha"|tr -d ' \n')
+	rtc_peer=$(od -An -v -tx1 "$work/peer-id"|tr -d ' \n')
 	rtc_deadline=$(($(transport_now "$work/udp-pipe")+120000))
 	while IFS= read -r rtc_url;do
 		case $rtc_url in ws://*|wss://*) ;; *) continue;;esac

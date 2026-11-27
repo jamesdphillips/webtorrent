@@ -64,7 +64,7 @@ browser_dtls_tick() {
 	browser_proxy_tick
 	if [ -z "$channel" ];then
 		[ "$(wc -c <"$root/app.out")" -ge 4 ]||return 0
-		marker=$(dd if="$root/app.out" bs=4 count=1 2>/dev/null | od -An -v -tx1 | tr -d ' \n')
+		marker=$(dd if="$root/app.out" bs=4 count=1 2>/dev/null|od -An -v -tx1|tr -d ' \n')
 		[ "$marker" = ffffffff ]||return 1
 		channel_open
 		channel_offset=4

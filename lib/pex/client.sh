@@ -1,7 +1,7 @@
 pex_event() {
 	[ "${private-0}" != 1 ]||return 0
 	[ "$length" -ge 2 ]||return 1
-	extension=$(od -An -j1 -N1 -tu1 "$work/message" | tr -d ' ')
+	extension=$(od -An -j1 -N1 -tu1 "$work/message"|tr -d ' ')
 	case $extension in 0|2) ;; *) return 0 ;; esac
 	[ "$length" -le 32768 ]||return 1
 	od -An -v -tu1 "$work/message" > "$work/pex-bytes"

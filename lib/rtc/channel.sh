@@ -2,7 +2,7 @@
 . "$ICE_ROOT/channel-crypto.sh"
 channel_open() {
 	openssl rand 8 > "$root/channel.seed"||return 1
-	od -An -v -tu1 "$root/channel.seed" | awk '
+	od -An -v -tu1 "$root/channel.seed"|awk '
 	{for(i=1;i<=NF;i++)b[++n]=$i}
 	END{
 	    if(n!=8)exit 1
@@ -23,13 +23,13 @@ channel_tick() {
 	while [ "$channel_batch" -lt 8 ];do
 		channel_total=$(wc -c < "$root/app.out")
 		[ "$((channel_total-channel_offset))" -ge 4 ]||break
-		dd if="$root/app.out" bs=1 skip="$channel_offset" count=4 2>/dev/null |
+		dd if="$root/app.out" bs=1 skip="$channel_offset" count=4 2>/dev/null|
 			od -An -v -tu1 > "$root/channel.header"
 		channel_size=$(awk 'BEGIN{p=1}{for(i=1;i<=NF;i++){n+=$i*p;p*=256}}END{print n+0}' "$root/channel.header")
 		[ "$channel_size" -ge 16 ]&&[ "$channel_size" -le 65535 ]
 		[ "$((channel_total-channel_offset))" -ge "$((channel_size+4))" ]||break
-		dd if="$root/app.out" bs=1 skip="$((channel_offset+4))" count="$channel_size" 2>/dev/null |
-			od -An -v -tx1 | tr -d ' \n' > "$root/channel.packet"
+		dd if="$root/app.out" bs=1 skip="$((channel_offset+4))" count="$channel_size" 2>/dev/null|
+			od -An -v -tx1|tr -d ' \n' > "$root/channel.packet"
 		channel_hex=$(cat "$root/channel.packet")
 		channel_event packet "$(transport_now "$udp_binary")" "$channel_hex"
 		channel_offset=$((channel_offset+channel_size+4));channel_batch=$((channel_batch+1))

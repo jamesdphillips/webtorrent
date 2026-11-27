@@ -26,7 +26,7 @@ peer_offer_publish() {
 	peer_offer_now=$(transport_now "$work/pipe") || return 1
 	peer_offer_answer_clear
 	printf '%s\n' "$peer_offer_id" >"$path/offer-id"
-	od -An -v -tx1 "$path/offer.sdp" | tr -d ' \n' >"$work/outgoing$peer_slot.offer.next"
+	od -An -v -tx1 "$path/offer.sdp"|tr -d ' \n' >"$work/outgoing$peer_slot.offer.next"
 	printf '\n' >>"$work/outgoing$peer_slot.offer.next"
 	mv "$work/outgoing$peer_slot.offer.next" "$work/outgoing$peer_slot.offer"
 	printf '%s %s\n' "$peer_offer_id" "$peer_offer_now" >"$work/outgoing$peer_slot.pending.next"

@@ -48,7 +48,7 @@ turn_refresh() {
 	turn_alive||return 1
 	case $1 in ''|*[!0-9]*) return 1;;esac
 	[ "$1" -le 4294967295 ]||return 1
-	printf '%s\n' "$1" | awk '{printf "13 %08x\n",$1}' >"$turn_dir/operation"||return 1
+	printf '%s\n' "$1"|awk '{printf "13 %08x\n",$1}' >"$turn_dir/operation"||return 1
 	requested_lifetime=$1
 	if ! turn_call 4 "$turn_dir/operation";then
 		[ "$requested_lifetime" = 0 ]&&[ "$turn_status" = 437 ];return

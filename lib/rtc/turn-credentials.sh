@@ -13,7 +13,7 @@ turn_apply_challenge() {
 	[ "${turn_nonce-}" != "$next_nonce" ]||return 1
 	turn_realm=$next_realm;turn_nonce=$next_nonce;turn_selection=$next_selection;turn_anonymous=$next_anonymous
 	cat "$turn_credentials/username" >"$turn_dir/user-realm"&&printf ':' >>"$turn_dir/user-realm"||return 1
-	printf '%s\n' "$turn_realm" | turn_unhex >>"$turn_dir/user-realm"||return 1
+	printf '%s\n' "$turn_realm"|turn_unhex >>"$turn_dir/user-realm"||return 1
 	cat "$turn_dir/user-realm" >"$turn_dir/key-input"&&printf ':' >>"$turn_dir/key-input"&&\
 		cat "$turn_credentials/password" >>"$turn_dir/key-input"||return 1
 	hash=md5;[ "$turn_selection" != 2 ]||hash=sha256

@@ -24,7 +24,7 @@ case ${7-} in
 		case $host in 127.0.0.1|::1) ;;*) exit 1;;esac;mkdir "$base/host"
 		"$udp_binary" resolve "$host" 0 > "$base/host/address"
 		udp_open "$base/host/socket" 0 "$base/host/address"
-		od -An -v -tu1 "$udp_dir/local" | awk -f "$ICE_ROOT/endpoint.awk" > "$base/host/endpoint"
+		od -An -v -tu1 "$udp_dir/local"|awk -f "$ICE_ROOT/endpoint.awk" > "$base/host/endpoint"
 		;;
 	'') ice_host_open "$base/host" "$host" 1 "$preference" "$foundation" ;;
 	*) exit 1 ;;

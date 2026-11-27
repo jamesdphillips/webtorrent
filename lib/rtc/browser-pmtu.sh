@@ -6,7 +6,7 @@ browser_pmtu_route() {
  /sbin/route -n get "$@" >"$root/pmtu.route" 2>/dev/null||return 0
  pmtu_interface=$(awk '$1=="interface:"{print $2}' "$root/pmtu.route")
  case $pmtu_interface in ''|-*|*[!a-zA-Z0-9._-]*) return 0;;esac
- pmtu_limit=$(/sbin/ifconfig "$pmtu_interface" | awk 'NR==1{for(i=1;i<NF;i++)if($i=="mtu")print $(i+1)}')
+ pmtu_limit=$(/sbin/ifconfig "$pmtu_interface"|awk 'NR==1{for(i=1;i<NF;i++)if($i=="mtu")print $(i+1)}')
  case $pmtu_limit in ''|*[!0-9]*) return 0;;esac
  pmtu_max=$(((pmtu_limit-pmtu_overhead-37)/4*4))
  [ "$pmtu_max" -ge 36 ]||{ pmtu_max=0;return 0; }
@@ -36,7 +36,7 @@ browser_pmtu_wire() {
  [ "$wire_id" -gt 0 ]&&[ -f "$root/pmtu.probe" ]||return 0
  read -r probe_epoch probe_token probe_ordinal probe_size <"$root/pmtu.probe"
  [ "$probe_epoch" -eq "$pmtu_epoch" ]&&[ "$probe_ordinal" -eq "$wire_id" ]&&[ "$wire_bytes" -eq "$((probe_size+37))" ]||return 0
- od -An -v -tu1 "$root/dtls-remote" | awk '{for(i=1;i<=NF;i++)b[++n]=$i}END{b[1]+=128;for(i=1;i<=28;i++)printf "%c",b[i]}' >"$root/pmtu.to"
+ od -An -v -tu1 "$root/dtls-remote"|awk '{for(i=1;i<=NF;i++)b[++n]=$i}END{b[1]+=128;for(i=1;i<=28;i++)printf "%c",b[i]}' >"$root/pmtu.to"
  pmtu_to=$root/pmtu.to
  channel_event pmtu-wire "$(transport_now "$udp_binary")" "$probe_epoch" "$probe_token" "$((wire_bytes+pmtu_overhead))" 1
 }
