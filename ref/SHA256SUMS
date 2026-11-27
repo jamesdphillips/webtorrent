@@ -192,3 +192,16 @@ dd52ca5469e23e90c5cb063cd0ad4e88f0f971d6fae81a1f3acf53f131b72c55  ref/os-transpo
 2d599a0711f7f83b8ed447ac248ec191506ec699bb71d2d9e2ad6136790a0869  ref/os-transport/stream-reset-proof.json
 a17e809674e03984f70475c62a385248647290cf7ba0a1d78a1d8bd7cb68cef1  ref/os-transport/stream-reset-before.log
 c4942cf98aa4ada20c69655e719dc9d353d45a819b06b294adb2cfa8bb2545b2  ref/os-transport/rfc8841.txt
+66425dfb97207402bec8db2c5cd8bceddb60f0ce3d2706d78ae04f3773ab83ee  ref/os-transport/sctp-sdp-before-cap.log
+95b1b92cd584ed341a3c5cce6f9a329d12ff58cb97b6a0cc25a1f78925ea2d85  ref/os-transport/sctp-sdp-before-parser.log
+86cb09e1e72e7897556a462034b015f527a2a23c29ca45136bad5ce55adffbf6  ref/os-transport/sctp-sdp-before-port.log
+32d61df18451b8fdfa83d2f25cb78778b81c73dd622aa764febdb6829ac6eff0  ref/os-transport/sctp-sdp-close.log
+e625b9049984ff53f837c33efb7ff00db1caebef747a9616475a0affc346e723  ref/os-transport/sctp-sdp-fields.log
+8143c94daebe74eeff57be75492b13ad027692c5644244aed020b4903929055a  ref/os-transport/sctp-sdp-final.log
+3d1e9cf25f883e6e705704ec5796aa3300cfbf647abbea03931af912e89c0ae7  ref/os-transport/sctp-sdp-native-data.log
+9fac0e756c970739cabedd1d0e418f48dde4e3bc9b088ab583219541a9279f6f  ref/os-transport/sctp-sdp-native-idata.log
+2843bca32a4d2732c03a6f4914d73297be8c8bd35025b4a2036612e929803933  ref/os-transport/sctp-sdp-proof.json
+048a5b48cee6595ae6b15844e6693ac3d9765b85488cec24668ad4782c0cb332  ref/os-transport/sctp-sdp-worker-dash-no.log
+6034c90a3c6a926d078cc09a71a44256a37b291ca06d217ed88d3069a7036b98  ref/os-transport/sctp-sdp-worker-dash-yes.log
+144756f0bb7094b269742d1be2a091798bf499f464f2367fc95d400ea9e85da6  ref/os-transport/sctp-sdp-worker-system-no.log
+37107a7b981ff5d1e9e4883e3ff1a0c695ba0c5de7d3dfb811b615a4563d4361  ref/os-transport/sctp-sdp-worker-system-yes.log

@@ -1,4 +1,4 @@
-function app_init(){aq["head"]=aq["send-head"]=1;return length(app_directory)>0}
+function app_init(){if(peer_max=="")peer_max=65536;aq["head"]=aq["send-head"]=1;return uint(peer_max,65536)&&peer_max&&length(app_directory)>0}
 function app_hex(hex,b,    i,n){
 	array_clear(b)
 	if(hex=="-")return 0

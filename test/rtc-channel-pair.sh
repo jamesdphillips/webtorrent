@@ -15,13 +15,17 @@ pair_pump() {
     sleep .01
 }
 pair_wait_file() { until [ -f "$1" ];do pair_pump;done; }
-pair_command() {
+pair_command() { pair_expect=ACCEPTED;pair_request "$@"; }
+pair_reject() { pair_expect=REJECTED;pair_request "$@"; }
+pair_request() {
     side=$1;shift
     read -r request <"$work/$side/request"
     printf '%s\n' "$*" >"$work/$side/commands/.next"
     mv "$work/$side/commands/.next" "$work/$side/commands/$request"
     pair_wait_file "$work/$side/responses/$request"
-    [ "$(cat "$work/$side/responses/$request")" = ACCEPTED ]
+    if [ "$(cat "$work/$side/responses/$request")" != "$pair_expect" ];then
+        printf 'FAIL: %s channel response expected %s\n' "$side" "$pair_expect" >&2;return 1
+    fi
     printf '%s\n' "$((request+1))" >"$work/$side/request"
 }
 pair_notice() {

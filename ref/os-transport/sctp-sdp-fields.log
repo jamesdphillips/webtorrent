@@ -1,0 +1,18 @@
+PASS: SDP ports, message limits, defaults, unbounded values, CRLF and atomic rejection (33 cases)
+PASS: production weighted queue, I-DATA fragments, flow-limited FSNs, metadata retirement and DATA fallback (20578 checks)
+PASS: production immutable retry, blocked allocation and scheduled-message expiry (2088 checks)
+PASS: production DCEP priorities, control MIDs, ordered/unordered counters and wrap (41 checks)
+PASS: production I-DATA receipt, I-FORWARD, inbox delivery and mixed-mode rejection (30 checks)
+PASS: production RE-CONFIG, deferred old/new messages, binary inbox notices, channel reuse and both MID resets (72 checks)
+PASS: production reset of a stream discovered after its request, empty generation and unaffected channel (50 checks)
+PASS: production DATA fallback, unordered receipt and I-FORWARD mode rejection (21 checks)
+PASS: production receive/reset notice files preserve binary payloads
+PASS: SDP ports, message limits, defaults, unbounded values, CRLF and atomic rejection (33 cases)
+PASS: production weighted queue, I-DATA fragments, flow-limited FSNs, metadata retirement and DATA fallback (20578 checks)
+PASS: production immutable retry, blocked allocation and scheduled-message expiry (2088 checks)
+PASS: production DCEP priorities, control MIDs, ordered/unordered counters and wrap (41 checks)
+PASS: production I-DATA receipt, I-FORWARD, inbox delivery and mixed-mode rejection (30 checks)
+PASS: production RE-CONFIG, deferred old/new messages, binary inbox notices, channel reuse and both MID resets (72 checks)
+PASS: production reset of a stream discovered after its request, empty generation and unaffected channel (50 checks)
+PASS: production DATA fallback, unordered receipt and I-FORWARD mode rejection (21 checks)
+PASS: production receive/reset notice files preserve binary payloads

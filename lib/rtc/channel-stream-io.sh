@@ -4,7 +4,7 @@ channel_stream_input() {
     trap 'stream_result=$?;stop_children "$stream_job";printf "%s\n" "$stream_result" >"$root/stream-input.status"' 0
     trap 'exit 143' INT HUP TERM
     while :;do
-        dd bs=4096 count=1 <&6 > "$stream/input-next" 2>/dev/null & stream_job=$!
+        dd bs="$stream_limit" count=1 <&6 > "$stream/input-next" 2>/dev/null & stream_job=$!
         printf '%s\n' "$stream_job" > "$stream/input-pid"
         wait "$stream_job" || exit 1;stream_job=
         rm "$stream/input-pid"

@@ -1,0 +1,188 @@
+{
+  "date_utc": "2026-11-27T06:03:00.117710+00:00",
+  "base_revision": "30e2370",
+  "source_bytes": 523971,
+  "source_limit": 524288,
+  "interfaces_bytes": 4389,
+  "c_bytes": 8168,
+  "changed_runtime_sha256": {
+    "lib/rtc/browser-description.sh": "b64fcff5f94d5adf8ae9c1b6587512c6c4af92f9d1e6193b2228d4d839ada5a2",
+    "lib/rtc/browser-offer.awk": "8c28b15259ab314402794ee56ade061be504561b0742f5a7b62a37404c099b38",
+    "lib/rtc/channel-app-control.awk": "8919c38a2e0d43d723e043a7032c769a15e75e693f47fc592e08421d6ae5a285",
+    "lib/rtc/channel-app-queue.awk": "a477d93555c3836ccd6f80e4cda210e7aa00f8b7da68f100eb0dc83365ae521b",
+    "lib/rtc/channel-stream-io.sh": "9b65876dfa6e12f9f33591b5f80f26cb665841a6d13b1ddb0b8fbe653dd2142f",
+    "lib/rtc/channel-stream.sh": "f32b539f5073dcbd4f42b4e0145fd83d454c4b3695ac0db1d38137c1f21604c5",
+    "lib/rtc/channel-worker.sh": "0e5f8dfac79f77a46ab38ce24eb832dc01454d9ba39dec58099467cd218bcec8"
+  },
+  "fixture_sha256": {
+    "test/all.sh": "796466f8a01e914208b792d94c5e42685d8762bde49e0070afe745584e4f5ecf",
+    "test/rtc-channel-pair.sh": "d5aa7fdcd86df758a6e087f93c18527a45e2a3dc15570e20b30dbbf4653cc6b8",
+    "test/rtc-magnet-exchange.sh": "8fba42495caf93dc1fe8c4b0e24b5abe8b94dc7b15e13351eed364a15a24e5e7",
+    "test/rtc-magnet-fixture.sh": "77abf5754404c6403bd071c79392195ac408b3b9acc1a646da7a4815839e45cd",
+    "test/rtc-message-limit.sh": "3aa56f1445c61cb630836e0cd46a89560a615837dde123a52b789f660cbd6c5b",
+    "test/rtc-receive-common.awk": "4c699aec5173b91d8f79205762dcfad474c68a536867ede1f0b3307727475368",
+    "test/rtc-sdp-download.sh": "03a11ea0194bd86cfe3b201c8aaa193a83f770aed8aa262934a3d2dfd31d2383",
+    "test/rtc-sdp.sh": "4905f6f9887b3f12fde78d3046b24062a37a1f6c6857b261d0e42f6217e2abe2",
+    "test/rtc-sender-common.awk": "3b8361d0d15b4c7d610a3516ccbc9ff7f5a0717dac8abde5e11ebd559b288013"
+  },
+  "native_session": 17474,
+  "native_exit": 0,
+  "native": [
+    {
+      "mode": "idata",
+      "root": "/tmp/webtorrent-rtc-magnet.QkbOsKip",
+      "payload_bytes": 40000,
+      "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "phases": [
+        {
+          "phase": 1,
+          "settings": {
+            "client-sctp": "6001 512",
+            "answer-sctp": "5000 512"
+          },
+          "owner_statuses": [
+            0,
+            0
+          ],
+          "state": "CLOSED",
+          "interleaving": 1,
+          "graceful_shutdown_and_pong": true
+        },
+        {
+          "phase": 2,
+          "settings": {
+            "client-sctp": "6001 512",
+            "answer-sctp": "5000 512"
+          },
+          "owner_statuses": [
+            0,
+            0
+          ],
+          "state": "CLOSED",
+          "interleaving": 1,
+          "graceful_shutdown_and_pong": true
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "root": "/tmp/webtorrent-rtc-magnet.tJesDFib",
+      "payload_bytes": 40000,
+      "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "phases": [
+        {
+          "phase": 1,
+          "settings": {
+            "client-sctp": "6001 512",
+            "answer-sctp": "5000 512"
+          },
+          "owner_statuses": [
+            0,
+            0
+          ],
+          "state": "CLOSED",
+          "interleaving": 0,
+          "graceful_shutdown_and_pong": true
+        },
+        {
+          "phase": 2,
+          "settings": {
+            "client-sctp": "6001 512",
+            "answer-sctp": "5000 512"
+          },
+          "owner_statuses": [
+            0,
+            0
+          ],
+          "state": "CLOSED",
+          "interleaving": 0,
+          "graceful_shutdown_and_pong": true
+        }
+      ]
+    }
+  ],
+  "logs": {
+    "fields": {
+      "path": "ref/os-transport/sctp-sdp-fields.log",
+      "sha256": "e625b9049984ff53f837c33efb7ff00db1caebef747a9616475a0affc346e723"
+    },
+    "native-idata": {
+      "path": "ref/os-transport/sctp-sdp-native-idata.log",
+      "sha256": "9fac0e756c970739cabedd1d0e418f48dde4e3bc9b088ab583219541a9279f6f"
+    },
+    "native-data": {
+      "path": "ref/os-transport/sctp-sdp-native-data.log",
+      "sha256": "3d1e9cf25f883e6e705704ec5796aa3300cfbf647abbea03931af912e89c0ae7"
+    },
+    "close": {
+      "path": "ref/os-transport/sctp-sdp-close.log",
+      "sha256": "32d61df18451b8fdfa83d2f25cb78778b81c73dd622aa764febdb6829ac6eff0"
+    },
+    "before-parser": {
+      "path": "ref/os-transport/sctp-sdp-before-parser.log",
+      "sha256": "95b1b92cd584ed341a3c5cce6f9a329d12ff58cb97b6a0cc25a1f78925ea2d85"
+    },
+    "before-port": {
+      "path": "ref/os-transport/sctp-sdp-before-port.log",
+      "sha256": "86cb09e1e72e7897556a462034b015f527a2a23c29ca45136bad5ce55adffbf6"
+    },
+    "before-cap": {
+      "path": "ref/os-transport/sctp-sdp-before-cap.log",
+      "sha256": "66425dfb97207402bec8db2c5cd8bceddb60f0ce3d2706d78ae04f3773ab83ee"
+    },
+    "worker-dash-yes": {
+      "path": "ref/os-transport/sctp-sdp-worker-dash-yes.log",
+      "sha256": "6034c90a3c6a926d078cc09a71a44256a37b291ca06d217ed88d3069a7036b98"
+    },
+    "worker-dash-no": {
+      "path": "ref/os-transport/sctp-sdp-worker-dash-no.log",
+      "sha256": "048a5b48cee6595ae6b15844e6693ac3d9765b85488cec24668ad4782c0cb332"
+    },
+    "worker-system-yes": {
+      "path": "ref/os-transport/sctp-sdp-worker-system-yes.log",
+      "sha256": "37107a7b981ff5d1e9e4883e3ff1a0c695ba0c5de7d3dfb811b615a4563d4361"
+    },
+    "worker-system-no": {
+      "path": "ref/os-transport/sctp-sdp-worker-system-no.log",
+      "sha256": "144756f0bb7094b269742d1be2a091798bf499f464f2367fc95d400ea9e85da6"
+    }
+  },
+  "before": {
+    "parser_exit": 1,
+    "port_exit": 1,
+    "cap_exit": 1,
+    "scope": "Parser pinned to30e2370; port/cap regressions pin only channel-worker.sh to30e2370 with other candidate modules unchanged. Cap case uses equal ports to isolate size enforcement."
+  },
+  "after": {
+    "parser_cases_per_shell": 33,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "worker_modes": [
+      "I-DATA",
+      "DATA"
+    ],
+    "worker_exit": 0,
+    "sender_receiver_exit": 0,
+    "reset_close_session": 84960,
+    "reset_close_exit": 0,
+    "reset_reuse_cases": 4,
+    "stream_close_cases": 8
+  },
+  "limitations": "Initial SDP only; later SCTP attribute changes, PMTU, active supervision audit and fresh browser/NAT/TURN checks remain. Tests use owned loopback or file routing. No complete new default-suite run. Initial worker fixture used an overwritten global recipient variable; corrected fixture passes. Earlier diagnostic failure and targeted cancellation do not establish a protocol fault. A preliminary extra check mistakenly invoked browser-signal.sh, a sourced helper, without its required variables; that invocation failed and is excluded from standalone coverage.",
+  "final_checks": {
+    "session": 39377,
+    "exit": 0,
+    "checks": [
+      "browser-receive",
+      "sctp-capabilities",
+      "rtc-sdp",
+      "contrib",
+      "check-project-quotas",
+      "git diff --check"
+    ],
+    "log": "ref/os-transport/sctp-sdp-final.log",
+    "sha256": "8143c94daebe74eeff57be75492b13ad027692c5644244aed020b4903929055a"
+  }
+}

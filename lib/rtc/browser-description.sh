@@ -37,7 +37,7 @@ a=ice-ufrag:$own_ufrag
 a=ice-pwd:$own_password
 a=fingerprint:sha-256 $fingerprint
 a=setup:$setup
-a=sctp-port:5000
+a=sctp-port:${CHANNEL_LOCAL_PORT-5000}
 a=max-message-size:65536
 EOF
     if [ "$1" = offer ] || grep -q '^a=tls-id:' "${description_remote_offer-$root/offer.sdp}";then

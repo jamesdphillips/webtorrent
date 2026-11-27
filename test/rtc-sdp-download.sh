@@ -1,0 +1,6 @@
+set -eu
+cd "$(dirname "$0")/.."
+unset CHANNEL_LOCAL_PORT CHANNEL_PEER_PORT
+RTC_MAX_MESSAGE=512;RTC_EXPECT_LIMIT=512;RTC_PEER_SCTP_PORT=6001
+export RTC_MAX_MESSAGE RTC_EXPECT_LIMIT RTC_PEER_SCTP_PORT
+exec dash test/rtc-interleaving.sh "${1-default}"

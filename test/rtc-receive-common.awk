@@ -13,7 +13,7 @@ function channel_emit(p,n,    d,k){
 	if(p[13]==130){check(sr_parse(p,n,13,d)==1,"emitted RE-CONFIG wire");reset_packets++}
 }
 function init(mode){
-	association["state"]="ESTABLISHED";association["source"]=5000;association["dest"]=5001
+	peer_max=65536;association["state"]="ESTABLISHED";association["source"]=5000;association["dest"]=5001
 	association["tag"]=local_tag=101;association["peer-tag"]=202;association["peer-tsn"]=100
 	association["outbound"]=association["inbound"]=64;association["window"]=131072
 	association["pr"]=association["reset"]=1;association["idata"]=mode

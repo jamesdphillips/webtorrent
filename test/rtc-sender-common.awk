@@ -14,7 +14,7 @@ function channel_unrecognized(p,n,at){check(0,"unexpected chunk");return -1}
 function init(mode,    key){
 	for(key in aq)delete aq[key];for(key in channels)delete channels[key];for(key in pieces)delete pieces[key]
 	for(key in schedule)delete schedule[key];for(key in trace)delete trace[key]
-	association["idata"]=mode;association["state"]="ESTABLISHED";association["source"]=5001;association["dest"]=5000
+	association["idata"]=mode;peer_max=65536;association["state"]="ESTABLISHED";association["source"]=5001;association["dest"]=5000
 	association["pr"]=1;association["window"]=131072;association["inbound"]=association["outbound"]=64
 	first_tsn=10;now=0;peer_tag=102;dtls_client=1;emitted=0;drop=0
 	aq["head"]=aq["send-head"]=1

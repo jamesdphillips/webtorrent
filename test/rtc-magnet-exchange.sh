@@ -6,6 +6,7 @@ rtc_magnet_exchange() {
     awk '/^a=candidate:/{if($5!="127.0.0.1")exit 1;n++}END{if(!n)exit 1}' "$answer/offer.sdp"
     set -- BROWSER_SIGNAL_ROLE=answer
     [ -z "${RTC_PEER_INTERLEAVING-}" ] || set -- "$@" "CHANNEL_INTERLEAVING=$RTC_PEER_INTERLEAVING"
+    [ -z "${RTC_PEER_SCTP_PORT-}" ] || set -- "$@" "CHANNEL_LOCAL_PORT=$RTC_PEER_SCTP_PORT"
     env "$@" "$peer_shell" "$LIB_DIR/rtc/peer-transport.sh" "$answer" "$$" \
         >"$answer.log" 2>&1 9>&- &answerer=$!
     wait_file "$answer/answer-ready" "$answerer"
@@ -26,6 +27,12 @@ rtc_magnet_exchange() {
     printf '%s\n' "$contact" >"$tracker/native-path"
     wait_file "$answer/transport.ready" "$answerer"
     wait_file "$contact/transport.ready" "$client"
+    if [ -n "${RTC_EXPECT_LIMIT-}" ];then
+        cp "$contact/sctp" "$tracker/client-sctp"
+        cp "$answer/sctp" "$tracker/answer-sctp"
+        [ "$(cat "$tracker/client-sctp")" = "${RTC_PEER_SCTP_PORT-5000} $RTC_EXPECT_LIMIT" ]
+        [ "$(cat "$tracker/answer-sctp")" = "5000 $RTC_EXPECT_LIMIT" ]
+    fi
     expected=$(jq -r '.peer_id|explode[]' "$tracker/selected.json" | awk '{printf "%02x",$1}')
     "$peer_shell" -c '. "$LIB_DIR/peer/worker.sh";seed_peer_exec "$@"' rtc-metadata-seed \
         "$seed_root" stream "$expected" <"$answer/receive" >"$answer/send" 9>&- 2>"$tracker/seed.log" &seeder=$!

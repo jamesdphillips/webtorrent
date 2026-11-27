@@ -1,5 +1,7 @@
 . "$ICE_ROOT/channel-reset-files.sh"
 channel_worker_open() {
+    channel_port=${CHANNEL_PEER_PORT-5000};channel_max=65536
+    [ ! -f "$root/sctp" ] || read -r channel_port channel_max <"$root/sctp" || return 1
     channel_awk=ice_check_awk_exec;channel_reset=0
     case ${CHANNEL_ASSOC_MODE-active} in active|passive) ;; *) return 1 ;; esac
     case ${CHANNEL_APP_MODE-general} in
@@ -28,7 +30,7 @@ channel_worker_open() {
         -v output="$root/channel.out" -v ready="$root/channel.ready" -v stats="$root/channel.stats" \
         -v closed="$root/channel.closed" -v shutdown_closed="$root/channel.shutdown" \
         -v local_tag="$channel_tag" -v first_tsn="$channel_first" -v association_mode="${CHANNEL_ASSOC_MODE-active}" \
-        -v local_port="${CHANNEL_LOCAL_PORT-5000}" -v peer_port="${CHANNEL_PEER_PORT-5000}" \
+        -v local_port="${CHANNEL_LOCAL_PORT-5000}" -v peer_port="$channel_port" -v peer_max="$channel_max" \
         -v cookie_request="$root/cookie.request" -v cookie_input="$root/cookie.input" \
         -v app_directory="$root/messages" -v app_status="$root/app.status" -v app_metrics="$root/app.metrics" -v dtls_client="$channel_client" -v pr_enabled="$channel_pr" -v reset_enabled="$channel_reset" -v idata_enabled="$channel_idata" "$@" \
         -f "$ICE_ROOT/channel.awk" -f "$ICE_ROOT/channel-association.awk" \

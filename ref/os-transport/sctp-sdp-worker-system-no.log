@@ -1,0 +1,2 @@
+PASS: /bin/sh binds peer SCTP port, enforces asymmetric message caps and DCEP bound, preserves exact/empty payloads (no interleaving)
+Message limit files: /tmp/webtorrent-message-limit.cKsji0Dv

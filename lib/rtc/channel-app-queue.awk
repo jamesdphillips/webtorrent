@@ -1,6 +1,6 @@
 function app_queue_put(b,n,sid,seq,ppid,control,    id,i,limit,policy,value){
 	limit=(control?131072:130048)
-	if(n<1||n>65536||n!=int(n)||aq["count"]>=128||aq["bytes"]+n>limit||(!control&&aq["applications"]>=64))return 0
+	if(n<1||n>peer_max||n!=int(n)||aq["count"]>=128||aq["bytes"]+n>limit||(!control&&aq["applications"]>=64))return 0
 	id=(aq["tail"]+1)%128;policy=(control?0:channels[sid,"policy"]);value=(control?0:channels[sid,"value"])
 	if(!pr_send_queue(tx,id,policy,value,now))return 0
 	if(!aq["unsent"])aq["send-head"]=id

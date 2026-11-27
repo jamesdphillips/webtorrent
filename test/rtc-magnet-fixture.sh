@@ -20,6 +20,12 @@ mkdir "$base/runtime" "$base/tracker" "$base/seed" "$base/seed/peers" "$base/cli
 for file in "$LIB_DIR/rtc/"*.sh "$LIB_DIR/rtc/"*.awk;do ln -s "$file" "$base/runtime/${file##*/}";done
 rm "$base/runtime/browser-local.sh"
 cp "$project/test/rtc-loopback-local.sh" "$base/runtime/browser-local.sh"
+if [ -n "${RTC_MAX_MESSAGE-}" ];then
+    case $RTC_MAX_MESSAGE in *[!0-9]*) exit 2;;esac
+    rm "$base/runtime/browser-description.sh"
+    awk -v size="$RTC_MAX_MESSAGE" '{sub(/^a=max-message-size:65536$/,"a=max-message-size:"size);print}' \
+        "$LIB_DIR/rtc/browser-description.sh" >"$base/runtime/browser-description.sh"
+fi
 ICE_ROOT=$base/runtime;export ICE_ROOT
 BROWSER_STUN_ENDPOINTS=;BROWSER_TURN_CONFIG=;WEBTORRENT_DHT=no
 export BROWSER_STUN_ENDPOINTS BROWSER_TURN_CONFIG WEBTORRENT_DHT

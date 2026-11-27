@@ -8,6 +8,11 @@ stream_phase() {
 }
 [ "$#" -eq 4 ]
 root=$1;sid=$2;role=$3;broker=$4;stream=$root/stream
+stream_limit=4096
+if [ -f "$root/sctp" ];then
+    read -r ignored stream_limit <"$root/sctp" || exit 1
+    [ "$stream_limit" -le 4096 ] || stream_limit=4096
+fi
 case $sid in ''|*[!0-9]*|??????*) exit 1 ;; esac
 [ "$sid" -lt 65535 ]
 case $role in open|accept) ;; *) exit 1 ;; esac
