@@ -24,11 +24,10 @@ function idata_extensions_append(p,n,reset,interleave,forward,    offered,count,
 	if(forward)p[pos]=194
 	be_put(p,15,n-12+4+count,2);sctp_checksum(p,n+pad);return n+pad
 }
-function idata_negotiate(local,peer,local_pr,peer_pr,out,    key){
-	for(key in out)delete out[key]
-	if(!uint(local_pr,1)||!uint(peer_pr,1))return 0
-	out["idata"]=!!local[64]&&!!peer[64]
-	out["reset"]=!!local[130]&&!!peer[130]
-	out["pr"]=local_pr&&peer_pr&&(!out["idata"]||(local[194]&&peer[194]))
-	out["iforward"]=out["idata"]&&out["pr"];return 1
+# Cookie bits: partial reliability=1, stream reset=2, interleaving=4.
+function assoc_capabilities(s,p,n,    peer,pr,idata){
+	pr=assoc_pr_offer(p,n);if(pr<0||!idata_extensions(p,n,peer))return -1
+	idata=s["idata-offered"]&&peer[64]
+	return (s["pr-offered"]&&pr&&(!idata||peer[194])?1:0)+2*(s["reset-offered"]&&peer[130])+4*idata
 }
+function assoc_set_flags(s,flags){s["caps"]=flags;s["pr"]=flags%2;s["reset"]=int(flags/2)%2;s["idata"]=int(flags/4)%2}

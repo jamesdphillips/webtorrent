@@ -4,4 +4,4 @@ The [WebRTC](glossary.md#webrtc) runtime discovers peers through ws/wss trackers
 
 Local native tests verify 40000 torrent bytes through an IPv6 relay reached over IPv4 [TURN](glossary.md#turn)/TCP. Those fixtures share codecs and do not prove independent browser, NAT or TURN interoperability. The earlier [Safari proof](browser.md) covers a smaller binary probe.
 
-Live I-DATA is disabled. Its receive/send integration, weighted scheduling and reset handling remain deferred, along with ICE-TCP candidates, trusted TLS redirects and independent interoperability. No new C or public build command is required. [Source budget](modules.md) · [Remaining work](rtc-work.md) · [Checks](checks.md).
+[Interleaving](sctp-capabilities.md) is offered by default, with DATA fallback. Receipt, weighted sending and reset handling have local checks. ICE-TCP candidates, trusted TLS redirects and independent interoperability remain. [Source budget](modules.md) · [Remaining work](rtc-work.md) · [Checks](checks.md).

@@ -1,0 +1,30 @@
+BEGIN{
+	check(assoc_listen(listener,5000,5001,64,64,0,1,1,1),"cookie binding listener")
+	n=peer_init(p,1,1,1,1);check(assoc_offer(listener,p,n,101,10,1,body)==52,"full mode offer")
+	n=echo(listener,body,p)
+	check(assoc_cookie_commit(listener,body,p,n,2,r)==16&&flags_match(listener,7),"full mode established")
+	for(i=1;i<=52;i++)changed[i]=body[i]
+	be_put(changed,13,3,2)
+	n=echo(listener,changed,p)
+	check(assoc_cookie_commit(listener,changed,p,n,3,r)==0&&flags_match(listener,7),"same-tag signed cookie cannot downgrade established I-DATA")
+	be_put(changed,13,5,2);n=echo(listener,changed,p)
+	check(assoc_cookie_commit(listener,changed,p,n,4,r)==0&&flags_match(listener,7),"same-tag signed cookie cannot change reset support")
+	be_put(changed,13,6,2);n=echo(listener,changed,p)
+	check(assoc_cookie_commit(listener,changed,p,n,5,r)==0&&flags_match(listener,7),"same-tag signed cookie cannot change partial reliability")
+	check(assoc_start(active,h,5000,5001,101,10,64,64,0,1,1,1)>0,"crossed active start")
+	n=peer_ack(p,1,1,1,1);check(assoc_receive(active,h,p,n,1,r)==100&&flags_match(active,7),"crossed active offer negotiated")
+	be_put(changed,13,3,2);n=echo(active,changed,p)
+	check(assoc_cookie_commit(active,changed,p,n,2,r)==0&&active["state"]=="COOKIE-ECHOED"&&flags_match(active,7),"crossed cookie cannot flip mode after receive setup")
+	n=echo(active,body,p)
+	check(assoc_cookie_commit(active,body,p,n,3,r)==16&&active["state"]=="ESTABLISHED","matching crossed cookie establishes")
+	check(assoc_listen(data_only,5000,5001,64,64,0,1,1,0),"DATA-only listener")
+	n=echo(listener,body,p)
+	check(assoc_cookie_commit(data_only,body,p,n,4,r)==0&&data_only["state"]=="LISTEN","cookie cannot enable an unoffered extension")
+	be_put(changed,13,8,2);check(!assoc_body_valid(changed),"unknown capability bits rejected")
+	check(assoc_start(active,h,5000,5001,101,10,64,64,0,1,1,1)>0,"duplicate extension active start")
+	n=peer_ack(p,1,1,1,1)
+	be_put(p,n+1,32776,2);be_put(p,n+3,5,2);p[n+5]=64;p[n+6]=p[n+7]=p[n+8]=0
+	be_put(p,15,be_get(p,15,2)+8,2);n+=8;sctp_checksum(p,n)
+	check(assoc_receive(active,h,p,n,1,r)==0&&active["state"]=="COOKIE-WAIT"&&!("caps" in active),"duplicate extension list cannot publish partial capabilities")
+	print "PASS: authenticated-body mode binding, crossed startup, offered limits, invalid bits and atomic extension rejection ("checks" checks)"
+}

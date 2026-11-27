@@ -1,6 +1,6 @@
 function assoc_body_valid(b,    i){
 	for(i=1;i<=52;i++)if(!(i in b)||b[i]<0||b[i]>255||b[i]!=int(b[i]))return 0
-	return b[1]==87&&b[2]==84&&b[3]==83&&b[4]==50&&assoc_time(be_get(b,5,8))&&be_get(b,13,2)<=3&&be_get(b,15,2)==60000&&be_get(b,17,2)&&be_get(b,19,2)&&be_get(b,21,4)&&be_get(b,25,4)&&be_get(b,37,2)&&be_get(b,39,2)&&be_get(b,41,4)>=1500
+	return b[1]==87&&b[2]==84&&b[3]==83&&b[4]==50&&assoc_time(be_get(b,5,8))&&be_get(b,13,2)<=7&&be_get(b,15,2)==60000&&be_get(b,17,2)&&be_get(b,19,2)&&be_get(b,21,4)&&be_get(b,25,4)&&be_get(b,37,2)&&be_get(b,39,2)&&be_get(b,41,4)>=1500
 }
 function assoc_control(r,source,dest,tag,type){
 	if(!sctp_frame(r,source,dest,tag,type,4))return 0
@@ -14,6 +14,7 @@ function assoc_cookie_commit(s,b,p,n,now,r,    i,age,staleness,duplicate,matched
 	for(i=1;i<=52;i++)if(b[i]!=p[16+i])return 0
 	if(be_get(p,1,2)!=be_get(b,19,2)||be_get(p,3,2)!=be_get(b,17,2)||s["source"]!=be_get(b,17,2)||s["dest"]!=be_get(b,19,2))return 0
 	matched=("tag" in s)&&("peer-tag" in s)&&s["tag"]==be_get(b,21,4)&&s["peer-tag"]==be_get(b,25,4)
+	if(matched&&s["caps"]!=be_get(b,13,2))return 0
 	duplicate=s["state"]=="ESTABLISHED"&&matched
 	crossed=(s["state"]=="COOKIE-WAIT"||s["state"]=="COOKIE-ECHOED")&&s["tag"]==be_get(b,21,4)&&s["tsn"]==be_get(b,29,4)
 	if(s["state"]!="LISTEN"&&!duplicate&&!crossed)return 0
@@ -29,7 +30,7 @@ function assoc_cookie_commit(s,b,p,n,now,r,    i,age,staleness,duplicate,matched
 		s["tag"]=be_get(b,21,4);s["peer-tag"]=be_get(b,25,4)
 		s["tsn"]=be_get(b,29,4);s["peer-tsn"]=be_get(b,33,4)
 		s["outbound"]=be_get(b,37,2);s["inbound"]=be_get(b,39,2);s["window"]=be_get(b,41,4)
-		s["pr"]=be_get(b,13,2)%2;s["reset"]=int(be_get(b,13,2)/2)%2
+		assoc_set_flags(s,be_get(b,13,2))
 	}
 	if(!duplicate){s["state"]="ESTABLISHED";s["clock"]=now;s["due"]=0}
 	return assoc_control(r,s["source"],s["dest"],s["peer-tag"],11)

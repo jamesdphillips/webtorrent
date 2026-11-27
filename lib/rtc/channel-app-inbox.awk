@@ -14,7 +14,7 @@ function app_notice(type,sid,ppid,b,n,    serial,slot,i,path){
 	return 1
 }
 function app_report(){
-	print channels["count"]+0,aq["count"]+0,aq["bytes"]+0,inbox["count"]+0,inbox["bytes"]+0,rx["used"]+0,sprintf("%.0f",tx["window"]),tx["active"]+0,tx["count"]+0,tx["flight"]+0,tx["cwnd"]+0,tx["peak"]+0,tx["fast-events"]+0,tx["timeouts"]+0,association["pr"]+0,aq["dropped"]+0,tx["forward-emissions"]+0,rx["forward-count"]+0,aq["abandoned-acked"]+0,rx["forward-freed"]+0,association["reset"]+0,aq["closed"]+0,reset["pending"]+0,reset["receive-pending"]+0,reset["want-pending"]+0>app_metrics
+	print channels["count"]+0,aq["count"]+0,aq["bytes"]+0,inbox["count"]+0,inbox["bytes"]+0,rx["used"]+0,sprintf("%.0f",tx["window"]),tx["active"]+0,tx["count"]+0,tx["flight"]+0,tx["cwnd"]+0,tx["peak"]+0,tx["fast-events"]+0,tx["timeouts"]+0,association["pr"]+0,aq["dropped"]+0,tx["forward-emissions"]+0,rx["forward-count"]+0,aq["abandoned-acked"]+0,rx["forward-freed"]+0,association["reset"]+0,aq["closed"]+0,reset["pending"]+0,reset["receive-pending"]+0,reset["want-pending"]+0,association["idata"]+0>app_metrics
 	close(app_metrics)
 }
 function app_drain(    sid,size){

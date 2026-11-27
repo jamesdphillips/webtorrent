@@ -6,4 +6,4 @@ Checks cover [I-DATA](glossary.md#message-interleaving) and I-FORWARD receipt, w
 
 Both directions of stream reset must finish before held messages reopen a channel. A late-discovered old stream receives its cutoff marker before its counters reset. Consuming notices returns credit.
 
-Startup leaves I-DATA disabled. Capability binding and full-buffer admission guarantees remain. [Storage](sctp-irx-reset.md) · [Budget](sctp-irx-budget.md).
+[Startup](sctp-capabilities.md) binds I-DATA; [pressure checks](sctp-irx-full.md) cover two cases. [Storage](sctp-irx-reset.md) · [Budget](sctp-irx-budget.md).

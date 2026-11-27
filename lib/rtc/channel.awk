@@ -20,9 +20,9 @@ function channel_emit(b,n,    i,size){
 		if(!app_init())exit 1
 		started=1;stage="init"
 		if(association_mode=="passive"){
-			if(!assoc_listen(association,local_port,peer_port,65535,65535,now,pr_enabled,reset_enabled))exit 1
+			if(!assoc_listen(association,local_port,peer_port,65535,65535,now,pr_enabled,reset_enabled,idata_enabled))exit 1
 		}else{
-			handshake_size=assoc_start(association,handshake,local_port,peer_port,local_tag,first_tsn,65535,65535,now,pr_enabled,reset_enabled)
+			handshake_size=assoc_start(association,handshake,local_port,peer_port,local_tag,first_tsn,65535,65535,now,pr_enabled,reset_enabled,idata_enabled)
 			if(!handshake_size)exit 1
 			channel_emit(handshake,handshake_size)
 		}

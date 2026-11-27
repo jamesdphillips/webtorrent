@@ -1,0 +1,118 @@
+{
+  "date_utc": "2026-11-27T04:15:49Z",
+  "base_revision": "74c71f4",
+  "changed_runtime_sha256": {
+    "lib/rtc/association-pr.awk": "6221a6eeaf1757478a8c8961b9583236fc6bd20bca4ef42f4d678c4b0d57e543",
+    "lib/rtc/association.awk": "b13b1fe8787ee33f2f2cb9eaacb6d43f4ba82a158ce7d8d623380dad01c77ec2",
+    "lib/rtc/channel-app-inbox.awk": "661e576a786027412e3fb8f1ed7b9c4faf4a03cf580f084007740eeb941c4a3f",
+    "lib/rtc/channel-worker.sh": "5d76ea88a206f4cf33ec234fc60108fde735211dc58f985f1f67a4b07dd81a01",
+    "lib/rtc/channel.awk": "47dca66ce343da00b5d42f6b49c6af6af636fc4d876cc62f5bf41194fab66064",
+    "lib/rtc/idata-negotiate.awk": "fc3ab70e3f934e06481c6f843861b88842e3bf61fa045b8203f365711d7b2033",
+    "lib/rtc/passive-cookie.awk": "0460ee0229e042a7d47dae615906424120358afcad053b1a669ce920cf3a5fbd",
+    "lib/rtc/passive.awk": "4c112840ef66e8f5d3b69ed36408d37d7b5954310abdabad6f7eb8f0331d07ab"
+  },
+  "scope": "Startup negotiation and signed-cookie capability binding; native peers share this implementation. Independent browser/NAT/TURN coverage is not claimed.",
+  "unit": {
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "exit": 0,
+    "capability_combinations": 96,
+    "matrix_assertions": 1060,
+    "cookie_assertions": 32,
+    "authentication_boundary": "Unit fixture assumes authenticated cookie bodies; native runs use the actual signing/verification helper."
+  },
+  "native": {
+    "default": {
+      "fixture_root": "/tmp/webtorrent-rtc-magnet.F0aUVBVS",
+      "exit": 0,
+      "peer_policy": "Default settings on both peers",
+      "bytes": 40000,
+      "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "log_sha256": "16884a04307aa84d88306121071165c0adb9298717f10c757360f064779d1887",
+      "phases": [
+        {
+          "phase": 1,
+          "interleaving": 1,
+          "partial_reliability": 1,
+          "stream_reset": 0,
+          "answer_owner_status": 0,
+          "client_owner_status": 0,
+          "graceful_shutdown_markers": true,
+          "channel_stats": "51 50 0 1 532551612 0 CLOSED 2151241292"
+        },
+        {
+          "phase": 2,
+          "interleaving": 1,
+          "partial_reliability": 1,
+          "stream_reset": 0,
+          "answer_owner_status": 0,
+          "client_owner_status": 0,
+          "graceful_shutdown_markers": true,
+          "channel_stats": "69 68 0 1 238853833 0 CLOSED 3939902762"
+        }
+      ]
+    },
+    "fallback": {
+      "fixture_root": "/tmp/webtorrent-rtc-magnet.cWNzxvrF",
+      "exit": 0,
+      "peer_policy": "Interleaving offered locally; answerer explicitly declines",
+      "bytes": 40000,
+      "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "log_sha256": "6e4287c9f9e5ca299484225da13c77aeb45aba4f8af71d8fbc946f8153d84131",
+      "phases": [
+        {
+          "phase": 1,
+          "interleaving": 0,
+          "partial_reliability": 1,
+          "stream_reset": 0,
+          "answer_owner_status": 0,
+          "client_owner_status": 0,
+          "graceful_shutdown_markers": true,
+          "channel_stats": "47 46 0 1 3107272881 0 CLOSED 1661884123"
+        },
+        {
+          "phase": 2,
+          "interleaving": 0,
+          "partial_reliability": 1,
+          "stream_reset": 0,
+          "answer_owner_status": 0,
+          "client_owner_status": 0,
+          "graceful_shutdown_markers": true,
+          "channel_stats": "70 69 0 1 3547804569 0 CLOSED 3060670094"
+        }
+      ]
+    }
+  },
+  "regression": {
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "exit": 0,
+    "checks": [
+      "sctp",
+      "rtc-sender",
+      "rtc-receive",
+      "browser-receive",
+      "sctp-isend",
+      "sctp-irx-reset"
+    ],
+    "log_sha256": "3efa4a38aa5cd78d9892c9334153c99baeeff2a00d8826bb96b446b46874d0cb"
+  },
+  "source_bytes": 524104,
+  "source_limit": 524288,
+  "interfaces_bytes": 4389,
+  "c_bytes": 8168,
+  "remaining": "Full current default suite, merge, independent browser interoperability, broader admission coverage, ICE-TCP and trusted TLS redirect checks.",
+  "fixture_sha256": {
+    "test/all.sh": "b8451f9ecd138610a4a7a154446e716722fe8b43e89b8cef9bea76bf34980015",
+    "test/rtc-interleaving.sh": "b4b5c1429c23e2bc80bfb6b313ffb3a9cf57ad38f79cadbfe9f3ae89acbd354e",
+    "test/rtc-magnet-exchange.sh": "7d200589628447a1c0df3b9791537ce919956cef1bdb622e01977b0bcc6d27f5",
+    "test/sctp-capabilities-common.awk": "7f0f1e88b23419e11dfce031095fd5e02fca0b93dfa41c12c1f2313940c41c0b",
+    "test/sctp-capabilities-cookie.awk": "dfee4d1e6824f82284fde5b83c69f398e8bb6175fe207d9745bd35ef3d5597e6",
+    "test/sctp-capabilities-matrix.awk": "4a7a8e17896cd125ba36168367b66d35c25cef9dd7dbb29930ca93a9b75693e2",
+    "test/sctp-capabilities.sh": "69f8d085d011c293aa71c9977f8bfe7359daa299bf8fd4922f2d4f0abebdf5c7"
+  }
+}

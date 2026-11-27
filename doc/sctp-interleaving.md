@@ -6,4 +6,4 @@ This [SCTP](glossary.md#sctp) prototype stores [I-DATA](glossary.md#message-inte
 
 The wire codec uses `message.awk`. Run `dash test/sctp-irx.sh`. [Buffer limits](sctp-irx-budget.md).
 
-The reactor does not negotiate this prototype. [Receive/reset binding](rtc-receive.md) and [sender scheduling](rtc-sender.md) have separate checks. Full multi-stream buffer progress remains open.
+[Startup](sctp-capabilities.md), [receive/reset binding](rtc-receive.md), [sender scheduling](rtc-sender.md) and [full-budget cases](sctp-irx-full.md) have separate checks. Independent-peer coverage remains.

@@ -6,4 +6,4 @@ Main run29821 verifies all 40000 output bytes and graceful metadata/piece transp
 
 Earlier run15860 remains a failure record; its original surviving descriptor owner was not captured. The reproduced descriptor leak matches its missing-EOF symptom. Optional `RTC_CLOSE_TRACE=yes` captures descriptor metadata and filtered owner status at release without reading FIFO payload.
 
-Continue with live interleaving sender, negotiation/reset, weighted scheduling and buffer progress. I-DATA remains disabled in the channel reactor.
+Live interleaving now has [startup](sctp-capabilities.md), [sender](rtc-sender.md), [reset](rtc-receive.md) and [pressure](sctp-irx-full.md) checks. Independent-peer validation remains.

@@ -4,4 +4,4 @@ Run `dash test/sctp-irx-full.sh` alone or through the default suite. These [SCTP
 
 Both shells pass. Packed fragment strings use about 23 MiB of peak resident memory versus 361 MiB before. Local runs take 19.88 versus 19.16 seconds; these are single-host observations, not whole-CLI measurements. [Comparison](../ref/os-transport/irx-packed-budget-proof.json) · [Baseline](../ref/os-transport/irx-full-budget-proof.json).
 
-These cases do not prove all admission or independent-peer behavior. Startup keeps [interleaving](glossary.md#message-interleaving) disabled. [Byte budget](sctp-irx-budget.md) · [Metadata slots](sctp-irx-slots.md).
+These cases do not prove all admission or independent-peer behavior. [Startup](sctp-capabilities.md) negotiates interleaving. [Byte budget](sctp-irx-budget.md) · [Metadata slots](sctp-irx-slots.md).

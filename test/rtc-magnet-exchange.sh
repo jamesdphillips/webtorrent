@@ -4,7 +4,9 @@ rtc_magnet_exchange() {
     wait_file "$tracker/offer-ready" "$client"
     cp "$tracker/offer.sdp" "$answer/offer.sdp"
     awk '/^a=candidate:/{if($5!="127.0.0.1")exit 1;n++}END{if(!n)exit 1}' "$answer/offer.sdp"
-    BROWSER_SIGNAL_ROLE=answer "$peer_shell" "$LIB_DIR/rtc/peer-transport.sh" "$answer" "$$" \
+    set -- BROWSER_SIGNAL_ROLE=answer
+    [ -z "${RTC_PEER_INTERLEAVING-}" ] || set -- "$@" "CHANNEL_INTERLEAVING=$RTC_PEER_INTERLEAVING"
+    env "$@" "$peer_shell" "$LIB_DIR/rtc/peer-transport.sh" "$answer" "$$" \
         >"$answer.log" 2>&1 9>&- &answerer=$!
     wait_file "$answer/answer-ready" "$answerer"
     awk '/^a=candidate:/{if($5!="127.0.0.1")exit 1;n++}END{if(!n)exit 1}' "$answer/answer.sdp"
@@ -41,4 +43,7 @@ rtc_magnet_exchange() {
     [ -f "$tracker/client-shutdown-complete" ] && [ -f "$answer/stream/shutdown-complete" ]
     [ -f "$tracker/pong-before-stop" ] && [ -f "$tracker/stopped" ]
     [ -z "$observer" ] || { wait "$observer";observer=; }
+    if [ -n "${RTC_EXPECT_INTERLEAVING-}" ];then
+        awk -v expected="$RTC_EXPECT_INTERLEAVING" 'NF>=26&&$26==expected{ok=1}END{exit !ok}' "$answer/app.metrics"
+    fi
 }

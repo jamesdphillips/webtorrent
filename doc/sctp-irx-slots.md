@@ -6,4 +6,4 @@ The reactor reserves 256 of 1024 slots: 64 active streams × ordered/unordered c
 
 Before this policy, four occupied metadata slots could reject the oldest missing transmission despite 15 free payload bytes. `dash test/sctp-irx-slots.sh` checks prefix admission, marker retirement and retransmission, then fills all 1024 slots across the reactor's four contexts per stream.
 
-This protects metadata capacity. Full-byte-budget progress remains unproven; startup keeps interleaving disabled. [Byte budget](sctp-irx-budget.md).
+[Full-byte-budget cases](sctp-irx-full.md) and [startup](sctp-capabilities.md) have separate checks. [Byte budget](sctp-irx-budget.md).
