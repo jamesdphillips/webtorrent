@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-27",
+  "branch": "sctp-reset-default",
+  "runtime_commit": "cfee7b6",
+  "base": "024e388",
+  "requirement": "Saved RFC8831 section6.1 requires RFC6525 stream reset support and RFC5061 capability signaling in the WebRTC SCTP profile.",
+  "change": "Offer stream reset by default in the production reactor constructor; retain explicit CHANNEL_STREAM_RESET=no. Existing reactor/adapter close tests no longer force the feature on.",
+  "before": {
+    "worker_revision": "024e388",
+    "worker_sha256": "10e95674d6464e3f83c52628b64700c9df35ca98e31409c2430954ab00a7f44e",
+    "default_exit": 1,
+    "reason": "Production INIT contains zero RE-CONFIG capability bytes while the default profile expects one. Explicit yes/no wire cases passed before changing the constructor."
+  },
+  "wire": {
+    "session": 66611,
+    "exit": 0,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "scope": "Actual worker INIT framing, CRC32C,65535 inbound/outbound streams and independent Supported Extensions parameter walk; default/yes/no RE-CONFIG capability. Existing96 active/passive capability combinations(1060 checks) and32 cookie binding checks also pass."
+  },
+  "reactors": {
+    "session": 80361,
+    "exit": 0,
+    "cases": 4,
+    "scope": "Persistent framed-file reactors, dash/system shell with DATA/I-DATA. Default startup, binary sends, both close directions, SID reuse, queue drain and SCTP association shutdown."
+  },
+  "streams": {
+    "session": 59732,
+    "exit": 0,
+    "cases": 8,
+    "scope": "Framed-file reactors plus byte-stream adapter, both shells, DATA/I-DATA and channel reset/association close. Buffered binary output and blocked input EOF preserve delivery and graceful shutdown."
+  },
+  "limits": "These are constructor wire and live framed-file checks. They do not exercise native DTLS/ICE sockets, CLI tracker discovery or current independent Safari. The separate TCP default suite8861 remains on024e388 without this change. Do not infer promotion or complete WebRTC support.",
+  "source_bytes": 558316,
+  "source_cap": 589824,
+  "c_bytes": 8191,
+  "interface_bytes": 4730,
+  "worker_sha256": "7fd8da9fba5ecfc674f41be50d66699cd6ff0a61400638479d734e9c32e3f2ad"
+}

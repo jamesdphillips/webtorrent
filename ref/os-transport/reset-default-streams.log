@@ -1,0 +1,8 @@
+PASS: dash stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+PASS: dash stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+PASS: dash stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+PASS: dash stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+PASS: /bin/sh stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+PASS: /bin/sh stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+PASS: /bin/sh stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+PASS: /bin/sh stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)

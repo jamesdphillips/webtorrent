@@ -1,0 +1,3 @@
+FAIL: INIT RE-CONFIG count 0 expected 1
+Reset default files: /private/tmp/webtorrent-reset-default.2AZG5KI6
+exit 1

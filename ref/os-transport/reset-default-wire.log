@@ -1,0 +1,8 @@
+PASS: 96 active/passive capability combinations, extension offers, PR downgrade, cookie commit and DATA defaults (1060 checks)
+PASS: authenticated-body mode binding, crossed startup, offered limits, invalid bits and atomic extension rejection (32 checks)
+PASS: default reset setting emits a valid INIT with RE-CONFIG support 1 and65535 streams
+PASS: yes reset setting emits a valid INIT with RE-CONFIG support 1 and65535 streams
+PASS: no reset setting emits a valid INIT with RE-CONFIG support 0 and65535 streams
+PASS: default reset setting emits a valid INIT with RE-CONFIG support 1 and65535 streams
+PASS: yes reset setting emits a valid INIT with RE-CONFIG support 1 and65535 streams
+PASS: no reset setting emits a valid INIT with RE-CONFIG support 0 and65535 streams

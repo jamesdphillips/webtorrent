@@ -415,3 +415,8 @@ c446cbfea5e5e7d914e0ffa61b9fc2ba2add301fdcc8d45a68fc099c28dab6c0  ref/os-transpo
 b1d57440f08e44d2693b0b945e699ff4dc3143eb010027b03c4d75fc006f5d24  ref/os-transport/tcp-eof-models.log
 4f33d0b914b336cda4e52f7e3dc53c2df3ce80c53e4d946e4e09d4b645110243  ref/os-transport/tcp-eof-proof.json
 1287999339e8c32aac00d38e88066992c60b8b9149b8adaabf0446325a758068  ref/os-transport/tcp-eof-system.log
+986bf706003bcc57b5f9ed0b37752f885c99f76b278332b4419e5e3f85240996  ref/os-transport/reset-default-before.log
+e911ef2214c3267f5d94997150afca98d21407c6d3f76367b6cf1bbf29a3a144  ref/os-transport/reset-default-proof.json
+38ed582e257630500a9ce9faa88924871bb6b77241a41953f7495f5661415c60  ref/os-transport/reset-default-reactors.log
+4f5298d6f3b777433cedf3cc5b3a799a26a31b52aea88ae6097199bcbefeb868  ref/os-transport/reset-default-streams.log
+f077b7196686fa943a22f3bba9e8458b4975e7a881dfb1b5c796d81ae9501224  ref/os-transport/reset-default-wire.log
