@@ -6,4 +6,4 @@ This [SCTP](glossary.md#sctp) prototype stores [I-DATA](glossary.md#message-inte
 
 The wire codec uses `message.awk`. Run `dash test/sctp-irx.sh`. [Buffer limits](sctp-irx-budget.md).
 
-The channel reactor does not negotiate this prototype. Sender, weighted service, [partial reliability](sctp-iforward.md), reset and full multi-stream buffer progress need integration. Deferred-reset input is rejected.
+The channel reactor does not negotiate this prototype. Live receive/reset binding and full multi-stream buffer progress remain. [Reset storage](sctp-irx-reset.md) and [sender scheduling](rtc-sender.md) have separate checks.
