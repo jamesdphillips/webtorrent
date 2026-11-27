@@ -171,3 +171,11 @@ Traversal Using Relays around [NAT](#nat). A server relays traffic for peers tha
 ## Message interleaving
 
 SCTP I-DATA lets fragments from several messages share a connection. A transmission sequence number (TSN) identifies each chunk for acknowledgements. Independent ordered/unordered message identifiers (MIDs) group messages per stream; fragment sequence numbers (FSNs) order their parts. [RFC 8260](../ref/os-transport/rfc8260.txt) defines the format and its negotiation.
+
+## Path MTU
+
+The largest packet a network path can carry without splitting it. Probes discover this limit without relying on network error messages.
+
+## SDP
+
+Session Description Protocol: text describing a connection's media, transport choices and limits.

@@ -1,0 +1,244 @@
+{
+  "date_utc": "2026-11-27T04:29:41Z",
+  "runtime_revision": "88a042f",
+  "runtime_changes": false,
+  "fixture_sha256": {
+    "test/rtc-channel-peer.sh": "ea82b4a4d97dfa2685af35dad7ec5392b52a07018a413d5fd5bcbe33c5bd4efe",
+    "test/rtc-channel-pair.sh": "cb6811a8993b1d966a16656a291c84add347dc5182e0ba8b28f62fe4e45285ee",
+    "test/rtc-reset-pair.sh": "63d13118e8cb31d2773dc6661f08af4a5f122d988dfea5c6defcd7b32c8a1ed1"
+  },
+  "scope": "Production channel reactors and authenticated cookie jobs over framed regular files. No DTLS, ICE, browser or network interoperability claim.",
+  "wiring_origin": "Current channel APIs; actor-loop wiring adapted from our private prototype/rtc channel-peer.sh at3e75762765ba3b5ca0ebb8310fb0e5f3dabb0c4c.",
+  "checks": "Both directions explicitly hold payload in flight during accepted close; close notices must wait. Deliver every binary byte before close, reuse SID0, transfer in reverse, consume all notices, retire queued work, complete graceful SCTP shutdown and retire recorded actors.",
+  "runs": [
+    {
+      "case": "dash-idata",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-rtc-reset.zUsZe2Up",
+      "log_sha256": "b9a9329d17d295701499e02515936922bffc9fb9a683a177905189ca2cd18f4d",
+      "payload_bytes": 4096,
+      "payload_sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+      "notices": [
+        "a 1 OPEN 0",
+        "b 1 OPEN 0",
+        "b 2 MESSAGE 4096",
+        "a 2 CLOSE 0",
+        "b 3 CLOSE 0",
+        "a 3 OPEN 0",
+        "b 4 OPEN 0",
+        "a 4 MESSAGE 4096",
+        "a 5 CLOSE 0",
+        "b 5 CLOSE 0"
+      ],
+      "sides": {
+        "a": {
+          "owner_status": 0,
+          "channel_state": "CLOSED",
+          "interleaving": 1,
+          "stream_reset": 1,
+          "closed_channels": 2,
+          "channels": 0,
+          "queued_messages": 0,
+          "pending_notices": 0,
+          "receive_bytes": 0,
+          "active_sender": 0,
+          "pending_resets": [
+            0,
+            0,
+            0
+          ]
+        },
+        "b": {
+          "owner_status": 0,
+          "channel_state": "CLOSED",
+          "interleaving": 1,
+          "stream_reset": 1,
+          "closed_channels": 2,
+          "channels": 0,
+          "queued_messages": 0,
+          "pending_notices": 0,
+          "receive_bytes": 0,
+          "active_sender": 0,
+          "pending_resets": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "recorded_actors_retired": true
+    },
+    {
+      "case": "dash-data",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-rtc-reset.4TPAE5jv",
+      "log_sha256": "b7ba6e761438b862814dadd965c8dcf5da5aa2f70328cbb3442ed64e99c807e5",
+      "payload_bytes": 4096,
+      "payload_sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+      "notices": [
+        "a 1 OPEN 0",
+        "b 1 OPEN 0",
+        "b 2 MESSAGE 4096",
+        "a 2 CLOSE 0",
+        "b 3 CLOSE 0",
+        "a 3 OPEN 0",
+        "b 4 OPEN 0",
+        "a 4 MESSAGE 4096",
+        "a 5 CLOSE 0",
+        "b 5 CLOSE 0"
+      ],
+      "sides": {
+        "a": {
+          "owner_status": 0,
+          "channel_state": "CLOSED",
+          "interleaving": 0,
+          "stream_reset": 1,
+          "closed_channels": 2,
+          "channels": 0,
+          "queued_messages": 0,
+          "pending_notices": 0,
+          "receive_bytes": 0,
+          "active_sender": 0,
+          "pending_resets": [
+            0,
+            0,
+            0
+          ]
+        },
+        "b": {
+          "owner_status": 0,
+          "channel_state": "CLOSED",
+          "interleaving": 0,
+          "stream_reset": 1,
+          "closed_channels": 2,
+          "channels": 0,
+          "queued_messages": 0,
+          "pending_notices": 0,
+          "receive_bytes": 0,
+          "active_sender": 0,
+          "pending_resets": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "recorded_actors_retired": true
+    },
+    {
+      "case": "system-idata",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-rtc-reset.74rXd2m2",
+      "log_sha256": "75be2fe85b4984e916f47137154d2b86fab96990882e6768e0a7fca86f3ca3c3",
+      "payload_bytes": 4096,
+      "payload_sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+      "notices": [
+        "a 1 OPEN 0",
+        "b 1 OPEN 0",
+        "b 2 MESSAGE 4096",
+        "a 2 CLOSE 0",
+        "b 3 CLOSE 0",
+        "a 3 OPEN 0",
+        "b 4 OPEN 0",
+        "a 4 MESSAGE 4096",
+        "a 5 CLOSE 0",
+        "b 5 CLOSE 0"
+      ],
+      "sides": {
+        "a": {
+          "owner_status": 0,
+          "channel_state": "CLOSED",
+          "interleaving": 1,
+          "stream_reset": 1,
+          "closed_channels": 2,
+          "channels": 0,
+          "queued_messages": 0,
+          "pending_notices": 0,
+          "receive_bytes": 0,
+          "active_sender": 0,
+          "pending_resets": [
+            0,
+            0,
+            0
+          ]
+        },
+        "b": {
+          "owner_status": 0,
+          "channel_state": "CLOSED",
+          "interleaving": 1,
+          "stream_reset": 1,
+          "closed_channels": 2,
+          "channels": 0,
+          "queued_messages": 0,
+          "pending_notices": 0,
+          "receive_bytes": 0,
+          "active_sender": 0,
+          "pending_resets": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "recorded_actors_retired": true
+    },
+    {
+      "case": "system-data",
+      "exit": 0,
+      "fixture_root": "/tmp/webtorrent-rtc-reset.I1GmJJGU",
+      "log_sha256": "57c8005f697976a0e7e68c2926122e9376f3bcf012d3a95762eeab7cad5902e2",
+      "payload_bytes": 4096,
+      "payload_sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+      "notices": [
+        "a 1 OPEN 0",
+        "b 1 OPEN 0",
+        "b 2 MESSAGE 4096",
+        "a 2 CLOSE 0",
+        "b 3 CLOSE 0",
+        "a 3 OPEN 0",
+        "b 4 OPEN 0",
+        "a 4 MESSAGE 4096",
+        "a 5 CLOSE 0",
+        "b 5 CLOSE 0"
+      ],
+      "sides": {
+        "a": {
+          "owner_status": 0,
+          "channel_state": "CLOSED",
+          "interleaving": 0,
+          "stream_reset": 1,
+          "closed_channels": 2,
+          "channels": 0,
+          "queued_messages": 0,
+          "pending_notices": 0,
+          "receive_bytes": 0,
+          "active_sender": 0,
+          "pending_resets": [
+            0,
+            0,
+            0
+          ]
+        },
+        "b": {
+          "owner_status": 0,
+          "channel_state": "CLOSED",
+          "interleaving": 0,
+          "stream_reset": 1,
+          "closed_channels": 2,
+          "channels": 0,
+          "queued_messages": 0,
+          "pending_notices": 0,
+          "receive_bytes": 0,
+          "active_sender": 0,
+          "pending_resets": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "recorded_actors_retired": true
+    }
+  ],
+  "initial_fixture_failure": "An early dash fixture reached PASS but its cleanup exited127 because core/children.sh was not loaded in the parent. Adding the import fixes cleanup; the held-payload checks were then added and all final cases rerun. No runtime fix was needed."
+}

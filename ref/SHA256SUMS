@@ -178,3 +178,5 @@ ae44dd813450e35d6f7bb018b3b1ba8e995263a1dac8325ff5d53e3371ca2839  ref/os-transpo
 b4f4ed265c063282cb851254a5c903f9c1bc484f4e6bb720703c758583eff8b9  ref/os-transport/darwin-getrusage.2
 6bc6aa75d3386a7934bdcf1cff58afafa136701985bfae130bb98787272ccd53  ref/os-transport/irx-packed-budget-proof.json
 268d694a18c5e50f2773d5fb3b36b9e90eebb99a416f808d66cc771b41091a88  ref/os-transport/sctp-capabilities-proof.json
+8a231f27f680f407c8da29397111809635492d028f42dc789c797b266ed10dff  ref/os-transport/sctp-profile-audit.json
+4ea0dd5ec187869ff8968f29506b5082228c40c2681ed9ecc94434bf599e6412  ref/os-transport/sctp-reset-pair-proof.json

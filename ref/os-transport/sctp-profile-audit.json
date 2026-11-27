@@ -1,0 +1,53 @@
+{
+  "revision": "88a042f",
+  "scope": "WebRTC-required SCTP profile; optional general-purpose SCTP features are not implicitly required.",
+  "source_sha256": {
+    "ref/os-transport/rfc8831.txt": "86bec13ce9ebb28dfea37ad2ea2ccd771ab7adb9a95668ed8736eee2b028ea5c",
+    "ref/os-transport/rfc8835.txt": "b108121d42e09ea16973f23dd0d6ad395d43d4bbc2f4490ecc14b34cae50aa88",
+    "lib/rtc/channel-worker.sh": "5d76ea88a206f4cf33ec234fc60108fde735211dc58f985f1f67a4b07dd81a01",
+    "lib/rtc/channel-packet.awk": "f069d5ff9e250172ef98420d4f591131c7e3d6a20348c9b88e71b5060b2c5419",
+    "lib/rtc/channel-app-send.awk": "0d0066f3b9403473c1044559ee782cfd5c3ab2b52593fbbe224fc5ece15e7190",
+    "lib/rtc/channel-reset.awk": "1246566817ad61389aae2ff2438f7d8e7670a5d45964b86d4cb848683c4e0cfa",
+    "lib/rtc/channel-shutdown.awk": "ded252cd18b16f4902d81d4fd020a79b213f00c484146a90e695c601402d8de5",
+    "lib/sctp/send-state.awk": "72a27474dfb7211df11cb2910198072880d548f70579f4e5355df7fc548bfafe",
+    "lib/rtc/browser-offer.awk": "21e94950f5da4f264fea7f6684eae32d22162fd6e297b4d9620cb423498bb3f5"
+  },
+  "findings": [
+    {
+      "requirement": "RFC8831 section5: ICMP-independent path MTU discovery with probing",
+      "status": "missing",
+      "evidence": "No SCTP path-MTU probing state; sender payload ceiling fixed at1024. Zero-window probes are flow-control probes, not path MTU discovery."
+    },
+    {
+      "requirement": "RFC8831 sections6.1/6.7: stream reset support and per-channel close",
+      "status": "incomplete_default_profile",
+      "evidence": "RE-CONFIG and interleaved reset handlers/tests exist, but CHANNEL_STREAM_RESET defaults to no. Native startup proof records negotiated reset0. Enable only after startup/shutdown/browser checks."
+    },
+    {
+      "requirement": "RFC8835 section3.5 / RFC8260: message interleaving",
+      "status": "implemented_local_checks",
+      "evidence": "88a042f negotiates I-DATA/I-FORWARD mode with cookie binding; production send/receive/reset and weighted scheduling checks plus owned-loopback default/fallback transfers pass. Independent current browser proof pending."
+    },
+    {
+      "requirement": "RFC8831 section6.1: timed and limited-retry partial reliability",
+      "status": "implemented_local_checks",
+      "evidence": "Sender expiry/retry and DATA/I-DATA forward handling have both-shell fixtures. Default native startup proof records negotiated PR1."
+    },
+    {
+      "requirement": "RFC8831 section6.4: channel priorities as weighted fair queueing",
+      "status": "implemented_local_checks",
+      "evidence": "wfq and production rtc-sender fixtures cover weighted byte service; remote DCEP priorities are retained."
+    },
+    {
+      "requirement": "RFC8831 association peer supervision / RFC9260 path heartbeat",
+      "status": "needs_audit",
+      "evidence": "channel-packet echoes HEARTBEAT; inspect active supervision and its interaction with ICE consent before claiming full SCTP."
+    },
+    {
+      "requirement": "RFC8841 peer maximum message-size handling",
+      "status": "needs_audit",
+      "evidence": "Local SDP advertises65536. Verify how remote maximum constrains channel/stream writes; runtime cannot be judged from the advertised local limit alone."
+    }
+  ],
+  "remaining": "Current full regression, merge, independent browser interoperability and the listed profile gaps. ICE-TCP/TLS relay work remains separately."
+}
