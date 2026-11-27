@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "024e388",
+  "diagnostic_commit": "68c13f8",
+  "failed_suite": {
+    "session": 8861,
+    "exit": 1,
+    "command": "dash test/all.sh",
+    "scope": "Partial default suite only. Native/v2/URL/magnet checks and v1/v2 WebRTC downloads pass before TURN phase-two startup fails. This is not a completed integration suite.",
+    "failure": "Retained answerer-2 output reports CONSENT expired during SCTP COOKIE-WAIT. Phase-one client and answerer owner statuses are0; phase-two answerer owner status1 at channel setup. The native client worktree was removed by cleanup, limiting diagnosis.",
+    "overlap": "The run overlapped separate default-reset constructor/reactor/adapter and contribution checks, then native default-reset CLI session50462. It was not a quiet baseline; the overlap does not prove the cause of failure."
+  },
+  "diagnostics": "68c13f8 snapshots regular client/peer files before failure cleanup. Both-shell regression checks nested files, missing paths, FIFO exclusion and external directory-symlink exclusion.",
+  "quiet_retry": {
+    "session": 76119,
+    "exit": 0,
+    "command": "KEEP_WORK=yes dash test/rtc-turn-download.sh",
+    "scope": "Only active protocol test. Identical src/lib to024e388; test diagnostics added. Both metadata/payload phases complete through TURN with exact40000 bytes, matched DTLS wire maps, conservative remote budget,4212-byte probe confirmation and graceful owners/relay deletion.",
+    "phases": [
+      {
+        "phase": 1,
+        "client_owner": 0,
+        "answer_owner": 0,
+        "confirmed_probe": [
+          1,
+          4096,
+          4212
+        ],
+        "relay_deallocated": true
+      },
+      {
+        "phase": 2,
+        "client_owner": 0,
+        "answer_owner": 0,
+        "confirmed_probe": [
+          1,
+          4096,
+          4212
+        ],
+        "relay_deallocated": true
+      }
+    ]
+  },
+  "library_git_tree": "e071f492a9e5c30a0d209bed04db661b161d6e8a",
+  "limits": "The quiet retry does not establish a sole cause or reliability under load. A new uninterrupted default suite without overlapping tests is required before TCP merge. Current independent browser/NAT and remaining profile work stay open."
+}

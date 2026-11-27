@@ -1,5 +1,6 @@
 set -eu
 cd "$(dirname "$0")/.."
+for runner in dash /bin/sh;do UDP_CLOSE_SHELL=$runner "$runner" test/udp-close.sh;done
 LIB_DIR=$PWD/lib
 LIB_DIR=$PWD/lib
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-datagram-test.XXXXXXXX")

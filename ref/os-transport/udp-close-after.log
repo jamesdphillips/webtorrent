@@ -1,0 +1,4 @@
+PASS: plain EXIT cleanup retires a TERM-ignoring UDP helper by EOF, stops its reader and closes pipes
+PASS: reader EXIT cleanup retires a TERM-ignoring UDP helper by EOF, stops its reader and closes pipes
+PASS: plain EXIT cleanup retires a TERM-ignoring UDP helper by EOF, stops its reader and closes pipes
+PASS: reader EXIT cleanup retires a TERM-ignoring UDP helper by EOF, stops its reader and closes pipes

@@ -422,3 +422,14 @@ e911ef2214c3267f5d94997150afca98d21407c6d3f76367b6cf1bbf29a3a144  ref/os-transpo
 f077b7196686fa943a22f3bba9e8458b4975e7a881dfb1b5c796d81ae9501224  ref/os-transport/reset-default-wire.log
 1743c4dfe229ace6cc9055cbf67188d25449023992dc6337c186f0cb3e71d692  ref/os-transport/reset-default-dtls-proof.json
 ba59fe419bd2f25bb33dade50a65134651f98d890ef006a02bb559b32b01752c  ref/os-transport/reset-default-dtls.log
+48ed74cac6ff47325512e4f1c9e3fbe0737a4b34d950e5c9fad6faa565b67300  ref/os-transport/tcp-integration-failed-suite.log
+e3b4735c694901703f44d64864b8df69e4c265af025b95bd1543193d3a59adbe  ref/os-transport/tcp-integration-relay-gate-proof.json
+2372ffc3a6c247159a4b79c136d1b5b60eeec1f9c3d73030b9684d3ed3956c59  ref/os-transport/tcp-integration-turn-quiet.log
+a96d15a3e72fc6534ef2fc8182aafa8bfd946f2acdb9cc7acf1cacbd4bbbf349  ref/os-transport/udp-close-after.log
+0f5c7cff58ae6de9ee8f067d4dbeaa8c14b8ccfe05e9c2b2c3485222239a7b21  ref/os-transport/udp-close-before.log
+18db04026f8b130561b58f87eb15c08f037a296852853455a0448f0bf6238434  ref/os-transport/udp-close-cli-auto.log
+d62ba64f2b161c4a5ee26afcf1de2d369bb4586593562feabb04975a42aac6db  ref/os-transport/udp-close-controller-sample.txt
+77dfbf978e713bbf84ec512196a43bdaa69bf2ef134208a10736fce109e58352  ref/os-transport/udp-close-interrupted-suite.log
+cc53ae5302470e1ee8a29fcb9442eed19ed923d3d6ffd2a0817d4518c5251c4c  ref/os-transport/udp-close-proof.json
+8430092dcb621a231876195f1693b257f0b65c763e366f2d6637b150d507848f  ref/os-transport/udp-close-signals.log
+8e2a47ed9a627efca74f52c44b5a24738a71fb926ed14e61c0e4e30e43dbbd71  ref/os-transport/udp-close-socket-sample.txt
