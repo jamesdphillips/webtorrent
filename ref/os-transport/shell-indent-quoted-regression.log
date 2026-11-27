@@ -1,0 +1,80 @@
+CHECK dash native-cache
+PASS: native cache reuse, relocation, missing compiler, corruption repair, source/compiler invalidation, failure preservation and concurrent publication
+CHECK dash merkle
+PASS: pinned Merkle roots, 1000/1001-node padding, malformed input, I/O failures, isolated state and cancellation
+CHECK dash merkle-owner
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+CHECK dash merkle-job
+PASS: filter TERM stops its paused hashing job and guards, clears state, and leaves its caller alive
+owner: line 4: 22899 Killed: 9               /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec 0' < "$1/input" > "$1/output"
+PASS: filter KILL stops its paused hashing job and guards, clears state, and leaves its caller alive
+CHECK dash rtc-sender
+PASS: production weighted queue, I-DATA fragments, flow-limited FSNs, metadata retirement and DATA fallback (20578 checks)
+PASS: production immutable retry, blocked allocation and scheduled-message expiry (2088 checks)
+PASS: production DCEP priorities, control MIDs, ordered/unordered counters and wrap (41 checks)
+CHECK dash rtc-receive
+PASS: production I-DATA receipt, I-FORWARD, inbox delivery and mixed-mode rejection (30 checks)
+PASS: production RE-CONFIG, deferred old/new messages, binary inbox notices, channel reuse and both MID resets (72 checks)
+PASS: production reset of a stream discovered after its request, empty generation and unaffected channel (50 checks)
+PASS: production DATA fallback, unordered receipt and I-FORWARD mode rejection (21 checks)
+PASS: SCTP idle probes, correlated ACKs, malformed requests, retry backoff, shared errors and shutdown (110 checks)
+PASS: production receive/reset notice files preserve binary payloads
+CHECK dash sctp-pmtu
+PASS: PMTU states, confirmed packet binding, stale/path rejection, losses, recovery and raise timer (127 checks)
+PASS: PMTU input atomicity, DF requirement, path budgets, deadline and nonce bounds (55 checks)
+PASS: PMTU simulated capacities, loss patterns, path changes and separate association counters (4110 checks)
+CHECK dash ice-consent
+PASS: consent pacing, one-shot transactions, endpoint binding, renewal, replay, revocation and expiry (53 checks)
+CHECK dash rtc-df-consent
+PASS: DF metadata preserves consent target identity, port/address/scope checks, expiry and STUN renewal (32 checks)
+PASS: dash live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 1)
+PASS: dash stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+PASS: dash live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 0)
+PASS: dash stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+CHECK /bin/sh native-cache
+PASS: native cache reuse, relocation, missing compiler, corruption repair, source/compiler invalidation, failure preservation and concurrent publication
+CHECK /bin/sh merkle
+PASS: pinned Merkle roots, 1000/1001-node padding, malformed input, I/O failures, isolated state and cancellation
+CHECK /bin/sh merkle-owner
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+CHECK /bin/sh merkle-job
+PASS: filter TERM stops its paused hashing job and guards, clears state, and leaves its caller alive
+owner: line 4: 82394 Killed: 9               /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec 0' < "$1/input" > "$1/output"
+PASS: filter KILL stops its paused hashing job and guards, clears state, and leaves its caller alive
+CHECK /bin/sh rtc-sender
+PASS: production weighted queue, I-DATA fragments, flow-limited FSNs, metadata retirement and DATA fallback (20578 checks)
+PASS: production immutable retry, blocked allocation and scheduled-message expiry (2088 checks)
+PASS: production DCEP priorities, control MIDs, ordered/unordered counters and wrap (41 checks)
+CHECK /bin/sh rtc-receive
+PASS: production I-DATA receipt, I-FORWARD, inbox delivery and mixed-mode rejection (30 checks)
+PASS: production RE-CONFIG, deferred old/new messages, binary inbox notices, channel reuse and both MID resets (72 checks)
+PASS: production reset of a stream discovered after its request, empty generation and unaffected channel (50 checks)
+PASS: production DATA fallback, unordered receipt and I-FORWARD mode rejection (21 checks)
+PASS: SCTP idle probes, correlated ACKs, malformed requests, retry backoff, shared errors and shutdown (110 checks)
+PASS: production receive/reset notice files preserve binary payloads
+CHECK /bin/sh sctp-pmtu
+PASS: PMTU states, confirmed packet binding, stale/path rejection, losses, recovery and raise timer (127 checks)
+PASS: PMTU input atomicity, DF requirement, path budgets, deadline and nonce bounds (55 checks)
+PASS: PMTU simulated capacities, loss patterns, path changes and separate association counters (4110 checks)
+CHECK /bin/sh ice-consent
+PASS: consent pacing, one-shot transactions, endpoint binding, renewal, replay, revocation and expiry (53 checks)
+CHECK /bin/sh rtc-df-consent
+PASS: DF metadata preserves consent target identity, port/address/scope checks, expiry and STUN renewal (32 checks)
+PASS: /bin/sh live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 1)
+PASS: /bin/sh stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+PASS: /bin/sh live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 0)
+PASS: /bin/sh stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)

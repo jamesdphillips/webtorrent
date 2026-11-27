@@ -1,0 +1,361 @@
+{
+  "date_utc": "2026-11-27T09:55:59.247579+00:00",
+  "base_revision": "923b344",
+  "source_before": 524285,
+  "source_after": 519131,
+  "bytes_saved": 5154,
+  "interfaces": 4730,
+  "c_bytes": 8191,
+  "files": [
+    {
+      "path": "src/webtorrent.sh",
+      "before_sha256": "6e6a069c6b6ad67a33c4a5509b282c80571324da309b2fa1b3e322b72809910c",
+      "after_sha256": "570c5d59a91bed97a71b1c5e45dc382c5242201e4a173838efa82719c0f72777",
+      "token_sha256": "669baae920da4dd7361aa6577732fdcb205c352778a65de7ed4d898d2a72e157",
+      "saved": 9
+    },
+    {
+      "path": "lib/core/crypto-job.sh",
+      "before_sha256": "b8cbcf9282406566ab82e6b4968672797f32b18529fbf73c104718666bffebdf",
+      "after_sha256": "abaf85dbe0e8ceb9c399acdcb1b0e7893d7d9b14f270ab4f20e4b4e25bf251fb",
+      "token_sha256": "327853277a8bd7cb7ea3ef46d5b73ba61cd6bea9b1dfb9b2d6a2259cbf2699a5",
+      "saved": 51
+    },
+    {
+      "path": "lib/native/cache-key.sh",
+      "before_sha256": "706ae274f7facba965fe95674d36584ba4a9924e563e01149a8f4b830812ce71",
+      "after_sha256": "dfabdd7f705e51098c469c3e87b5236c1da9313f354bdb766c3d652caba84261",
+      "token_sha256": "e3d46726f9e058f026601432463d99b2d25d36ede8abcf1e27bb4038193d89bb",
+      "saved": 51
+    },
+    {
+      "path": "lib/native/cache.sh",
+      "before_sha256": "c62c75d5532cf5dc6eee0a9a0c12d4f952d35fcb509b73f4439232eea4b5e6de",
+      "after_sha256": "cbb7b48de42aa6380a48f198d7692eca13bb52f4e5ecd35075bd74344a6ecb40",
+      "token_sha256": "f6c4b9796ceaa60dfcaeddb641e3dddc86e03b7a049afba4f6493c276e5448f2",
+      "saved": 135
+    },
+    {
+      "path": "lib/ice/consent.sh",
+      "before_sha256": "b552689c9344d9bf8cc99b477bb763c9450ef7f1fcf32e5095cb31fc91b5c966",
+      "after_sha256": "2b243fd01b2ce87b06ba35c2481d78d2fd5fd7729d4dee1bbe2b9f31974f3a03",
+      "token_sha256": "f310720b41255ab608d573d0ff3bd909fb6b9e00b3855f72776b223df46e0980",
+      "saved": 3
+    },
+    {
+      "path": "lib/merkle/root.sh",
+      "before_sha256": "9a479d407dac22a3c50ab1f0650a3d3a6be8918cb7418a0d4c49ce645762d103",
+      "after_sha256": "7cec614aaece25319915e6258c09db458b1e218b70e907045cf4bb0d6ed0c86d",
+      "token_sha256": "271e45432e3a4585261ce4d32a495dfd4888bb3509968bcf3c397023c850bde0",
+      "saved": 42
+    },
+    {
+      "path": "lib/merkle/tree.sh",
+      "before_sha256": "7727b81b6357a8dad5e147936d5d761e51a90c1bcbdead1a83b1694f24364f5e",
+      "after_sha256": "f93bfa67b361eea24085cae01f783661e93b13183a7b5cc6daf67b7dd65e2cac",
+      "token_sha256": "b1f40ecb803a2c1d607e95a378695e0bc62e95a5f0cb928a8026dd62a54dc8a7",
+      "saved": 126
+    },
+    {
+      "path": "lib/peer/hash-wire.sh",
+      "before_sha256": "b60e3b97dbf73103e003491170fd979ea006fb8054c23381255cf6726f1fc2ce",
+      "after_sha256": "8b0bd82c7edc8a8f107561c18b93c7d2f98c711b7fe2fac01a611b80383b190b",
+      "token_sha256": "8dc16fba76db2980265f04690199968f64de4a05384c4bef15a252bd51c52b49",
+      "saved": 15
+    },
+    {
+      "path": "lib/peer/hash-fetch.sh",
+      "before_sha256": "d335b549a5f7ddef4b11e54d25dfd269e82a863f80ba7a67aea039cf6c3b644b",
+      "after_sha256": "ee53e578295e8a40561da36d2bd7b5aee19a0081d7a07ad4fb8cf858f5ad0181",
+      "token_sha256": "c5c2fb6485a5f36f2dec21aebadb1333a5acefb1a61dd4386b25852979d2b350",
+      "saved": 174
+    },
+    {
+      "path": "lib/rtc/turn-stream.sh",
+      "before_sha256": "7b736ff323fa9fc32fa6fddd8163234f6077f8c07658cc7b667dc1a5d224ed13",
+      "after_sha256": "124ad097e886563e6350e33066908bd2471540e78b314d6636e346ac3738609b",
+      "token_sha256": "7fe608998b61343b9fe7e643f2f9c59e9ee86b641b44020cb0bf9873932ece0f",
+      "saved": 111
+    },
+    {
+      "path": "lib/rtc/browser-restart-input.sh",
+      "before_sha256": "1ce3b3fcc783932d77b033e78fcc2bc8c57c69cc5459e039147826982b371230",
+      "after_sha256": "97a031cf0d2193a2562965dcadcd057201d57618a42d48cba4ef47efd93a8b99",
+      "token_sha256": "d26ef2e89f7229eeb10802e4ced9fd6c505f375bfc313dbd80203b93db15893c",
+      "saved": 135
+    },
+    {
+      "path": "lib/rtc/peer-transport.sh",
+      "before_sha256": "d567ecfd34a4321492cc7093262190a37e011f470d8f5d55f52597c5c082ae4a",
+      "after_sha256": "ca6b1ad37926f86d2466947206853e3337695a3f31878eb1abd60c46b036aa1f",
+      "token_sha256": "726ef451eb8eeef45b9edd8b436eb6d941b9fe051a8711026805c69bbb70aa68",
+      "saved": 45
+    },
+    {
+      "path": "lib/rtc/pool.sh",
+      "before_sha256": "249980d4cff496aa4985f63f312f0fb164d0145488bd0d0f400c6ea166134ce8",
+      "after_sha256": "9fa900a168f39dd08eb586df8a5e4a631e93e1dd78af10e298e680726a50138e",
+      "token_sha256": "d685a0181a5d8abbb76482e96196b098db65ef489724c1eaf28af254521969ba",
+      "saved": 129
+    },
+    {
+      "path": "lib/rtc/turn-base-record.sh",
+      "before_sha256": "da0d4679340e7df857db177f574f56ec0cb7e81d1c6dad8386b2413bcb0fa42c",
+      "after_sha256": "04a5f9bd04ee026ad3bf69a16060a4cf4a1dae514e9461d1f5fde2f51c70b11c",
+      "token_sha256": "be71b6a5f67f9444c17caf1a001e952afc3b708cc75bb7ecc0630e3c81d877fe",
+      "saved": 15
+    },
+    {
+      "path": "lib/rtc/turn-follow.sh",
+      "before_sha256": "367e7b92d4844950234983989460255dac994df6dd1edb1f131d35c3848fdb63",
+      "after_sha256": "d00295794d9e5b9dcef3817389dfd921955b6f94afcce4169e7088744b6cf4c2",
+      "token_sha256": "f45147117ea85af008f3c55e8dca311ae395baccc6523f177cc17303a07f9eef",
+      "saved": 120
+    },
+    {
+      "path": "lib/rtc/transport-stream.sh",
+      "before_sha256": "69f062759487927152a8d971476ad8ab967db142a06ff921b5386392de0d81fc",
+      "after_sha256": "f59b188b65705982c93b652e3a7002bfe86f6c25d99aaab87c0f8e895a5b7db5",
+      "token_sha256": "8248f14f37e912fc5d88c075ccb176925fe644fc55e0274e31d2cfbde6c27987",
+      "saved": 150
+    },
+    {
+      "path": "lib/rtc/srflx-record.sh",
+      "before_sha256": "02813666466ae0776d254427684d2544a0d56b47b73544334292e41aab530495",
+      "after_sha256": "672fc901bb79c765b544c51abfc14dd7b2ccbd1993f4b2b81ff3133f04eb4119",
+      "token_sha256": "f621b8efe8617c15162bbd1b7dcabb9f7a0f902485d6217d9713f01a06b4586d",
+      "saved": 39
+    },
+    {
+      "path": "lib/rtc/sessions.sh",
+      "before_sha256": "f337de3ba94dda820acf1477b7341835d999e6a04c23031a9d1211222ca79cde",
+      "after_sha256": "16d7975bb8221b00394617a6b0151840ca8758503f364056024316e61beae21e",
+      "token_sha256": "61a17bb9dbd8496130de0b67ea613e0216be74093f33ae53ca2c5999960a85bc",
+      "saved": 87
+    },
+    {
+      "path": "lib/rtc/srflx-keepalive.sh",
+      "before_sha256": "3e7757bacfb44ec97eb25d90feacd360d1a500e6ed4096e5197ce56db9c0385b",
+      "after_sha256": "b661e0d57b89664229cb4fd43526f6bcf9f09c978fac87f32e0f757056997029",
+      "token_sha256": "6222c7dd3e810926db2c07fbb4c4c4b2700cf0d490a439cfb159346f9f5e4d0d",
+      "saved": 27
+    },
+    {
+      "path": "lib/rtc/seed-workers.sh",
+      "before_sha256": "3e2e4ddca035e11327825aad4dfd774cc5e5f2026f61905a61d42e4988161721",
+      "after_sha256": "cb345cd03205fa4444b3d3e2e78390eea2e48d6aa4cf717748ce1af85cccd05c",
+      "token_sha256": "a47f16798d1f44a7b9a9f3284d875b248493d925425180d11ea70350ba6aa516",
+      "saved": 267
+    },
+    {
+      "path": "lib/rtc/turn-exchange.sh",
+      "before_sha256": "10d426b1d8d2b88519681da8e016cd0c6810ef0586adae4bf35b1adf6339e298",
+      "after_sha256": "7bd3ad8eae24ab198ea728b80b396794cb566ef50091ab707c1e22e016d31b65",
+      "token_sha256": "1fe11c2e8cd40f712d1322e6321ad9756a59f432932acfe4816ce34e6c89b2d3",
+      "saved": 324
+    },
+    {
+      "path": "lib/rtc/metadata.sh",
+      "before_sha256": "6c1325292d92b0dc95a41abe6e8ca366aa646055d0efb4ef6a906a64bfaff7a2",
+      "after_sha256": "d7eb60e1c6c7a4f6202df7f574adace56d42673ad8f18fe035a7c35c06d3314e",
+      "token_sha256": "1f5f11410e677fa84941e0195a8e58096bc3f2d79b1c4b10f92fe28271ec032c",
+      "saved": 228
+    },
+    {
+      "path": "lib/rtc/turn-crypto.sh",
+      "before_sha256": "32318f747474571f599b8b02e0e5b66655efb23bdb63d94536deaff78f5a5f90",
+      "after_sha256": "cd44d6d534e6d245e6687ab5b0e2daeae6a9e010228d96b851f889706199ddc8",
+      "token_sha256": "e681d0c72a570945a06059d9ac830b29d923ac3a6754a96180784239b767103a",
+      "saved": 111
+    },
+    {
+      "path": "lib/rtc/seed-sessions.sh",
+      "before_sha256": "c7c4f8dbb9182109406acc116d0d3638d3dc23ddffd4ff06757d1be22d4eb73c",
+      "after_sha256": "3fc5aebaf083a9a94650c29fb7269ee39b0500eccd4e1c227f563e179935d5b1",
+      "token_sha256": "5d095ecdd680d07655a97173bcadac384638502a13b45e8e2155e567c79fc665",
+      "saved": 183
+    },
+    {
+      "path": "lib/rtc/browser-dtls.sh",
+      "before_sha256": "1d61f9f8623929b75222d1f706e3a73a9dc65ef7ed544f4d979032ba33f27dbd",
+      "after_sha256": "7a1b566b1e0df917963fa757b22f107ed8f806f6989d62c6b900db01aabbfaba",
+      "token_sha256": "1e731ae4d1a7cc5a25be71a091a7f7e5319658d91beb0a1cd84a83b731a5eada",
+      "saved": 237
+    },
+    {
+      "path": "lib/rtc/channel.sh",
+      "before_sha256": "2346082198dba685e0dd42dc50e28cc411c72ec94acbc9f7ea99b391b088567d",
+      "after_sha256": "bb4f789ef5c8391c5810799008d01712a49cbd3b915db9c235ee88c6cadf080f",
+      "token_sha256": "1d2d2ee366d13a66494fcd516cc4ae018eb387097461ffc6f15c81e45650c387",
+      "saved": 114
+    },
+    {
+      "path": "lib/rtc/channel-worker.sh",
+      "before_sha256": "37f936d44c085759eff46b284711859abf8c20b9f2ae58167bbb5582f276c801",
+      "after_sha256": "13a4090a4fa1b6e6ebea026d5f30da74cbb918ce9b7d137dd6157f09bb01aa4a",
+      "token_sha256": "b05032dbdf897494ef0de4ca1902df888dba9c7491639e98ccbdf289318672cb",
+      "saved": 210
+    },
+    {
+      "path": "lib/rtc/base-consent.sh",
+      "before_sha256": "b496bacbf70e163fd4b28cae175d5d863017da05027272003e7e72d3533600e2",
+      "after_sha256": "951d2001a45e0051b90f8f3eb031a7e88b7c63c24b76d6015ca84c6c37327f56",
+      "token_sha256": "d998022c2046c5e338948c725f1dee40ba5d444a7b99a378762cc5af3e341f30",
+      "saved": 120
+    },
+    {
+      "path": "lib/rtc/multi-helper.sh",
+      "before_sha256": "702f136463dbfa13946542ec21eb15de1b82a8b8d349b22a0495ca5d64f07962",
+      "after_sha256": "80f063982471d9ff0b581f20304cf9bb875a905c06b630280bb27184fc81b5d1",
+      "token_sha256": "e936508b6854783696d86e6563cdb94c593cf56ad9d7acf79cc022ea9d066a82",
+      "saved": 3
+    },
+    {
+      "path": "lib/rtc/nomination-buffer.sh",
+      "before_sha256": "6a27c802baa0a30bb71aa769d67c78ddb6060019d787e20fcfc4f62bc1833a02",
+      "after_sha256": "1afbec25df53f68062b58707d2d9dd9f44b812210424c3230b32f4cc2cf81bd6",
+      "token_sha256": "d1ba887a1c8b3318a9ddf9dcaa453344f8f2def52c3059aa5907c24609ac5b0a",
+      "saved": 171
+    },
+    {
+      "path": "lib/rtc/turn-credentials.sh",
+      "before_sha256": "c967e758198a4f5c8eb933bd48fdfcabd3d7aaaacc86f28d90a385a72fdbe647",
+      "after_sha256": "971d391feb5801ed0d4c34807fc013b004f80b3eb5942d79976aa95ee593c220",
+      "token_sha256": "4cdb9e9cf16ba755904a2707f01c07416fe6e7aecb30c0d8451bce5532b9ae78",
+      "saved": 147
+    },
+    {
+      "path": "lib/rtc/browser-local.sh",
+      "before_sha256": "89d231df34f8e8d403549a006f5c16853bb97a1dd7ea789a1ae372cd9ee57dc7",
+      "after_sha256": "8a348d4228880e422417b81c1aa8bf1dabb28610f5d4132e65339d4fbd4e3994",
+      "token_sha256": "51302242f2a0185d1dd2d603dacdaaf7fb95d716073d8c9b95ec53cc989700ba",
+      "saved": 276
+    },
+    {
+      "path": "lib/ws/tracker-live-read.sh",
+      "before_sha256": "e49f6302c391a970c78c1388465b760571bceb10e734e05c118564b4e4c5fe21",
+      "after_sha256": "c16dc61ac0e3f14c382f4739bcbc636ed32ecd02cd62f5c0537f8a082f10f505",
+      "token_sha256": "738095f02a09a02a34b8aa2959689bd578bd3dc1e5caf87d6246d0c69cb2c69c",
+      "saved": 75
+    },
+    {
+      "path": "lib/ws/peer-session.sh",
+      "before_sha256": "f41be431cbbdf34d37b69becddaebccfec2ff4336181d7741627e7ebb559ca0a",
+      "after_sha256": "60ecfc5d749a5d5be0e38cf89593551e5d7848d78f1cd6679a3ffbddbee5e020",
+      "token_sha256": "99f0eced735f74c537fee5e6e199d03d4c6dd05f1f7e7026fdaf780fee79b0a4",
+      "saved": 69
+    },
+    {
+      "path": "lib/ws/peer-reconnect.sh",
+      "before_sha256": "e64ef281b49565d4a2e296ce32e4901a16c1a0b61cc0f157d416c0d541b9a321",
+      "after_sha256": "883e60679a78512810cb6712022ea7e41469f3d46b1e8c62f18106a2fcd8bc1d",
+      "token_sha256": "efbeb574b3b77f7ed9e2f0d1b722f38704449ff033451e1e4e6830dd4bac42de",
+      "saved": 327
+    },
+    {
+      "path": "lib/ws/challenge.sh",
+      "before_sha256": "87e6cadce6a039f5341242ae68be9bfe1924088883c43619e2d65dec8b447d7a",
+      "after_sha256": "eaadc58b6e45635f5b0f0d810ae5e8c0ae59aaac052330666fce209081d31b7d",
+      "token_sha256": "1b1b9525969bb35e23b8e85de4d626450256a3b7b7de0e631f692d70dbf67302",
+      "saved": 18
+    },
+    {
+      "path": "lib/ws/peer-offer.sh",
+      "before_sha256": "d9636b745321d052b92ec7fa393c450ffd455bde4acd01daecc4007c572db930",
+      "after_sha256": "437e44e2bb68cbc39a732fee099abd69046a5344d1dbb890d7ce360b37495d56",
+      "token_sha256": "8b126ba5e9ab97dbb1b428469d2f5152cba2fc6442623cc5522ea28d471e5fb4",
+      "saved": 117
+    },
+    {
+      "path": "lib/ws/peer-close.sh",
+      "before_sha256": "57f7f44fe3a5ada30c94169f448dccb8ea2d0f6069517c10ac66e90963191676",
+      "after_sha256": "6acd35fba2481b099fabfa6b35d0418cfbf4e1cde9079e417dc22104e40c3d19",
+      "token_sha256": "b12431ed084bc827095b57c5641bd7ff3581ed33729ab7636e592f2459d4b8e3",
+      "saved": 123
+    },
+    {
+      "path": "lib/ws/peer-slots.sh",
+      "before_sha256": "f235951fc0d4058a4a254b42dc84491efef15e5cf264364ed5c1608eb6df0c53",
+      "after_sha256": "5d56965b5c495b0f46a2f2ac3dbf9bc28b97001274dc3ee0c2af6b87e5354715",
+      "token_sha256": "ef868cf842898252b0445bb378392402b90c584c08fe2364262b93dc1c5dd4c5",
+      "saved": 330
+    },
+    {
+      "path": "lib/ws/peer-network.sh",
+      "before_sha256": "bc8a4b3154f060ad04ca3be6391a166bfd91ea2252162a9faf39649c328e3b1b",
+      "after_sha256": "066d5d3a1a124585a789f33d194abe78d0c436495f62ac8e0849ae3e3977589c",
+      "token_sha256": "aa7b859e2cb077c9a2c024499d864cf92008a63d24c792e6876f5c4f862b7381",
+      "saved": 87
+    },
+    {
+      "path": "lib/ws/peer-retire.sh",
+      "before_sha256": "1553e42b2bc5cf68862843673bd20d410694fe3fe6eb88bfd20b2f5b295cbb2e",
+      "after_sha256": "4627febbe19a953bb25f09e9477adbc1e0801ae4565b937b26d4399169e0af59",
+      "token_sha256": "24843a92550287c18673f3777cc0321c316e552fbab52b4307ad6ed69e563eda",
+      "saved": 153
+    }
+  ],
+  "method": "Each proposed leading-indent replacement is accepted only if full-file POSIX shlex token values stay identical. All non-leading characters and newlines stay identical; quoted programs/text are retained byte-for-byte. Files with heredocs, backticks or unmatched substitution parentheses across lines are excluded. shlex is an additional token guard, not a complete POSIX shell parser; dash syntax and runtime checks are separate evidence. Whitespace-insensitive git diff is empty.",
+  "regression_session": 2812,
+  "regression_exit": 0,
+  "regressions": "Both-shell native cache, Merkle workers, SCTP send/receive/PMTU, consent and reset/reuse/stream-close tests.",
+  "native_session": 26035,
+  "native_exit": 0,
+  "native": [
+    {
+      "mode": "I-DATA",
+      "bytes": 40000,
+      "sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "phases": [
+        {
+          "phase": 1,
+          "statuses": {
+            "owner": 0,
+            "client_owner": 0,
+            "handler": 0
+          },
+          "association": "CLOSED",
+          "shutdown": "complete"
+        },
+        {
+          "phase": 2,
+          "statuses": {
+            "owner": 0,
+            "client_owner": 0,
+            "handler": 0
+          },
+          "association": "CLOSED",
+          "shutdown": "complete"
+        }
+      ]
+    },
+    {
+      "mode": "DATA fallback",
+      "bytes": 40000,
+      "sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "phases": [
+        {
+          "phase": 1,
+          "statuses": {
+            "owner": 0,
+            "client_owner": 0,
+            "handler": 0
+          },
+          "association": "CLOSED",
+          "shutdown": "complete"
+        },
+        {
+          "phase": 2,
+          "statuses": {
+            "owner": 0,
+            "client_owner": 0,
+            "handler": 0
+          },
+          "association": "CLOSED",
+          "shutdown": "complete"
+        }
+      ]
+    }
+  ],
+  "scope": "Formatting only. No code moved to headers/references, no algorithm change, and no new live PMTU or browser/NAT/TURN claim. No full default suite on this tip."
+}

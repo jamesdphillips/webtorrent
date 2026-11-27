@@ -3,7 +3,7 @@
 ice_multi_awk() {
 	case ${ICE_NOMINATION_POLICY-all} in all|single) ;; *) return 1 ;; esac
 	ice_check_awk_exec -f "$LIB_DIR/core/rto.awk" -f "$LIB_DIR/ice/consent.awk" -f "$ICE_ROOT/consent-agent.awk" -f "$ICE_ROOT/restart-agent.awk" \
-    -v nomination_policy="${ICE_NOMINATION_POLICY-all}" -f "$ICE_ROOT/candidate-await.awk" -f "$ICE_ROOT/multi-incoming.awk" "$@"
+	-v nomination_policy="${ICE_NOMINATION_POLICY-all}" -f "$ICE_ROOT/candidate-await.awk" -f "$ICE_ROOT/multi-incoming.awk" "$@"
 }
 ice_base_send() {
 	base_id=$(awk -v address="$1" '$2==address{print $1}' "$root/bases")

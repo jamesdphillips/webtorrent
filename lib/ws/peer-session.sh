@@ -9,10 +9,10 @@ WT_NATIVE_OFFERS=${WT_NATIVE_OFFERS-yes}
 export WT_HASH WT_PEER WT_LEFT WT_DOWN WT_UP WT_HANDLER WT_CLOCK
 jobs=;watcher=;client=;reader=;work=$peer_root/state;peer_online=no
 peer_clean() {
-    result=$?;trap '' INT HUP TERM
-    stop_children "$watcher" $jobs
-    wss_clean
-    printf '%s\n' "$result" >"$peer_root/session.status"
+	result=$?;trap '' INT HUP TERM
+	stop_children "$watcher" $jobs
+	wss_clean
+	printf '%s\n' "$result" >"$peer_root/session.status"
 }
 case $owner in ''|*[!0-9]*) exit 1;;esac
 [ "$owner" -gt 1 ] && kill -0 "$owner"
@@ -26,18 +26,18 @@ build_datagram "$peer_root/clock"
 peer_url=${6-wss://tracker.openwebtorrent.com/}
 wss_endpoint "$work" "$peer_url"
 peer_emit() {
-    [ "$peer_online" = yes ] || return 1
-    WT_EVENT=$1;WT_SLOT=${2-};WT_NOW=$(transport_now "$work/pipe");export WT_EVENT WT_SLOT WT_NOW
-    peer_progress || return 1
-    wss_mask || return 1
-    awk -f "$LIB_DIR/core/bytes.awk" -f "$LIB_DIR/core/utf8.awk" -f "$JSON_ROOT/parse.awk" \
-        -f "$JSON_ROOT/string.awk" -f "$JSON_ROOT/quote.awk" -f "$WS_ROOT/state.awk" \
-        -f "$WS_ROOT/send.awk" -f "$WS_ROOT/tracker-state.awk" -f "$WS_ROOT/tracker-message.awk" \
-        -f "$WS_ROOT/tracker-send.awk" -f "$WS_ROOT/peer-send.awk" "$work/mask.bytes" >"$work/payload" || return 1
-    wss_send
+	[ "$peer_online" = yes ] || return 1
+	WT_EVENT=$1;WT_SLOT=${2-};WT_NOW=$(transport_now "$work/pipe");export WT_EVENT WT_SLOT WT_NOW
+	peer_progress || return 1
+	wss_mask || return 1
+	awk -f "$LIB_DIR/core/bytes.awk" -f "$LIB_DIR/core/utf8.awk" -f "$JSON_ROOT/parse.awk" \
+		-f "$JSON_ROOT/string.awk" -f "$JSON_ROOT/quote.awk" -f "$WS_ROOT/state.awk" \
+		-f "$WS_ROOT/send.awk" -f "$WS_ROOT/tracker-state.awk" -f "$WS_ROOT/tracker-message.awk" \
+		-f "$WS_ROOT/tracker-send.awk" -f "$WS_ROOT/peer-send.awk" "$work/mask.bytes" >"$work/payload" || return 1
+	wss_send
 }
 peer_transport_launch() {
-    BROWSER_SIGNAL_ROLE=$peer_role "${ICE_PEER_SHELL:-dash}" "$LIB_DIR/rtc/peer-transport.sh" "$path" "$$" >"$path/owner.log" 2>&1 7>&- & peer_pid=$!
+	BROWSER_SIGNAL_ROLE=$peer_role "${ICE_PEER_SHELL:-dash}" "$LIB_DIR/rtc/peer-transport.sh" "$path" "$$" >"$path/owner.log" 2>&1 7>&- & peer_pid=$!
 }
 . "$WS_ROOT/peer-network.sh"
 . "$WS_ROOT/peer-slots.sh"
@@ -47,13 +47,13 @@ peer_transport_launch() {
 peer_connection_serial=0;peer_retry_delay=1000;peer_retry_due=0
 peer_slots_open
 while [ ! -f "$peer_root/stop" ];do
-    peer_network_tick
-    peer_reconnect_tick
-    [ "$peer_online" != yes ] || peer_schedule_tick
-    for slot in 1 2 3 4;do peer_slot_step "$slot";done
-    sleep .025
+	peer_network_tick
+	peer_reconnect_tick
+	[ "$peer_online" != yes ] || peer_schedule_tick
+	for slot in 1 2 3 4;do peer_slot_step "$slot";done
+	sleep .025
 done
 peer_slots_stop
 if [ "$peer_online" = yes ];then
-    peer_tracker_close
+	peer_tracker_close
 fi

@@ -288,3 +288,6 @@ ad1d930db38540f7c8bdf94f646b27618cefcebdf2ff8196ec2697099767f5fc  ref/os-transpo
 3e3054a1bc4c824cca9ea4b7d9c6fa05974a1e004c9b596aad0b27177a55ccc9  ref/os-transport/send-completion-proof.json
 1fe574650d57c186ab7092ec1bb7f07863124d198e65a7645abba9ba559089ca  ref/os-transport/sctp-pmtu-state-regression.log
 e0e3c54613f6a38fab44718ec26be45fae4ed73145fdb72f9d18ae7f52f38235  ref/os-transport/sctp-pmtu-state-proof.json
+2f700dc9832434461d8a2dc364fe3a2a1da23a8159c5fbc4cfa501d23299417b  ref/os-transport/shell-indent-quoted-regression.log
+e520e8ba9e749f616ea215d31d848fcac6cfef31a08b9b474b002ec14101c294  ref/os-transport/shell-indent-quoted-native.log
+24e3a3ff24d8502802b6f83d5fdc57afff94027c4c2761c0263fbc6150686af0  ref/os-transport/shell-indent-quoted-proof.json

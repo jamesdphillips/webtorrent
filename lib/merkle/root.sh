@@ -2,22 +2,22 @@
 . "$LIB_DIR/merkle/jobs.sh"
 . "$LIB_DIR/merkle/proof.sh"
 merkle_digest() {
-    merkle_prefix=$1;set --
-    for merkle_file in "$merkle_prefix"*;do
-        [ -s "$merkle_file" ] || return 1
-        set -- "$@" "$merkle_file"
-        if [ "$#" -eq 128 ];then merkle_io openssl dgst -sha256 -binary "$@" || return 1;set --;fi
-    done
-    [ "$#" -eq 0 ] || merkle_io openssl dgst -sha256 -binary "$@"
+	merkle_prefix=$1;set --
+	for merkle_file in "$merkle_prefix"*;do
+		[ -s "$merkle_file" ] || return 1
+		set -- "$@" "$merkle_file"
+		if [ "$#" -eq 128 ];then merkle_io openssl dgst -sha256 -binary "$@" || return 1;set --;fi
+	done
+	[ "$#" -eq 0 ] || merkle_io openssl dgst -sha256 -binary "$@"
 }
 merkle_launch() {
-    export LIB_DIR
-    MERKLE_OWNER=$$;export MERKLE_OWNER
-    exec /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec "$@"' merkle "$@"
+	export LIB_DIR
+	MERKLE_OWNER=$$;export MERKLE_OWNER
+	exec /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec "$@"' merkle "$@"
 }
 merkle_root() ( merkle_launch "$@"; )
 merkle_zero() {
-    merkle_io cat zero zero > pair && merkle_io openssl dgst -sha256 -binary pair > next-zero && merkle_io mv next-zero zero
+	merkle_io cat zero zero > pair && merkle_io openssl dgst -sha256 -binary pair > next-zero && merkle_io mv next-zero zero
 }
 merkle_exec() {
 	trap - 0

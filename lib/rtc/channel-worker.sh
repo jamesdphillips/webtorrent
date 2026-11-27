@@ -1,40 +1,40 @@
 . "$ICE_ROOT/channel-reset-files.sh"
 channel_worker_open() {
-    channel_port=${CHANNEL_PEER_PORT-5000};channel_max=65536
-    [ ! -f "$root/sctp" ] || read -r channel_port channel_max <"$root/sctp" || return 1
-    channel_reset=0
-    case ${CHANNEL_ASSOC_MODE-active} in active|passive) ;; *) return 1 ;; esac
-    case ${CHANNEL_APP_MODE-general} in
-        general) set --
-            for channel_codec in rx reassemble rx-unordered forward-trim forward-receive send-state send-congestion send-retry send-sack send-receipt send-message send-abandon send-forward wfq;do
-                set -- "$@" -f "$LIB_DIR/sctp/$channel_codec.awk"
-            done
-            for channel_module in channel-app-schedule channel-policy channel-app-control channel-app-queue channel-app-send channel-heartbeat channel-app-inbox channel-shutdown-ack;do
-                set -- "$@" -f "$ICE_ROOT/$channel_module.awk"
-            done
-            case ${CHANNEL_STREAM_RESET-no} in yes) channel_reset=1;;no) ;;*) return 1;;esac
-            case ${CHANNEL_PARTIAL_RELIABILITY-yes} in yes) channel_pr=1;;no) channel_pr=0;;*) return 1;;esac
-            case ${CHANNEL_INTERLEAVING-yes} in yes) channel_idata=1;;no) channel_idata=0;;*) return 1;;esac ;;
-        *) return 1 ;;
-    esac
-    case ${CHANNEL_DTLS_CLIENT-yes} in yes) channel_client=1 ;; no) channel_client=0 ;; *) return 1 ;; esac
-    for channel_codec in heartbeat idata irx irx-message iforward irx-forward irx-reset;do set -- "$@" -f "$LIB_DIR/sctp/$channel_codec.awk";done
-    mkdir "$root/messages"
-    mkfifo "$root/channel.events";exec 4<>"$root/channel.events"
-    for channel_module in channel-packet channel-cookie channel-association channel passive-cookie passive channel-shutdown shutdown shutdown-wire association association-pr idata-negotiate;do
-        set -- -f "$ICE_ROOT/$channel_module.awk" "$@"
-    done
-    channel_reset_awk_exec -f "$LIB_DIR/sctp/packet.awk" -f "$LIB_DIR/sctp/cookie.awk" \
-        -f "$LIB_DIR/sctp/message.awk" \
-        -f "$LIB_DIR/sctp/sack.awk" -f "$LIB_DIR/core/utf8.awk" -f "$LIB_DIR/sctp/dcep.awk" \
-        -f "$LIB_DIR/core/rto.awk" -f "$LIB_DIR/sctp/tx.awk" \
-        -v output="$root/channel.out" -v ready="$root/channel.ready" -v stats="$root/channel.stats" \
-        -v closed="$root/channel.closed" -v shutdown_closed="$root/channel.shutdown" \
-        -v local_tag="$channel_tag" -v first_tsn="$channel_first" -v association_mode="${CHANNEL_ASSOC_MODE-active}" \
-        -v local_port="${CHANNEL_LOCAL_PORT-5000}" -v peer_port="$channel_port" -v peer_max="$channel_max" \
-        -v cookie_request="$root/cookie.request" -v cookie_input="$root/cookie.input" \
-        -v app_directory="$root/messages" -v app_status="$root/app.status" -v app_metrics="$root/app.metrics" -v dtls_client="$channel_client" -v pr_enabled="$channel_pr" -v reset_enabled="$channel_reset" -v idata_enabled="$channel_idata" "$@" \
-        < "$root/channel.events" 4>&- 5>&- 6>&- > "$root/channel.log" 2>&1 & channel=$!
-    (exec 4>&- 5>&- 6>&-;watch_parent "$$";kill -KILL "$channel" 2>/dev/null || :) & channel_guard=$!
-    jobs="$jobs $channel $channel_guard"
+	channel_port=${CHANNEL_PEER_PORT-5000};channel_max=65536
+	[ ! -f "$root/sctp" ] || read -r channel_port channel_max <"$root/sctp" || return 1
+	channel_reset=0
+	case ${CHANNEL_ASSOC_MODE-active} in active|passive) ;; *) return 1 ;; esac
+	case ${CHANNEL_APP_MODE-general} in
+		general) set --
+			for channel_codec in rx reassemble rx-unordered forward-trim forward-receive send-state send-congestion send-retry send-sack send-receipt send-message send-abandon send-forward wfq;do
+				set -- "$@" -f "$LIB_DIR/sctp/$channel_codec.awk"
+			done
+			for channel_module in channel-app-schedule channel-policy channel-app-control channel-app-queue channel-app-send channel-heartbeat channel-app-inbox channel-shutdown-ack;do
+				set -- "$@" -f "$ICE_ROOT/$channel_module.awk"
+			done
+			case ${CHANNEL_STREAM_RESET-no} in yes) channel_reset=1;;no) ;;*) return 1;;esac
+			case ${CHANNEL_PARTIAL_RELIABILITY-yes} in yes) channel_pr=1;;no) channel_pr=0;;*) return 1;;esac
+			case ${CHANNEL_INTERLEAVING-yes} in yes) channel_idata=1;;no) channel_idata=0;;*) return 1;;esac ;;
+		*) return 1 ;;
+	esac
+	case ${CHANNEL_DTLS_CLIENT-yes} in yes) channel_client=1 ;; no) channel_client=0 ;; *) return 1 ;; esac
+	for channel_codec in heartbeat idata irx irx-message iforward irx-forward irx-reset;do set -- "$@" -f "$LIB_DIR/sctp/$channel_codec.awk";done
+	mkdir "$root/messages"
+	mkfifo "$root/channel.events";exec 4<>"$root/channel.events"
+	for channel_module in channel-packet channel-cookie channel-association channel passive-cookie passive channel-shutdown shutdown shutdown-wire association association-pr idata-negotiate;do
+		set -- -f "$ICE_ROOT/$channel_module.awk" "$@"
+	done
+	channel_reset_awk_exec -f "$LIB_DIR/sctp/packet.awk" -f "$LIB_DIR/sctp/cookie.awk" \
+		-f "$LIB_DIR/sctp/message.awk" \
+		-f "$LIB_DIR/sctp/sack.awk" -f "$LIB_DIR/core/utf8.awk" -f "$LIB_DIR/sctp/dcep.awk" \
+		-f "$LIB_DIR/core/rto.awk" -f "$LIB_DIR/sctp/tx.awk" \
+		-v output="$root/channel.out" -v ready="$root/channel.ready" -v stats="$root/channel.stats" \
+		-v closed="$root/channel.closed" -v shutdown_closed="$root/channel.shutdown" \
+		-v local_tag="$channel_tag" -v first_tsn="$channel_first" -v association_mode="${CHANNEL_ASSOC_MODE-active}" \
+		-v local_port="${CHANNEL_LOCAL_PORT-5000}" -v peer_port="$channel_port" -v peer_max="$channel_max" \
+		-v cookie_request="$root/cookie.request" -v cookie_input="$root/cookie.input" \
+		-v app_directory="$root/messages" -v app_status="$root/app.status" -v app_metrics="$root/app.metrics" -v dtls_client="$channel_client" -v pr_enabled="$channel_pr" -v reset_enabled="$channel_reset" -v idata_enabled="$channel_idata" "$@" \
+		< "$root/channel.events" 4>&- 5>&- 6>&- > "$root/channel.log" 2>&1 & channel=$!
+	(exec 4>&- 5>&- 6>&-;watch_parent "$$";kill -KILL "$channel" 2>/dev/null || :) & channel_guard=$!
+	jobs="$jobs $channel $channel_guard"
 }

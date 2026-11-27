@@ -11,23 +11,23 @@ ice_io() {
 	return "$code"
 }
 crypto_cleanup() {
-    trap '' INT HUP TERM
-    stop_children "$keeper" "$guard" "$parent_guard"
-    ice_stop "$job";rm -rf "$tree"
+	trap '' INT HUP TERM
+	stop_children "$keeper" "$guard" "$parent_guard"
+	ice_stop "$job";rm -rf "$tree"
 }
 crypto_open() {
-    trap - 0
-    LC_ALL=C;export LC_ALL
-    [ "$1" -gt 1 ] && [ "$PPID" -gt 1 ] || exit 1
-    umask 077
-    tree=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-$2.XXXXXXXX") || exit 1
-    job= guard= parent_guard= keeper=
-    trap crypto_cleanup 0
-    trap 'exit 143' INT HUP TERM
-    watch_parent "$1" "$$" & guard=$!
-    if [ "$1" != "$PPID" ];then watch_parent "$PPID" "$$" & parent_guard=$!;fi
-    CDPATH= cd "$tree" || exit 1
-    tree=$PWD;exec 6<&0
-    : > job || exit 1
-    (trap - 0;watch_parent "$$" "$guard" "$parent_guard";ice_stop "$(cat job)";rm -rf "$tree") & keeper=$!
+	trap - 0
+	LC_ALL=C;export LC_ALL
+	[ "$1" -gt 1 ] && [ "$PPID" -gt 1 ] || exit 1
+	umask 077
+	tree=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-$2.XXXXXXXX") || exit 1
+	job= guard= parent_guard= keeper=
+	trap crypto_cleanup 0
+	trap 'exit 143' INT HUP TERM
+	watch_parent "$1" "$$" & guard=$!
+	if [ "$1" != "$PPID" ];then watch_parent "$PPID" "$$" & parent_guard=$!;fi
+	CDPATH= cd "$tree" || exit 1
+	tree=$PWD;exec 6<&0
+	: > job || exit 1
+	(trap - 0;watch_parent "$$" "$guard" "$parent_guard";ice_stop "$(cat job)";rm -rf "$tree") & keeper=$!
 }
