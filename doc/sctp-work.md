@@ -2,7 +2,7 @@
 
 The [WebRTC](glossary.md#webrtc) [baseline audit](../ref/os-transport/sctp-profile-audit.json) records `88a042f`. Later local checks cover [path MTU](rtc-pmtu.md), [peer supervision](rtc-heartbeat.md) and [message limits](rtc-sdp.md).
 
-- Reset is offered by default. Wire, reactor and stream-adapter checks pass; validate default [DTLS](glossary.md#dtls)/browser transfers before promotion. [Checks](rtc-reset-pair.md).
+- Reset is offered by default. Wire, reactor, stream-adapter and current both-shell [DTLS](glossary.md#dtls) transfers [pass](../ref/os-transport/reset-default-current-proof.json). Validate current browser behavior before promotion. [Checks](rtc-reset-pair.md).
 - Support later [SDP](glossary.md#sdp) attribute changes. Initial ports and limits already work.
 - Repeat independent browser payload, reset/reuse and shutdown on the current runtime.
 

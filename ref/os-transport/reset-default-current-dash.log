@@ -1,0 +1,4 @@
+PASS: phase 1 negotiated stream reset 1 on both peers
+PASS: phase 2 negotiated stream reset 1 on both peers
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+RTC magnet files: /tmp/webtorrent-rtc-magnet.pThjypIO

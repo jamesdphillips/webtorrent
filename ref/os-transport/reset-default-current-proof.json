@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "a93a4ff3095376d0918852a9549bdb694b357f74",
+  "library_git_tree": "496e8d81c8d33006b8e13c737dcc1dabf81d017e",
+  "cases": [
+    {
+      "shell": "/bin/sh",
+      "session": 42093,
+      "exit": 0,
+      "phases": [
+        {
+          "phase": 1,
+          "client_owner": 0,
+          "answer_owner": 0,
+          "reset": {
+            "client": 1,
+            "answer": 1
+          }
+        },
+        {
+          "phase": 2,
+          "client_owner": 0,
+          "answer_owner": 0,
+          "reset": {
+            "client": 1,
+            "answer": 1
+          }
+        }
+      ],
+      "uploaded": 40000
+    },
+    {
+      "shell": "dash",
+      "session": 12142,
+      "exit": 0,
+      "phases": [
+        {
+          "phase": 1,
+          "client_owner": 0,
+          "answer_owner": 0,
+          "reset": {
+            "client": 1,
+            "answer": 1
+          }
+        },
+        {
+          "phase": 2,
+          "client_owner": 0,
+          "answer_owner": 0,
+          "reset": {
+            "client": 1,
+            "answer": 1
+          }
+        }
+      ],
+      "uploaded": 40000
+    }
+  ],
+  "setup_checks": "Current contribution, source hashes, quotas and both-shell real INIT wire checks pass before native tests. Default/yes advertise RE-CONFIG; explicit no does not. No other protocol tests overlapped these two sequential native runs.",
+  "scope": "Actual CLI v2 magnet lookup and40000-byte payload through owned loopback ICE/DTLS peers, actual default reset negotiation in both phases and strict graceful phase-owner checks.",
+  "source_bytes": 558325,
+  "interface_bytes": 4730,
+  "authored_c_bytes": 8191,
+  "source_remaining": 31499,
+  "file_sha256": {
+    "lib/rtc/channel-worker.sh": "7fd8da9fba5ecfc674f41be50d66699cd6ff0a61400638479d734e9c32e3f2ad",
+    "lib/rtc/seed-sessions.sh": "15c9207c3bd90ade4b8c67dcc093fa4aa876d2420590d704a8f22a38a52333e7",
+    "test/rtc-reset-download.sh": "7ea66e934f353ed98cafa1d30871ed2c63fb68b49bd3adebc897f69f9d4f4fa1",
+    "test/rtc-reset-expect.sh": "0ee7843b83eed78e5eb7a8dda0cab79e2ba3828ed71364cf30cb630227649e9c",
+    "test/rtc-magnet-exchange.sh": "707dbd33bdc63172f773090d699eb3c2d364b7b114b842374e67d21b662147c9"
+  },
+  "limits": "Shared-code native peers do not prove current independent Safari, public NAT/TURN, browser reset/reuse or browser association shutdown. Default remains on the sctp-reset-default branch pending that validation. Main full-suite evidence is a0888c8; later seed clock checks are separately scoped."
+}

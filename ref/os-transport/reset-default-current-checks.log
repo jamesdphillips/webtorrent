@@ -1,0 +1,7 @@
+PASS: project quotas (src/ + lib/: source 558325 bytes; interfaces 4730 bytes)
+PASS: default reset setting emits a valid INIT with RE-CONFIG support 1 and65535 streams
+PASS: yes reset setting emits a valid INIT with RE-CONFIG support 1 and65535 streams
+PASS: no reset setting emits a valid INIT with RE-CONFIG support 0 and65535 streams
+PASS: default reset setting emits a valid INIT with RE-CONFIG support 1 and65535 streams
+PASS: yes reset setting emits a valid INIT with RE-CONFIG support 1 and65535 streams
+PASS: no reset setting emits a valid INIT with RE-CONFIG support 0 and65535 streams

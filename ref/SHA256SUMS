@@ -441,3 +441,7 @@ b89377291a889e3b569f27730efc31af3adb47c496aac28148b28a4faa1d0a3f  ref/os-transpo
 4949fb47f8000e2773e0de5e644422173cf03b497bf0b245b65b200bbf57ea29  ref/os-transport/rtc-seed-clock-native.log
 4d542cad255d7eeea36a88a747531458b52b66593c552cd36a34ad30a7eee520  ref/os-transport/rtc-seed-clock-cli.log
 26249589be881f1ebc668954805e225d8788b680938f6bfdef4962557c18b4ba  ref/os-transport/rtc-seed-clock-proof.json
+b81fc111e51fb2452178274dea505d55701e933f4d6e045cba9a5c8c6bc20f71  ref/os-transport/reset-default-current-system.log
+53dbf3c731f7cec5992155a6eb54288ed3610c3a78a740cf093e0304edab07a0  ref/os-transport/reset-default-current-dash.log
+e79e5d090ef13c82800b814e014dc1cb5ca7dd46eedece283eb5a9be17722b60  ref/os-transport/reset-default-current-checks.log
+afc2b17f11ff9946e004d1fcd9e62ee42d1cb3ed8232407f8ace4c0e1178c85c  ref/os-transport/reset-default-current-proof.json
