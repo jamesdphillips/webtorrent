@@ -429,3 +429,8 @@ cc53ae5302470e1ee8a29fcb9442eed19ed923d3d6ffd2a0817d4518c5251c4c  ref/os-transpo
 62a41128572ea308e5f43294a9f2b7d723c8859e69d6ff101c93b9041e57944f  ref/os-transport/tcp-integration-suite.log
 9e7bcf8d65785f0e773c6feb554b6f4c1702ec76deb9b69db1ecb9e50a4f25c6  ref/os-transport/tcp-integration-files.sha256
 b89377291a889e3b569f27730efc31af3adb47c496aac28148b28a4faa1d0a3f  ref/os-transport/tcp-integration-suite-proof.json
+3e70d77abaeef9b6b6bcfa3641ff039a75a9beded4f5671853a962ce6bb749f3  ref/os-transport/rtc-seed-clock-before.log
+3381d2463a2d10c29661b70c87f15f4be832e54636922e3fd0ef318a5fc57886  ref/os-transport/rtc-seed-clock-after.log
+4949fb47f8000e2773e0de5e644422173cf03b497bf0b245b65b200bbf57ea29  ref/os-transport/rtc-seed-clock-native.log
+4d542cad255d7eeea36a88a747531458b52b66593c552cd36a34ad30a7eee520  ref/os-transport/rtc-seed-clock-cli.log
+26249589be881f1ebc668954805e225d8788b680938f6bfdef4962557c18b4ba  ref/os-transport/rtc-seed-clock-proof.json

@@ -1,9 +1,9 @@
-# Native seed to browser
+# WebRTC seeding
 
-The private prototype connects the production seed worker to Safari through the channel byte-stream adapter. Safari receives supplied info/piece hashes, pipelines three block requests and checks each piece with [Web Crypto](glossary.md#web-crypto) [SHA-1](glossary.md#sha-1) before sending HAVE.
+The CLI advertises through ws/wss trackers and connects [WebRTC](glossary.md#webrtc) offers to seed workers sharing its verified file snapshot and identity. Worker data includes the existing native clock for [PEX](glossary.md#pex) polling.
 
-[Both-family proof](../ref/os-transport/safari-native-seed-proof.json) records 40000 verified bytes in two pieces over IPv4 and IPv6. The last HAVE queues nine bytes at verification; later checks find zero browser buffering and empty native queues before clean shutdown. Safari RPC polling stays active throughout each test.
+Run `dash test/rtc-seed.sh`. Both CLI/channel shell profiles serve 40000 binary bytes through an owned loopback tracker to a real CLI downloader, which verifies the pieces. [Clock regression and CLI evidence](../ref/os-transport/rtc-seed-clock-proof.json) records the missing-helper failure and fix. Concurrent WebRTC seed-manager coverage remains open.
 
-A changed first payload byte retains the original hashes. Safari rejects the piece with zero verified bytes and no HAVE; its digest matches an independent native digest.
+The older [Safari proof](../ref/os-transport/safari-native-seed-proof.json) verifies native worker transfers over IPv4/IPv6 but bypasses CLI discovery and snapshot setup. It does not establish current independent browser behavior.
 
-These fixtures bypass CLI discovery and seed snapshot setup. CLI integration and full protocol support remain pending. [Opposite direction](browser-torrent.md) · [Run records](../ref/UPSTREAM).
+[Opposite direction](browser-torrent.md) · [Remaining work](rtc-work.md) · [Run records](../ref/UPSTREAM).
