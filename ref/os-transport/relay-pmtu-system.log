@@ -1,0 +1,13 @@
+PASS: selected relay in phase 1
+PASS: confirmed PMTU 1 4096 4212
+PASS: live DTLS maps 83 SCTP messages in phase 1
+PASS: remote relay keeps conservative sender budget in phase 1
+PASS: live DTLS maps 82 SCTP messages in phase 1
+PASS: selected relay in phase 2
+PASS: confirmed PMTU 1 4096 4212
+PASS: live DTLS maps 127 SCTP messages in phase 2
+PASS: remote relay keeps conservative sender budget in phase 2
+PASS: live DTLS maps 126 SCTP messages in phase 2
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+PASS: TURN v2 download, exact 40000 bytes, 4212-byte probe confirmation and graceful relay deletion
+RTC magnet files: /tmp/webtorrent-rtc-magnet.zMtVmHgw

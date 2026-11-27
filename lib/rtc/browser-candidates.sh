@@ -11,6 +11,7 @@ browser_candidates_local() {
 	done <"$1"
 }
 browser_candidates_resolved() {
+	awk '$4=="relay"{sub(/:[^:]*$/,"",$3);print $3}' "$1" >"$root/pmtu-relays"||return 1
 	while read -r foundation priority endpoint type;do
 		ice_event remote 1 1 "$endpoint" "$endpoint" "$priority" "$foundation" "$type"||return 1
 		[ "$event" = CANDIDATE ]||return 1

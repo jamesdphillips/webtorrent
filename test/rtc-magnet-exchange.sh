@@ -1,3 +1,4 @@
+. "$project/test/rtc-magnet-mapping.sh"
 rtc_magnet_exchange() {
 	tracker=$base/tracker/$rtc_phase;answer=$base/answerer-$rtc_phase
 	mkdir "$answer"
@@ -27,6 +28,7 @@ rtc_magnet_exchange() {
 	printf '%s\n' "$contact" >"$tracker/native-path"
 	wait_file "$answer/transport.ready" "$answerer"
 	wait_file "$contact/transport.ready" "$client"
+	[ "${RTC_TURN-no}" != yes ] || rtc_turn_selected
 	if [ -n "${RTC_EXPECT_LIMIT-}" ];then
 	    cp "$contact/sctp" "$tracker/client-sctp"
 	    cp "$answer/sctp" "$tracker/answer-sctp"
@@ -50,20 +52,7 @@ rtc_magnet_exchange() {
 	[ -f "$tracker/client-shutdown-complete" ] && [ -f "$answer/stream/shutdown-complete" ]
 	[ -f "$tracker/pong-before-stop" ] && [ -f "$tracker/stopped" ]
 	[ -z "$observer" ] || { wait "$observer";observer=; }
-	if [ "${RTC_EXPECT_WIRE_MAP-no}" = yes ];then
-	    for mapped in "$contact" "$answer";do
-	        [ ! -f "$mapped/wire-map/failed" ]
-	        if [ "${RTC_EXPECT_PMTU-no}" = yes ];then
-	            [ -f "$mapped/pmtu.probe.confirmed" ]
-	            cp "$mapped/pmtu.probe.confirmed" "$tracker/pmtu-${mapped##*/}"
-	            printf 'PASS: confirmed PMTU %s\n' "$(cat "$mapped/pmtu.probe.confirmed")"
-	        fi
-	        mapped_count=$(awk '{print $3}' "$mapped/wire-map/state")
-	        emitted_count=$(awk '{print $2}' "$mapped/channel.stats")
-	        [ "$mapped_count" -eq "$emitted_count" ]
-	        printf 'PASS: live DTLS maps %s SCTP messages in phase %s\n' "$mapped_count" "$rtc_phase"
-	    done
-	fi
+	rtc_magnet_mapping
 	if [ -n "${RTC_EXPECT_INTERLEAVING-}" ];then
 	    awk -v expected="$RTC_EXPECT_INTERLEAVING" 'NF>=26&&$26==expected{ok=1}END{exit !ok}' "$answer/app.metrics"
 	fi

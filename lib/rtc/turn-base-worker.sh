@@ -30,6 +30,7 @@ printf '0\n' >"$base/controller-in";printf '0\n' >"$base/controller-out"
 relay_family=${local_endpoint%%:*}
 if [ -f "$config/relay-family" ];then relay_family=$(cat "$config/relay-family");fi
 turn_allocate "$relay_family"
+echo "$turn_transport" >"$base/transport"
 turn_base_record
 : >"$base/ready"
 while [ ! -f "$base/stop" ];do

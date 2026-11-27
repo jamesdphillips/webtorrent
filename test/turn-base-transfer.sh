@@ -43,7 +43,8 @@ cmp "$work/df-expected" "$work/df-actual"
 printf 'PASS: TURN DF %s, exact Send indication sizes, flag propagation and normal send reset\n' "${TURN_DF_TEST-support}"
 if [ "${TURN_DF_TEST-support}" = redirect ];then
     printf 'sha256 1\nsha256 0\n' >"$work/initial-expected"
-    cmp "$work/initial-expected" "$work/server/df-requests"
+    awk 'NR==1||$0!=last{print}{last=$0}' "$work/server/df-requests" >"$work/initial-actual"
+    cmp "$work/initial-expected" "$work/initial-actual"
     [ -f "$work/server/redirected" ]
     if udp_same_peer "$work/base/session/df" "$work/server/server-address";then exit 1;fi
     grep -qx 'sha256 1' "$relay_server/df-requests"

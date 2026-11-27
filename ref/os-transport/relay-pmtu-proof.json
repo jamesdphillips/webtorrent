@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-27",
+  "runtime_base_commit": "c8647a70e3e03298bd9c5f16b6097fa7b025d1a9",
+  "runtime_changes_sha256": {
+    "lib/rtc/browser-candidates.sh": "47c55b8c60705838bbee607447086ea24e270e92295b7eeced4a021c2bdd09cb",
+    "lib/rtc/browser-dtls.sh": "26f7fe21388e153a69762eb930ec0e988e76437c24122d0e5aea17038b78beec",
+    "lib/rtc/browser-pmtu.sh": "057ef5653cff20fc852ac1883d02c4fcabcb71958c79f2fe5cff6f1e0c55c0ac",
+    "lib/rtc/turn-base-worker.sh": "d0ec9e20fdfc27c124062020ba15f4ac94e4a0a3bff897379e1a8ca71076ea29"
+  },
+  "fixture_sha256": {
+    "test/rtc-turn-download.sh": "85b4fe26bbe4d857be6200345500c234f36cd46b31c291f5a43e4891b552ab4c",
+    "test/rtc-turn-fixture.sh": "a7155d9c5ddd0ca015e224c3a36d0ce20c5ab94d721d45d47c64e06455745d9b",
+    "test/rtc-turn-local.sh": "69a9f3f95d8e2312edd369beefb16da823d76ea8aadd321149907da429af69c9",
+    "test/rtc-magnet-fixture.sh": "c49ea3b3efd27496a1690a59108bdd80d4ffa8c1db0768b97581499c2aa86ac0",
+    "test/rtc-magnet-exchange.sh": "f2ca0cd2f0435496fbaed64773ef7d6074e8d755f9599c7db07be542b65fb048",
+    "test/rtc-magnet-mapping.sh": "d2b033f2b0af5d8e8a502311057d683d2056299b05ef467ee65251dca9085016",
+    "test/rtc-pmtu-relay.sh": "588688f10482b6969ba334edd9c062489d877ec75f1654f570108c84cae6b353",
+    "test/rtc-pmtu-relay-wire.sh": "4dd66591197fc469ae696f6eb7944f58c471752388013b420f01cd228e4aa3f8",
+    "test/rtc-pmtu-parent.sh": "c56ec07b3a8e9aa393e504fa87d26e962ee09c64fe86d0eeb56ed6de92400577",
+    "test/turn-base-transfer.sh": "e6616b735c703b9b75e31e7bd0744468e899ef3be8399bcb7e4a50fc45b4ea67"
+  },
+  "limits": {
+    "source_bytes": 524200,
+    "source_cap": 524288,
+    "interface_bytes": 4730,
+    "authored_c_bytes": 8191
+  },
+  "checks": {
+    "route_profiles_per_shell": 24,
+    "route_shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "scoped_relay_classification": true,
+    "candidate_replacement": true,
+    "turn_df_loopback_cases": 8,
+    "df_capability_order_allows_identical_retransmissions": true,
+    "metadata_cancel_and_partial_read_regressions": [
+      "dash",
+      "/bin/sh"
+    ],
+    "v1_v2_hybrid_metadata_and_magnet_rejection": [
+      "dash",
+      "/bin/sh"
+    ]
+  },
+  "native": {
+    "dash": {
+      "log": "ref/os-transport/relay-pmtu-dash.log",
+      "exit_code": 0,
+      "torrent_bytes": 40000,
+      "phases": 2,
+      "sctp_budget": 4096,
+      "reported_ipv4_packet_bytes": 4212,
+      "mapped_messages": [
+        81,
+        80,
+        123,
+        122
+      ],
+      "remote_relay_search": false,
+      "owners_closed": true,
+      "allocations_deleted": true
+    },
+    "system": {
+      "log": "ref/os-transport/relay-pmtu-system.log",
+      "exit_code": 0,
+      "torrent_bytes": 40000,
+      "phases": 2,
+      "sctp_budget": 4096,
+      "reported_ipv4_packet_bytes": 4212,
+      "mapped_messages": [
+        83,
+        82,
+        127,
+        126
+      ],
+      "remote_relay_search": false,
+      "owners_closed": true,
+      "allocations_deleted": true
+    }
+  },
+  "limits_of_evidence": [
+    "Owned loopback and shared codecs; no independent TURN or browser claim.",
+    "One outgoing offer per phase matches the fixture allocation count.",
+    "TURN/UDP IPv4 and matching-family TURN streams may probe; unsupported fragmentation profiles and remote relays keep conservative budgets.",
+    "Trusted TLS, ICE-TCP and fresh independent browser/NAT/TURN validation remain."
+  ],
+  "fixture_layout_check": {
+    "path": "test/rtc-magnet-mapping.sh",
+    "executed_sha256": "9dd484bf6d3428e13f8df0dcb6c13e587e7e674a9c5b0bd1523cfa6ad11be395",
+    "current_sha256": "d2b033f2b0af5d8e8a502311057d683d2056299b05ef467ee65251dca9085016",
+    "change": "Leading indentation only; all other bytes and shell token values are identical."
+  }
+}

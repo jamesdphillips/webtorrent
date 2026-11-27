@@ -1,8 +1,9 @@
 set -eu
 cd "$(dirname "$0")/.."
-LIB_DIR=$PWD/lib
+LIB_DIR=$PWD/lib;ICE_ROOT=$LIB_DIR/rtc
 . "$LIB_DIR/rtc/browser-pmtu.sh"
-. "$LIB_DIR/native/build-datagram.sh"
+. "$LIB_DIR/native/datagram.sh"
+. "$ICE_ROOT/agent-helper.sh"
 work=$(mktemp -d /private/tmp/webtorrent-pmtu-parent.XXXXXXXX)
 trap 'rm -rf "$work"' 0
 root=$work;channel=test;udp_binary=$work/native;mkdir "$root/base1" "$root/wire-map"
@@ -32,7 +33,7 @@ wire_id=9;pmtu_epoch=3;browser_pmtu_wire
 : >"$root/wire-map/failed";browser_pmtu_wire
 last=$(tail -1 "$root/events");[ "$last" = 'pmtu-off 5' ]
 : >"$root/base1/optional"
-browser_pmtu_route 4:7f000001:1000:0 127.0.0.1
+browser_pmtu_route 4:7f000001:1000:0 127.0.0.1 2>/dev/null
 [ "$pmtu_max" -eq 0 ]
 rm "$root/base1/optional" "$root/wire-map/failed"
 printf '1 6:00000000000000000000000000000001:1000:0\n' >"$root/bases"
