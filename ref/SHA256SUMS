@@ -426,3 +426,6 @@ d62ba64f2b161c4a5ee26afcf1de2d369bb4586593562feabb04975a42aac6db  ref/os-transpo
 cc53ae5302470e1ee8a29fcb9442eed19ed923d3d6ffd2a0817d4518c5251c4c  ref/os-transport/udp-close-proof.json
 8430092dcb621a231876195f1693b257f0b65c763e366f2d6637b150d507848f  ref/os-transport/udp-close-signals.log
 8e2a47ed9a627efca74f52c44b5a24738a71fb926ed14e61c0e4e30e43dbbd71  ref/os-transport/udp-close-socket-sample.txt
+62a41128572ea308e5f43294a9f2b7d723c8859e69d6ff101c93b9041e57944f  ref/os-transport/tcp-integration-suite.log
+9e7bcf8d65785f0e773c6feb554b6f4c1702ec76deb9b69db1ecb9e50a4f25c6  ref/os-transport/tcp-integration-files.sha256
+b89377291a889e3b569f27730efc31af3adb47c496aac28148b28a4faa1d0a3f  ref/os-transport/tcp-integration-suite-proof.json
