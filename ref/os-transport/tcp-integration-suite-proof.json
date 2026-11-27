@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "a0888c83b9d44ce1a57ed46fa0ba73b1b0d2eb3e",
+  "library_git_tree": "8af4eb25fcd1fec98863a035129beb484caa4e1c",
+  "source_git_tree": "180837014cec74838dbd6107683307797895568b",
+  "session": 60936,
+  "exit": 0,
+  "command": "dash test/all.sh",
+  "log_lines": 982,
+  "input_manifest": "tcp-integration-files.sha256",
+  "input_files": 830,
+  "input_verification": "All recorded files matched before and after the uninterrupted run. No candidate source or test edits and no overlapping protocol, compile or contribution tests during the run.",
+  "scope": "Complete default suite, including native torrent discovery/download/resume/concurrent seeding, UDP WebRTC, TURN relay downloads, SCTP capability/loss/reset checks, ICE-TCP native framing/ownership, both-shell mixed-carrier restarts, TCP-only IPv6 restart and concurrent TCP-only CLI pairs, plus trailing fallback and system-shell regressions.",
+  "tcp_concurrency": "Independent dash and system-shell pairs each verify40000 bytes, distinct owned paths and graceful phase owners. Restart fixtures preserve DTLS/SCTP identity and retire prior owners.",
+  "cleanup": "This run clears the previously hung auto-uTP peer case after the zero-byte UDP pipe-close reorder. Earlier failed8861 and operator-interrupted1135 are retained separately and are not passing suites.",
+  "source_bytes": 558315,
+  "interface_bytes": 4730,
+  "authored_c_bytes": 8191,
+  "source_cap": 589824,
+  "source_remaining": 31509,
+  "skip": "Installed Transmission interoperability is explicitly opt-in and skipped.",
+  "limits": "Owned loopback/offline fixtures and shared-code peers do not prove current independent Safari, public NAT/TURN, trusted native TLS redirects, continuous payload during ICE nomination, or later SDP association updates. Default stream reset remains on a separate candidate. Module build profiles remain open."
+}

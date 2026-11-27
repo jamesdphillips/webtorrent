@@ -1,0 +1,2 @@
+test/rtc-seed-data.sh: 3: /private/tmp/webtorrent-rtc-seed-data.3b0GwM8k/seed/rtc-seed-data/udp-pipe: not found
+FAIL: WebRTC seed data cannot poll negotiated PEX

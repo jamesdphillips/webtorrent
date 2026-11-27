@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "35e79f3",
+  "change": "The WebRTC seed data snapshot now includes the existing native udp-pipe executable. Public stream peers negotiate PEX; even an empty PEX scan requires its monotonic clock.",
+  "source_growth": 9,
+  "source_bytes": 558324,
+  "interface_bytes": 4730,
+  "authored_c_bytes": 8191,
+  "source_remaining": 31500,
+  "regression": {
+    "before_runtime": "ca85477",
+    "before_exit": 1,
+    "before": "Actual seed-data preparation omitted the clock; real PEX polling fails with the missing helper.",
+    "after_exit": 0,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "scope": "Actual native clock, production seed snapshot preparation and PEX empty-scan defer, without a tracker connection."
+  },
+  "native_checks": {
+    "session": 74051,
+    "exit": 0,
+    "scope": "Both native concurrent-seeding shell profiles, new both-shell data regression, contribution checks and quotas."
+  },
+  "cli_checks": {
+    "session": 15353,
+    "exit": 0,
+    "command": "KEEP_WORK=yes dash test/rtc-seed.sh",
+    "scope": "Two sequential CLI/channel shell profiles (dash and /bin/sh). Each actual CLI seed advertises to an owned loopback WebSocket tracker, answers a downloader offer and serves a known v1 torrent. Each real CLI downloader verifies exactly40000 binary bytes; the fixture compares output, waits for tracker completion and stops its seed process. Internal managers retain their production /bin/sh entry points.",
+    "public_network": false,
+    "payload_bytes_each": 40000
+  },
+  "registration": "test/all.sh selects seed-all.sh, which runs native concurrent seeding and both CLI WebRTC seeding profiles.",
+  "file_sha256": {
+    "lib/rtc/seed-sessions.sh": "15c9207c3bd90ade4b8c67dcc093fa4aa876d2420590d704a8f22a38a52333e7",
+    "test/rtc-seed/check.sh": "2cc6e5a6e9c87872776f74a3220adfb3de6e60211947d900ebcaa2e99245c4a3",
+    "test/rtc-seed/frame.sh": "c03662438f970374f9aa7f7b002f4c675a5378841f66c2b61d409645613376c4",
+    "test/rtc-seed/handler.sh": "5f906d57aeacf25d220876e9fc08f7f034955e647b61ab35fc9cbb35e9cc9820",
+    "test/rtc-seed/listener.sh": "046aea49d08ac6ee559a87e09e87fd19f91cf0d0b9f689bca79e75ef1d00a11f",
+    "test/rtc-seed/observe.sh": "6a950c2588b1b55cff19054d6f8fef4305cd400679e2d1f4448076bb9f63ee3a",
+    "test/rtc-seed/send.sh": "86c1618d63d218c0aae8cf36cc963cc97080b7c0c715007deb5dd77239e36130",
+    "test/rtc-seed-data.sh": "5a1a54c48550887a251d7f168347a021f953f42ae0fee9c81d02c41dafaa6931",
+    "test/rtc-seed.sh": "0310a7129fc49c22d66e44eed0aba3492b4bf72ce571b0ae46b7a073ee15453e",
+    "test/seed-all.sh": "3c6890b612beef9dd9767594cbbd784b697890dbff27c7b3d53dfe56ab8c31aa"
+  },
+  "limits": "This is one WebRTC seed peer at a time using shared-code CLI peers, not current independent Safari/NAT proof or concurrent WebRTC seed-manager proof. Complete default-suite success remains tied to a0888c8 before the nine-byte fix; later targeted checks are scoped above."
+}

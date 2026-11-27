@@ -2,6 +2,8 @@ set -eu
 export WEBTORRENT_DHT=no
 seed_shell=${SEED_POOL_SHELL-dash}
 cd "$(dirname "$0")/.."
+dash test/rtc-seed-data.sh
+/bin/sh test/rtc-seed-data.sh
 work=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-seed-pool.XXXXXXXX")
 seeder= held= first= second= tracker=
 cleanup() {

@@ -6,7 +6,7 @@ rtc_seed_session_launch() {
 rtc_seed_prepare() {
 	rtc_seed_data=$root/rtc-seed-data;rtc_seed_trackers=$root/rtc-seed-trackers
 	mkdir "$rtc_seed_data" "$rtc_seed_data/peers" "$rtc_seed_trackers" "$rtc_seed_data/workers"
-	for rtc_seed_file in info info-sha info-full peer-id payload piece-length total hashes private map v2 v2-files;do
+	for rtc_seed_file in udp-pipe info info-sha info-full peer-id payload piece-length total hashes private map v2 v2-files;do
 		[ ! -f "$root/$rtc_seed_file" ]||ln "$root/$rtc_seed_file" "$rtc_seed_data/$rtc_seed_file"
 	done
 	for rtc_seed_layer in "$root"/layer-*;do
