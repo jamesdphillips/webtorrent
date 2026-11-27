@@ -1,0 +1,10 @@
+PASS: metadata cancel, actual worker retired and FIFO writer released
+PASS: metadata progress, actual worker retired and FIFO writer released
+PASS: metadata worker-fail, actual worker retired and FIFO writer released
+PASS: metadata handshake, actual worker retired and FIFO writer released
+PASS: metadata prefix, actual worker retired and FIFO writer released
+PASS: metadata cancel, actual worker retired and FIFO writer released
+PASS: metadata progress, actual worker retired and FIFO writer released
+PASS: metadata worker-fail, actual worker retired and FIFO writer released
+PASS: metadata handshake, actual worker retired and FIFO writer released
+PASS: metadata prefix, actual worker retired and FIFO writer released

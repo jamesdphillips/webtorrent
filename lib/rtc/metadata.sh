@@ -19,7 +19,7 @@ rtc_metadata_contact() {
 		rtc_now=$(transport_now "$work/udp-pipe") || break
 		printf '%s\n' "$rtc_now" >"$work/rtc-metadata-next"&&
 			mv "$work/rtc-metadata-next" "$work/rtc-metadata-now"||break
-		rtc_size=$(wc -c 2>/dev/null <"$work/message")||rtc_size=0
+		rtc_size=$(wc -c "$work/handshake" "$work/length" "$work/message" 2>/dev/null|awk 'END{print $1+0}')
 		if [ "$rtc_size" -ne "$rtc_seen" ];then
 			printf '%s\n' "$rtc_now" >"$work/activity"||break;rtc_seen=$rtc_size
 		fi

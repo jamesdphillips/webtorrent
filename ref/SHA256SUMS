@@ -355,3 +355,6 @@ bffb1c1eb3e30cd929b42bea0eb8acbe89e631b0c0c44745e759c71e179dd01a  ref/os-transpo
 7ace64d24e441d2ba3645a54504415d3906c64f6eed8eb231d0f6cebb430e194  ref/os-transport/ice-tcp-route-pmtu.log
 4fa5f66c6ceb82d726a51299271b1e618e1f933cd86fd42972822bdb8dfedefb  ref/os-transport/ice-tcp-route-parallel-failure.log
 ef392ff6e6bfe8b2b177e7e0f964ab843c167a3944b6a01da8e693b9afbe82e5  ref/os-transport/ice-tcp-route-controller-expiry.log
+9f4f26cb698b73244c05f0505a61f9688141b3290609878ca5e0e77271e20df2  ref/os-transport/rtc-metadata-progress-proof.json
+4000b8d877a245a74c5fe83610b5a8e2ca753815c31023c480acd248a6023293  ref/os-transport/rtc-metadata-progress-before.log
+89ed05705889b277d2d3b38d1ee9a28ae08a0f947920a7a454aba73382a52738  ref/os-transport/rtc-metadata-progress-after.log

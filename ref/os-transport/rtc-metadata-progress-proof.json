@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-27",
+  "base": "f7de1cf",
+  "runtime_files": [
+    "lib/rtc/metadata.sh"
+  ],
+  "sha256": {
+    "lib/rtc/metadata.sh": "390aeb65506bd9bf077cced927266f2c2247a25c8ed516a32c1740b8981edc9d",
+    "test/rtc-metadata-control.sh": "0a707dd4dd50e1517d25ae7d767a90a7a532d13e4110992eb1383439e4dd1772"
+  },
+  "before": {
+    "session": "26ce60",
+    "exit": 1,
+    "runtime": "f7de1cf:lib/rtc/metadata.sh",
+    "runtime_sha256": "2ca1f0edc71b4496fd2906e1d2027967f0e4668b4bb30dc4c11786ed68923b12",
+    "case": "handshake",
+    "scope": "Same new FIFO fixture with the exact old production monitor. Handshake bytes arrive in128-byte increments every20000 modeled milliseconds; the old message-only monitor expires before completion."
+  },
+  "after": {
+    "session": 11726,
+    "exit": 0,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "cases_per_shell": [
+      "cancel",
+      "progress",
+      "worker-fail",
+      "handshake",
+      "prefix"
+    ],
+    "scope": "Owned FIFO reads under a controlled monotonic clock. Each partial-read case advances to80000ms, with gaps below30000ms; header reads use one byte per pulse. Cancellation still stops a stalled worker. Worker status2 is preserved and all workers retire/release."
+  },
+  "runtime_change": "Use the wc total for handshake, prefix and body files instead of only message bytes. Missing and empty files contribute zero, avoiding false progress from file creation. Existing partial-read activity and both timeout limits are unchanged.",
+  "source_delta": 42,
+  "production_source_projection": 524215,
+  "source_limit": 524288,
+  "C_bytes": 8191,
+  "diagnostic_evidence": {
+    "parallel_sessions": [
+      60826,
+      7092
+    ],
+    "exits": [
+      2,
+      2
+    ],
+    "roots": [
+      "/private/tmp/webtorrent-rtc-magnet.1jcee3IT",
+      "/private/tmp/webtorrent-rtc-magnet.xpT6h3hB"
+    ],
+    "outcome": "Private diagnostic monitor reports idle1 after30055/30095ms before receiving the handshake reply. Seeds received the client handshake.",
+    "trace_session": 37938,
+    "trace_exit": 1,
+    "trace_root": "/private/tmp/webtorrent-rtc-magnet.iGdyZJ3M",
+    "partial_handshake_bytes": 26,
+    "idle_status": "idle 1 30061",
+    "media_admission_rejections": 0,
+    "limits": "Diagnostics use the private TCP prototype. They locate a real missing progress counter but do not establish that it explains every observed parallel stall."
+  },
+  "fixture_findings": [
+    "First size-vector draft treated empty-file creation as progress and broke cancellation; the final counter uses numeric total bytes and cancellation passes.",
+    "Test callback adds handshake/prefix targets and explicit worker failure. RTC_METADATA_RUNTIME selects the old monitor for the before run."
+  ],
+  "remaining": "Parallel native TCP verification with the fixed counter is ongoing separately. No full current suite, browser, NAT, TURN or full ICE-TCP implementation claim."
+}
