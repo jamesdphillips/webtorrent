@@ -16,7 +16,7 @@ function ice_trigger(s,p,q,t,id,nominate,    token,list) {
 	return 1
 }
 function ice_thaw(s,p,list,    i,j,f,active,best) {
-	for(i=1;i<=p["n"];i++)if(p[i,"list"]==list&&p[i,"state"]=="Frozen"){
+	for(i=1;i<=p["n"];i++)if(p[i,"list"]==list&&p[i,"state"]=="Frozen"&&p[i,"tcp"]!="passive"){
 		f=p[i,"foundation"];active=0
 		for(j=1;j<=p["n"];j++)if(p[j,"foundation"]==f&&(p[j,"state"]=="Waiting"||p[j,"state"]=="In-Progress")){active=1;break}
 		if(!active&&ice_better(p,i,best[f]))best[f]=i
@@ -38,10 +38,10 @@ function ice_next(s,p,q,t,now,    step,list,id,i,waiting,best,token,rto) {
 		}
 		if(!id){
 			best=0
-			for(i=1;i<=p["n"];i++)if(p[i,"list"]==list&&p[i,"state"]=="Waiting"&&ice_better(p,i,best))best=i
+			for(i=1;i<=p["n"];i++)if(p[i,"list"]==list&&p[i,"state"]=="Waiting"&&p[i,"tcp"]!="passive"&&ice_better(p,i,best))best=i
 			if(!best){
 				ice_thaw(s,p,list)
-				for(i=1;i<=p["n"];i++)if(p[i,"list"]==list&&p[i,"state"]=="Waiting"&&ice_better(p,i,best))best=i
+				for(i=1;i<=p["n"];i++)if(p[i,"list"]==list&&p[i,"state"]=="Waiting"&&p[i,"tcp"]!="passive"&&ice_better(p,i,best))best=i
 			}
 			id=best
 		}

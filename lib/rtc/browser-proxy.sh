@@ -25,5 +25,7 @@ browser_proxy_tick() {
 	[ ! -f "$root/restart-data-paused" ]||return 0
 	browser_pmtu_wire
 	[ -f "$root/dtls-out-first" ]||cp "$udp_dir/body" "$root/dtls-out-first"
-	ice_base_send "$dtls_base" "$pmtu_to" "$udp_dir/body"
+	read -r dtls_connection <"$root/dtls-connection"||:
+	if [ -n "$dtls_connection" ];then ice_tcp_send "$dtls_connection" "$pmtu_to" "$udp_dir/body"
+	else ice_base_send "$dtls_base" "$pmtu_to" "$udp_dir/body";fi
 }

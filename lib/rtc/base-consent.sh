@@ -1,5 +1,6 @@
 base_deadline() {
 	consent_until=
+	[ -f "$base/consent-until" ]||return 1
 	read -r consent_until < "$base/consent-until"||return 1
 	case $consent_until in ''|*[!0-9]*|?????????????????*) return 1 ;; esac
 	[ "$consent_until" -le 9007199254740991 ]

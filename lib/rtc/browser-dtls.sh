@@ -1,3 +1,4 @@
+. "$ICE_ROOT/browser-dtls-path.sh"
 . "$ICE_ROOT/browser-proxy.sh"
 . "$ICE_ROOT/channel.sh"
 . "$ICE_ROOT/channel-app-command.sh"
@@ -9,8 +10,9 @@ browser_dtls_open() {
 		mkdir "$root/commands" "$root/responses";application_request=0
 	fi
 	printf '%s\n' "$1" > "$root/dtls-base"
+	printf '%s\n' "${3-}" >"$root/dtls-connection"
 	ice_route "$2" "$root/dtls-remote"
-	browser_pmtu_route "$1" "$route_host" "$2"
+	browser_pmtu_route "$1" "$route_host" "$2" "${3-}"
 	awk '/^a=fingerprint:sha-256 /{
 	gsub(/[:\r]/,"",$2);if(length($2)!=64||$2~/[^0-9A-F]/)exit 1
 	for(i=1;i<=64;i+=2){n=0;for(j=i;j<i+2;j++)n=n*16+index("0123456789ABCDEF",substr($2,j,1))-1;printf "%c",n}exit
@@ -36,25 +38,6 @@ browser_dtls_open() {
 	printf '%s\n' "$client" "$dtls_guard" "$proxy" "$channel" "$channel_guard" > "$root/dtls-actors"
 	probe_signal=$root
 	: > "$root/dtls-started"
-}
-browser_dtls_in() {
-	read -r dtls_base < "$root/dtls-base"
-	[ "$1" = "$dtls_base" ]&&[ -f "$root/proxy-peer" ]||return 0
-	udp_same_peer "$udp_dir/from" "$root/dtls-remote"||return 0
-	first=$(od -An -N1 -tu1 "$udp_dir/body")
-	[ "$first" -ge 20 ]&&[ "$first" -le 63 ]||return 0
-	[ -f "$root/dtls-in-first" ]||cp "$udp_dir/body" "$root/dtls-in-first"
-	browser_proxy_send "$root/proxy-peer" "$udp_dir/body"
-}
-browser_dtls_update() {
-	read -r dtls_base < "$root/dtls-base"
-	ice_route "$2" "$root/dtls-next"
-	if [ "$1" != "$dtls_base" ]||! cmp -s "$root/dtls-next" "$root/dtls-remote";then
-		mv "$root/dtls-next" "$root/dtls-remote"
-		browser_pmtu_route "$1" "$route_host" "$2"
-		printf '%s\n' "$1" > "$root/dtls-base"
-		printf '%s %s\n' "$1" "$2" >> "$root/path-updates"
-	else rm "$root/dtls-next";[ ! -f "$root/restart-data-paused" ]||browser_pmtu_route "$1" "$route_host" "$2";fi
 }
 browser_dtls_tick() {
 	if ! kill -0 "$client" 2>/dev/null;then

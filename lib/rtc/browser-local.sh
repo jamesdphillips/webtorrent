@@ -39,4 +39,8 @@ browser_local_open() {
 		foundation=${candidate#candidate:}
 		printf '%s %s %s %s\n' "$id" "$endpoint" "$priority" "$foundation" >> "$root/bases"||return 1
 	done <"$root/base-jobs"
+	case ${BROWSER_ICE_TCP-yes} in
+		yes) . "$ICE_ROOT/browser-tcp-local.sh";browser_tcp_local||return 1;;
+		no) ;;*) return 1;;
+	esac
 }

@@ -39,7 +39,7 @@ browser_restart_apply() {
 	restart_state=checking;restart_limit=$(($(transport_now "$udp_binary")+180000))
 }
 browser_restart_commit() {
-	browser_dtls_update "$selected_local" "$selected_remote"||return 1
+	browser_dtls_update "$selected_local" "$selected_remote" "${selected_connection-}"||return 1
 	while read -r id ignored;do : >"$root/base$id/stop"||return 1;done <"$root/restart-old-bases"
 	[ -z "$previous_stage" ]||: >"$previous_stage/gather/stop"
 	for old_job in $old_jobs;do browser_owned_wait "$old_job";done

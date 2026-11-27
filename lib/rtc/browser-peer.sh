@@ -6,6 +6,7 @@ BASE_CONTROL_PRIORITY=yes;export ICE_ROOT LIB_DIR BASE_CONTROL_PRIORITY
 . "$LIB_DIR/core/clock.sh"
 . "$LIB_DIR/ice/packet.sh"
 . "$ICE_ROOT/multi-helper.sh"
+. "$ICE_ROOT/browser-tcp.sh"
 . "$ICE_ROOT/dtls-role.sh"
 . "$ICE_ROOT/browser-local.sh"
 . "$ICE_ROOT/browser-remote.sh"
@@ -16,7 +17,7 @@ case $signal_role in offer|answer) ;;*) exit 1;;esac
 CHANNEL_APP_MODE=${CHANNEL_APP_MODE-probe};export CHANNEL_APP_MODE
 if [ "${BROWSER_CONSENT-yes}" = yes ];then ICE_REQUIRE_CONSENT=yes;export ICE_REQUIRE_CONSENT;fi
 jobs= agent= agent_guard= client= dtls_guard=
-trap 'trap "" INT HUP TERM;[ -z "${channel_crypto-}" ] || kill -KILL "$channel_crypto" 2>/dev/null || :;[ -z "${channel-}" ] || kill -KILL "$channel" 2>/dev/null || :;browser_turn_stop;stop_children "${resolver-}" "${channel_crypto-}" "$dtls_guard" "$client" "$agent_guard" "$agent" $jobs;exec 4>&- 5>&- 6>&-' 0
+trap 'trap "" INT HUP TERM;[ -z "${channel_crypto-}" ] || kill -KILL "$channel_crypto" 2>/dev/null || :;[ -z "${channel-}" ] || kill -KILL "$channel" 2>/dev/null || :;browser_turn_stop;browser_tcp_clean;stop_children "${resolver-}" "${channel_crypto-}" "$dtls_guard" "$client" "$agent_guard" "$agent" $jobs;exec 4>&- 5>&- 6>&-' 0
 trap 'exit 143' INT HUP TERM
 build_datagram "$udp_binary"
 if [ "${BROWSER_DTLS:-no}" = yes ];then
@@ -25,6 +26,7 @@ if [ "${BROWSER_DTLS:-no}" = yes ];then
 fi
 if [ "$signal_role" = answer ];then browser_remote_read offer;else mid=0;fi
 browser_local_open
+browser_tcp_open
 ice_role=controlled
 if [ "$signal_role" = offer ];then
 	. "$ICE_ROOT/browser-description.sh";browser_description offer

@@ -25,13 +25,13 @@ function ice_admit(s,p,q,c,v,limit,    i,list,component,groups,total,counts,mini
 	}
 	# Publish in original order; priority comparison, not an AWK map's order, schedules work.
 	for(list in keep)for(j=1;j<=selected[list,"n"];j++)chosen[selected[list,j]]=2
-	for(i=1;i<=v["n"];i++)if(chosen[i]==2&&!ice_pair(s,p,v[i,"list"],v[i,"component"],v[i,"base"],v[i,"remote"],v[i,"foundation"],v[i,"local-priority"],v[i,"remote-priority"]))return 0
+	for(i=1;i<=v["n"];i++)if(chosen[i]==2&&!ice_pair(s,p,v[i,"list"],v[i,"component"],v[i,"base"],v[i,"remote"],v[i,"foundation"],v[i,"local-priority"],v[i,"remote-priority"],v[i,"tcp"]))return 0
 	if(!ice_register(s,c))return 0
 	return ice_prepare(s,p,q,limit)
 }
 
 function ice_register(s,c,    i) {
-	for(i=1;i<=c["local","n"];i++)if(!ice_local(s,c["local",i,"address"],c["local",i,"priority"],c["local",i,"base"],c["local",i,"list"],c["local",i,"component"],c["local",i,"foundation"],c["local",i,"type"]))return 0
-	for(i=1;i<=c["remote","n"];i++)if(!ice_remote(s,c["remote",i,"list"],c["remote",i,"component"],c["remote",i,"address"],c["remote",i,"priority"],c["remote",i,"foundation"],c["remote",i,"type"]))return 0
+	for(i=1;i<=c["local","n"];i++)if(!ice_local(s,c["local",i,"address"],c["local",i,"priority"],c["local",i,"base"],c["local",i,"list"],c["local",i,"component"],c["local",i,"foundation"],c["local",i,"type"],c["local",i,"tcp"]))return 0
+	for(i=1;i<=c["remote","n"];i++)if(!ice_remote(s,c["remote",i,"list"],c["remote",i,"component"],c["remote",i,"address"],c["remote",i,"priority"],c["remote",i,"foundation"],c["remote",i,"type"],c["remote",i,"tcp"]))return 0
 	return 1
 }

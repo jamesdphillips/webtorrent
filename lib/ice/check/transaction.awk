@@ -11,31 +11,17 @@ function ice_transaction_limit(s,limit) {
 function ice_tx_new(s,p,t,id,now,rto,    token,rc,rm,lifetime,head) {
 	rc=(s["rc"]?s["rc"]:7);rm=(s["rm"]?s["rm"]:16)
 	lifetime=(2^(rc-1)-1+rm)*rto
+	if(p[id,"tcp"]!=""){rc=1;lifetime=(s["tcp-timeout"]?s["tcp-timeout"]:39500)}
 	if(now+lifetime>9007199254740991)return ""
 	token=s["generation"] ":"++s["serial"]
-	t[token,"generation"]=s["generation"];t[token,"pair"]=id;t[token,"role"]=s["role"]
+	t[token,"generation"]=s["generation"];t[token,"pair"]=id;t[token,"role"]=s["role"];t[token,"tcp"]=p[id,"tcp"]
 	t[token,"sent"]=now;t[token,"rto"]=rto;t[token,"count"]=1;t[token,"rc"]=rc
-	t[token,"expires"]=now+lifetime;t[token,"due"]=now+(rc==1?rm*rto:rto)
+	t[token,"expires"]=now+lifetime;t[token,"due"]=now+(rc==1?lifetime:rto)
 	t[token,"nominate"]=p[id,"nominate"];t[token,"remote-nominate"]=p[id,"remote-nominate"]
 	head=t["head"];t[token,"next"]=head
 	if(head!="")t[head,"previous"]=token
 	t["head"]=token;t["live"]++
 	return token
-}
-function ice_bind(s,p,t,token,transaction,source,destination,priority,now,scope,    key,lifetime) {
-	if(t[token,"generation"]!=s["generation"]||t[token,"transaction"]!=""||length(transaction)!=24||transaction!~/^[A-Fa-f0-9]+$/)return 0
-	if("x"source!="x"p[t[token,"pair"],"base"]||"x"destination!="x"p[t[token,"pair"],"remote"]||source!~/^[!-~]+$/||destination!~/^[!-~]+$/)return 0
-	if(priority<1||priority>2147483647||priority!=int(priority)||now<s["clock"]||now>9007199254740991||now!=int(now))return 0
-	if(scope<0||scope>4294967295||scope!=int(scope))return 0
-	transaction=tolower(transaction);key=s["generation"] SUBSEP transaction
-	if(t["wire",key]!="")return 0
-	lifetime=t[token,"expires"]-t[token,"sent"]
-	if(now+lifetime>9007199254740991)return 0
-	t[token,"due"]+=now-t[token,"sent"];t[token,"sent"]=now;t[token,"expires"]=now+lifetime
-	t[token,"transaction"]=transaction;t[token,"source"]=source;t[token,"destination"]=destination;t[token,"priority"]=priority
-	t[token,"source-scope"]=scope+0
-	t["wire",key]=token;s["clock"]=now
-	return 1
 }
 function ice_tx_drop(t,token,    previous,following,key,prefix,generation,transaction) {
 	if(!((token SUBSEP "generation") in t))return

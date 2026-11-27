@@ -1,6 +1,7 @@
 browser_pmtu_route() {
  pmtu_epoch=$((${pmtu_epoch-0}+1));pmtu_max=0;pmtu_df=1;pmtu_extra=0;pmtu_mode=udp;pmtu_af=${1%%:*};pmtu_hop=$2
- pmtu_id=$(awk -v address="$1" '$2==address{print $1}' "$root/bases")
+ if [ -n "${4-}" ];then pmtu_mode=direct-tcp;pmtu_df=0;pmtu_min=4096;pmtu_base=4096;pmtu_max=4096;return 0;fi
+ pmtu_id=$(awk -v address="$1" 'NF<5&&$2==address{print $1}' "$root/bases")
  [ -n "$pmtu_id" ]||return 0
  if [ -f "$root/base$pmtu_id/optional" ];then
   pmtu_df=0

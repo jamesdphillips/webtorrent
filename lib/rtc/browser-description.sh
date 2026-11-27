@@ -19,8 +19,9 @@ browser_description() {
     fingerprint=$(openssl x509 -in "$root/cert.pem" -noout -sha256 -fingerprint) || return 1
     fingerprint=${fingerprint#*=}
     description_list=${description_bases-$root/bases};description_path=${description_target-$root/$1}
-    first_base=$(awk 'NR==1{print $1}' "$description_list") || return 1
-    read -r ignored ignored ignored ignored address port ignored < "$root/base$first_base/host/candidate" || return 1
+    first_base=$(awk 'NR==1{first=$1}NF==4{first=$1;exit}END{print first}' "$description_list") || return 1
+    read -r ignored ignored description_transport ignored address port ignored < "$root/base$first_base/host/candidate" || return 1
+    description_proto=UDP;case $description_transport in tcp|TCP) description_proto=TCP;;esac
     family=IP4;case $address in *:*) family=IP6 ;; esac
     {
     cat <<EOF
@@ -30,7 +31,7 @@ s=-
 t=0 0
 a=group:BUNDLE $mid
 a=ice-options:ice2
-m=application $port UDP/DTLS/SCTP webrtc-datachannel
+m=application $port $description_proto/DTLS/SCTP webrtc-datachannel
 c=IN $family $address
 a=mid:$mid
 a=ice-ufrag:$own_ufrag
@@ -40,6 +41,7 @@ a=setup:$setup
 a=sctp-port:${CHANNEL_LOCAL_PORT-5000}
 a=max-message-size:65536
 EOF
+    [ "$description_proto" != TCP ]||printf 'a=connection:%s\n' "${description_connection-new}"
     if [ "$1" = offer ] || grep -q '^a=tls-id:' "${description_remote_offer-$root/offer.sdp}";then
         printf 'a=tls-id:%s\n' "$(cat "$root/tls-id")"
     fi

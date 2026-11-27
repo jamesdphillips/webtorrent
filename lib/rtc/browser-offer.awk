@@ -11,10 +11,21 @@ BEGIN{media=0}
 		port=a[2]+0
 	}else maximum=(a[2]=="0"||length(a[2])>5||a[2]+0>65536?65536:a[2]+0)
 }
-/^a=candidate:/&&tolower($3)=="udp"&&$2==1 {
+/^a=candidate:/&&tolower($3)~/^(udp|tcp)$/&&$2==1 {
 	f=substr($1,13)
-	if(f!~/^[A-Za-z0-9+\/]+$/||length(f)>32||$4<1||$4>2147483647||$4!=int($4)||$6<1||$6>65535||$6!=int($6)||$5!~/^[A-Za-z0-9_.:%-]+$/||$8!~/^(host|srflx|prflx|relay)$/||++n>256){bad=1;next}
-	rows[n]=f " " $4 " " $5 " " $6 " " $8
+	if(f!~/^[A-Za-z0-9+\/]+$/||length(f)>32||$4<1||$4>2147483647||$4!=int($4)||$6<1||$6>65535||$6!=int($6)||$5!~/^[A-Za-z0-9_.:%-]+$/||$7!="typ"||$8!~/^(host|srflx|prflx|relay)$/||++n>256){bad=1;next}
+	tcp="";tcp_seen=0
+	for(j=9;j<=NF;j+=2){
+		if(j==NF){bad=1;break}
+		if($j=="tcptype"){
+			if(++tcp_seen>1||$(j+1)!~/^(active|passive|so)$/)bad=1
+			tcp=$(j+1)
+		}
+	}
+	if(tolower($3)=="tcp"){
+		if(tcp_seen!=1||$4!~/^[0-9]+$/||$6!~/^[0-9]+$/||(tcp=="active"&&$6!=9))bad=1
+	}else if(tcp_seen)bad=1
+	rows[n]=f " " $4 " " $5 " " $6 " " $8 (tcp!=""?" "tcp:"")
 }
 END{
 	ufrag=(1 in u?u[1]:u[0]);password=(1 in p?p[1]:p[0])

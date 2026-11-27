@@ -13,7 +13,8 @@ browser_restart_snapshot() {
 	previous_manager=${active_manager-};previous_stage=${active_stage-};old_jobs=
 	if [ -n "$previous_manager" ];then old_jobs=$previous_manager
 	else
-		while read -r id ignored;do
+		while read -r id endpoint priority foundation tcp;do
+			[ "$tcp" != active ]||continue
 			[ -s "$root/base$id/owner-pid" ]||return 1
 			read -r old_job <"$root/base$id/owner-pid"||return 1
 			for job in $jobs;do [ "$job" != "$old_job" ]||old_jobs="$old_jobs $job";done
@@ -30,10 +31,10 @@ browser_restart_gather() {
 browser_restart_alias() {
 	[ ! -f "$restart_stage/new-bases" ]||return 0
 	: >"$restart_stage/new-bases"||return 1
-	while read -r local_id endpoint priority foundation;do
-		global_id=$((restart_serial*8+local_id))
+	while read -r local_id endpoint priority foundation tcp;do
+		global_id=$((restart_serial*256+local_id))
 		ln -s "$restart_stage/gather/base$local_id" "$root/base$global_id"||return 1
-		printf '%s %s %s %s\n' "$global_id" "$endpoint" "$priority" "$foundation" >>"$restart_stage/new-bases"||return 1
+		printf '%s %s %s %s%s\n' "$global_id" "$endpoint" "$priority" "$foundation" "${tcp:+ $tcp}" >>"$restart_stage/new-bases"||return 1
 	done <"$restart_stage/gather/bases"
 	cat "$restart_stage/new-bases" >>"$root/bases"||return 1
 	cp "$root/bases" "$root/receive-bases"

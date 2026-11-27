@@ -16,11 +16,12 @@ $1=="init"{
 	answer("READY");next
 }
 $1=="local"||$1=="remote"{
-	if(s["prepared"]||NF!=8){answer("INVALID");next}
-	id=ice_candidate(c,$1,$2,$3,$4,$5,$6,$7,$8)
+	if(s["prepared"]||(NF!=8&&NF!=9)){answer("INVALID");next}
+	id=ice_candidate(c,$1,$2,$3,$4,$5,$6,$7,$8,$9)
 	if(id&&$1=="local"){
-		if(($4 in owned)&&(owned[$4,"list"]!=$2||owned[$4,"component"]!=$3))exit 1
-		owned[$4]=1;owned[$4,"list"]=$2;owned[$4,"component"]=$3
+		key=ice_net_key($4,$9)
+		if((key in owned)&&(owned[key,"list"]!=$2||owned[key,"component"]!=$3))exit 1
+		owned[key]=1;owned[key,"list"]=$2;owned[key,"component"]=$3
 	}
 	answer(id?"CANDIDATE " id:"INVALID");next
 }
@@ -36,40 +37,31 @@ $1=="send"{
 	answer("SEND " token " " bytes_hex(packet,1,n));next
 }
 $1=="bind"{
-	id=t[$3,"pair"];split(p[id,"base"],ep,":")
-	answer(ice_bind(s,p,t,$3,$4,p[id,"base"],p[id,"remote"],t[$3,"offer-priority"],$2,ep[4])?"BOUND":"DROP");next
+	if((NF!=4&&NF!=5)||!(($3 SUBSEP "generation") in t)){answer("DROP");next}
+	id=t[$3,"pair"];connection="";base=p[id,"base"]
+	if(p[id,"tcp"]!=""){
+		connection=ice_tcp_id($5)
+		if(!((connection SUBSEP "tcp") in k)){answer("DROP");next}
+		base=k[connection,"source"]
+	}else if(NF!=4){answer("DROP");next}
+	split(base,ep,":")
+	answer(ice_bind(s,p,t,$3,$4,base,p[id,"remote"],t[$3,"offer-priority"],$2,ep[4],connection,k)?"BOUND":"DROP");next
 }
 $1=="destination"{
 	if(!(($2 SUBSEP "generation") in t)){answer("INVALID");next}
-	answer("TARGET " p[t[$2,"pair"],"base"] " " p[t[$2,"pair"],"remote"]);next
+	id=t[$2,"pair"]
+	if(p[id,"tcp"]!=""){
+		connection=(t[$2,"connection"]!=""?t[$2,"connection"]:p[id,"connection"])
+		answer("TCP-TARGET " p[id,"base"] " " p[id,"remote"] " " p[id,"tcp"] " " (connection!=""?connection:"-"));next
+	}
+	answer("TARGET " p[id,"base"] " " p[id,"remote"]);next
 }
 $1=="tick"{token=ice_tick(s,p,t,$2);answer(token!=""?"RETRY " token:"WAIT");next}
-$1=="receive"{
-	if(!agent_packet($5)){answer("INVALID");next}
-	transaction=bytes_hex(packet,9,12)
-	if(!ice_response_fields(packet,n,attributes,reply,transaction)){answer("INVALID");next}
-	if(cs["generation"]==s["generation"]&&("t" transaction) in ct){
-		result=ice_consent_reply(cs,ct,$2,transaction,$3,$4,reply["code"])
-		answer(consent_report() " " result);next
-	}
-	wire_key="wire" SUBSEP s["generation"] SUBSEP transaction
-	check_token=(wire_key in t?t[wire_key]:"");check_id=(check_token!=""?t[check_token,"pair"]:"")
-	if(audit!=""){
-		print "response",$2,$4,$3,(check_token!=""?t[check_token,"remote-nominate"]+0:0),reply["code"]>>audit;close(audit)
-	}
-	result=ice_deliver(s,p,q,t,transaction,$3,$4,reply,$2,$6)
-	if(audit!=""){
-		print "match",transaction,check_token,"clock",s["clock"],$2,"result",result,reply["family"],reply["address"],reply["port"]>>audit;close(audit)
-	}
-	if(result==1){
-		valid=p[check_id,"valid"];consent_confirm(p[valid,"base"],p[valid,"remote"],$2)
-		if(cs["state"]=="active"&&cs["generation"]==s["generation"]){answer(consent_report());next}
-	}
-	if(result==1&&s["role"]=="controlling")multi_nominate()
-	answer("STATE " s["state"] " " result);next
-}
 $1=="selected"{
 	id=s["selected",$2,$3]
+	if(id!=""&&p[id,"tcp"]!=""){
+		answer("TCP-PATH " p[id,"connection"] " " p[id,"base"] " " p[id,"remote"] " " p[id,"tcp"]);next
+	}
 	answer(id!=""?"PATH " p[id,"base"] " " p[id,"remote"]:"PENDING");next
 }
 $1=="status"{ice_status(s,p);answer("STATUS " s["state"] " " s["role"] " " triggered+0 " " conflicts+0);next}

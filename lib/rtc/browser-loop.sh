@@ -25,9 +25,11 @@ while [ ! -f "$root/stop" ];do
 		fi
 	done
 	[ ! -f "$root/stop" ]||break
+	tcp_connection=;tcp_receive_base=
 	while read -r id local_endpoint ignored ignored;do
 		browser_receive_base
 	done < "$root/receive-bases"
+	browser_tcp_poll
 	nomination_flush
 	ice_event tick "$(transport_now "$udp_binary")"
 	if [ "$event" = RETRY ];then ice_multi_retry "$token";fi
@@ -38,15 +40,21 @@ while [ ! -f "$root/stop" ];do
 		[ "$restart_state" != checking ]||browser_restart_fail checks
 	fi
 	if [ "$token" = Completed ];then
-		ice_event selected 1 1;[ "$event" = PATH ];printf '%s %s\n' "$token" "$payload" > "$root/selected"
-		selected_local=$token;selected_remote=$payload
+		ice_event selected 1 1
+		selected_connection=
+		if [ "$event" = TCP-PATH ];then
+			read -r selected_connection selected_local selected_remote ignored <<EOF_SELECTED
+$token $payload
+EOF_SELECTED
+		else [ "$event" = PATH ];selected_local=$token;selected_remote=$payload;fi
+		printf '%s %s\n' "$selected_local" "$selected_remote" > "$root/selected"
 		if [ "${BROWSER_CONSENT-yes}" = yes ];then
-			if [ "$restart_state" = checking ]||[ ! -f "$root/consent-started" ];then consent_open;fi
+			if [ "$restart_state" = checking ]||[ ! -f "$root/consent-started" ];then consent_open;rm -f "$root/restart-data-paused";fi
 		fi
 		if [ "${BROWSER_DTLS:-no}" = yes ];then
 			if [ "$restart_state" = checking ];then browser_restart_commit
-			elif [ -f "$root/dtls-started" ];then browser_dtls_update "$selected_local" "$selected_remote"
-			else browser_dtls_open "$selected_local" "$selected_remote";fi
+			elif [ -f "$root/dtls-started" ];then browser_dtls_update "$selected_local" "$selected_remote" "${selected_connection-}"
+			else browser_dtls_open "$selected_local" "$selected_remote" "${selected_connection-}";fi
 		fi
 	fi
 	if [ -f "$root/consent-started" ]&&[ ! -f "$root/restart-data-paused" ];then

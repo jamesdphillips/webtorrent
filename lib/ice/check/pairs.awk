@@ -16,13 +16,13 @@ function ice_reprioritize(s,p,    id) {
 	for(id=1;id<=p["n"];id++)ice_priority(s,p,id)
 	for(id=1;id<=p["valid-n"];id++)ice_priority(s,p,p["valid-list",id])
 }
-function ice_pair(s,p,list,component,base,remote,foundation,lp,rp,    key,id,oldhi,oldlo) {
-	if(s["role"]!="controlling"&&s["role"]!="controlled")return 0
+function ice_pair(s,p,list,component,base,remote,foundation,lp,rp,tcp,    key,id,oldhi,oldlo) {
+	if(!ice_tcp_type(tcp)||(s["role"]!="controlling"&&s["role"]!="controlled"))return 0
 	if(list<1||list>256||list!=int(list)||component<1||component>256||component!=int(component))return 0
 	if(base!~/^[!-~]+$/||remote!~/^[!-~]+$/||foundation!~/^[A-Za-z0-9+\/:_-]+$/||length(foundation)>65)return 0
 	if(lp<1||lp>2147483647||lp!=int(lp)||rp<1||rp>2147483647||rp!=int(rp))return 0
 	list+=0;component+=0
-	key=list SUBSEP component SUBSEP base SUBSEP remote
+	key=ice_net_key(list SUBSEP component SUBSEP base SUBSEP remote,tcp)
 	id=p["key",key]
 	if(id){
 		oldhi=p[id,"hi"];oldlo=p[id,"lo"]
@@ -31,7 +31,7 @@ function ice_pair(s,p,list,component,base,remote,foundation,lp,rp,    key,id,old
 		if(p["n"]>=4096)return 0
 		id=++p["n"];p["key",key]=id
 		p[id,"list"]=list;p[id,"component"]=component
-		p[id,"base"]=base;p[id,"remote"]=remote;p[id,"state"]="Frozen"
+		p[id,"base"]=base;p[id,"remote"]=remote;p[id,"state"]="Frozen";p[id,"tcp"]=tcp
 		if(!s["group",list,component]++)s["groups"]++
 		if(list>s["lists"])s["lists"]=list
 		if(component>s["components",list])s["components",list]=component
