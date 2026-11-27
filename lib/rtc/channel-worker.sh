@@ -12,7 +12,7 @@ channel_worker_open() {
 			for channel_module in channel-app-schedule channel-policy channel-app-control channel-app-queue channel-app-send channel-heartbeat channel-pmtu channel-app-inbox channel-shutdown-ack;do
 				set -- "$@" -f "$ICE_ROOT/$channel_module.awk"
 			done
-			case ${CHANNEL_STREAM_RESET-no} in yes) channel_reset=1;;no) ;;*) return 1;;esac
+			case ${CHANNEL_STREAM_RESET-yes} in yes) channel_reset=1;;no) ;;*) return 1;;esac
 			case ${CHANNEL_PARTIAL_RELIABILITY-yes} in yes) channel_pr=1;;no) channel_pr=0;;*) return 1;;esac
 			case ${CHANNEL_INTERLEAVING-yes} in yes) channel_idata=1;;no) channel_idata=0;;*) return 1;;esac ;;
 		*) return 1 ;;

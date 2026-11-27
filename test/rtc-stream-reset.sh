@@ -28,9 +28,9 @@ stream_wait_file() {
     done
 }
 close_mode=${2-reset};case $close_mode in reset|association) ;;*) exit 2;;esac
-CHANNEL_STREAM_RESET=yes;CHANNEL_INTERLEAVING=${1-yes}
+CHANNEL_INTERLEAVING=${1-yes}
 case $CHANNEL_INTERLEAVING in yes) expected=1;;no) expected=0;;*) exit 2;;esac
-export CHANNEL_STREAM_RESET CHANNEL_INTERLEAVING
+export CHANNEL_INTERLEAVING
 build_datagram "$work/clock"
 peer_shell=${RTC_METADATA_SHELL-dash};export peer_shell
 : >"$work/empty"

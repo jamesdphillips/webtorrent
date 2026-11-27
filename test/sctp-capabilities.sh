@@ -8,3 +8,4 @@ for check in matrix cookie;do
         -f lib/rtc/passive.awk -f lib/rtc/passive-cookie.awk \
         -f test/sctp-capabilities-common.awk -f "test/sctp-capabilities-$check.awk"
 done
+for runner in dash /bin/sh;do "$runner" test/rtc-reset-default.sh;done
