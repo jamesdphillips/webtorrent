@@ -1,0 +1,70 @@
+CHECK dash rtc-receive
+PASS: production I-DATA receipt, I-FORWARD, inbox delivery and mixed-mode rejection (30 checks)
+PASS: production RE-CONFIG, deferred old/new messages, binary inbox notices, channel reuse and both MID resets (72 checks)
+PASS: production reset of a stream discovered after its request, empty generation and unaffected channel (50 checks)
+PASS: production DATA fallback, unordered receipt and I-FORWARD mode rejection (21 checks)
+PASS: SCTP idle probes, correlated ACKs, malformed requests, retry backoff, shared errors and shutdown (110 checks)
+PASS: production receive/reset notice files preserve binary payloads
+CHECK dash rtc-sender
+PASS: production weighted queue, I-DATA fragments, flow-limited FSNs, metadata retirement and DATA fallback (20578 checks)
+PASS: production immutable retry, blocked allocation and scheduled-message expiry (2088 checks)
+PASS: production DCEP priorities, control MIDs, ordered/unordered counters and wrap (41 checks)
+CHECK dash rtc-df-consent
+PASS: DF metadata preserves consent target identity, port/address/scope checks, expiry and STUN renewal (32 checks)
+CHECK dash ice-consent
+PASS: consent pacing, one-shot transactions, endpoint binding, renewal, replay, revocation and expiry (53 checks)
+CHECK dash ice-check
+PASS: ICE roles, exact tie breakers, negotiated pacing and restart generations (26 checks)
+PASS: ICE redundant pairs, foundations, components and configurable check bounds (254 checks)
+PASS: ICE checklist pacing, triggered FIFO and canceled transaction retention (317 checks)
+PASS: STUN retry timeline, endpoint binding, cancellation and transaction collection (27 checks)
+PASS: ICE response correlation, peer reflexive mapping and role recovery (524 checks)
+PASS: ICE valid lists, regular nomination, selection and canceled response handling (28 checks)
+PASS: controlled ICE chooses the highest accepted nomination (35 checks)
+PASS: ICE nomination failure, selected-path cleanup and role-conflict recovery (41 checks)
+PASS: ICE mapped candidates keep distinct bases and stream priorities (14 checks)
+PASS: ICE remote peer-reflexive identity, priority and bounded triggered pairs (20 checks)
+PASS: ICE candidate cross products, priority pruning, families, scopes and admission bounds (627 checks)
+PASS: ICE bounded admission matches full-list reference pruning (1075 checks)
+PASS: ICE foundation identity and learned-pair scheduling (10 checks)
+PASS: ICE wire attribute bounds and required error metadata (9 checks)
+PASS: published RFC 5769 credentials, ICE role/priority and IPv4/IPv6 mapped-address fields
+PASS: dash live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 1)
+PASS: dash stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+PASS: dash live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 0)
+PASS: dash stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+CHECK /bin/sh rtc-receive
+PASS: production I-DATA receipt, I-FORWARD, inbox delivery and mixed-mode rejection (30 checks)
+PASS: production RE-CONFIG, deferred old/new messages, binary inbox notices, channel reuse and both MID resets (72 checks)
+PASS: production reset of a stream discovered after its request, empty generation and unaffected channel (50 checks)
+PASS: production DATA fallback, unordered receipt and I-FORWARD mode rejection (21 checks)
+PASS: SCTP idle probes, correlated ACKs, malformed requests, retry backoff, shared errors and shutdown (110 checks)
+PASS: production receive/reset notice files preserve binary payloads
+CHECK /bin/sh rtc-sender
+PASS: production weighted queue, I-DATA fragments, flow-limited FSNs, metadata retirement and DATA fallback (20578 checks)
+PASS: production immutable retry, blocked allocation and scheduled-message expiry (2088 checks)
+PASS: production DCEP priorities, control MIDs, ordered/unordered counters and wrap (41 checks)
+CHECK /bin/sh rtc-df-consent
+PASS: DF metadata preserves consent target identity, port/address/scope checks, expiry and STUN renewal (32 checks)
+CHECK /bin/sh ice-consent
+PASS: consent pacing, one-shot transactions, endpoint binding, renewal, replay, revocation and expiry (53 checks)
+CHECK /bin/sh ice-check
+PASS: ICE roles, exact tie breakers, negotiated pacing and restart generations (26 checks)
+PASS: ICE redundant pairs, foundations, components and configurable check bounds (254 checks)
+PASS: ICE checklist pacing, triggered FIFO and canceled transaction retention (317 checks)
+PASS: STUN retry timeline, endpoint binding, cancellation and transaction collection (27 checks)
+PASS: ICE response correlation, peer reflexive mapping and role recovery (524 checks)
+PASS: ICE valid lists, regular nomination, selection and canceled response handling (28 checks)
+PASS: controlled ICE chooses the highest accepted nomination (35 checks)
+PASS: ICE nomination failure, selected-path cleanup and role-conflict recovery (41 checks)
+PASS: ICE mapped candidates keep distinct bases and stream priorities (14 checks)
+PASS: ICE remote peer-reflexive identity, priority and bounded triggered pairs (20 checks)
+PASS: ICE candidate cross products, priority pruning, families, scopes and admission bounds (627 checks)
+PASS: ICE bounded admission matches full-list reference pruning (1075 checks)
+PASS: ICE foundation identity and learned-pair scheduling (10 checks)
+PASS: ICE wire attribute bounds and required error metadata (9 checks)
+PASS: published RFC 5769 credentials, ICE role/priority and IPv4/IPv6 mapped-address fields
+PASS: /bin/sh live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 1)
+PASS: /bin/sh stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+PASS: /bin/sh live SCTP reactors, reset drains, SID reuse, reverse binary transfer, empty queues and shutdown (I-DATA 0)
+PASS: /bin/sh stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)

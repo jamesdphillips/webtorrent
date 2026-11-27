@@ -278,3 +278,6 @@ bca3c564d630dbc52cec5d99752208c23ab77104369301629503ab1c794b71da  ref/os-transpo
 b1d729b01edc26d0f6708314f87bbef644f2f7e96cb2c3aea132c3c4ce7bddaa  ref/os-transport/probe-carrier-proof.json
 97c4140a02b7881a2abfa36ac2fe112805d2208ae075635362cb1b2c6157147f  ref/os-transport/probe-carrier-regression.log
 c132f8d6d788774c4caaa34c7889951a5dbf81f988c01d64d1c9680f163542d3  ref/os-transport/probe-carrier-legacy-gate.log
+4d9e11dc3e1c9c491984312920ad50ec82441ab292a54dc5be2d5caf17ab84e8  ref/os-transport/shell-indent-regression.log
+9177a9c07b33d0f58012f27b486a47ddfeddb3085cfd8295583ac9f72de55a49  ref/os-transport/shell-indent-native.log
+9f867e1b1d2d9bf8cf863e89647f573eae4500e926d58e4974ca4627837c7d49  ref/os-transport/shell-indent-proof.json

@@ -20,15 +20,15 @@ trap 'trap "" INT HUP TERM;[ -z "${channel_crypto-}" ] || kill -KILL "$channel_c
 trap 'exit 143' INT HUP TERM
 build_datagram "$udp_binary"
 if [ "${BROWSER_DTLS:-no}" = yes ];then
-    if [ -n "${BROWSER_DTLS_BINARY-}" ];then [ -x "$BROWSER_DTLS_BINARY" ];cp "$BROWSER_DTLS_BINARY" "$root/client"
-    else . "$LIB_DIR/native/build-transport.sh";build_transport "$root/client";fi
+	if [ -n "${BROWSER_DTLS_BINARY-}" ];then [ -x "$BROWSER_DTLS_BINARY" ];cp "$BROWSER_DTLS_BINARY" "$root/client"
+	else . "$LIB_DIR/native/build-transport.sh";build_transport "$root/client";fi
 fi
 if [ "$signal_role" = answer ];then browser_remote_read offer;else mid=0;fi
 browser_local_open
 ice_role=controlled
 if [ "$signal_role" = offer ];then
-    . "$ICE_ROOT/browser-description.sh";browser_description offer
-    browser_remote_wait;ice_role=controlling
+	. "$ICE_ROOT/browser-description.sh";browser_description offer
+	browser_remote_wait;ice_role=controlling
 fi
 mkfifo "$root/events";exec 5<>"$root/events"
 ice_multi_awk -v output="$root/output" -v ready="$root/ready" -v audit="$root/events.audit" -f "$ICE_ROOT/multi-agent.awk" < "$root/events" 5>&- 2> "$root/agent.error" & agent=$!
@@ -44,7 +44,7 @@ browser_candidates_resolved "$root/resolved"
 browser_candidates_start
 if [ "$signal_role" = answer ];then . "$ICE_ROOT/browser-answer.sh";fi
 if [ "${BROWSER_WAIT_START:-no}" = yes ];then
-    tries=0
-    until [ -f "$root/start" ];do tries=$((tries+1));[ "$tries" -lt 1800 ];kill -0 "$agent";sleep .05;done
+	tries=0
+	until [ -f "$root/start" ];do tries=$((tries+1));[ "$tries" -lt 1800 ];kill -0 "$agent";sleep .05;done
 fi
 . "$ICE_ROOT/browser-loop.sh"

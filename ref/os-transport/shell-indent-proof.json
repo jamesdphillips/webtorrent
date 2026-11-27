@@ -1,0 +1,273 @@
+{
+  "date_utc": "2026-11-27T08:50:38.552533+00:00",
+  "base_revision": "b05860d",
+  "source_before": 524273,
+  "source_after": 520940,
+  "bytes_saved": 3333,
+  "interfaces": 4735,
+  "c_bytes": 8180,
+  "files": [
+    {
+      "path": "lib/rtc/base-writer.sh",
+      "before_sha256": "e294a9aec685835c4d6d253e8611de48e64e0b98f08eb6c2a4feaebe4c15d38d",
+      "after_sha256": "c287ac48fe9e674f0b27c5efef1e2a667a197dcbbdb5c122848e6c1ed18aef5a",
+      "bytes_saved": 168,
+      "token_sha256": "34acc313cb96330f0de66b02b5b3c84e4585209e7f0319c58a1b2f78cd495a88"
+    },
+    {
+      "path": "lib/rtc/browser-peer.sh",
+      "before_sha256": "bac4adf2945ac87a63ca36a8b8ab9e88fb8fd8f2e7dc86b373b3d2ebf34b94ef",
+      "after_sha256": "1c62f4b0afea2019d8ed0ac01405c0893428332550245a5f4005ca1e69bfafab",
+      "bytes_saved": 18,
+      "token_sha256": "7772945c0ee23a090f46b5ad6c7ab2d890df3ef0de39bfbf7ae28cda7d1ceab2"
+    },
+    {
+      "path": "lib/rtc/turn-stream-send.sh",
+      "before_sha256": "83f290e3d8b0c2fa19580c0d39fc9e0b35c5b2b1423fa78a907617cef7a4061c",
+      "after_sha256": "f83c6be7cbe60a6dc8f89c58336abc3f13493126a9401cfdab40194251de0abc",
+      "bytes_saved": 141,
+      "token_sha256": "1efc1c34000a4941cdec7d55fe0194948380b57bc92889af8846f03b1e232d68"
+    },
+    {
+      "path": "lib/rtc/cookie.sh",
+      "before_sha256": "3136e294dda3108f7bd2bd26ac93fa09f3e836f49233d288ebd6f06a46c35d4d",
+      "after_sha256": "1b5d641ae42855ac8652e79427c350ed3d93ea76e406d773155406406e15051f",
+      "bytes_saved": 69,
+      "token_sha256": "bde6d191884ce552aef4e8ccb376dfb838e829f3baea20172f4432e585e9b6dc"
+    },
+    {
+      "path": "lib/rtc/stream-write.sh",
+      "before_sha256": "5f17c2b306a44accabb9a2d61dbc7a48efc5456bdf2e87bcc10f46e189714ddc",
+      "after_sha256": "f00a553da8edfa7b8a4c65c2338a10964a8039548ddc1b4093722047c6c4f8a4",
+      "bytes_saved": 33,
+      "token_sha256": "b0f84c18494971e01a9963487ac79f11834c7f5473ba3062f39a874691c67102"
+    },
+    {
+      "path": "lib/rtc/turn-stream-reader.sh",
+      "before_sha256": "10a0be93d59ae81c96f7fc442b24b5eb091f89cc0d67af38254c175a3a7500f9",
+      "after_sha256": "e62e39a128672bedf2f22f0e5ac9f8f90b3f53130de090719af783839979ae0c",
+      "bytes_saved": 162,
+      "token_sha256": "b53ca96b2a931e56433e3cc34dd2e0f7a1c7a3f03d1abc263c3411526680a7eb"
+    },
+    {
+      "path": "lib/rtc/browser-restart.sh",
+      "before_sha256": "3a2630d1f7bed52f039dbe0d95836ae201bda300b6558ecf74fb84d6c8fe7696",
+      "after_sha256": "fede370dc3bee344abdcbb6ba7e6e9a07d63f55cf1e1be5a47599e01e3157a38",
+      "bytes_saved": 255,
+      "token_sha256": "7c42aec1d66e4a3e51875cae23a715cd6d7ce7c2082bbc1970f38bb12927a40f"
+    },
+    {
+      "path": "lib/rtc/browser-loop.sh",
+      "before_sha256": "c8b775022f1abcc6044169ae6e2212b52764fb3ccda884f4f668a0543196acf0",
+      "after_sha256": "ef7cee3331cba57f27d7b2af426bf8fbb2a1e104fc55b44147e6aea2a475a9ce",
+      "bytes_saved": 219,
+      "token_sha256": "3cee429660424e9e7f74db82f1dac138288440521bcd454547fd16c39d6c86f5"
+    },
+    {
+      "path": "lib/rtc/browser-turn-stop.sh",
+      "before_sha256": "1d4a3fd6d71c2c4d0a0797a49c0b8932bb4fad23402a98e2084ca62f57d82aff",
+      "after_sha256": "c9523c4d110554c0d5cd2827aa7b1bdd0577cd1acd4e53bf92811c6877788bfa",
+      "bytes_saved": 84,
+      "token_sha256": "f8d9c40a7019f6ee81bc62414bf6bca703a7fea11a52cf0a6dd7ad3518ef2df4"
+    },
+    {
+      "path": "lib/rtc/browser-gather-worker.sh",
+      "before_sha256": "cd52059a6663104c1dac63c11aff9a8bf34ec9ddf805ffd1b9dfa10057944203",
+      "after_sha256": "817be1e8f5278023b6d6bf984f9fdd3431d702645626f7b40a5927927f3dce4b",
+      "bytes_saved": 21,
+      "token_sha256": "82ecb49f4206ca5978fbc8273c2a7a15b79e5a7dd89cece4ac0ce6c833b7acad"
+    },
+    {
+      "path": "lib/rtc/transport-drain.sh",
+      "before_sha256": "88f1a7266e46a7f8607f4a43c8100a93e21ff470746c80c8f2694a0447603c45",
+      "after_sha256": "0f16ec69920df08bd4a3de9036fc4d99d53a7635c9bf6c74ac668b12c7257eea",
+      "bytes_saved": 27,
+      "token_sha256": "3cc262e8c47bda7214246e5a4dbd7a8ed93fec79e0ed3b07b0b83335be7e44f2"
+    },
+    {
+      "path": "lib/rtc/channel-crypto.sh",
+      "before_sha256": "d6cf65480febfbf48254c3d36effce7d81e356f4aeccde5f29ba3f580bfca473",
+      "after_sha256": "dbfd93158e6098553598d915a8c075a37f124b60d6dc639c26cf5d815d2a0f37",
+      "bytes_saved": 165,
+      "token_sha256": "55f0a188bc6eaf15540e1ebd019765cff67beb446a3588ea8e553cc96e99e66d"
+    },
+    {
+      "path": "lib/rtc/browser-restart-stage.sh",
+      "before_sha256": "444b0d99249739f8aec82d7956724b557df1c860f0840931350e38dbe555c63f",
+      "after_sha256": "70d80648b37c2dcdd9f9890a283fd4621caf8fc3d6eecf210b7e49a9602ea2ad",
+      "bytes_saved": 132,
+      "token_sha256": "9d72d5dfef9c58979af433eba4d50a70fb38079c8127619e633a54a92026dd7c"
+    },
+    {
+      "path": "lib/rtc/browser-drain.sh",
+      "before_sha256": "5e3eb980c66acd4e3e23afb7be9f47e141f59a44f744d95b66f25802d65845ad",
+      "after_sha256": "a335fdc9fa6e10d32775977f1121b53f1e65c5dc0aa5dbde81aea25b922dbeae",
+      "bytes_saved": 96,
+      "token_sha256": "2fa97d21158566d17edacb34b0c41617f580ed4b7d7501c436f845fb70650d6d"
+    },
+    {
+      "path": "lib/rtc/channel-app-command.sh",
+      "before_sha256": "4fb9c2e63c22277dd4ac7f21989183a1ebe2a5dc67128192c065ac6bb003aca3",
+      "after_sha256": "890e67dc189abd691d799c61b073285f566aa743aca5ce8440bde7cea4dd6e70",
+      "bytes_saved": 51,
+      "token_sha256": "a497b7a1ad2eddcd1ecdddb4ae71bd8894b18e3cf92801945e49096bd1b8a4ee"
+    },
+    {
+      "path": "lib/rtc/channel-stream-close.sh",
+      "before_sha256": "13c155dbc4e6df26c666e321e2bfdc226a3f1ef557d26eaaa593e00167be1642",
+      "after_sha256": "2b352c0cfebd0c1e73adefa19bd34a5b1ee068c51db1289908631af007488ec8",
+      "bytes_saved": 129,
+      "token_sha256": "bab9f201f4a37f5ac77b59246b18ea67e46759239cbde2724f1670c97004be75"
+    },
+    {
+      "path": "lib/rtc/turn-session.sh",
+      "before_sha256": "ef001a299ae679d7d4511b8d51b1c933da26924aa4517e8ee4dcc5fda51c8075",
+      "after_sha256": "0c9880638653066dd87e2a6b94087283f6a3b7f2239ae909e068aa62537c6e96",
+      "bytes_saved": 126,
+      "token_sha256": "3a29560d44f401ef8e66c485e86e30a624f053d3da78114e202f9c25464b6e4b"
+    },
+    {
+      "path": "lib/rtc/channel-reset-files.sh",
+      "before_sha256": "300a5e401aa6bd14137b8765d9350c682aaae3ed40f9054330a4842393c83a61",
+      "after_sha256": "17862937f73a5e038d59b17bbe7d5e581dfd53272057ee72cafa522a293477c6",
+      "bytes_saved": 15,
+      "token_sha256": "9c2ab7cc4083e2ae20a3fcb3e398aa39e9bf3dd058b3117724514caaaa6596b6"
+    },
+    {
+      "path": "lib/rtc/seed-manager.sh",
+      "before_sha256": "b3a61b4ccd54fd233366cbc56542932af89c5bd70ceb24a130d3d4165f34becd",
+      "after_sha256": "47f1df575f73e95011225c1e4dab84fe763ebe520e3ed13c9122cd7d4b952858",
+      "bytes_saved": 42,
+      "token_sha256": "6f199f6c4499aacdea1e305ee3e7d16af3505286e028fcd10e5aa99213d93ad9"
+    },
+    {
+      "path": "lib/rtc/turn-socket.sh",
+      "before_sha256": "3ca76cda56e47252f8073406ffbb50484c3699741db465594bfa752ab59bace5",
+      "after_sha256": "58efdc108ebed73ccda5623af5770046994ffe4ef4412bfec1ca003323aa1dc4",
+      "bytes_saved": 72,
+      "token_sha256": "ea5a7aad211123fe0e38b8ec3190cfaaf7ce540887b4f8b6e4f167c8545df423"
+    },
+    {
+      "path": "lib/rtc/seed-rtc.sh",
+      "before_sha256": "d84c2042e6c07224e99bce97e08e4461098c0ed0c96c4c04a0d3a2d5467b9cbe",
+      "after_sha256": "da2d553d3c54b934922bca57e040cec65887e0d65bc985ba29572af5cb9d610e",
+      "bytes_saved": 42,
+      "token_sha256": "cfe05dc0c1a18a453e08ee1c5418382eece6c2c500eb139404cf30a6bfb43f6b"
+    },
+    {
+      "path": "lib/rtc/browser-remote.sh",
+      "before_sha256": "1b73faebabc6abdd63b6e6c1ddc1cc44d792186234082fc0733eed84527e12f3",
+      "after_sha256": "0f8f7132a1cb71ddf05e86fa151e01c015648d6484829b203141fafb05b75331",
+      "bytes_saved": 63,
+      "token_sha256": "d233fdcca34badda05f7564dab7324132ccdc7b306b0216ea6d4c4a652de6029"
+    },
+    {
+      "path": "lib/rtc/browser-owned.sh",
+      "before_sha256": "33c7f3139e8081eea7e578097d024d660efeda871d9e5be4e92726ec5c21f33a",
+      "after_sha256": "fbec889c759860ece6294269e7bb1c02c52507cd8317bb213c0fd8c23f47de82",
+      "bytes_saved": 15,
+      "token_sha256": "1cfb7129f3c2aab49448b74b1f83f8de9fb4bec543673044ea7c3f6255f71735"
+    },
+    {
+      "path": "lib/rtc/channel-stream.sh",
+      "before_sha256": "f32b539f5073dcbd4f42b4e0145fd83d454c4b3695ac0db1d38137c1f21604c5",
+      "after_sha256": "44e2c4758c0cbb0a82f24f55227926c5833bec41e7ef954b7e1bafa0c74873ce",
+      "bytes_saved": 111,
+      "token_sha256": "5cca54c72f7bb60ce09773e9e832f070f747b9c1e8c1b8ff25f06fbfeeb6e6bf"
+    },
+    {
+      "path": "lib/rtc/browser-resolve.sh",
+      "before_sha256": "b2faebd58695109ff519fafb269fe72ba959c4df571789c652549c8a6d07cfdc",
+      "after_sha256": "e1bac077022e01aeff4daa9df4d83fd6fad9cde2264832826c51018cb3aab473",
+      "bytes_saved": 75,
+      "token_sha256": "6e30780054f324c94c6504e3fba09e4f8335443ed2ae1ef49ca3678c03099f61"
+    },
+    {
+      "path": "lib/rtc/turn-network.sh",
+      "before_sha256": "ebddc7c84c6d813b0650b6a57088efda8bb7b510c626285ff48142e0e92856aa",
+      "after_sha256": "799315a8473c7fb1319f2cea3fbb83b7c7b96e987964fd9fac70d3f99d9d5445",
+      "bytes_saved": 21,
+      "token_sha256": "0610a23ffd8b4bc971ba5d244ad8b84abbfff2b24db1446f35d6671ebb8e4ac7"
+    },
+    {
+      "path": "lib/rtc/channel-stream-io.sh",
+      "before_sha256": "9b65876dfa6e12f9f33591b5f80f26cb665841a6d13b1ddb0b8fbe653dd2142f",
+      "after_sha256": "f0f8e3ffd1ab413f5a5180cf321b538bfa15a3d61a01fb0144ca3c63b549b2e0",
+      "bytes_saved": 315,
+      "token_sha256": "d8e8b5554d011a60dc3129ef8ddb44fa7eb130e746ed0b0576e38e40de18bcdb"
+    },
+    {
+      "path": "lib/rtc/turn-base-io.sh",
+      "before_sha256": "8e672e01638d301959d845c8321d9286bfedbb70854c1c2adbf678fcb5a5a8ff",
+      "after_sha256": "e81fdef4d8a4904055bdcaf40eb5cad44a66a56946c13531244763b91996eb06",
+      "bytes_saved": 150,
+      "token_sha256": "756b48fbbb5d4785412edc8858f246f32b6f12886b0de533a1cf1fa9249f7d19"
+    },
+    {
+      "path": "lib/rtc/browser-receive.sh",
+      "before_sha256": "e91fbade6b5aea6043ad460be273314a59cd0b4553e3407502da000b41bb1999",
+      "after_sha256": "361861441e26d4dd4abae1e1232e0f00f26d6179ac7c13dffcce49cf5c9d133d",
+      "bytes_saved": 210,
+      "token_sha256": "369c1a7bdab60655cb8a24ec2d484234d48b345d8fb7856a34951cc133ebc25e"
+    },
+    {
+      "path": "lib/rtc/base-worker.sh",
+      "before_sha256": "2d9b56024a23d45d7887501de1ff1d0e52b349b599330f797a2bcde6739161e3",
+      "after_sha256": "a8f61700ba1176ecf135da3ef397ed199086004be8ec8d1062ef39a134a03d5a",
+      "bytes_saved": 105,
+      "token_sha256": "b124a7d49a98739336389d3823b8771f4c20a04236faa59179f2ad66f5e045be"
+    },
+    {
+      "path": "lib/rtc/turn-base-worker.sh",
+      "before_sha256": "5bb65c0b7076eab02d7295745baf4f89f181a86bfe348a5de2f2ebf6d7b0ba1e",
+      "after_sha256": "02587ed66518d161aadfa802f6e0ad9eb29b90b5f910aaf41a74694e95fe75cf",
+      "bytes_saved": 30,
+      "token_sha256": "b9f429823e0f2f0a8fff1c4fa6b08c8c6df7282ac5ebf7440d6a7298d9becef0"
+    },
+    {
+      "path": "lib/rtc/browser-candidates.sh",
+      "before_sha256": "ac1547899534fbaba4cbd864ac97056ce88ca8b886f13b10c47d2ed22d196c37",
+      "after_sha256": "b58e180b9d0e99b23f8bcbbd08caed448c8c4c962b83bd913c45a3078e9248d8",
+      "bytes_saved": 108,
+      "token_sha256": "db0d739daece499a8b08040a9331beb2949962cfa40af6ce6662c97077647277"
+    },
+    {
+      "path": "lib/rtc/browser-proxy.sh",
+      "before_sha256": "fa4e1e757ceff758e467780ab179017a3ac8b56cf6045272f6d63e464d163365",
+      "after_sha256": "48011941bec2689eaaaacb9178bec304c22b93f2be5a08401a7ada69255c5c21",
+      "bytes_saved": 63,
+      "token_sha256": "b33d55d4c00fa763200262adf8a4115bd205510a44387c3e93a3c1ec97a5213c"
+    }
+  ],
+  "method": "Only complete leading groups of four spaces become a tab. All non-leading characters and newlines stay identical. Per-line and full-file POSIX shlex token sequences match. Files with heredocs, backticks, multiline quotes, escaped line endings or unbalanced substitution parentheses are excluded. git diff -w is empty; dash syntax and runtime checks remain separate evidence.",
+  "regression_session": 46211,
+  "regression_exit": 0,
+  "regressions": "Both-shell SCTP send/receive, consent, ICE, and DATA/I-DATA reset/reuse/stream-close workers.",
+  "native_session": 31201,
+  "native_exit": 0,
+  "native_bytes": 40000,
+  "native_payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+  "native_phases": [
+    {
+      "phase": 1,
+      "statuses": {
+        "owner": 0,
+        "client_owner": 0,
+        "handler": 0
+      },
+      "association": "CLOSED",
+      "shutdown": "complete"
+    },
+    {
+      "phase": 2,
+      "statuses": {
+        "owner": 0,
+        "client_owner": 0,
+        "handler": 0
+      },
+      "association": "CLOSED",
+      "shutdown": "complete"
+    }
+  ],
+  "scope": "Whitespace-only source reduction. No protocol feature, PMTU control, default reset or independent browser claim; no complete default suite on this tip."
+}

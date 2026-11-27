@@ -33,14 +33,14 @@ turn_allocate "$relay_family"
 turn_base_record
 : >"$base/ready"
 while [ ! -f "$base/stop" ];do
-    turn_pump
-    turn_base_permission
-    if [ "$(transport_now "$udp_binary")" -ge "$turn_refresh_due" ];then turn_refresh 600;fi
-    code=0;turn_packet_read 10 || code=$?
-    case $code in
-        0) if udp_same_peer "$udp_dir/from" "$turn_dir/server";then turn_store_data;fi;;
-        2) ;;*) exit 1;;
-    esac
+	turn_pump
+	turn_base_permission
+	if [ "$(transport_now "$udp_binary")" -ge "$turn_refresh_due" ];then turn_refresh 600;fi
+	code=0;turn_packet_read 10 || code=$?
+	case $code in
+		0) if udp_same_peer "$udp_dir/from" "$turn_dir/server";then turn_store_data;fi;;
+		2) ;;*) exit 1;;
+	esac
 done
 turn_rpc_deadline=$(($(transport_now "$udp_binary")+2000))
 turn_refresh 0 || :
