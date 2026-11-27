@@ -2,11 +2,9 @@ function assoc_body_valid(b,    i){
 	for(i=1;i<=52;i++)if(!(i in b)||b[i]<0||b[i]>255||b[i]!=int(b[i]))return 0
 	return b[1]==87&&b[2]==84&&b[3]==83&&b[4]==50&&assoc_time(be_get(b,5,8))&&be_get(b,13,2)<=3&&be_get(b,15,2)==60000&&be_get(b,17,2)&&be_get(b,19,2)&&be_get(b,21,4)&&be_get(b,25,4)&&be_get(b,37,2)&&be_get(b,39,2)&&be_get(b,41,4)>=1500
 }
-function assoc_control(r,source,dest,tag,type,    i){
-	for(i in r)delete r[i]
-	for(i=1;i<=16;i++)r[i]=0
-	be_put(r,1,source,2);be_put(r,3,dest,2);be_put(r,5,tag,4)
-	r[13]=type;be_put(r,15,4,2);sctp_checksum(r,16)
+function assoc_control(r,source,dest,tag,type){
+	if(!sctp_frame(r,source,dest,tag,type,4))return 0
+	sctp_checksum(r,16)
 	return 16
 }
 # Call only with authenticated cookie body. Positive: ACK; -3: stale ERROR; 0: discard.

@@ -37,9 +37,9 @@ function pr_send_emit(s,r,source,dest,tag,now,budget,    i,id,m,sid,point,pairs,
 		}
 		point=s[id,"tsn"]
 	}
-	if(point==s["ack"]||!sctp_init(r,source,dest,tag,point))return 0
-	n=20+width*pairs;for(i=13;i<=n;i++)r[i]=0
-	be_put(r,5,tag,4);r[13]=(s["idata"]?194:192);be_put(r,15,n-12,2);be_put(r,17,point,4)
+	if(point==s["ack"]||!tag||!uint(point,4294967295))return 0
+	n=sctp_frame(r,source,dest,tag,(s["idata"]?194:192),8+width*pairs);if(!n)return 0
+	be_put(r,17,point,4)
 	i=21;for(key in seq){be_put(r,i,ids[key],2);if(s["idata"])be_put(r,i+2,unordered[key],2);be_put(r,i+width/2,seq[key],width/2);i+=width}
 	sctp_checksum(r,n);s["clock"]=now;s["forward-sent"]=point;s["forward-pending"]=0
 	if(!s["due"])s["due"]=now+s["rto"]

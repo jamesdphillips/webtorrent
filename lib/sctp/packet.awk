@@ -22,12 +22,16 @@ function sctp_valid(bytes,n,tag,    i,crc,at,len,count) {
 	}
 	return (at==n+1) ? count : 0
 }
-function sctp_init(bytes,source,dest,tag,tsn,    i) {
-	if (source<1 || source>65535 || dest<1 || dest>65535 || tag<1 || tag>4294967295) return 0
-	if (source!=int(source) || dest!=int(dest) || tag!=int(tag) || tsn!=int(tsn) || tsn<0 || tsn>4294967295) return 0
-	for (i=1; i<=32; i++) bytes[i]=0
-	be_put(bytes,1,source,2); be_put(bytes,3,dest,2)
-	bytes[13]=1; be_put(bytes,15,20,2)
+function sctp_frame(bytes,source,dest,tag,type,len,    i,n){
+	if(!uint(source,65535)||!source||!uint(dest,65535)||!dest||!uint(tag,4294967295)||!uint(type,255)||!uint(len,4084)||len<4)return 0
+	n=12+4*int((len+3)/4)
+	for(i in bytes)delete bytes[i]
+	for(i=1;i<=n;i++)bytes[i]=0
+	be_put(bytes,1,source,2);be_put(bytes,3,dest,2);be_put(bytes,5,(type==1?0:tag),4)
+	bytes[13]=type;be_put(bytes,15,len,2);return n
+}
+function sctp_init(bytes,source,dest,tag,tsn) {
+	if(!tag||!uint(tsn,4294967295)||!sctp_frame(bytes,source,dest,tag,1,20))return 0
 	be_put(bytes,17,tag,4); be_put(bytes,21,65536,4)
 	be_put(bytes,25,64,2); be_put(bytes,27,64,2)
 	be_put(bytes,29,tsn,4); sctp_checksum(bytes,32)

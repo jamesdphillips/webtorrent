@@ -1,13 +1,9 @@
 function shutdown_packet(s,type,cum,reflect,out,    n,i,tag){
 	if(type!=7&&type!=8&&type!=14)return 0
 	tag=(reflect>=0?reflect:s["peer-tag"])
-	if(!uint(s["source"],65535)||!s["source"]||!uint(s["dest"],65535)||!s["dest"]||!uint(tag,4294967295))return 0
 	if((reflect>=0&&type!=14)||(type==7&&!uint(cum,4294967295)))return 0
-	n=(type==7?20:16)
-	for(i in out)delete out[i]
-	for(i=1;i<=n;i++)out[i]=0
-	be_put(out,1,s["source"],2);be_put(out,3,s["dest"],2);be_put(out,5,tag,4)
-	out[13]=type;out[14]=(reflect>=0);be_put(out,15,n-12,2)
+	n=sctp_frame(out,s["source"],s["dest"],tag,type,(type==7?8:4));if(!n)return 0
+	out[14]=(reflect>=0)
 	if(type==7)be_put(out,17,cum,4)
 	sctp_checksum(out,n);return n
 }

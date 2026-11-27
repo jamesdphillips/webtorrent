@@ -61,9 +61,8 @@ function app_data(p,n,at,    sid,tsn,result){
 function app_reset_parameter_error(p,n,at,    len,size,i,b){
 	len=be_get(p,at+2,2);size=20+4*int((len+3)/4)
 	if(at+len-1>n||size>4096)return 0
-	for(i=1;i<=size;i++)b[i]=0
-	be_put(b,1,association["source"],2);be_put(b,3,association["dest"],2);be_put(b,5,peer_tag,4)
-	b[13]=9;be_put(b,15,len+8,2);be_put(b,17,8,2);be_put(b,19,len+4,2)
+	if(!sctp_frame(b,association["source"],association["dest"],peer_tag,9,len+8))return 0
+	be_put(b,17,8,2);be_put(b,19,len+4,2)
 	for(i=0;i<len;i++)b[21+i]=p[at+i]
 	sctp_checksum(b,size);channel_emit(b,size);return 1
 }

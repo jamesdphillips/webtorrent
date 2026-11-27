@@ -44,18 +44,14 @@ function channel_packet(p,n,    size,at,len,type,i,sid,got_data,result,expected)
 function channel_unrecognized(p,n,at,    len,size,i){
 	len=be_get(p,at+2,2);size=20+int((len+3)/4)*4
 	if(at+len-1>n||size>4096)return 0
-	for(i in r)delete r[i]
-	for(i=1;i<=size;i++)r[i]=0
-	be_put(r,1,association["source"],2);be_put(r,3,association["dest"],2);be_put(r,5,peer_tag,4)
-	r[13]=9;be_put(r,15,len+8,2);be_put(r,17,6,2);be_put(r,19,len+4,2)
+	if(!sctp_frame(r,association["source"],association["dest"],peer_tag,9,len+8))return 0
+	be_put(r,17,6,2);be_put(r,19,len+4,2)
 	for(i=0;i<len;i++)r[21+i]=p[at+i]
 	sctp_checksum(r,size);channel_emit(r,size);return 0
 }
 function channel_abort(reason,    i){
-	for(i in r)delete r[i]
-	for(i=1;i<=20;i++)r[i]=0
-	be_put(r,1,association["source"],2);be_put(r,3,association["dest"],2);be_put(r,5,peer_tag,4)
-	r[13]=6;be_put(r,15,8,2);be_put(r,17,13,2);be_put(r,19,4,2)
+	if(!sctp_frame(r,association["source"],association["dest"],peer_tag,6,8))exit 1
+	be_put(r,17,13,2);be_put(r,19,4,2)
 	sctp_checksum(r,20);channel_emit(r,20);association["state"]="CLOSED";stage="closed"
 	if(length(closed)){print (length(reason)?reason:"unsent ACK")>closed;close(closed)}
 	return -1
