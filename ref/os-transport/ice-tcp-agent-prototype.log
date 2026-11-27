@@ -1,0 +1,16 @@
+CASE shell=dash source-change=no nomination=all
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (159 checks)
+CASE shell=/bin/sh source-change=no nomination=all
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (159 checks)
+CASE shell=dash source-change=no nomination=single
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (159 checks)
+CASE shell=/bin/sh source-change=no nomination=single
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (159 checks)
+CASE shell=dash source-change=yes nomination=all
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (159 checks)
+CASE shell=/bin/sh source-change=yes nomination=all
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (159 checks)
+CASE shell=dash source-change=yes nomination=single
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (159 checks)
+CASE shell=/bin/sh source-change=yes nomination=single
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (159 checks)

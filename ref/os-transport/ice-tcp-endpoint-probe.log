@@ -1,0 +1,4 @@
+PASS: owned TCP 127.0.0.1 local/peer endpoint bytes and descriptor filtering
+PASS: owned TCP ::1 local/peer endpoint bytes and descriptor filtering
+PASS: owned TCP 127.0.0.1 local/peer endpoint bytes and descriptor filtering
+PASS: owned TCP ::1 local/peer endpoint bytes and descriptor filtering

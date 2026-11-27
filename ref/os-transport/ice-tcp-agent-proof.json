@@ -1,0 +1,152 @@
+{
+  "date": "2026-11-27",
+  "production_base": "ada7fbb",
+  "runtime_base": "61c5633",
+  "prototype_root": "/private/tmp/webtorrent-ice-tcp-agent.zzs04awo",
+  "prototype_is_loaded_by_cli": false,
+  "prior_model_root": "/private/tmp/webtorrent-ice-tcp-loss.7iakwsq9",
+  "prior_model_sha256_verified_before_copy": true,
+  "controller_session": 58419,
+  "controller_exit": 0,
+  "controller_cases": 8,
+  "controller_assertions_per_case": 159,
+  "shells": [
+    "dash",
+    "/bin/sh"
+  ],
+  "source_port_modes": [
+    "reused",
+    "changed"
+  ],
+  "nomination_policies": [
+    "all",
+    "single"
+  ],
+  "native_udp_session": 72488,
+  "native_udp_exit": 0,
+  "native_udp_cases": 2,
+  "native_udp_payload_bytes_per_case": 40000,
+  "native_udp_metadata_and_payload_owners": "zero status, completed stream shutdown in both phases",
+  "native_udp_tested_before_tcp_only_nomination_release": true,
+  "native_udp_runtime_sha256": {
+    "lib/ice/consent.awk": "b5e7673b96c0f84da54691d27f85cde1c7365293c5b3309215dbdc4bce9ba8f0",
+    "lib/ice/check.sh": "2160c2fc562315eb23d00422e9864fdc6d405210765feadd7c77f9c1c77e6d8e",
+    "lib/rtc/consent-agent.awk": "c2e1f3b7b53a7df3fd8e5ab08c198b0dc4787288a1c0307d2b4fa5e2206ab02f",
+    "lib/rtc/candidate-await.awk": "81dfa375cb98b2182a55ecd7a30bb2ce9c7421e3265961341f213788b018e652",
+    "lib/rtc/tcp-agent.awk": "9f32997b2fbd3157fd6f61b1ecd00af59a44589c5bc909592bc600394b7dd2a6",
+    "lib/rtc/multi-receive.awk": "824024caca095f7f409eb84f1e0f899564b27ac25187efff138a395be872c4c6",
+    "lib/rtc/multi-incoming.awk": "49d09148fde4adf946fbde0a329155d057b7e71a8d95e96cb475370eb91a691c",
+    "lib/rtc/restart-agent.awk": "99f3609e1cd835bb7c60134332240867b814024f1e1e653dc5d0bd3e510bd6c2",
+    "lib/rtc/multi-agent.awk": "34172850502609743521f9e5d19542b54b0ee75ed6424d5be2663ecad9bc17bd",
+    "lib/rtc/multi-helper.sh": "818f44d2b4f119129e6dccc0c17396b18d5a4b9f0242d11e22676b59c5e8a7f7",
+    "lib/ice/check/admit.awk": "fd002ac12e1f6faeafdb285b7f50d1a92b9ac5dcc45ef5f30e6dc6ad66aeca8b",
+    "lib/ice/check/transaction.awk": "b1e5003965926c9e00567d3b22a9d9c03ff087544cf67a1149c9a7dc5a767a79",
+    "lib/ice/check/receive.awk": "b73620709ed8028eab5c09c6f595c36f944dfcdac9c5fc52d58136704c3ed6aa",
+    "lib/ice/check/connection.awk": "b6a1f074754b16b44a8c9d6edc92459757ca7b52aeb3e675a873a21c03064c25",
+    "lib/ice/check/queue.awk": "45edc30a1b32b393588aacceb588c7e8d59bc0ef13e94570397e9b42a33a6a1f",
+    "lib/ice/check/remote.awk": "c43f83e84e7952132c9b91c0847793a96478f81fe86486b4c0a5cae0fe32050a",
+    "lib/ice/check/foundation.awk": "b3f4b55e429952a88aacab71035752f58a04081d9eb596041ce35e3c46af86e6",
+    "lib/ice/check/transport.awk": "83a36fa4b681283c0de1c23533530f41f1f9b212d97ffc3472f8a9c67cd91a6c",
+    "lib/ice/check/candidate.awk": "2f81e0167bfaa10bcc380aa8c1c107a55a570b71d979d4918e35f85618dfff17",
+    "lib/ice/check/connection-loss.awk": "b389afe74376d3ef16f67240c271247db448b71516a3141df10f36d26b49250b",
+    "lib/ice/check/bind.awk": "06499624af4a73c802b1e7a516ee80fa515375a03b3d20d0be79e775d68049c1",
+    "lib/ice/check/pairs.awk": "e444cb645bfe2e0abd28e10f6ab5259373ecc3ebc1ce6bb945118c0b8ce09dc4",
+    "lib/ice/check/valid.awk": "759803060f8e00018e0765ef411f07bdb6b46fc67630f6390149695174629caf"
+  },
+  "final_differences_from_native_udp_snapshot": {
+    "lib/rtc/tcp-agent.awk": {
+      "native_test_sha256": "9f32997b2fbd3157fd6f61b1ecd00af59a44589c5bc909592bc600394b7dd2a6",
+      "final_sha256": "9ebfd84f6a5df5dfe344766cbee7e2436b4e2b6ddaf6ab1aa11bdac8bc91a672"
+    }
+  },
+  "final_new_unused_module_after_native_udp_check": "lib/rtc/tcp-endpoint.sh; separately probed on real sockets",
+  "endpoint_probe_exit": 0,
+  "endpoint_probe_root": "/private/tmp/webtorrent-tcp-native-endpoint",
+  "endpoint_probe_cases": 4,
+  "observations": [
+    "Two persistent AWK controllers exchange sealed/authenticated STUN messages through files with mixed UDP/TCP candidates in one checklist.",
+    "Typed TCP target, selected-path and consent records carry owned connection IDs.",
+    "Owner open/ready/lost events enforce candidate ownership, actual endpoints and lifecycle invalidation.",
+    "Reconnect with reused or changed source ports requires fresh checks and nomination; old connection IDs cannot validate or renew.",
+    "Current and previous-generation consent messages remain on their owned socket; retained restart changes logical roles to SO without opening replacement connections.",
+    "Old credentials cannot renew consent after new-generation commitment.",
+    "Unowned sockets, stale owner clocks, missing bind IDs and wrong-transport replies are rejected.",
+    "The single-nomination policy releases only a lost socket nomination so a newly learned source port can reconnect.",
+    "Owned TCP endpoint discovery agrees at both ends and with the known listener on IPv4/IPv6, with descriptor filtering; no C change."
+  ],
+  "production_source_bytes": 524173,
+  "prototype_added_source_bytes": 11639,
+  "projected_source_bytes": 535812,
+  "projected_bytes_over_cap": 11524,
+  "interface_bytes": 4730,
+  "authored_c_bytes": 8191,
+  "per_file_runtime_limit_satisfied": true,
+  "development_failures": [
+    {
+      "session": 70476,
+      "exit": 1,
+      "cause": "Fixture helpers clobbered the cycle clock; protocol correctly rejected future confirmation. Fixed a dedicated cycle clock."
+    },
+    {
+      "session": 94374,
+      "exit": 1,
+      "cause": "Single policy retained the nomination ID of a dead socket and rejected the new peer-reflexive source. The TCP loss handler now releases only that socket nomination slot."
+    },
+    {
+      "log": "/private/tmp/webtorrent-ice-tcp-agent-final.log",
+      "exit": 1,
+      "cause": "Wrong-transport fixture assumed an initialized diagnostic state field. It now checks the explicit result field; the protocol already returned zero."
+    },
+    {
+      "log": "/private/tmp/webtorrent-ice-tcp-agent-native-udp.log",
+      "exit": 2,
+      "cause": "Initial private overlay copy used the wrong source directory. Corrected before launching the tracked native regression."
+    }
+  ],
+  "remaining": [
+    "Wire native active/passive socket owners and observed EOF/failure to these controller events.",
+    "Carry authenticated messages over actual TCP frames and prove live transfer, reconnect and restart.",
+    "Integrate TCP candidate SDP, native selection, DTLS and stream-specific PMTU policy.",
+    "Model separate pair instances for concurrent connections on one logical pair; the current agent refuses a different live connection ID.",
+    "Cover connection loss during pending restart with the previous selected association.",
+    "Reduce projected source within 512 KiB before promotion.",
+    "Independent Safari/NAT/TURN and remaining original-goal audit."
+  ],
+  "prototype_sha256": {
+    "lib/ice/consent.awk": "b5e7673b96c0f84da54691d27f85cde1c7365293c5b3309215dbdc4bce9ba8f0",
+    "lib/ice/check.sh": "2160c2fc562315eb23d00422e9864fdc6d405210765feadd7c77f9c1c77e6d8e",
+    "lib/rtc/tcp-endpoint.sh": "be27efab45cb15f5d4c5c1a25f73b5a61bcf29c090a2c623d44e363a99dde2a5",
+    "lib/rtc/consent-agent.awk": "c2e1f3b7b53a7df3fd8e5ab08c198b0dc4787288a1c0307d2b4fa5e2206ab02f",
+    "lib/rtc/candidate-await.awk": "81dfa375cb98b2182a55ecd7a30bb2ce9c7421e3265961341f213788b018e652",
+    "lib/rtc/tcp-agent.awk": "9ebfd84f6a5df5dfe344766cbee7e2436b4e2b6ddaf6ab1aa11bdac8bc91a672",
+    "lib/rtc/multi-receive.awk": "824024caca095f7f409eb84f1e0f899564b27ac25187efff138a395be872c4c6",
+    "lib/rtc/multi-incoming.awk": "49d09148fde4adf946fbde0a329155d057b7e71a8d95e96cb475370eb91a691c",
+    "lib/rtc/restart-agent.awk": "99f3609e1cd835bb7c60134332240867b814024f1e1e653dc5d0bd3e510bd6c2",
+    "lib/rtc/multi-agent.awk": "34172850502609743521f9e5d19542b54b0ee75ed6424d5be2663ecad9bc17bd",
+    "lib/rtc/multi-helper.sh": "818f44d2b4f119129e6dccc0c17396b18d5a4b9f0242d11e22676b59c5e8a7f7",
+    "lib/ice/check/admit.awk": "fd002ac12e1f6faeafdb285b7f50d1a92b9ac5dcc45ef5f30e6dc6ad66aeca8b",
+    "lib/ice/check/transaction.awk": "b1e5003965926c9e00567d3b22a9d9c03ff087544cf67a1149c9a7dc5a767a79",
+    "lib/ice/check/receive.awk": "b73620709ed8028eab5c09c6f595c36f944dfcdac9c5fc52d58136704c3ed6aa",
+    "lib/ice/check/connection.awk": "b6a1f074754b16b44a8c9d6edc92459757ca7b52aeb3e675a873a21c03064c25",
+    "lib/ice/check/queue.awk": "45edc30a1b32b393588aacceb588c7e8d59bc0ef13e94570397e9b42a33a6a1f",
+    "lib/ice/check/remote.awk": "c43f83e84e7952132c9b91c0847793a96478f81fe86486b4c0a5cae0fe32050a",
+    "lib/ice/check/foundation.awk": "b3f4b55e429952a88aacab71035752f58a04081d9eb596041ce35e3c46af86e6",
+    "lib/ice/check/transport.awk": "83a36fa4b681283c0de1c23533530f41f1f9b212d97ffc3472f8a9c67cd91a6c",
+    "lib/ice/check/candidate.awk": "2f81e0167bfaa10bcc380aa8c1c107a55a570b71d979d4918e35f85618dfff17",
+    "lib/ice/check/connection-loss.awk": "b389afe74376d3ef16f67240c271247db448b71516a3141df10f36d26b49250b",
+    "lib/ice/check/bind.awk": "06499624af4a73c802b1e7a516ee80fa515375a03b3d20d0be79e775d68049c1",
+    "lib/ice/check/pairs.awk": "e444cb645bfe2e0abd28e10f6ab5259373ecc3ebc1ce6bb945118c0b8ce09dc4",
+    "lib/ice/check/valid.awk": "759803060f8e00018e0765ef411f07bdb6b46fc67630f6390149695174629caf",
+    "test/agent.sh": "ba1a36e9febb51120fdc7c9e73591425f15b55d148fcbb8522de958a74fbe9b6",
+    "test/agent-restart.sh": "df8b038bc5b0d1bb1e230d22bba91d8e87cc92981693f3e33df9ea63bbe8f63a",
+    "test/agent-helper.sh": "46992d9fb0da7e0b79d4d38539fa958080708c6a365ba5b379c62ce87076a88e",
+    "test/agent-candidates.sh": "ece4508fcaca164391343e918163a3c8b8ed8957ed90bef4821685417ace7ff4",
+    "test/agent-reconnect.sh": "5f3c0724249b3cda49f188df8f9ab5c430ef097e26225cd7941d12c7c2defc7a"
+  },
+  "endpoint_probe_sha256": {
+    "endpoint.sh": "be27efab45cb15f5d4c5c1a25f73b5a61bcf29c090a2c623d44e363a99dde2a5",
+    "test.sh": "5e198792905ec7099cad4fec341770107c033bd7c137c9a5c631086dd4337456"
+  },
+  "native_udp_command_from_prototype_root": "set -e; for runner in dash /bin/sh; do RTC_METADATA_SHELL=$runner XDG_CACHE_HOME=/private/tmp/webtorrent-isend-cache KEEP_WORK=yes \"$runner\" test/rtc-magnet-v2-download.sh; done",
+  "controller_command_from_project_root": "set -e; for source_mode in no yes; do for policy in all single; do for runner in dash /bin/sh; do ICE_NOMINATION_POLICY=$policy TCP_AGENT_NEW_SOURCE=$source_mode \"$runner\" /private/tmp/webtorrent-ice-tcp-agent.zzs04awo/test/agent.sh; done; done; done"
+}

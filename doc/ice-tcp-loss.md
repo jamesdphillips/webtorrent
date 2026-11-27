@@ -4,4 +4,4 @@ The private [TCP](glossary.md#tcp) model extends the [ICE checklist prototype](i
 
 Consent requires successful ICE response evidence for that socket and generation. Reusing an address, port or old transaction ID cannot transfer consent. Reconnect cannot revive expired or revoked credentials, and closing early does not remove the original expiry deadline.
 
-The [proof](../ref/os-transport/ice-tcp-loss-proof.json) pins private modules and both-shell results: 793 TCP and 3060 existing assertions each. These are file-only checks; production is unchanged. Native socket owners, controller dispatch, selected routing and live transfers still need integration. Source reduction remains a promotion gate.
+The [proof](../ref/os-transport/ice-tcp-loss-proof.json) pins private modules and both-shell results: 793 TCP and 3060 existing assertions each. These are file-only checks; production is unchanged. [Controller events](ice-tcp-agent.md) have separate checks; native owners, routing and live TCP transfers still need integration. Source reduction remains a promotion gate.
