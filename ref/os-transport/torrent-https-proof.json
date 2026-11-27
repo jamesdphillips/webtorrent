@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-27",
+  "production_base": "1d80125",
+  "runtime_changed": false,
+  "checks": [
+    "dash harness with dash and system-shell CLI clients",
+    "system-shell harness with dash and system-shell CLI clients",
+    "HTTP to HTTPS to HTTPS torrent metadata redirect chain",
+    "Exact HTTPS web-seed payload bytes",
+    "Unrelated CA rejected with curl certificate status60 and empty stdout",
+    "Trusted CA with wrong hostname rejected with status60 and empty stdout",
+    "Per-invocation temporary files removed"
+  ],
+  "trust_scope": "CURL_CA_BUNDLE points only the fixture CLI invocations at a temporary CA. No OS trust/keychain settings are changed; all server endpoints are loopback.",
+  "fixtures": [
+    "test/torrent-https.sh",
+    "test/https-cert.sh"
+  ],
+  "openssl_version": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+  "curl_version": "curl 8.7.1 (x86_64-apple-darwin26.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.69.0",
+  "origin_note": "Raw local /usr/bin/curl --manual and --version; PATH openssl s_server -help and version. Curl COPYING fetched from pinned curl-8_7_1 tag; OpenSSL LICENSE.txt copied from installed /opt/homebrew/opt/openssl. Local generated help has no independent Wayback snapshot.",
+  "limits": [
+    "The full default suite21399 began before HTTPS was registered; it is separate from these passing focused checks.",
+    "This does not establish native DTLS-helper success with public OS-trusted TLS servers."
+  ],
+  "sha256": {
+    "test/torrent-https.sh": "f63bae9421f641e957fa5068b7cc9a218d6d3899b3e0ce6796743976a6b205ce",
+    "test/https-cert.sh": "b5773580559d7df97d798ebb9d0429f14cd1fe4b6237ca06db7dae72c7ad9fb3"
+  }
+}

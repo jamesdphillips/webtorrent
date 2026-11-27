@@ -1,0 +1,3 @@
+PASS: dash trusted HTTP/HTTPS torrent redirects and HTTPS payload; untrusted CA and hostname reject; temporary files retire
+PASS: /bin/sh trusted HTTP/HTTPS torrent redirects and HTTPS payload; untrusted CA and hostname reject; temporary files retire
+TLS URL work: /private/tmp/webtorrent-tls-url.O8enLwSf (exit 0)

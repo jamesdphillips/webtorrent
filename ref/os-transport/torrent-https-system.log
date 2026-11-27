@@ -1,0 +1,2 @@
+PASS: dash trusted HTTP/HTTPS torrent redirects and HTTPS payload; untrusted CA and hostname reject; temporary files retire
+PASS: /bin/sh trusted HTTP/HTTPS torrent redirects and HTTPS payload; untrusted CA and hostname reject; temporary files retire
