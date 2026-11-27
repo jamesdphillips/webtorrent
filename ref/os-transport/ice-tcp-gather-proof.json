@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-27",
+  "production_base": "bf1ca4c",
+  "runtime_base": "61c5633",
+  "prototype_root": "/private/tmp/webtorrent-ice-tcp-gather.8edre13i",
+  "prototype_is_loaded_by_cli": false,
+  "prior_prototype_root": "/private/tmp/webtorrent-ice-tcp-integrate.eol3vniv",
+  "prior_sha256_verified_before_copy": true,
+  "matrix_session": 69348,
+  "matrix_exit": 0,
+  "matrix_cases": 4,
+  "checks_per_case": 27,
+  "shells": [
+    "dash",
+    "/bin/sh"
+  ],
+  "hosts": [
+    "127.0.0.1",
+    "::1"
+  ],
+  "worker_shell_matches_parent": true,
+  "coverage": [
+    "Real interface-bound passive listener advertises actual port; active candidate advertises port9 without opening a socket",
+    "Two accepted owners exchange exact six-byte binary RFC4571 frames in both directions",
+    "Test capacity2 retains closed records until controller acknowledgment; third connection accepted after acknowledgment",
+    "Unvalidated third connection expires at configured10000ms; validated second connection survives; listener remains usable and port rebinds after stop",
+    "Production mixed-gathering and restart snapshot functions retain distinct UDP/TCP candidate IDs, two UDP worker jobs and one listener job, without a fictitious active owner"
+  ],
+  "defaults": {
+    "maximum_connection_records": 32,
+    "authentication_deadline_ms": 39500
+  },
+  "authenticated_tcp_regression": {
+    "session": 41362,
+    "exit": 0,
+    "checks": 181,
+    "scope": "Real owned IPv4 TCP, signed ICE checks and consent, peer EOF, changed-port reconnect and retained restart; existing fixture does not use the new listener manager."
+  },
+  "udp_regression": {
+    "session": 86600,
+    "exit": 0,
+    "scope": "Existing owned-loopback UDP DTLS/SCTP CLI v2 magnet metadata and40000-byte torrent download with graceful phase owners. Fixture overrides host gathering; this does not prove mixed-carrier dispatch."
+  },
+  "sdp_regression": {
+    "session": 53453,
+    "exit": 0,
+    "checks_per_shell": 69
+  },
+  "source_projection": 546631,
+  "source_cap": 524288,
+  "over_cap": 22343,
+  "authored_c_bytes": 8191,
+  "runtime_tree_files": 340,
+  "runtime_tree_sha256": "31379b2c8c97e695099b99d4115962013425e4d75109fe947e6bb805418b38c6",
+  "fixture_and_runtime_findings": [
+    "Sandbox blocks native bind; owned-loopback runs use reviewed escalation. Initial sandboxed attempt never reached listener setup.",
+    "Fixture restored host after the gather loop cleared its read variable at EOF.",
+    "Mixed fixture initially used real UDP workers on loopback; production host admission correctly rejects loopback. Only UDP workers are now stubbed; TCP listeners, gather iteration and restart snapshot are real.",
+    "Mixed gathering exposed candidate ID reuse after readiness-loop EOF. Runtime TCP gatherer now derives the next ID from recorded bases.",
+    "Fixture removes waited client PIDs from cleanup tracking to avoid stale-PID signaling."
+  ],
+  "limits": [
+    "Private source exceeds cap and is not loaded by CLI; no algorithms moved into reference files",
+    "Mixed-gathering UDP workers are fixtures, not real UDP sockets",
+    "Authentication marker for listener lifetime tests is explicitly supplied by fixture; authenticated regression uses separate existing owner fixture",
+    "TCP dispatch into ICE/consent/DTLS/SCTP, concurrent controller pair instances, later SDP updates, source reduction and independent interoperability remain",
+    "This does not claim simultaneous-open gathering or positive live browser/NAT/TURN proof"
+  ],
+  "sha256": {
+    "lib/rtc/tcp-endpoint.sh": "4a9b93ca06067f8162bec7e3d31acf1dcee2a1f811d4d632ce182d20d2071ef0",
+    "lib/rtc/tcp-owner.sh": "89c6fbab4dbc42f2b4f4fd5763ebac00f9709c990b23d73527ddb278bd8a100d",
+    "lib/rtc/tcp-owner-guard.sh": "788e177e0207870c7386986f21953e62f2e973d7f455777231e9acbf39e6abff",
+    "lib/rtc/tcp-listener-worker.sh": "860312bab941754ed34e6941813791303bc342ab015ad4319674edacdc12987f",
+    "lib/rtc/tcp-listener-loop.sh": "eae2987cefc4d6781ad91d6ccabe14095859eb3a77aca8ab388250b439aeba91",
+    "lib/rtc/browser-tcp-local.sh": "ea7cff1dfdf4b2042cf686692de94e7bbe19a19814862ff89495588244aa00dd",
+    "lib/rtc/browser-local.sh": "253cfe8c5a5b3a2421bc809034aee50cf6d12e4f0c3383fe903a8979fcc34807",
+    "lib/rtc/browser-restart-input.sh": "e3464b687e2c190713185d5ea7a23e38b55d5991d1cc5a72830a7b390f1a2220",
+    "test/tcp-gather.sh": "8c9e245e9f717ad07d94e1b9175a93db0b47c9cdf5d2473b4d5534f8a7dda2e0",
+    "test/tcp-gather-capacity.sh": "ae4a1cb4ec0738b5fb2ed7dedc6ecbca823c8c8fd6f88c4d6d0b6fb63ac5463e",
+    "test/tcp-gather-mixed.sh": "bfe8cea22706084857614ab848e18ce0c75d7041af9e98df49d2329f5109972d",
+    "test/tcp-gather-udp.sh": "2a5b8d1db4f2a24c8f15f00467da5ac905f63583ba146e29886c2cb9646e1ff1",
+    "test/agent.sh": "d9c8664b7193d84bb4c1411b95abdc18f1d2e8ad67860798c28d53c8cbba0547",
+    "test/agent-native.sh": "2c249f6b4c95441dffb42abce73ee7d8f79cb341a71a1f8812b957a3e14cd86d",
+    "test/agent-native-data.sh": "190aec0e5340d427a8457383d3dcbbf2c9de695af4615be1b45c9b15d42cdab5",
+    "test/tcp-owner-setup.sh": "b6382ab49244a295e21d8ecc6775c522797c1d0981b7a3854e0f74e95a94e0fb",
+    "test/tcp-owner-transfer.sh": "1e12b6594050f8687d2059da1b02c78ba0f7bfd01360050f0e0843e8e06e68cb"
+  }
+}

@@ -1,0 +1,2 @@
+PASS: TCP controller frames crossed real 127.0.0.1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (181 checks)

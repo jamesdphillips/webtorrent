@@ -343,3 +343,7 @@ cdcd7a0bafc76ac6599b03502c3e5a56ba05417038bae2f97489d2c2e458e287  ref/os-transpo
 4644fbf450499fbf6029b4f03b9cd4151b601b86b0d2bb3589ff05491956a087  ref/os-transport/ice-tcp-owners-proof.json
 3ff2323528b259bfba9b97fd24994570e50408566fec41d98b6b30fa37011fc2  ref/os-transport/ice-tcp-sdp.log
 1fa458ac05720135cbab865e43d45ec7c8898bf69206b9de88a363fa4b977f76  ref/os-transport/ice-tcp-sdp-proof.json
+2815c0c310026627ce568a75a3df465dd60784100de2bf471e935226d3dd71fe  ref/os-transport/ice-tcp-gather-proof.json
+b89605db0da4aae3f66ed6666f0f607df0fe9c886fa2eb9a74dd05c2bdedde3a  ref/os-transport/ice-tcp-gather-matrix.log
+95bf8413b86f2e0e3e923992e502b0c9fd8a973168998d2e8a65cd5fe8c310eb  ref/os-transport/ice-tcp-gather-controller.log
+2a38b7f3e65f6e78586b17a9c48f2bcdca40f52575ac0bd2e2cc031f49625502  ref/os-transport/ice-tcp-gather-udp.log
