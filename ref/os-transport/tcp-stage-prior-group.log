@@ -1,0 +1,58 @@
+PASS: ICE TCP transport identity prototype (46 checks)
+PASS: ICE TCP owned connection and reliable transaction prototype (26 checks)
+PASS: ICE TCP reliable deadlines and ownership bounds (96 checks)
+PASS: ICE TCP retained connection restart prototype (16 checks)
+PASS: TCP consent ownership and reconnect deadlines (33 checks)
+PASS: ICE TCP loss isolates sockets and transports (159 checks)
+PASS: ICE TCP reconnect requires fresh validation and nomination (149 checks)
+PASS: ICE TCP owned connection resource bounds (268 checks)
+PASS: TCP SDP parsing, resolution, registration, defaults and restart aliases (69 checks)
+PASS: TCP controller frames crossed real 127.0.0.1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (185 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.pJUaYpPy
+TCP controller files: /private/tmp/webtorrent-tcp-agents.CKdW80Bn
+PASS: native TCP owner 127.0.0.1 connection 1, endpoint identity, 65556 binary bytes each direction and EOF
+PASS: native TCP owner 127.0.0.1 connection 2, endpoint identity, 65556 binary bytes each direction and EOF
+PASS: listener and owned connection processes retire and release the original port
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.UCJIa20Y
+PASS: native TCP 127.0.0.1 blocked writer terminate after 41 queued frames; tracked child retired and listener port released
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.5Taa4LOE
+PASS: native TCP 127.0.0.1 blocked writer expiry after 41 queued frames; tracked child retired and listener port released
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.NdCjYT25
+PASS: mixed SDP advertises UDP and TCP, defaults to UDP, and selects owned UDP sockets matching consent/DTLS endpoints
+PASS: mixed SDP advertises UDP and TCP, defaults to UDP, and selects owned UDP sockets matching consent/DTLS endpoints
+PASS: phase 2 uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: browser ICE restart retains old carriers during signaling, replaces the selected paths, preserves live DTLS/SCTP identity and retires old owners
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+RTC magnet files: /tmp/webtorrent-rtc-magnet.rnbWBgsn
+PASS: ICE TCP transport identity prototype (46 checks)
+PASS: ICE TCP owned connection and reliable transaction prototype (26 checks)
+PASS: ICE TCP reliable deadlines and ownership bounds (96 checks)
+PASS: ICE TCP retained connection restart prototype (16 checks)
+PASS: TCP consent ownership and reconnect deadlines (33 checks)
+PASS: ICE TCP loss isolates sockets and transports (159 checks)
+PASS: ICE TCP reconnect requires fresh validation and nomination (149 checks)
+PASS: ICE TCP owned connection resource bounds (268 checks)
+PASS: TCP SDP parsing, resolution, registration, defaults and restart aliases (69 checks)
+PASS: TCP controller frames crossed real ::1 sockets, observed EOF, reconnected and retained the second connection through restart
+PASS: TCP controller events, authenticated mixed checks, reconnect, consent and retained restart (185 checks)
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.nJhD9iGh
+TCP controller files: /private/tmp/webtorrent-tcp-agents.EHNilo9V
+PASS: native TCP owner ::1 connection 1, endpoint identity, 65556 binary bytes each direction and EOF
+PASS: native TCP owner ::1 connection 2, endpoint identity, 65556 binary bytes each direction and EOF
+PASS: listener and owned connection processes retire and release the original port
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.aSTQ01hL
+PASS: native TCP ::1 blocked writer terminate after 40 queued frames; tracked child retired and listener port released
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.sCbBJfOB
+PASS: native TCP ::1 blocked writer expiry after 41 queued frames; tracked child retired and listener port released
+TCP owner files: /private/tmp/webtorrent-tcp-owner-wire.DKsxpw6P
+PASS: mixed SDP advertises UDP and TCP, defaults to UDP, and selects owned UDP sockets matching consent/DTLS endpoints
+PASS: mixed SDP advertises UDP and TCP, defaults to UDP, and selects owned UDP sockets matching consent/DTLS endpoints
+PASS: phase 2 uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: browser ICE restart retains old carriers during signaling, replaces the selected paths, preserves live DTLS/SCTP identity and retires old owners
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+RTC magnet files: /tmp/webtorrent-rtc-magnet.aI3mTdlW
+PASS: phase 1 uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: phase 2 uses selected TCP sockets and matching consent/DTLS endpoints
+1 checks
+RTC magnet files: /tmp/webtorrent-rtc-magnet.wl2NRxFJ

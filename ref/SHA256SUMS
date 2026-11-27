@@ -402,3 +402,8 @@ e56e5c9a4444e58b8da7bf4418aec20335fba3e8e33deab380a1151a4679930f  ref/os-transpo
 0aa751523f117893a0c656764caa1080a9c07d4fa7c7e04f1e1401814b523ee7  ref/os-transport/tcp-retire-proof.json
 f0bb52e581d7bacd0011b4bc34fb1ed9c7d1ba9e62b0f6fdc9823f412a4d2e00  ref/os-transport/baseline-suite-proof.json
 f4d1a99997707f1b78bf9a24539e0a023827ea32071a12c34095113363426502  ref/os-transport/baseline-suite.log
+0c6868c2c44f053619cef1cc383e1d530743b574ca192ace9168a9ccf46a86e3  ref/os-transport/tcp-stage-before.log
+3bb2677b375c409e79f3f74f3c2aaafeccf448a5f7701843976f17843c54e8c8  ref/os-transport/tcp-stage-models.log
+7a70ff596dc8f6389b8406557e9f5368e64bbc5c40239e2996622cf91a3cd830  ref/os-transport/tcp-stage-prior-group.log
+6e4f66ad033f46d7a2466017c7a6d9cda0641f18583bc42a307c62f9e1adc58d  ref/os-transport/tcp-stage-proof.json
+7b634b153fe36d79ecee71f296faf3097247534a5e694066f6309a82898fa6d5  ref/os-transport/tcp-stage-v6.log

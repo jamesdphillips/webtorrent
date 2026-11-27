@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "83c30d6",
+  "change": "Defer discovery of newly gathered passive TCP connections until restart credentials and local/remote candidates are active. Continue accepting connections on old owned listeners.",
+  "regression": {
+    "before_source": "ea9e7fe:lib/rtc/browser-tcp-poll.sh",
+    "before_exit": 1,
+    "after_session": 43236,
+    "after_exit": 0,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "scope": "File-only staging, TCP model, SDP and registry retirement checks. Early queued control is retained; old listeners are registered and new listeners register once after activation."
+  },
+  "native": {
+    "session": 24301,
+    "exit": 0,
+    "command": "KEEP_WORK=yes RTC_TCP_HOST=::1 RTC_METADATA_SHELL=/bin/sh /bin/sh test/rtc-tcp-restart-download.sh",
+    "scope": "IPv6 TCP-only v2 magnet metadata and verified40000-byte download. Delayed answer preserves old sockets; restart selects new sockets with unchanged DTLS/SCTP identity; strict registry/symlink and owner retirement assertions pass; phase shutdown is graceful."
+  },
+  "prior_group": {
+    "session": 52432,
+    "exit": 1,
+    "scope": "Before staging fix: both-shell native controller, frame/owner cancellation and mixed UDP-to-TCP restart cases passed; later pure TCP IPv6 restart failed with checks. Concurrent isolation was not reached."
+  },
+  "causality": "Inspection found premature registration of unowned new passive bases; the file regression reproduces rejection. Retained prior audit does not establish that this was the sole cause of its native failure. One successful IPv6 retry is not a reliability claim.",
+  "remaining": "Concurrent CLI isolation and full integration suite are pending. No independent browser, NAT traversal, continuous payload during nomination or advertised simultaneous-open reuse proof."
+}

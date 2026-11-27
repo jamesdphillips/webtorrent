@@ -1,0 +1,22 @@
+PASS: ICE TCP transport identity prototype (46 checks)
+PASS: ICE TCP owned connection and reliable transaction prototype (26 checks)
+PASS: ICE TCP reliable deadlines and ownership bounds (96 checks)
+PASS: ICE TCP retained connection restart prototype (16 checks)
+PASS: TCP consent ownership and reconnect deadlines (33 checks)
+PASS: ICE TCP loss isolates sockets and transports (159 checks)
+PASS: ICE TCP reconnect requires fresh validation and nomination (149 checks)
+PASS: ICE TCP owned connection resource bounds (268 checks)
+PASS: TCP SDP parsing, resolution, registration, defaults and restart aliases (69 checks)
+PASS: missing TCP owner directories retire dangling registries; queued media/control drain and existing passive owners wait for reap
+PASS: staged TCP listeners retain early checks until restart credentials and candidates are active; old listeners stay usable
+PASS: ICE TCP transport identity prototype (46 checks)
+PASS: ICE TCP owned connection and reliable transaction prototype (26 checks)
+PASS: ICE TCP reliable deadlines and ownership bounds (96 checks)
+PASS: ICE TCP retained connection restart prototype (16 checks)
+PASS: TCP consent ownership and reconnect deadlines (33 checks)
+PASS: ICE TCP loss isolates sockets and transports (159 checks)
+PASS: ICE TCP reconnect requires fresh validation and nomination (149 checks)
+PASS: ICE TCP owned connection resource bounds (268 checks)
+PASS: TCP SDP parsing, resolution, registration, defaults and restart aliases (69 checks)
+PASS: missing TCP owner directories retire dangling registries; queued media/control drain and existing passive owners wait for reap
+PASS: staged TCP listeners retain early checks until restart credentials and candidates are active; old listeners stay usable
