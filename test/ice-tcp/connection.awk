@@ -1,0 +1,40 @@
+BEGIN{
+ scenario="ICE TCP owned connection and reliable transaction prototype"
+ ice_reset(s,p,q,t,"controlling","8000000000000000",0,50)
+ logical=ice_endpoint(4,"7f000001",9,0);source=ice_endpoint(4,"7f000001",44555,0);peer=ice_endpoint(4,"7f000001",6881,0)
+ ice_local(s,logical,2000,logical,1,1,"active","host","active")
+ udp_local=ice_local(s,source,1000,source,1,1,"udp","host")
+ tcp=ice_pair(s,p,1,1,logical,peer,"tcp",2000,2000,"active")
+ udp=ice_pair(s,p,1,1,source,peer,"udp",1000,1000)
+ ice_prepare(s,p,q,100)
+ check(!ice_tcp_open(k,1,"",logical,peer),"UDP has no TCP ownership record")
+ check(ice_tcp_open(k,1,"active",logical,peer),"reserve an owned active socket")
+ check(!ice_tcp_open(k,1,"active",logical,peer),"serial cannot be reserved twice")
+ check(!ice_tcp_bound(k,1,"active",logical,"",peer),"unready reserved socket cannot bind")
+ count=count_keys(k);check(!ice_tcp_ready(k,999,source)&&count_keys(k)==count,"unknown completion allocates no ownership state")
+ check(!ice_tcp_ready(k,1,ice_endpoint(4,"7f000002",44555,0)),"active socket must use the candidate interface")
+ check(ice_tcp_ready(k,1,source),"physical ephemeral source differs from port 9")
+ check(!ice_tcp_ready(k,1,source),"ready is a single transition")
+ token=ice_next(s,p,q,t,0);check(t[token,"pair"]==tcp,"higher TCP pair is scheduled in shared checklist")
+ check(t[token,"rc"]==1&&t[token,"expires"]==39500&&t[token,"due"]==39500,"TCP has one request and default reliable deadline")
+ nonce="000000000000000000000001"
+ check(!ice_bind(s,p,t,token,nonce,logical,peer,1100,0,0,1,k),"advertised port 9 cannot stand in for the actual socket")
+ check(ice_bind(s,p,t,token,nonce,source,peer,1100,0,0,1,k),"bind authenticated transaction to physical source and owned socket")
+ reply["code"]=0;reply["family"]=4;reply["address"]="7f000001";reply["port"]=44555
+ check(!ice_deliver(s,p,q,t,nonce,peer,source,reply,1),"same-address UDP response cannot validate TCP")
+ check(!ice_deliver(s,p,q,t,nonce,peer,source,reply,1,"",2,k),"different socket cannot validate the transaction")
+ check(ice_deliver(s,p,q,t,nonce,peer,source,reply,1,"",1,k)==1,"same owned TCP connection validates")
+ valid=p[tcp,"valid"];candidate=p[valid,"candidate"]
+ check(p[valid,"connection"]==1&&p[valid,"base"]==source&&s["local",candidate,"tcp"]=="active"&&candidate!=udp_local,"peer-reflexive physical candidate keeps TCP identity and connection")
+ check(!ice_deliver(s,p,q,t,nonce,peer,source,reply,2,"",1,k),"completed response replay is ignored")
+ udp_token=ice_next(s,p,q,t,50);check(t[udp_token,"pair"]==udp&&t[udp_token,"rc"]==7,"UDP keeps its retransmission policy")
+ udp_nonce="000000000000000000000002"
+ check(!ice_bind(s,p,t,udp_token,udp_nonce,source,peer,1000,50,0,1,k),"TCP connection cannot bind UDP")
+ check(ice_bind(s,p,t,udp_token,udp_nonce,source,peer,1000,50,0),"ordinary UDP binding remains valid")
+ check(!ice_deliver(s,p,q,t,udp_nonce,peer,source,reply,51,"",1,k),"same endpoint TCP response cannot validate UDP")
+ check(ice_deliver(s,p,q,t,udp_nonce,peer,source,reply,51)==1,"ordinary UDP response validates")
+ check(ice_tcp_close(k,1)&&k["live"]==0,"close releases owned connection")
+ count=count_keys(k);check(!ice_tcp_close(k,1)&&count_keys(k)==count,"repeated close allocates nothing")
+ check(!ice_tcp_open(k,1,"active",logical,peer),"a closed serial is never reused")
+ check(ice_tcp_open(k,2,"active",logical,peer)&&ice_tcp_ready(k,2,source),"same physical tuple can belong to a fresh connection")
+}

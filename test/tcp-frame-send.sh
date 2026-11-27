@@ -18,6 +18,7 @@ address() {
 for family in 2 30;do
     address "$family" 40 >"$work/server";cp "$work/server" "$work/peer"
     address "$family" 41 >"$work/other"
+    for encoding in native packet;do
     for length in 0 1 20 255 256 4094 4095 4096 65535;do
         awk -v n="$length" 'BEGIN{for(i=0;i<n;i++)printf "%c",i%256}' >"$work/body"
         case $length in
@@ -27,21 +28,28 @@ for family in 2 30;do
             4096) printf '\020\000';;65535) printf '\377\377';;
         esac >"$work/expected"
         cat "$work/body" >>"$work/expected"
-        exec 7>"$work/ipc";tcp_frame_send "$work/peer" "$work/body";exec 7>&-
+        exec 7>"$work/ipc";tcp_frame_send "$work/peer" "$work/body" "$encoding";exec 7>&-
+        if [ "$encoding" = native ];then
         : >"$work/actual";blocks=0
         while :;do
             code=0;frame_read "$work/read"||code=$?
             [ "$code" != 1 ]||break
             [ "$code" = 0 ];blocks=$((blocks+1));cat "$work/read/payload" >>"$work/actual"
         done <"$work/ipc"
-        [ "$blocks" = "$(((length+2+4095)/4096))" ];cmp "$work/expected" "$work/actual"
+        [ "$blocks" = "$(((length+2+4095)/4096))" ]
+        else cp "$work/ipc" "$work/actual";fi
+        cmp "$work/expected" "$work/actual"
         exec 7>"$work/rejected"
-        if tcp_frame_send "$work/other" "$work/body";then exit 1;fi
+        if tcp_frame_send "$work/other" "$work/body" "$encoding";then exit 1;fi
         exec 7>&-;[ ! -s "$work/rejected" ]
     done
     dd if=/dev/zero of="$work/large" bs=65536 count=1 2>/dev/null
     exec 7>"$work/rejected"
-    if tcp_frame_send "$work/peer" "$work/large";then exit 1;fi
+    if tcp_frame_send "$work/peer" "$work/large" "$encoding";then exit 1;fi
     exec 7>&-;[ ! -s "$work/rejected" ]
 done
-printf 'PASS: TCP send vectors, null/max frames, IPC boundaries and wrong-peer/oversize rejection across both address families\n'
+done
+exec 7>"$work/rejected"
+if tcp_frame_send "$work/peer" "$work/body" invalid;then exit 1;fi
+exec 7>&-;[ ! -s "$work/rejected" ]
+printf 'PASS: native/packet TCP send vectors, null/max frames, IPC boundaries and wrong-peer/oversize rejection across both address families\n'

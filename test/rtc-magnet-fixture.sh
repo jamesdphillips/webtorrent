@@ -20,6 +20,8 @@ mkdir "$base/runtime" "$base/tracker" "$base/seed" "$base/seed/peers" "$base/cli
 for file in "$LIB_DIR/rtc/"*.sh "$LIB_DIR/rtc/"*.awk;do ln -s "$file" "$base/runtime/${file##*/}";done
 rm "$base/runtime/browser-local.sh"
 cp "$project/test/rtc-loopback-local.sh" "$base/runtime/browser-local.sh"
+if [ "${RTC_ICE_TCP-no}" = yes ];then cp "$project/test/rtc-tcp-local.sh" "$base/runtime/browser-local.sh";fi
+if [ "${RTC_ICE_MIXED-no}" = yes ];then cp "$project/test/rtc-mixed-local.sh" "$base/runtime/browser-local.sh";fi
 if [ -n "${RTC_MAX_MESSAGE-}" ];then
     case $RTC_MAX_MESSAGE in *[!0-9]*) exit 2;;esac
     rm "$base/runtime/browser-description.sh"

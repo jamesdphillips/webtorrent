@@ -1,0 +1,17 @@
+set -eu
+cd "$(dirname "$0")/.."
+for runner in dash /bin/sh;do
+ "$runner" test/ice-tcp/check.sh
+ "$runner" test/ice-tcp/loss-check.sh
+ "$runner" test/tcp-sdp.sh
+ "$runner" test/tcp-restart-staging.sh
+ host=127.0.0.1;[ "$runner" != /bin/sh ]||host=::1
+ TCP_AGENT_NATIVE=yes TCP_OWNER_HOST=$host ICE_PEER_SHELL=$runner "$runner" test/ice-tcp/agent.sh
+ TCP_OWNER_HOST=$host ICE_PEER_SHELL=$runner "$runner" test/tcp-owner-native.sh
+ for mode in terminate expiry;do
+  TCP_CANCEL_MODE=$mode TCP_OWNER_HOST=$host ICE_PEER_SHELL=$runner "$runner" test/tcp-owner-cancel.sh
+ done
+ RTC_METADATA_SHELL=$runner "$runner" test/rtc-mixed-restart-download.sh
+done
+RTC_TCP_HOST=::1 RTC_METADATA_SHELL=/bin/sh /bin/sh test/rtc-tcp-restart-download.sh
+dash test/rtc-tcp-isolation.sh

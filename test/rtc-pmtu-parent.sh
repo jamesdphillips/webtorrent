@@ -43,4 +43,8 @@ browser_pmtu_route 6:00000000000000000000000000000001:1000:0 ::1
 printf '%s 7 9 1200\n' "$pmtu_epoch" >"$root/pmtu.probe"
 wire_id=9;wire_bytes=1237;browser_pmtu_wire
 last=$(tail -1 "$root/events");[ "$last" = "pmtu-wire 5 $pmtu_epoch 7 1285 1" ]
+browser_pmtu_route 4:7f000001:1000:0 127.0.0.1 4:7f000001:1001:0 7
+[ "$pmtu_mode:$pmtu_df:$pmtu_min:$pmtu_base:$pmtu_max" = direct-tcp:0:4096:4096:4096 ]
+browser_pmtu_tick
+[ "$(tail -1 "$root/events")" = 'pmtu-off 5' ]
 printf 'PASS: route budget, path epochs, pause invalidation, exact probe-only DF, IPv4/IPv6 sizes, stale records and relay fallback\n'
