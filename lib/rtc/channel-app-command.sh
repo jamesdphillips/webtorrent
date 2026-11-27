@@ -1,5 +1,5 @@
 channel_application_step() {
-	[ -f "$root/commands/$application_request" ] || return 0
+	[ -f "$root/commands/$application_request" ]||return 0
 	mv "$root/commands/$application_request" "$root/command"
 	read -r application_verb application_sid application_a application_b < "$root/command"
 	case $application_verb in

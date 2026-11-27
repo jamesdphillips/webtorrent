@@ -855,3 +855,5 @@ DTLS record-order prototype,2026-11-27: original65106 terminal0; both-shell125 c
 SCTP DATA-budget wiring,2026-11-27: original15469 and81204 terminal0; same-path shrink preserves outstanding bytes and adjusts new fragment sizes before scheduler charge. Native default-size transfers pass both formats; they do not prove live PMTU discovery. Prior reactor reset/reuse session82884 terminal0, both shells/formats, with no browser claim.
 
 Live DTLS message mapping,2026-11-27: original90975,93155,90582 terminal0; extended rejection checks terminal0 in both shells. Native metadata47/46 and payload67/66 mapped/emitted messages match in both framing modes, including circular-slot reuse. Source hashes and client-state cleanup limits are explicit. Probe DF marking, measured full-IP reports and ACK confirmation remain open.
+
+Shell operator whitespace,2026-11-27: original49069 terminal0 after34676 terminal1 from denied ps. Both-shell regressions pass; source drops522706 to519716, interfaces4730 and C8191 unchanged. Token guards, dash syntax and whitespace-insensitive diff agree. Separate PMTU runtime prototype tests are not claimed by this formatting record.

@@ -1,6 +1,6 @@
 stop_children() {
 	for child do
-		[ -z "$child" ] || { kill "$child" 2>/dev/null || :; wait "$child" 2>/dev/null || :; }
+		[ -z "$child" ]||{ kill "$child" 2>/dev/null||:; wait "$child" 2>/dev/null||:; }
 	done
 }
 watch_parent() {
@@ -11,7 +11,7 @@ watch_parent() {
 	trap 'exit 143' INT HUP TERM
 	while kill -0 "$watch_pid" 2>/dev/null;do
 		sleep .25 & watch_sleep=$!
-		wait "$watch_sleep" || exit
+		wait "$watch_sleep"||exit
 		watch_sleep=
 	done
 	stop_children "$@"

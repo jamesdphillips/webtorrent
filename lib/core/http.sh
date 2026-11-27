@@ -5,7 +5,7 @@ fetch_file() {
 		--max-time "${4-0}" \
 		--continue-at "${5-0}" --max-filesize "$2" --output "$3" -- "$1" & fetch_child=$!
 	fetch_status=0
-	wait "$fetch_child" || fetch_status=$?
+	wait "$fetch_child"||fetch_status=$?
 	fetch_child=
 	return "$fetch_status"
 }

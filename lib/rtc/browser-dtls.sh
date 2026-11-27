@@ -29,26 +29,26 @@ browser_dtls_open() {
 	"$root/client" "$@" \
 		< "$root/app.in" > "$root/app.out" 3< "$root/identity.p12" 4< "$root/fingerprint" 5>"$root/dtls-info" 6>&- & client=$!
 	(exec 5>&- 6>&-;watch_parent "$$" "$client") & dtls_guard=$!
-	[ "${CHANNEL_DTLS_CLIENT-yes}" != no ] || browser_server_bind
+	[ "${CHANNEL_DTLS_CLIENT-yes}" != no ]||browser_server_bind
 	channel= channel_guard=
-	[ "${CHANNEL_WAIT_DTLS-no}" = yes ] || channel_open
+	[ "${CHANNEL_WAIT_DTLS-no}" = yes ]||channel_open
 	printf '%s\n' "$client" "$dtls_guard" "$proxy" "$channel" "$channel_guard" > "$root/dtls-actors"
 	probe_signal=$root
 	: > "$root/dtls-started"
 }
 browser_dtls_in() {
 	read -r dtls_base < "$root/dtls-base"
-	[ "$1" = "$dtls_base" ] && [ -f "$root/proxy-peer" ] || return 0
-	udp_same_peer "$udp_dir/from" "$root/dtls-remote" || return 0
+	[ "$1" = "$dtls_base" ]&&[ -f "$root/proxy-peer" ]||return 0
+	udp_same_peer "$udp_dir/from" "$root/dtls-remote"||return 0
 	first=$(od -An -N1 -tu1 "$udp_dir/body")
-	[ "$first" -ge 20 ] && [ "$first" -le 63 ] || return 0
-	[ -f "$root/dtls-in-first" ] || cp "$udp_dir/body" "$root/dtls-in-first"
+	[ "$first" -ge 20 ]&&[ "$first" -le 63 ]||return 0
+	[ -f "$root/dtls-in-first" ]||cp "$udp_dir/body" "$root/dtls-in-first"
 	browser_proxy_send "$root/proxy-peer" "$udp_dir/body"
 }
 browser_dtls_update() {
 	read -r dtls_base < "$root/dtls-base"
 	ice_route "$2" "$root/dtls-next"
-	if [ "$1" != "$dtls_base" ] || ! cmp -s "$root/dtls-next" "$root/dtls-remote";then
+	if [ "$1" != "$dtls_base" ]||! cmp -s "$root/dtls-next" "$root/dtls-remote";then
 		mv "$root/dtls-next" "$root/dtls-remote"
 		printf '%s\n' "$1" > "$root/dtls-base"
 		printf '%s %s\n' "$1" "$2" >> "$root/path-updates"
@@ -56,14 +56,14 @@ browser_dtls_update() {
 }
 browser_dtls_tick() {
 	if ! kill -0 "$client" 2>/dev/null;then
-		result=0;wait "$client" || result=$?;client=
+		result=0;wait "$client"||result=$?;client=
 		printf '%s\n' "$result" > "$root/client.status";return 1
 	fi
 	browser_proxy_tick
 	if [ -z "$channel" ];then
-		[ "$(wc -c <"$root/app.out")" -ge 4 ] || return 0
+		[ "$(wc -c <"$root/app.out")" -ge 4 ]||return 0
 		marker=$(dd if="$root/app.out" bs=4 count=1 2>/dev/null | od -An -v -tx1 | tr -d ' \n')
-		[ "$marker" = ffffffff ] || return 1
+		[ "$marker" = ffffffff ]||return 1
 		channel_open
 		channel_offset=4
 		printf '%s\n' "$(transport_now "$udp_binary")" >"$root/dtls-ready"
@@ -72,7 +72,7 @@ browser_dtls_tick() {
 	channel_tick
 	if [ "${CHANNEL_APP_MODE-general}" = general ];then
 		channel_application_step
-		if [ ! -f "$root/channel-established" ] && awk '$7=="ESTABLISHED"{ok=1}END{exit !ok}' "$root/channel.stats";then : > "$root/channel-established";fi
+		if [ ! -f "$root/channel-established" ]&&awk '$7=="ESTABLISHED"{ok=1}END{exit !ok}' "$root/channel.stats";then : > "$root/channel-established";fi
 		browser_dtls_drain
 	fi
 }

@@ -1,7 +1,7 @@
 turn_base_record() {
-	read -r relay_endpoint <"$turn_dir/relay" || return 1
-	read -r mapped_endpoint <"$turn_dir/mapped" || return 1
-	cp "$turn_dir/relay" "$base/endpoint" || return 1
+	read -r relay_endpoint <"$turn_dir/relay"||return 1
+	read -r mapped_endpoint <"$turn_dir/mapped"||return 1
+	cp "$turn_dir/relay" "$base/endpoint"||return 1
 	record_foundation=$(printf '%s %s\n' "$host" "$server_endpoint" | shasum -a 256 | cut -c1-24) || return 1
 	printf '%s\n%s\n' "$relay_endpoint" "$mapped_endpoint" | awk -F: -v priority="$((preference*256+255))" -v foundation="T$record_foundation" '
     function byte(hex,at){return (index("0123456789abcdef",substr(hex,at,1))-1)*16+index("0123456789abcdef",substr(hex,at+1,1))-1}

@@ -9,22 +9,22 @@ case ${BROWSER_REVERSE_RECEIVE-no} in
 	*) exit 1 ;;
 esac
 deadline=$(($(transport_now "$udp_binary")+180000))
-[ "${BROWSER_DTLS:-no}" != yes ] || . "$ICE_ROOT/browser-dtls.sh"
+[ "${BROWSER_DTLS:-no}" != yes ]||. "$ICE_ROOT/browser-dtls.sh"
 restart_state=idle
 if [ "${BROWSER_DTLS-no}" = yes ];then . "$ICE_ROOT/browser-restart.sh";browser_restart_open;fi
 while [ ! -f "$root/stop" ];do
-	if [ "${BROWSER_DTLS-no}" = yes ] && browser_closed_wait;then break;fi
-	if [ "${CHANNEL_APP_MODE-probe}" != general ] || [ ! -f "$root/channel-established" ];then
+	if [ "${BROWSER_DTLS-no}" = yes ]&&browser_closed_wait;then break;fi
+	if [ "${CHANNEL_APP_MODE-probe}" != general ]||[ ! -f "$root/channel-established" ];then
 		[ "$(transport_now "$udp_binary")" -lt "$deadline" ]
 	fi
-	[ "${BROWSER_DTLS-no}" != yes ] || browser_restart_tick
+	[ "${BROWSER_DTLS-no}" != yes ]||browser_restart_tick
 	for child in $jobs;do
 		if ! kill -0 "$child" 2>/dev/null;then
-			if [ "${BROWSER_DTLS-no}" = yes ] && browser_restart_child_gone "$child";then continue;fi
-			[ "${BROWSER_DTLS-no}" = yes ] && browser_closed_wait || exit 1;break
+			if [ "${BROWSER_DTLS-no}" = yes ]&&browser_restart_child_gone "$child";then continue;fi
+			[ "${BROWSER_DTLS-no}" = yes ]&&browser_closed_wait||exit 1;break
 		fi
 	done
-	[ ! -f "$root/stop" ] || break
+	[ ! -f "$root/stop" ]||break
 	while read -r id local_endpoint ignored ignored;do
 		browser_receive_base
 	done < "$root/receive-bases"
@@ -34,14 +34,14 @@ while [ ! -f "$root/stop" ];do
 	ice_multi_send
 	ice_event status;[ "$event" = STATUS ]
 	if [ "$token" = Failed ];then
-		[ "${restart_previous-no}" = yes ] || exit 1
-		[ "$restart_state" != checking ] || browser_restart_fail checks
+		[ "${restart_previous-no}" = yes ]||exit 1
+		[ "$restart_state" != checking ]||browser_restart_fail checks
 	fi
 	if [ "$token" = Completed ];then
 		ice_event selected 1 1;[ "$event" = PATH ];printf '%s %s\n' "$token" "$payload" > "$root/selected"
 		selected_local=$token;selected_remote=$payload
 		if [ "${BROWSER_CONSENT-yes}" = yes ];then
-			if [ "$restart_state" = checking ] || [ ! -f "$root/consent-started" ];then consent_open;fi
+			if [ "$restart_state" = checking ]||[ ! -f "$root/consent-started" ];then consent_open;fi
 		fi
 		if [ "${BROWSER_DTLS:-no}" = yes ];then
 			if [ "$restart_state" = checking ];then browser_restart_commit
@@ -49,11 +49,11 @@ while [ ! -f "$root/stop" ];do
 			else browser_dtls_open "$selected_local" "$selected_remote";fi
 		fi
 	fi
-	if [ -f "$root/consent-started" ] && [ ! -f "$root/restart-data-paused" ];then
-		status=0;consent_tick || status=$?
+	if [ -f "$root/consent-started" ]&&[ ! -f "$root/restart-data-paused" ];then
+		status=0;consent_tick||status=$?
 		browser_consent_result "$status"
 	fi
-	[ ! -f "$root/dtls-started" ] || browser_dtls_tick
+	[ ! -f "$root/dtls-started" ]||browser_dtls_tick
 	sleep .01
 done
 [ -s "$root/selected" ]

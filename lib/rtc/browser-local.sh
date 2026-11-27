@@ -24,19 +24,19 @@ browser_local_open() {
 	while read -r id child foundation mode;do
 		until [ -f "$root/base$id/ready" ];do
 			if ! kill -0 "$child" 2>/dev/null;then
-				[ "$mode" = relay ] || return 1
-				wait "$child" || :
+				[ "$mode" = relay ]||return 1
+				wait "$child"||:
 			elif [ "$(transport_now "$udp_binary")" -ge "$gather_deadline" ];then
-				[ "$mode" = relay ] || return 1
+				[ "$mode" = relay ]||return 1
 				stop_children "$child"
 			else sleep .025;continue;fi
-				next_jobs=;for job in $jobs;do [ "$job" = "$child" ] || next_jobs="$next_jobs $job";done;jobs=$next_jobs
+				next_jobs=;for job in $jobs;do [ "$job" = "$child" ]||next_jobs="$next_jobs $job";done;jobs=$next_jobs
 				printf '%s\n' "$id" >>"$root/turn-unavailable"
 			continue 2
 		done
-		read -r endpoint < "$root/base$id/endpoint" || return 1
-		read -r candidate component ignored priority ignored < "$root/base$id/host/candidate" || return 1
+		read -r endpoint < "$root/base$id/endpoint"||return 1
+		read -r candidate component ignored priority ignored < "$root/base$id/host/candidate"||return 1
 		foundation=${candidate#candidate:}
-		printf '%s %s %s %s\n' "$id" "$endpoint" "$priority" "$foundation" >> "$root/bases" || return 1
+		printf '%s %s %s %s\n' "$id" "$endpoint" "$priority" "$foundation" >> "$root/bases"||return 1
 	done <"$root/base-jobs"
 }

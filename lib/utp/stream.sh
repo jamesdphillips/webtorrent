@@ -8,13 +8,13 @@ utp_stream() (
 utp_stream_exec() {
 	set -eu
 	LC_ALL=C;export LC_ALL
-	[ "$#" -eq 5 ] || exit 1
+	[ "$#" -eq 5 ]||exit 1
 	umask 077
 	utp_root=$1;utp_role=$2;utp_host=$3;utp_port=$4;udp_binary=$5
 	case $utp_role in connect|listen) ;; *) exit 1 ;; esac
 	case $utp_port in ''|*[!0-9]*|????????*) exit 1 ;; esac
-	[ "$utp_port" -le 65535 ] || exit 1
-	if [ "$utp_role" = connect ];then [ "$utp_port" -gt 0 ] || exit 1;fi
+	[ "$utp_port" -le 65535 ]||exit 1
+	if [ "$utp_role" = connect ];then [ "$utp_port" -gt 0 ]||exit 1;fi
 	mkdir "$utp_root"
 	utp_reader=;utp_writer=;utp_watcher=;udp_reader=;udp_pid=;utp_linger=
 	utp_have_input=0;utp_want_finish=0;utp_can_drain=0
@@ -41,20 +41,20 @@ utp_stream_exec() {
 		utp_stage
 		[ "$((utp_now-utp_activity))" -lt 120000 ]
 		case $utp_phase in listen|syn-sent) [ "$((utp_now-utp_started))" -lt 30000 ] ;; esac
-		kill -0 "$utp_reader" 2>/dev/null || [ -f "$utp_root/input-eof" ]
-		kill -0 "$utp_writer" 2>/dev/null || [ -f "$utp_root/output-done" ]
+		kill -0 "$utp_reader" 2>/dev/null||[ -f "$utp_root/input-eof" ]
+		kill -0 "$utp_writer" 2>/dev/null||[ -f "$utp_root/output-done" ]
 		kill -0 "$utp_watcher" 2>/dev/null
-		if [ "$utp_eof" -eq 1 ] && [ "$utp_ready" -eq 0 ] && [ ! -f "$utp_root/delivery" ];then
+		if [ "$utp_eof" -eq 1 ]&&[ "$utp_ready" -eq 0 ]&&[ ! -f "$utp_root/delivery" ];then
 			if [ ! -f "$utp_root/remote-eof" ];then : > "$utp_root/remote-eof";printf '\n' >&9;fi
-			if [ "$utp_fin" -eq 1 ] && [ "$utp_pending" -eq 0 ];then
-				[ -n "$utp_linger" ] || utp_linger=$((utp_now+2*utp_rto+1000))
-				[ "$utp_now" -lt "$utp_linger" ] || break
+			if [ "$utp_fin" -eq 1 ]&&[ "$utp_pending" -eq 0 ];then
+				[ -n "$utp_linger" ]||utp_linger=$((utp_now+2*utp_rto+1000))
+				[ "$utp_now" -lt "$utp_linger" ]||break
 			fi
 		fi
 		utp_batch=0;utp_wait=25
 		while [ "$utp_batch" -lt 16 ];do
 		udp_timeout "$utp_wait"
-		utp_status=0;udp_receive || utp_status=$?
+		utp_status=0;udp_receive||utp_status=$?
 		if [ "$utp_status" -eq 0 ];then
 			od -An -v -tu1 "$udp_dir/body" > "$utp_root/bytes"
 			if [ -f "$udp_dir/to" ];then

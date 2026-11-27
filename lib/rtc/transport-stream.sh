@@ -1,6 +1,6 @@
 transport_alive() {
-	kill -0 "$1" 2>/dev/null && return 0
-	component_status=0;wait "$1" || component_status=$?
+	kill -0 "$1" 2>/dev/null&&return 0
+	component_status=0;wait "$1"||component_status=$?
 	printf '%s %s\n' "$2" "$component_status" >"$root/component.status"
 	return 1
 }
@@ -10,11 +10,11 @@ transport_pipes_open() {
 }
 transport_setup_tick() {
 	setup_now=$(transport_now "$root/udp") || return 1
-	[ "$setup_now" -lt "$deadline" ] || return 1
-	if [ "$phase" = answer ] && [ "${BROWSER_SIGNAL_ROLE-answer}" = offer ] && [ -f "$root/offer-ready" ];then
+	[ "$setup_now" -lt "$deadline" ]||return 1
+	if [ "$phase" = answer ]&&[ "${BROWSER_SIGNAL_ROLE-answer}" = offer ]&&[ -f "$root/offer-ready" ];then
 		phase=remote-answer;deadline=$((setup_now+50000))
 	fi
-	if { [ "$phase" = answer ] || [ "$phase" = remote-answer ]; } && [ -f "$root/answer-ready" ];then
+	if { [ "$phase" = answer ]||[ "$phase" = remote-answer ]; }&&[ -f "$root/answer-ready" ];then
 		phase=channel;deadline=$((setup_now+180000))
 	fi
 	[ "$setup_now" -lt "$deadline" ]
@@ -28,7 +28,7 @@ transport_stream_start() {
 transport_stream_release() {
 	close_mode=$1;close_limit=${WT_TRANSPORT_CLOSE_MS-300000}
 	case $close_limit in ''|*[!0-9]*|???????*) return 1;;esac
-	[ "$close_limit" -gt 0 ] && [ "$close_limit" -le 300000 ] || return 1
+	[ "$close_limit" -gt 0 ]&&[ "$close_limit" -le 300000 ]||return 1
 	case $close_mode in local|remote) ;;*) return 1;;esac
 	phase=draining
 	exec 3>&-
@@ -38,14 +38,14 @@ transport_stream_release() {
 	fi
 	close_deadline=$(($(transport_now "$root/udp")+close_limit))
 	until [ -f "$root/stream/shutdown-complete" ];do
-		[ "$(transport_now "$root/udp")" -lt "$close_deadline" ] || { : >"$root/release-timeout";return 1; }
-		transport_alive "$stream" stream || return 1
-		transport_alive "$browser" browser || return 1
-		[ ! -f "$root/stream/input-drained" ] || phase=shutdown
+		[ "$(transport_now "$root/udp")" -lt "$close_deadline" ]||{ : >"$root/release-timeout";return 1; }
+		transport_alive "$stream" stream||return 1
+		transport_alive "$browser" browser||return 1
+		[ ! -f "$root/stream/input-drained" ]||phase=shutdown
 		sleep .01
 	done
 	phase=stream-stop
-	: >"$root/stream/stop";wait "$stream" || return 1;stream=
+	: >"$root/stream/stop";wait "$stream"||return 1;stream=
 	stop_children "$drain";drain=
 	exec 4<&-
 	[ ! -f "$root/stream/input-abandoned" ]

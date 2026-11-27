@@ -12,12 +12,12 @@ while frame_read "$WS_WORK/rx";do
 		done
 	fi
 	if [ "${WT_CLOCK-no}" = yes ];then printf 'time %s\n' "$(transport_now "$WS_WORK/pipe")";fi
-	[ "${WT_HANDLER-}" != peer-receive.awk ] || cat "$WS_WORK/rx/pending"
+	[ "${WT_HANDLER-}" != peer-receive.awk ]||cat "$WS_WORK/rx/pending"
 	od -An -v -tu1 "$WS_WORK/rx/payload"
 done |
 {
 set --
-[ "${WT_HANDLER-}" != peer-receive.awk ] || set -- -f "$WS_ROOT/peer-outgoing.awk"
+[ "${WT_HANDLER-}" != peer-receive.awk ]||set -- -f "$WS_ROOT/peer-outgoing.awk"
 awk -f "$LIB_DIR/core/bytes.awk" -f "$LIB_DIR/core/utf8.awk" -f "$WS_ROOT/state.awk" \
 	-f "$WS_ROOT/receive.awk" -f "$WS_ROOT/event.awk" -f "$WS_ROOT/upgrade.awk" \
 	-f "$JSON_ROOT/parse.awk" -f "$JSON_ROOT/string.awk" -f "$JSON_ROOT/quote.awk" \

@@ -3,8 +3,8 @@ ice_event() {
 	printf '%s\n' "$*" >&5
 	attempts=0
 	until [ -s "$root/ready" ];do
-		attempts=$((attempts+1));[ "$attempts" -lt 500 ] || return 1
-		kill -0 "$agent" || return 1
+		attempts=$((attempts+1));[ "$attempts" -lt 500 ]||return 1
+		kill -0 "$agent"||return 1
 		sleep .01
 	done
 	read -r event token payload < "$root/output"

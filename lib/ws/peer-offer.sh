@@ -4,25 +4,25 @@ peer_signal_decode() {
         END{if(NR!=1)exit 1}' "$1"
 }
 peer_offer_due() {
-	[ "${WT_NATIVE_OFFERS-no}" = yes ] || return 1
-	[ ! -f "$work/offered$peer_slot" ] || [ "$(cat "$work/offered$peer_slot")" != "$peer_offer_epoch" ]
+	[ "${WT_NATIVE_OFFERS-no}" = yes ]||return 1
+	[ ! -f "$work/offered$peer_slot" ]||[ "$(cat "$work/offered$peer_slot")" != "$peer_offer_epoch" ]
 }
 peer_offer_answer_clear() {
 	for peer_suffix in json peer id sdp;do rm -f "$work/outgoing$peer_slot.$peer_suffix";done
 	rm -f "$work/outgoing$peer_slot.ready"
 }
 peer_offer_clear() {
-	printf '%s\n' '- -' >"$work/outgoing$peer_slot.pending.next" &&
-		mv "$work/outgoing$peer_slot.pending.next" "$work/outgoing$peer_slot.pending" || return 1
+	printf '%s\n' '- -' >"$work/outgoing$peer_slot.pending.next"&&
+		mv "$work/outgoing$peer_slot.pending.next" "$work/outgoing$peer_slot.pending"||return 1
 	peer_offer_answer_clear
 	rm -f "$work/outgoing$peer_slot.offer"
 }
 peer_offer_publish() {
-	[ ! -f "$path/release" ] || return 0
-	[ -f "$path/offer-ready" ] && [ ! -f "$path/offer-announced" ] || return 0
+	[ ! -f "$path/release" ]||return 0
+	[ -f "$path/offer-ready" ]&&[ ! -f "$path/offer-announced" ]||return 0
 	peer_offer_id=$(openssl rand -hex 20) || return 1
 	case $peer_offer_id in *[!0-9a-f]*) return 1;;esac
-	[ "${#peer_offer_id}" -eq 40 ] || return 1
+	[ "${#peer_offer_id}" -eq 40 ]||return 1
 	peer_offer_now=$(transport_now "$work/pipe") || return 1
 	peer_offer_answer_clear
 	printf '%s\n' "$peer_offer_id" >"$path/offer-id"
@@ -35,16 +35,16 @@ peer_offer_publish() {
 	: >"$path/offer-announced"
 }
 peer_offer_answer() {
-	[ -f "$path/offer-announced" ] && [ -s "$work/outgoing$peer_slot.ready" ] && [ ! -f "$path/answered" ] || return 0
-	read -r peer_answer_id <"$work/outgoing$peer_slot.id" || return 1
-	read -r peer_offer_id <"$path/offer-id" || return 1
+	[ -f "$path/offer-announced" ]&&[ -s "$work/outgoing$peer_slot.ready" ]&&[ ! -f "$path/answered" ]||return 0
+	read -r peer_answer_id <"$work/outgoing$peer_slot.id"||return 1
+	read -r peer_offer_id <"$path/offer-id"||return 1
 	if [ "$peer_answer_id" != "$peer_offer_id" ];then
 		: >"$path/stale-answer";peer_offer_answer_clear;return
 	fi
-	read -r peer_answer_peer <"$work/outgoing$peer_slot.peer" || return 1
+	read -r peer_answer_peer <"$work/outgoing$peer_slot.peer"||return 1
 	case $peer_answer_peer in *[!0-9a-f]*) return 1;;esac
-	[ "${#peer_answer_peer}" -eq 40 ] && [ "$peer_answer_peer" != "${WT_PEER-}" ] || return 1
-	peer_signal_decode "$work/outgoing$peer_slot.sdp" >"$path/answer.next" || return 1
+	[ "${#peer_answer_peer}" -eq 40 ]&&[ "$peer_answer_peer" != "${WT_PEER-}" ]||return 1
+	peer_signal_decode "$work/outgoing$peer_slot.sdp" >"$path/answer.next"||return 1
 	mv "$path/answer.next" "$path/answer.sdp"
 	printf '%s\n' "$peer_answer_peer" >"$path/peer-id"
 	: >"$path/remote-answer-ready";: >"$path/answered"

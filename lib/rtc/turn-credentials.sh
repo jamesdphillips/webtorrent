@@ -1,5 +1,5 @@
 turn_apply_challenge() {
-	turn_awk -f "$ICE_ROOT/turn-challenge.awk" "$turn_dir/fields" >"$turn_dir/challenge" || return 1
+	turn_awk -f "$ICE_ROOT/turn-challenge.awk" "$turn_dir/fields" >"$turn_dir/challenge"||return 1
 	next_selection= next_anonymous=0 next_algorithms= next_realm= next_nonce=
 	while read -r field value;do
 		case $field in
@@ -7,16 +7,16 @@ turn_apply_challenge() {
 			ALGORITHMS) next_algorithms=$value;;REALM) next_realm=$value;;NONCE) next_nonce=$value;;
 		esac
 	done <"$turn_dir/challenge"
-	[ "${turn_selection-}" != 2 ] || [ "$next_selection" = 2 ] || return 1
-	[ "${turn_anonymous-0}" != 1 ] || [ "$next_anonymous" = 1 ] || return 1
-	[ -z "${turn_realm-}" ] || [ "$turn_realm" = "$next_realm" ] || return 1
-	[ "${turn_nonce-}" != "$next_nonce" ] || return 1
+	[ "${turn_selection-}" != 2 ]||[ "$next_selection" = 2 ]||return 1
+	[ "${turn_anonymous-0}" != 1 ]||[ "$next_anonymous" = 1 ]||return 1
+	[ -z "${turn_realm-}" ]||[ "$turn_realm" = "$next_realm" ]||return 1
+	[ "${turn_nonce-}" != "$next_nonce" ]||return 1
 	turn_realm=$next_realm;turn_nonce=$next_nonce;turn_selection=$next_selection;turn_anonymous=$next_anonymous
-	cat "$turn_credentials/username" >"$turn_dir/user-realm" && printf ':' >>"$turn_dir/user-realm" || return 1
-	printf '%s\n' "$turn_realm" | turn_unhex >>"$turn_dir/user-realm" || return 1
-	cat "$turn_dir/user-realm" >"$turn_dir/key-input" && printf ':' >>"$turn_dir/key-input" && \
-		cat "$turn_credentials/password" >>"$turn_dir/key-input" || return 1
-	hash=md5;[ "$turn_selection" != 2 ] || hash=sha256
+	cat "$turn_credentials/username" >"$turn_dir/user-realm"&&printf ':' >>"$turn_dir/user-realm"||return 1
+	printf '%s\n' "$turn_realm" | turn_unhex >>"$turn_dir/user-realm"||return 1
+	cat "$turn_dir/user-realm" >"$turn_dir/key-input"&&printf ':' >>"$turn_dir/key-input"&&\
+		cat "$turn_credentials/password" >>"$turn_dir/key-input"||return 1
+	hash=md5;[ "$turn_selection" != 2 ]||hash=sha256
 	if ! openssl dgst "-$hash" -binary "$turn_dir/key-input" >"$turn_dir/key";then rm -f "$turn_dir/key-input";return 1;fi
 	rm -f "$turn_dir/key-input"
 	turn_keyhex=$(turn_hex "$turn_dir/key") || return 1
@@ -25,7 +25,7 @@ turn_apply_challenge() {
 	turn_user=$(turn_hex "$turn_credentials/username") || return 1
 	turn_username_type=6
 	if [ "$turn_anonymous" = 1 ];then
-		openssl dgst -sha256 -binary "$turn_dir/user-realm" >"$turn_dir/userhash" || return 1
+		openssl dgst -sha256 -binary "$turn_dir/user-realm" >"$turn_dir/userhash"||return 1
 		turn_user=$(turn_hex "$turn_dir/userhash") || return 1;turn_username_type=30
 	fi
 	{

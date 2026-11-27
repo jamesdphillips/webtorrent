@@ -6,7 +6,7 @@ utp_input() {
 	while :;do
 		dd bs=1000 count=1 <&6 > "$utp_root/input-next" 2>/dev/null & utp_read_child=$!
 		printf '%s\n' "$utp_read_child" > "$utp_root/input-pid"
-		wait "$utp_read_child" || exit 1
+		wait "$utp_read_child"||exit 1
 		utp_read_child=
 		rm -f "$utp_root/input-pid"
 		if [ ! -s "$utp_root/input-next" ];then : > "$utp_root/input-eof";return;fi
@@ -22,7 +22,7 @@ utp_output() {
 		IFS= read -r utp_delivery <&9
 		if [ -f "$utp_root/delivery" ];then
 			cat "$utp_root/delivery" & utp_write_child=$!
-			wait "$utp_write_child" || exit 1
+			wait "$utp_write_child"||exit 1
 			utp_write_child=
 			rm "$utp_root/delivery"
 		elif [ -f "$utp_root/remote-eof" ];then : > "$utp_root/output-done";return
@@ -32,18 +32,18 @@ utp_output() {
 utp_stage() {
 	utp_have_input=0;utp_want_finish=0;utp_can_drain=0
 	if [ -f "$utp_root/input" ];then
-		od -An -v -tu1 "$utp_root/input" > "$utp_root/bytes" || return 1
+		od -An -v -tu1 "$utp_root/input" > "$utp_root/bytes"||return 1
 		utp_have_input=1
-	elif [ -f "$utp_root/input-eof" ] && [ "$utp_fin" -eq 0 ];then utp_want_finish=1
+	elif [ -f "$utp_root/input-eof" ]&&[ "$utp_fin" -eq 0 ];then utp_want_finish=1
 	fi
-	[ -f "$utp_root/delivery" ] || utp_can_drain=1
-	utp_step tick || return 1
+	[ -f "$utp_root/delivery" ]||utp_can_drain=1
+	utp_step tick||return 1
 	if [ -s "$utp_root/queued" ];then
-		if [ -s "$utp_root/remaining" ];then mv "$utp_root/remaining" "$utp_root/input" || return 1
-		else rm "$utp_root/input" && printf '\n' >&5 || return 1;fi
+		if [ -s "$utp_root/remaining" ];then mv "$utp_root/remaining" "$utp_root/input"||return 1
+		else rm "$utp_root/input"&&printf '\n' >&5||return 1;fi
 	fi
 	if [ -f "$utp_root/delivery-next" ];then
-		mv "$utp_root/delivery-next" "$utp_root/delivery" && printf '\n' >&9 || return 1
+		mv "$utp_root/delivery-next" "$utp_root/delivery"&&printf '\n' >&9||return 1
 	fi
 }
 utp_stream_close() {
@@ -62,9 +62,9 @@ utp_step() {
 		-v have_input="$utp_have_input" -v want_finish="$utp_want_finish" -v can_drain="$utp_can_drain" \
 		-v receipt="${udp_received-0}" \
 		-v dir="$utp_root" -v saved="$utp_root/state-next" \
-		"$utp_root/state" "$utp_root/bytes" || return 1
-	mv "$utp_root/state-next" "$utp_root/state" || return 1
+		"$utp_root/state" "$utp_root/bytes"||return 1
+	mv "$utp_root/state-next" "$utp_root/state"||return 1
 	IFS=' ' read -r utp_phase utp_pending utp_fin utp_eof utp_ready utp_activity utp_rto < "$utp_root/status"
 	while IFS= read -r utp_seq;do rm -f "$utp_root/payload-$utp_seq";done < "$utp_root/release"
-	if [ -s "$utp_root/send" ] && [ -f "$udp_dir/to" ];then udp_send "$udp_dir/to" "$utp_root/send" || return 1;fi
+	if [ -s "$utp_root/send" ]&&[ -f "$udp_dir/to" ];then udp_send "$udp_dir/to" "$utp_root/send"||return 1;fi
 }

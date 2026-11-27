@@ -1,12 +1,12 @@
 . "$LIB_DIR/core/children.sh"
 ice_stop() {
-	[ -z "$1" ] || { kill -KILL "$1" 2>/dev/null || :;wait "$1" 2>/dev/null || :; }
+	[ -z "$1" ]||{ kill -KILL "$1" 2>/dev/null||:;wait "$1" 2>/dev/null||:; }
 }
 ice_io() {
 	"$@" <&6 & job=$!
-	echo "$job" > job || return 1
-	code=0;wait "$job" || code=$?
-	: > job || return 1
+	echo "$job" > job||return 1
+	code=0;wait "$job"||code=$?
+	: > job||return 1
 	job=
 	return "$code"
 }
@@ -18,7 +18,7 @@ crypto_cleanup() {
 crypto_open() {
 	trap - 0
 	LC_ALL=C;export LC_ALL
-	[ "$1" -gt 1 ] && [ "$PPID" -gt 1 ] || exit 1
+	[ "$1" -gt 1 ]&&[ "$PPID" -gt 1 ]||exit 1
 	umask 077
 	tree=$(mktemp -d "${TMPDIR:-/tmp}/webtorrent-$2.XXXXXXXX") || exit 1
 	job= guard= parent_guard= keeper=
@@ -26,8 +26,8 @@ crypto_open() {
 	trap 'exit 143' INT HUP TERM
 	watch_parent "$1" "$$" & guard=$!
 	if [ "$1" != "$PPID" ];then watch_parent "$PPID" "$$" & parent_guard=$!;fi
-	CDPATH= cd "$tree" || exit 1
+	CDPATH= cd "$tree"||exit 1
 	tree=$PWD;exec 6<&0
-	: > job || exit 1
+	: > job||exit 1
 	(trap - 0;watch_parent "$$" "$guard" "$parent_guard";ice_stop "$(cat job)";rm -rf "$tree") & keeper=$!
 }

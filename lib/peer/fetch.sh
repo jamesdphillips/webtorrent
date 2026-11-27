@@ -19,9 +19,9 @@ peer_fetch_exec() {
 	trap 'exit 143' INT HUP TERM
 	trap ':' USR1
 	launcher=$(ps -o ppid= -p "$$" | tr -d '[:space:]')
-	[ "$launcher" -gt 1 ] || exit 1
+	[ "$launcher" -gt 1 ]||exit 1
 	while [ ! -f "$work/launched" ];do
-		[ -d "$work" ] && kill -0 "$launcher" 2>/dev/null || exit 1
+		[ -d "$work" ]&&kill -0 "$launcher" 2>/dev/null||exit 1
 		sleep .01
 	done
 	watch_parent "$launcher" "$$" & watcher=$!
@@ -31,7 +31,7 @@ peer_fetch_exec() {
 	seed_root=$pool_root
 	. "$LIB_DIR/pex/forward.sh"
 	for file in info-sha peer-id;do ln "$pool_root/$file" "$work/$file";done
-	[ ! -f "$pool_root/map" ] || ln "$pool_root/map" "$work/map"
+	[ ! -f "$pool_root/map" ]||ln "$pool_root/map" "$work/map"
 	piece_length=$(cat "$pool_root/piece-length")
 	num_pieces=$(wc -l < "$pool_root/hashes")
 	total=$(cat "$pool_root/total")
@@ -39,7 +39,7 @@ peer_fetch_exec() {
 	piece_store=$pool_root/pieces
 	peer_clock=$pool_root/now
 	dht=$pool_root/dht;dht_pid=$(cat "$pool_root/dht-pid")
-	if [ "$resume" = yes ];then . "$LIB_DIR/resume/store.sh";resume_open "$state" || exit 1;fi
+	if [ "$resume" = yes ];then . "$LIB_DIR/resume/store.sh";resume_open "$state"||exit 1;fi
 	pex_timer "$$" & peer_timer=$!
 	peer_transfer
 }

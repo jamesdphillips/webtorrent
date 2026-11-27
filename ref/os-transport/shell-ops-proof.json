@@ -1,0 +1,944 @@
+{
+  "date_utc": "2026-11-27T10:55:00.205799+00:00",
+  "base_revision": "544c182",
+  "source_before": 522706,
+  "source_after": 519716,
+  "bytes_saved": 2990,
+  "interfaces": 4730,
+  "c_bytes": 8191,
+  "files": [
+    {
+      "path": "src/cli.sh",
+      "saved": 46,
+      "before_sha256": "39b7f344067f89d802344d61af7d75da08fc85c3be7b49322203ae05df081d23",
+      "after_sha256": "4434d1e103c6f5ad8541603df3ef7c8234f620a314e6238727f7d67f996fdd4c",
+      "token_sha256": "4c9deb7c7a40638dae2c0d5cec015cb2edcf8636e139b424237a415c59f81683"
+    },
+    {
+      "path": "src/webtorrent.sh",
+      "saved": 2,
+      "before_sha256": "570c5d59a91bed97a71b1c5e45dc382c5242201e4a173838efa82719c0f72777",
+      "after_sha256": "142a153f15b95225986a0389f74c5e951d973cedbcf18b5b8c9434ef74c2efc9",
+      "token_sha256": "7af7ea9b1170bcbc41c55a82ecaf55b8b0f670bdca435caa0038da8b6ffb5a10"
+    },
+    {
+      "path": "src/build-transport.sh",
+      "saved": 4,
+      "before_sha256": "3fa47798089b0230350a5dd9b035e8a23a9b42f90c13f66e86da72a57ad39d95",
+      "after_sha256": "3a761ede4753802cb0756cc28f47ad9c7ee5f23a4a513517f91bbf0db3f6fe0d",
+      "token_sha256": "c943e00dd6941820b41cd95dcfa9c1d5cc301fe1dda5f570ffd18e46231b99e4"
+    },
+    {
+      "path": "src/reply-stun.sh",
+      "saved": 2,
+      "before_sha256": "54f5df11e319771bd13e90b5146d529a22e62eb48be42a192a9b46dd4356af5f",
+      "after_sha256": "7ce3458496e6238640d0bcbe3b0cb4440f142d1981e4c3fad90a21541743a567",
+      "token_sha256": "d0918e64323336c2de731ae36231e7458d1b76186ecfa7d2698af89860d99350"
+    },
+    {
+      "path": "src/build-datagram.sh",
+      "saved": 4,
+      "before_sha256": "3709490d92212c41ce491414c71565820b6b8244bfda75550243f88979cdc195",
+      "after_sha256": "9b1315c31dff7b0951c99eecdb090541940b68302a17d57418a2e4b8184fa547",
+      "token_sha256": "be93e2a497dfe9ea40f5162a37af27c000594e126b3ae3b5504b951313011415"
+    },
+    {
+      "path": "lib/pex/forward.sh",
+      "saved": 32,
+      "before_sha256": "8f5e5a244ed8dd38b5e6a8afc36ef6685d5997fa289a70665bbd8b3d24431b5f",
+      "after_sha256": "f3715c159ffb2d4291a815654897237cfcb88a359df0fe472fd79d23729657ad",
+      "token_sha256": "08ff33edecf74d3271713460b5f20c7bcc20c6f75b625c1d7f7b0633b1e2fc6f"
+    },
+    {
+      "path": "lib/pex/client.sh",
+      "saved": 26,
+      "before_sha256": "abd74aa9e201d726f457ef59999504245ca4a819d59131cd706ce5044794e670",
+      "after_sha256": "f40ffd5123bbc95102b348f2d874a186e5f05ff7a1de608047f6efb16a7db704",
+      "token_sha256": "d2fae3cb07f5a00c74ef7768f51f06a061bbed822094f8261a64567f421ed28c"
+    },
+    {
+      "path": "lib/core/work.sh",
+      "saved": 6,
+      "before_sha256": "0963b7689b9c1acc8f90de7fa528780023298f31d3a8c6584a063b290f1a6bab",
+      "after_sha256": "256dca608edffba15007c2cfce11b733015a8e6dc61257577e04d067f40a40af",
+      "token_sha256": "553f3a4ae6d6041254166933c391ce1f116a54d64516e46aef2852c098013006"
+    },
+    {
+      "path": "lib/core/frame.sh",
+      "saved": 20,
+      "before_sha256": "764e39a75e31de31505cb027d0bd92c6c5f8509bb970b77297e7a4f6cccf277d",
+      "after_sha256": "51849db0420b28b0a61b43167710cbf4fed32df6e9717d3da1d0557c33f7ecbb",
+      "token_sha256": "256d05936c5bd6bd49ff2b32f86fc110bf5031eab1153853f18edd0ef1103311"
+    },
+    {
+      "path": "lib/core/http.sh",
+      "saved": 2,
+      "before_sha256": "cc61cd66a643771924f22353521b031897dbf0f16cfc70b037d282a1d6b921ed",
+      "after_sha256": "8fa9edf34e1e73664d2e74ce63666f0b136bb58d62ced4e423ab8487aa40c2ea",
+      "token_sha256": "46b852a93290f45bcd87a54c614f5873683c131ef88267a845ab5e6df8f62373"
+    },
+    {
+      "path": "lib/core/children.sh",
+      "saved": 8,
+      "before_sha256": "8e3510901dec0ed7f52fcae7662f7d0f9b778e0479beed133528d2db133d8d91",
+      "after_sha256": "26e2868e935d2598f1eeff7fc13a402336baec8692922b70591403276562bfac",
+      "token_sha256": "32c64b0dd1299a61e49600c210ea3b123ea572934fa5a690fbdb14f0dd0ebba5"
+    },
+    {
+      "path": "lib/core/crypto-job.sh",
+      "saved": 20,
+      "before_sha256": "abaf85dbe0e8ceb9c399acdcb1b0e7893d7d9b14f270ab4f20e4b4e25bf251fb",
+      "after_sha256": "ca962df4fb917730e9157740430df724986b8a1cc1ac3318bae9b8241b11ae10",
+      "token_sha256": "f803cd223c2600c1d75cf705edd1a5941b2b1e42be07191ebd09bd46b70ab64d"
+    },
+    {
+      "path": "lib/native/cache-key.sh",
+      "saved": 26,
+      "before_sha256": "dfabdd7f705e51098c469c3e87b5236c1da9313f354bdb766c3d652caba84261",
+      "after_sha256": "5c2a9b8c7c8b3206f468ecf9f1d1f05242f26b44b31f9c19b439129f7263a21b",
+      "token_sha256": "3dce5219704c3440db94a3f58186a4bb1f5720ef981caed8b32a24adcfa7086b"
+    },
+    {
+      "path": "lib/native/datagram.sh",
+      "saved": 38,
+      "before_sha256": "52b63fd33005f7a9ffc875d0515bff6bf01406f2f5e3c3c535559c0635ee4485",
+      "after_sha256": "3e935d344e8af5615b99f38b3a262993eb71b78ba6d2e6bfbdf45c6cd9574efa",
+      "token_sha256": "46beb8e039ecccb5d21d3dfbc9fb1bb75467a48cdb55125922f9a97d799af5fe"
+    },
+    {
+      "path": "lib/native/build-transport.sh",
+      "saved": 14,
+      "before_sha256": "2a01afc0720b3dd91ac386fb20750adcf477888de04e384b96338a2f1d3a063a",
+      "after_sha256": "7821c3ab170cf4a062b10473fef5a8638c606c3887e5fe116bbdbcbd7b383be4",
+      "token_sha256": "bf7012136cd3d45a1b4138758f67ca9c4d7f496d9b0a4d392d481f1f5ec9b0dd"
+    },
+    {
+      "path": "lib/native/build-datagram.sh",
+      "saved": 14,
+      "before_sha256": "0a295dcfaf40e8d48b0790f77bc359e671797bab8e41b7cd23095c560aa1b760",
+      "after_sha256": "cb14d796403381c1bf3223ef8f589a8eb850ad5814b1536f5ac0abb47123b3aa",
+      "token_sha256": "4e578a1fb9a3f3b31a62a08c44de9f4b29f591925ccdd76081232b192feadd74"
+    },
+    {
+      "path": "lib/native/build.sh",
+      "saved": 6,
+      "before_sha256": "e3d1cdaefac40e437a8d02bea0141e883548c723b85f10136c2f459150819794",
+      "after_sha256": "09c843bec43b8bfcf0c99b488945991e6f65cc0a9b282709a6e49573996a0e37",
+      "token_sha256": "e73400a33e869ec95d8561eec4f761479201b8fad48bafe241bc28511e30ac40"
+    },
+    {
+      "path": "lib/native/cache.sh",
+      "saved": 42,
+      "before_sha256": "cbb7b48de42aa6380a48f198d7692eca13bb52f4e5ecd35075bd74344a6ecb40",
+      "after_sha256": "dcd0d6a1597febf07f206f8c5abf73c421b17d96e708a7d19ebf029bfb423f1c",
+      "token_sha256": "ede97e096143e810d3ff21171a1fc2394155f315e3d718477ece0a94ba82034e"
+    },
+    {
+      "path": "lib/dht/shared.sh",
+      "saved": 24,
+      "before_sha256": "b9038c6523b4f3f852da5d1aede9bc46813a52d219869d14ebd507862742a104",
+      "after_sha256": "1c3f2dfa6740f3c7a401f984481f592a26ebe3b6eb9067f2b4bf950cc8afafb4",
+      "token_sha256": "e7f162fbe53bb64a46b31c29505284d6935f9e9be8e4dab6b663420341201042"
+    },
+    {
+      "path": "lib/dht/worker.sh",
+      "saved": 36,
+      "before_sha256": "13c97ccf856b15d3d3ade632db106fdace383dc22aabdd8b742cce5658ea0b96",
+      "after_sha256": "bdf3572897e1eabf2486dd2199960be09bdc07aadce8e0317e6cdf40b1bedb41",
+      "token_sha256": "45c199850a305b80f3c13f87550f330313e5acfff36440f1b944febbc37edef3"
+    },
+    {
+      "path": "lib/dht/shared-worker.sh",
+      "saved": 22,
+      "before_sha256": "b1233a02bded9bf9861ff291007967857dbe9f99a2c6176d637b8fea272b6c79",
+      "after_sha256": "eddf129793ffa10a2c5b34686d458ef192f8c6cb142a7113cfe30c3d6f7bebc9",
+      "token_sha256": "4cfce6496b8d697ef1637ac1942b6269d1078fff9735649008d3b3666474b695"
+    },
+    {
+      "path": "lib/dht/token.sh",
+      "saved": 8,
+      "before_sha256": "7c647eeb30ef2594b009b4396c4ef1e2c29dac85b7656549c944d20c2d5e55f2",
+      "after_sha256": "537814cf21efd83813227573cc061321c919fab16e1fddbbfb96dad9f467f572",
+      "token_sha256": "3a003a7897a3d9b45d7a844853454dd2bc9d84f837d5ffe3d19189b2514085da"
+    },
+    {
+      "path": "lib/dht/client.sh",
+      "saved": 46,
+      "before_sha256": "e3d70fffd38e0876787f09f5901bd9e0f53038ab17ee3b78004e127cbde9d352",
+      "after_sha256": "c24e33193292f3fb0478b74dc875056ebf8a33849f64bc5f6d6705d40f71aa28",
+      "token_sha256": "88276682e26844fafc791db3b99982b1a42ffeba60052740399a5364fc6c64b0"
+    },
+    {
+      "path": "lib/resume/pieces.sh",
+      "saved": 12,
+      "before_sha256": "0a069ecfe0658de65bb22832b08458245c5104f8f4945254b94ac968ce34ca35",
+      "after_sha256": "08e323a4dff45d4234c1e61aa5a89cffc204bcb91e0bf5e89e8573eab93908e8",
+      "token_sha256": "fae5975e8c68b9a061eae9969b18470c1e5585742aaabf52b086b5dded8c060f"
+    },
+    {
+      "path": "lib/resume/http.sh",
+      "saved": 28,
+      "before_sha256": "b5620ffd4dc258eeb97c0e56301c31fa10dc4958b1de8e880337b9c1414c60d4",
+      "after_sha256": "d6cf3cbca4662f31001fe3b9296afea28656fe4926055ca70bad8703f4c7ff12",
+      "token_sha256": "07f07621ac89fee121ad5acf32888d59e3c7db454b765f23e89c774843e24b21"
+    },
+    {
+      "path": "lib/resume/store.sh",
+      "saved": 22,
+      "before_sha256": "14e5b3ba05b5a3adfd156faea031905dcf91647c0048ef94ba1376528342cf1a",
+      "after_sha256": "a16911af2bb482689f63d06479dc81b8fa5532c9789ba954a5b533047a32d22e",
+      "token_sha256": "20b71f5189e429610b6c6f6ce66f03f19bd7cd667310ffcfcad3a01ff7e60790"
+    },
+    {
+      "path": "lib/ice/packet.sh",
+      "saved": 24,
+      "before_sha256": "41cf5a4ad98d9e8ca069362648fc77108167b87c81e2fa9fd990975e55a21569",
+      "after_sha256": "7fc6d921275f9efe8290d6bde2a540538305d09849cb99093fa86f8e2b768c1c",
+      "token_sha256": "da5493939500479bf6a9d1f0d98698c9c837ac43bb06e0328f33cd4ba5fe5fd7"
+    },
+    {
+      "path": "lib/ice/reply.sh",
+      "saved": 20,
+      "before_sha256": "0dd56b3053eba526debe8bb287e9c4aebba35d5ffee5741de88ae6973e00dd27",
+      "after_sha256": "e397c53d7dcdaf9ca6fa940af465754398067296c33a676c8320c45ce104fc54",
+      "token_sha256": "716437e47217e4b445d657af25a6ebe4036b4482293c3ad624eae153abe8102d"
+    },
+    {
+      "path": "lib/ice/route.sh",
+      "saved": 16,
+      "before_sha256": "2e349779d4c8d1ec2a9f01755699061d6923e7e7450ac3fe9c6c9609e40b1ed3",
+      "after_sha256": "69a9fc2b81e8ff949803691a4c2d4c866963de195f1b78ec2b356c6731a43810",
+      "token_sha256": "b0de769e859dccb996ed79b77110f7514234b3fedb5b621f094f1f4c6c3177ce"
+    },
+    {
+      "path": "lib/ice/hosts.sh",
+      "saved": 22,
+      "before_sha256": "42cc52a0fc6c8017da493ebf5ad8aeb710f56b09b129fd04eb6474e5e7d00c94",
+      "after_sha256": "f4c6ce2d23a903f95a14bf682dbf5a0c1bc195d9c96f2d422f68d6bdca07d7e6",
+      "token_sha256": "e48e64e4cfd3e0d30917ac7a1610da4cf806f9cd482c2ecb2ca31490a04510e7"
+    },
+    {
+      "path": "lib/merkle/jobs.sh",
+      "saved": 12,
+      "before_sha256": "7e990f7d1002859671dcc13dabb580efe3a5fb3012085ce0fbc58dcc351dc579",
+      "after_sha256": "e583c9c7b0903a5d241a41428185901972b4ba60eec6f868331342ffb59bf41d",
+      "token_sha256": "55ab4c52328ad2546efab0f2912413cd0952d058c1d8c6ee51289af177f719a3"
+    },
+    {
+      "path": "lib/merkle/proof.sh",
+      "saved": 38,
+      "before_sha256": "938309b1e7641439229cbe170f88730b5e03fefe956dab7f03e4d32921313374",
+      "after_sha256": "fc69553b96e368b80a93255cbc9910dea17fc26706c550343bd144f3601cf98f",
+      "token_sha256": "d497dfe9499052ebc19a280f8c04f363edc1b903116c0274ceb50af19f67d53f"
+    },
+    {
+      "path": "lib/merkle/root.sh",
+      "saved": 76,
+      "before_sha256": "7cec614aaece25319915e6258c09db458b1e218b70e907045cf4bb0d6ed0c86d",
+      "after_sha256": "a7c2502c9ac705d7d1820768e364be135fc8a7e051b9f75df572334f7896507c",
+      "token_sha256": "e0234082ad8419e4c4ea485db109172e40ba882c799fb460806dabbc81fdb7b2"
+    },
+    {
+      "path": "lib/merkle/data.sh",
+      "saved": 2,
+      "before_sha256": "46dfd0ab51f4b6a4cd17b08220ea3a8bed276234a0021bb5a759db66a093bca9",
+      "after_sha256": "d0d3cb610d3b10707f6745f7f56b9f0213e312fcdf85ccd13eb5f2c6704b23c2",
+      "token_sha256": "98463175d4416fbe132042542df42ef83f183bcfa594fa43c31ff9de1cd74daa"
+    },
+    {
+      "path": "lib/merkle/tree.sh",
+      "saved": 18,
+      "before_sha256": "f93bfa67b361eea24085cae01f783661e93b13183a7b5cc6daf67b7dd65e2cac",
+      "after_sha256": "870d21adff8f5699afcc17315aebe164c9418326742cd06f98ab0e016d14163e",
+      "token_sha256": "46bd0bfeebbb40a18bd940d2d37e1d982452e9c055b31fa153988572dfe5ac37"
+    },
+    {
+      "path": "lib/tracker/udp.sh",
+      "saved": 48,
+      "before_sha256": "9b0992eb1b9d3a4e1880ce6c501eaee3a493f6ab79b8d40bbcf71bfd176e2032",
+      "after_sha256": "6dd6998a99b07af7441eb4bfde3fd723271bf3d6222bfddb8b278ea22d0c0f44",
+      "token_sha256": "523683a274d770679bc34e2252b17cf6d33894ccd477ce15744da56c03d804d3"
+    },
+    {
+      "path": "lib/tracker/seed.sh",
+      "saved": 30,
+      "before_sha256": "efe48a342f8e09b004b977e01ff89212bcbaade7cb191c866323086abe8fd4cd",
+      "after_sha256": "a648be0c5f447b2c34c6c05291374afa4f40e88ca73cee4f4bb395d1895a09a7",
+      "token_sha256": "4cdf9abed37a77d21bbb0d650421a96b706826e1f41aa77ae8bdeadaf1f622a2"
+    },
+    {
+      "path": "lib/tracker/client.sh",
+      "saved": 18,
+      "before_sha256": "1e69d0313b1f8e4c101dbf82f6a2da7511532b9778a354e3745d9bf20355451b",
+      "after_sha256": "9a82b072b18963b3aeb62cc29607a57eba9d8c5d6d2814a26bac680a6c1494c5",
+      "token_sha256": "3700f9d96eda2ac29ee8e906f52476b17c6941cdeffa615a65a723687fe08801"
+    },
+    {
+      "path": "lib/peer/seed.sh",
+      "saved": 44,
+      "before_sha256": "b4f0cabe327becce48101bc419bd53db9c4c78da1845a95ebbc1e544f5672520",
+      "after_sha256": "1096ecf4089c16e9a8cc0aeb49224c097f98622e3edd34aaeabc7ed7049f55ad",
+      "token_sha256": "a381e7a75a7bed184a067bff8a256334a903760821e79a91ba41de43db673550"
+    },
+    {
+      "path": "lib/peer/metadata-client.sh",
+      "saved": 50,
+      "before_sha256": "dfba03f9ca9d18d84c904f0232f02643dd1aa37678c0eee957cb3352e6cabe12",
+      "after_sha256": "57a5b78a93c32abba12c2ec1727b236a1f1f11da88b6a9defae60e37e3359d66",
+      "token_sha256": "b938b86720aa40cf59de4a2c61b324c55df0ad9f67b0d5cfc27df4a8d9a9dbc7"
+    },
+    {
+      "path": "lib/peer/transfer.sh",
+      "saved": 56,
+      "before_sha256": "61770c413ff64ca9640ba11e7fb3d5b9b0c633716fee18ed68d16f48c5608ee7",
+      "after_sha256": "d58424458718deb55e34cf6be10de13df81c4f1644a73cfc48823c8205d53662",
+      "token_sha256": "f6b4ac12bfb136c3217c93d0db9d07c98c5c06db48516637b13705c475f14f72"
+    },
+    {
+      "path": "lib/peer/wire.sh",
+      "saved": 58,
+      "before_sha256": "b8b54e1757b77583b6346f56c07561b5da9936ccaf2c81e1baa2a827fe53032e",
+      "after_sha256": "96627b851dcc372a2d10e23be89b165aa018fc806e8b3a5a06f1b6b359dbda8d",
+      "token_sha256": "b203367ee9ec0dc84091239dbfb684ee7732f720ce8df2a64d38f6d513481d3d"
+    },
+    {
+      "path": "lib/peer/jobs.sh",
+      "saved": 8,
+      "before_sha256": "0f136c53177cc151de15d3fbcd3dbf22a836dfa68478b1b63915f8f439610a9a",
+      "after_sha256": "818993dc51287d110ffd6fc76cd71ccd7e0eb7f71d7e2faf7a63b1629f6c2ece",
+      "token_sha256": "7ff9eaefdb9ff86dbc4e66ca7ee5d4667f939e426ae1def0895fe4cc24ee1bad"
+    },
+    {
+      "path": "lib/peer/pool.sh",
+      "saved": 35,
+      "before_sha256": "ddcab3e31ae4c1c0ce0924e585b37fc4411dc7cb6c61a3354a3a1525f54d8f59",
+      "after_sha256": "de3fb380bbaa30b63191de0cf0c06b8ce92e29ede8bf4301a4b6b3fa248687ae",
+      "token_sha256": "6302dc0b0431938196ab7053ddb173ec7b190d55fcdb5d27bc730e0fac35538d"
+    },
+    {
+      "path": "lib/peer/fetch.sh",
+      "saved": 10,
+      "before_sha256": "b891f3b72789001fcce7d8770090b000664320e6e5871c499258edc6c87d12b8",
+      "after_sha256": "d85ceb3bf335489f3b2149deaa86b971bc8c0305922c0cf60bcff03d187cb58f",
+      "token_sha256": "77286c764618e14995a3a974b7e55799d082bb783ec6f3c3330e2e2ea9e7ae17"
+    },
+    {
+      "path": "lib/peer/hello.sh",
+      "saved": 18,
+      "before_sha256": "dfdb8d371e7a81d28ebd78a974538db9dfbb137394fe5a4e122c458153a5e67d",
+      "after_sha256": "1555f5ad30c06453349dec527c6f3e090d1574e3114584150c8753c5e2c9cb52",
+      "token_sha256": "919fa5c333dc560a54fd7b259e8f5e7998459e08bbd0d011fb2a4fbfd18898fd"
+    },
+    {
+      "path": "lib/peer/worker.sh",
+      "saved": 14,
+      "before_sha256": "22b85aa6ff76b4dca34c62b6481d1e994426f4a2bd8db30d3aea16b2306d1db8",
+      "after_sha256": "19f7f03d524aba65e93d25a3a71db0e6ff6c4de5ed3c33f5fb29e77077a43931",
+      "token_sha256": "47e9f067ce8de00ce9b08662e4e2a631f725bc7765eb231129fb660b99a87427"
+    },
+    {
+      "path": "lib/peer/connect.sh",
+      "saved": 35,
+      "before_sha256": "06d6bf980bf446cf054464970280cfdabcf3684a67b7aadfaf26056bf6f44c73",
+      "after_sha256": "b9a360280a2c6b78cf2dd1f2f5bd9656bbc33a8f05d25bcd4cfef5d8cdff0f07",
+      "token_sha256": "5b2b69d4da71de9f39f986f4cf5f4ad74f380fd23d366acf39ee0969468890ae"
+    },
+    {
+      "path": "lib/peer/hash-wire.sh",
+      "saved": 6,
+      "before_sha256": "8b0bd82c7edc8a8f107561c18b93c7d2f98c711b7fe2fac01a611b80383b190b",
+      "after_sha256": "e5743e383194661a4081f7873ebaa15fa341ef8ff5084cf787274308e5c046d5",
+      "token_sha256": "1fa46ac465cf1f034ef8ea1d8dd5ae43ae9d7da5f563a4bb04ac9167a5b456d7"
+    },
+    {
+      "path": "lib/peer/metadata.sh",
+      "saved": 2,
+      "before_sha256": "93f191acd294e53cf74b67f3540a96d9a912562bf0af0c431aae4d74d57c855f",
+      "after_sha256": "27c6f0d3baab56e18cde16b4a705159fa1b4910d587e04d530a13f5bbe66db42",
+      "token_sha256": "f8bb79a2020d7f66372272fc25eea9334a742f41ac6e58eb3525e37adb92981f"
+    },
+    {
+      "path": "lib/peer/hash-fetch.sh",
+      "saved": 44,
+      "before_sha256": "ee53e578295e8a40561da36d2bd7b5aee19a0081d7a07ad4fb8cf858f5ad0181",
+      "after_sha256": "3ff4feac483762fce93395d8ee228e7bf87d787a2d6ddfa0f10ef2665c35afe9",
+      "token_sha256": "30bdac1818f348e812e39da7b1e3987a4eb6be9c1d2597f5ade5de0004befd4b"
+    },
+    {
+      "path": "lib/peer/metadata-seed.sh",
+      "saved": 4,
+      "before_sha256": "e35bb49c27662c1326fa7b1da24d2af46565a8548b5dd14a5be7a9e6de628be1",
+      "after_sha256": "da06ea687a1c72f5f65882dfe116ea35502610b14ac2c0b29a92ce745742fe11",
+      "token_sha256": "86cd60ea548cf2e370e2c25cd89969d386c5fbf096b2714aff1291406201f943"
+    },
+    {
+      "path": "lib/torrent/seed.sh",
+      "saved": 32,
+      "before_sha256": "dedd9b883b3dcf5abe1c21fde85a502889548743fb059577e7955e12e01071d8",
+      "after_sha256": "dd51de208c27878046580dff61dc0a47ca18d0453119fab99907822ccaf3eeae",
+      "token_sha256": "81075932860f7f4f1d888c4e46463d52803d0b3e2ee2e660df6f1c30ff4ed838"
+    },
+    {
+      "path": "lib/torrent/accept.sh",
+      "saved": 32,
+      "before_sha256": "f944e383ee26fbff364c3a414b5967fcec873e367b2b02acac205b63632ff9c2",
+      "after_sha256": "9a27ef78854e5600f8a666d5f8c8281e7a03966c2a7efb43b6273142ff2bd7e3",
+      "token_sha256": "5d3ce26c1bcae840dc93ad02d151c0d1d9ef2bbba58c56153bc54a025f60263b"
+    },
+    {
+      "path": "lib/torrent/api.sh",
+      "saved": 20,
+      "before_sha256": "fa2098bebe110be0f69c521d90ffa0a46cf6ca82c1bb253a041a30fc322364ba",
+      "after_sha256": "3faf0101c02dcf860418900e28fc682dd84b9698d3e21fe8b925a56fcdea4330",
+      "token_sha256": "130b6826e090b0668fb43d1f60209f370df1a802daed0d3b60929bc2ae3be56d"
+    },
+    {
+      "path": "lib/torrent/udp-seed.sh",
+      "saved": 20,
+      "before_sha256": "cd89739c99c7cb20c6acb24f725a8ede4a3409aeb93c7230aed6be927e421f82",
+      "after_sha256": "03443d08fd0f5e23b50adec3b07e2335227116fd11fc5e635d244ff83d0c9b71",
+      "token_sha256": "76675f9cdce3dc4eb9a6a5fcd7cce15e52bfdb980bb488de88494c5bbaadda83"
+    },
+    {
+      "path": "lib/torrent/magnet.sh",
+      "saved": 24,
+      "before_sha256": "2a91f01385640324a72d2534123330a8e59e49b01fab4e481b00fb687c472842",
+      "after_sha256": "cdd158c1404b34322cfa9a27ec2e042cbef47e4949c9709ad5fe68632fa0fe70",
+      "token_sha256": "86a274d2d0e55ef2ca46f1be1dea513ec8ebe6a4b62fd48189e7064ea0109112"
+    },
+    {
+      "path": "lib/torrent/download.sh",
+      "saved": 62,
+      "before_sha256": "985c0350b5a0c8776f662a2fb60c0b380872b8d8227464e6c3b4c4ad71990008",
+      "after_sha256": "a608c433cfc8b9812308676bfcf56f43504ae92d0e4b1fffe3bc316e29e18a83",
+      "token_sha256": "cbebe230c722a7c3dfa168577d72a921f041d5a853597b142f7b511487fc9f25"
+    },
+    {
+      "path": "lib/torrent/peers.sh",
+      "saved": 24,
+      "before_sha256": "925ddeaeda53748d02a8afb70463cc66c4695e80f4556ccfabbbb9ff4f3d4d3e",
+      "after_sha256": "527825b01fc7d3444c3a2e464266ab959a2895a8264e7cfe99aeca7d776c6941",
+      "token_sha256": "e2666621f86b4bef19f0c7b12f6f6a5bdb9701f5724dbe0715570c8a20524812"
+    },
+    {
+      "path": "lib/rtc/base-writer.sh",
+      "saved": 6,
+      "before_sha256": "c287ac48fe9e674f0b27c5efef1e2a667a197dcbbdb5c122848e6c1ed18aef5a",
+      "after_sha256": "84758cfc8e5c26bee718ba6a6b3548ed7f41a21466d4cdcb3fb55df36c605f35",
+      "token_sha256": "33d16f5617c3a0dcf0e82c576191396e5540bea99fa22d180c7568b6a0ad2dee"
+    },
+    {
+      "path": "lib/rtc/turn-stream-send.sh",
+      "saved": 30,
+      "before_sha256": "f83c6be7cbe60a6dc8f89c58336abc3f13493126a9401cfdab40194251de0abc",
+      "after_sha256": "fa0baebcdeadd36135079559755d5b0b357678aeb35f6f744a7a7e4bc517920b",
+      "token_sha256": "7916ecf9f1edccd00cf160d535cee2f783270c457b93251a58f8992704a86083"
+    },
+    {
+      "path": "lib/rtc/cookie.sh",
+      "saved": 20,
+      "before_sha256": "1b5d641ae42855ac8652e79427c350ed3d93ea76e406d773155406406e15051f",
+      "after_sha256": "9f2526bb6be09348eb1060c6b8e377709efeb14ba7791d724f100fe897320b2f",
+      "token_sha256": "79723a9c1c20a95bbe20b9d4e6545a978d06044ea737ffd7950e9f44a07caac6"
+    },
+    {
+      "path": "lib/rtc/browser-wire.sh",
+      "saved": 4,
+      "before_sha256": "a622bbb1c4b3bd89ac766b7de3d012030f5ef75d9ff15c372fe4e69a8b7a0089",
+      "after_sha256": "6b9d24f6e8a6e0e0a283a9837b7212d818ff2c264eb0400a8ae861eb7509cb02",
+      "token_sha256": "2633375146233fcb228bf841a5ba61700a28f049928c43892aff662cda73d290"
+    },
+    {
+      "path": "lib/rtc/stream-write.sh",
+      "saved": 10,
+      "before_sha256": "f00a553da8edfa7b8a4c65c2338a10964a8039548ddc1b4093722047c6c4f8a4",
+      "after_sha256": "dfe46f1eca289a969aacc2bbcb59964156632898533bef8d8b2a34be3cacc6df",
+      "token_sha256": "cc71f08021ccac8230f1ec67729f5fc6d68eb48cb72e1b94de20f88c7c28010f"
+    },
+    {
+      "path": "lib/rtc/turn-stream-reader.sh",
+      "saved": 30,
+      "before_sha256": "e62e39a128672bedf2f22f0e5ac9f8f90b3f53130de090719af783839979ae0c",
+      "after_sha256": "74c116eb02921f815398a50eafea8737fa3896c277e10e07015153b748a6a360",
+      "token_sha256": "906acc5a6605f5c507c5f0fbb181e0e11eebc9ec9e316c41eec37120e3078f09"
+    },
+    {
+      "path": "lib/rtc/browser-restart.sh",
+      "saved": 58,
+      "before_sha256": "fede370dc3bee344abdcbb6ba7e6e9a07d63f55cf1e1be5a47599e01e3157a38",
+      "after_sha256": "f777e92d95bf70339ad3eec25235794e46e93d4950187001f7ea9272c633cc91",
+      "token_sha256": "4078c2d2431156d30a7813cb2f07d55a5e8368dfc1ec0213f1ee7da1b08a94c2"
+    },
+    {
+      "path": "lib/rtc/browser-loop.sh",
+      "saved": 28,
+      "before_sha256": "ef7cee3331cba57f27d7b2af426bf8fbb2a1e104fc55b44147e6aea2a475a9ce",
+      "after_sha256": "cbeb4b463ac4017828d2022cb385b2c39a4fcc2cb3c29639c10a6cf8ca54c5e7",
+      "token_sha256": "d45c6fa138c1fddf12d29200e69647f67a1527b57e05c836400d08c2b008b3fc"
+    },
+    {
+      "path": "lib/rtc/browser-turn-stop.sh",
+      "saved": 12,
+      "before_sha256": "c9523c4d110554c0d5cd2827aa7b1bdd0577cd1acd4e53bf92811c6877788bfa",
+      "after_sha256": "663fa520dd4cff315b9e3a3a75046eb4278ab73148f2d885884f83d00cbc1fb0",
+      "token_sha256": "689dd159a3b71c6b7b0239bf3efe9c0969eb304ab79c9984c0ff2181e1b32f13"
+    },
+    {
+      "path": "lib/rtc/turn-stream.sh",
+      "saved": 30,
+      "before_sha256": "124ad097e886563e6350e33066908bd2471540e78b314d6636e346ac3738609b",
+      "after_sha256": "692292c6aa24e714ab7df2ce53e0d411ef303d92caf42164a19f28f76760128d",
+      "token_sha256": "5055210f60994f69fd69c888fc558a458918b5dd78de086950fa13bce5ba4581"
+    },
+    {
+      "path": "lib/rtc/browser-restart-input.sh",
+      "saved": 36,
+      "before_sha256": "97a031cf0d2193a2562965dcadcd057201d57618a42d48cba4ef47efd93a8b99",
+      "after_sha256": "3fa947a01e15b68537cac9c01451b968399486ba3d7ffe5eb3ccca35e5697fbd",
+      "token_sha256": "3a065e0ff74b2ae33c007a443fa8e92e0a48f5d5a2e489c07c2c0075766b3fa0"
+    },
+    {
+      "path": "lib/rtc/browser-gather-worker.sh",
+      "saved": 6,
+      "before_sha256": "817be1e8f5278023b6d6bf984f9fdd3431d702645626f7b40a5927927f3dce4b",
+      "after_sha256": "2485fe43ef01d893d973f3fd77d5e313e22dc29ef79d2a8f4cdc566921f0ab1e",
+      "token_sha256": "4fb5361052fa40513b3399cb04c177044099602585faa407772661112fa392b8"
+    },
+    {
+      "path": "lib/rtc/peer-transport.sh",
+      "saved": 16,
+      "before_sha256": "ca6b1ad37926f86d2466947206853e3337695a3f31878eb1abd60c46b036aa1f",
+      "after_sha256": "75696b75f1f25c1b6cb0431b58c1ce2ff74cd9cde24c050ec1b1c70235a4ec65",
+      "token_sha256": "b269d41a5f69df4ed85cca9edcdbec5fef543314a1d2fa3e759fc463a578bb08"
+    },
+    {
+      "path": "lib/rtc/transport-drain.sh",
+      "saved": 4,
+      "before_sha256": "0f16ec69920df08bd4a3de9036fc4d99d53a7635c9bf6c74ac668b12c7257eea",
+      "after_sha256": "e272c551196f2104b9db4f5b6301eb04911e967e7bc137cd9ecf6ed4d9ecd774",
+      "token_sha256": "3a8b0cd8d663ba11ec16dda7d195e1b37ee898e5de32467a3ef15b8c29cce021"
+    },
+    {
+      "path": "lib/rtc/pool.sh",
+      "saved": 20,
+      "before_sha256": "9fa900a168f39dd08eb586df8a5e4a631e93e1dd78af10e298e680726a50138e",
+      "after_sha256": "f7315ad4305b4f00e0b5f6df420d51e9eebb6f53d69d68a179dc2f71fec4fe6e",
+      "token_sha256": "7b787e4ad5857637f30f58c4679bdef8164ccca65be9a1795d83f061eb509e8d"
+    },
+    {
+      "path": "lib/rtc/dtls-role.sh",
+      "saved": 6,
+      "before_sha256": "1f0c95abc42c86f54af302e2bbd6afb4848be41e21d31d9e9776d03f5d881d62",
+      "after_sha256": "31fa0f12e3b7d93f74dca46a4d5119855310b705f5e7afd1180c404e62668ca5",
+      "token_sha256": "e97c92a5203065950dfcaba0029d1af48731a92fda882fd674f6e7ad811b0280"
+    },
+    {
+      "path": "lib/rtc/channel-crypto.sh",
+      "saved": 16,
+      "before_sha256": "dbfd93158e6098553598d915a8c075a37f124b60d6dc639c26cf5d815d2a0f37",
+      "after_sha256": "cbb10a3f18ac92a18afbdde8d0053c7a1386813fbc04676d52d68ea9443bef30",
+      "token_sha256": "9bef0be297cdee37bb70ef253a7831fb5e6ee3f7e90d3f7656e705b52972f8a4"
+    },
+    {
+      "path": "lib/rtc/base-input.sh",
+      "saved": 6,
+      "before_sha256": "414675baec66f1e49aaefc0b931085c04186a27442af69f2ad94fd6c4a80514b",
+      "after_sha256": "f5516543b3edb927f966ec1fe89286bb3c01d660870055c407a051e681f8e373",
+      "token_sha256": "3f01793e5d52ac362655a499e23c6a89e595e4f7da7e6ce0b89e92ca0135e63e"
+    },
+    {
+      "path": "lib/rtc/turn-base-record.sh",
+      "saved": 6,
+      "before_sha256": "04a5f9bd04ee026ad3bf69a16060a4cf4a1dae514e9461d1f5fde2f51c70b11c",
+      "after_sha256": "a9042bcee09c5386fc1dfb6d1a0e4495e3d819bf003def75c1e89fe1466d3580",
+      "token_sha256": "b9696df34af60e448d6ebaf9cd8a04edfb638af4d12488d3f90e4112e0a90ec0"
+    },
+    {
+      "path": "lib/rtc/browser-restart-stage.sh",
+      "saved": 60,
+      "before_sha256": "70d80648b37c2dcdd9f9890a283fd4621caf8fc3d6eecf210b7e49a9602ea2ad",
+      "after_sha256": "6a0a4ef1c3b4b1789d341b60eebeffd8539ffb5b7185d54c9d9e841cf35f0e93",
+      "token_sha256": "a7065a6052e3f8856ba3cfb2245c0a01d72e64f58ba019d72f8cd8c881cde5a0"
+    },
+    {
+      "path": "lib/rtc/agent-helper.sh",
+      "saved": 4,
+      "before_sha256": "7a83094111b12c8de57c24ec41748c9c4c6b9029beb6157379cbbe2e38fa0305",
+      "after_sha256": "5bdcbe7f253210e86cf7bd834513d047cca20a051f8eedb6326a72e2f9a7d4a1",
+      "token_sha256": "7f94c7a8769d246c5c5420b4c0afa95d17033177a6afed6da4b305c1c269ec06"
+    },
+    {
+      "path": "lib/rtc/browser-drain.sh",
+      "saved": 32,
+      "before_sha256": "a335fdc9fa6e10d32775977f1121b53f1e65c5dc0aa5dbde81aea25b922dbeae",
+      "after_sha256": "024c91d06285b3e9d964011fe19462b76351d74ce78bc9a3d358c1e16ee90935",
+      "token_sha256": "74e828d25585e3b438e0dee98d237aa9b1b4a9b9cfce230f055328e601a7058e"
+    },
+    {
+      "path": "lib/rtc/turn-follow.sh",
+      "saved": 28,
+      "before_sha256": "d00295794d9e5b9dcef3817389dfd921955b6f94afcce4169e7088744b6cf4c2",
+      "after_sha256": "573cd2b1aaa6370943ae15dd882c87776d5df30183f110f44068e5f73716f629",
+      "token_sha256": "ad459c7792bb6ffe2a28f9acce56c5d9ae2ae939133d68333f775e8b203fad1d"
+    },
+    {
+      "path": "lib/rtc/channel-app-command.sh",
+      "saved": 2,
+      "before_sha256": "890e67dc189abd691d799c61b073285f566aa743aca5ce8440bde7cea4dd6e70",
+      "after_sha256": "36210950d81acc28a190302e57aa3d29849dfabeb8240027f1805c66aaa78446",
+      "token_sha256": "35d174e02a2667e98be5fb33a5e26926d89a950d2c467d51d4f90b220397d468"
+    },
+    {
+      "path": "lib/rtc/transport-stream.sh",
+      "saved": 28,
+      "before_sha256": "f59b188b65705982c93b652e3a7002bfe86f6c25d99aaab87c0f8e895a5b7db5",
+      "after_sha256": "5dd0b9509ce9569064c216ca4797306985f3595bd2556ba75a1eb9cee1b74edd",
+      "token_sha256": "b7817e7ef9f6ccc69075ea6922716039701ed6e0088248a82f289349c711370a"
+    },
+    {
+      "path": "lib/rtc/channel-stream-close.sh",
+      "saved": 28,
+      "before_sha256": "2b352c0cfebd0c1e73adefa19bd34a5b1ee068c51db1289908631af007488ec8",
+      "after_sha256": "639a0d8739c1111eced60616f0ccd1eeb39449395b72216c3e2a7dc280922a8c",
+      "token_sha256": "ae05e766b7dcf3e825330ad7b712eab0b10c01de936ef07d133c3d428e24c164"
+    },
+    {
+      "path": "lib/rtc/srflx-record.sh",
+      "saved": 14,
+      "before_sha256": "672fc901bb79c765b544c51abfc14dd7b2ccbd1993f4b2b81ff3133f04eb4119",
+      "after_sha256": "f8196441d7ae81ffec26e0365425a4e38f55a77cdaa9ec64b1ac1b5a2deff17a",
+      "token_sha256": "a5cdb26f0409119e4c3831582fc6711ab3e89719a24063d96512050bbd6004ac"
+    },
+    {
+      "path": "lib/rtc/turn-session.sh",
+      "saved": 52,
+      "before_sha256": "0c9880638653066dd87e2a6b94087283f6a3b7f2239ae909e068aa62537c6e96",
+      "after_sha256": "5ee6ee807bc4b13c5a4eb71455f1cb66798aa1594db69ccfad08c201831fec3d",
+      "token_sha256": "380f649fe373bf69d846d4de9c6a0ef6358cf4fedaf9a47370e383f53b940fef"
+    },
+    {
+      "path": "lib/rtc/sessions.sh",
+      "saved": 8,
+      "before_sha256": "16d7975bb8221b00394617a6b0151840ca8758503f364056024316e61beae21e",
+      "after_sha256": "49fc6be08b0087b3f51d94fd8ba13771638a9364770b78ece965e4afe1632f97",
+      "token_sha256": "a089b6019744b4a73c53764bec2f86c5f6f2e951be4efdbaec165a5824c9b09c"
+    },
+    {
+      "path": "lib/rtc/seed-manager.sh",
+      "saved": 12,
+      "before_sha256": "47f1df575f73e95011225c1e4dab84fe763ebe520e3ed13c9122cd7d4b952858",
+      "after_sha256": "41cb5e8fe5c255de01a02fbd39d6eaa33a4b8d0b0d0a618f0fbfff35aef95f30",
+      "token_sha256": "d8f619a74557e6ae97f0281d4d3464302b54b69eb485a0bbf234c713ed937c33"
+    },
+    {
+      "path": "lib/rtc/turn-socket.sh",
+      "saved": 10,
+      "before_sha256": "58efdc108ebed73ccda5623af5770046994ffe4ef4412bfec1ca003323aa1dc4",
+      "after_sha256": "115f09e10c2dc3d253902973e138eaac27a690040b1274b3aa37a05344bbc1f4",
+      "token_sha256": "49a2c3e4a0394e268791e0a58a7af69db4cf0db00b73e0549e1379ea4c1c325a"
+    },
+    {
+      "path": "lib/rtc/srflx-keepalive.sh",
+      "saved": 6,
+      "before_sha256": "b661e0d57b89664229cb4fd43526f6bcf9f09c978fac87f32e0f757056997029",
+      "after_sha256": "5a9149814ee47adda8f554b3edb8509e607b08d3b244a5064650358623e759d6",
+      "token_sha256": "c76c425b6f48ba0c35c124197fd4112b6f8979f015de72c7f7789599c020cd58"
+    },
+    {
+      "path": "lib/rtc/browser-remote.sh",
+      "saved": 22,
+      "before_sha256": "0f8f7132a1cb71ddf05e86fa151e01c015648d6484829b203141fafb05b75331",
+      "after_sha256": "df3d226707eecee234dd2bfda5079e9f1a8391f997b72e6274824c3fc14f6691",
+      "token_sha256": "208fa71ab4d27dea62223ad992c2474fc66b4fa902d9c6081ab668b943aa9895"
+    },
+    {
+      "path": "lib/rtc/browser-owned.sh",
+      "saved": 8,
+      "before_sha256": "fbec889c759860ece6294269e7bb1c02c52507cd8317bb213c0fd8c23f47de82",
+      "after_sha256": "c04facebea5d2147f68f1796e77ee1e9201bf1a6a3dbe54ff616c631ff41087f",
+      "token_sha256": "aa6cd3a45ef5981dc602d5646179db6ad757d4494d7a2adfce0c5f2197a7f9fc"
+    },
+    {
+      "path": "lib/rtc/seed-workers.sh",
+      "saved": 28,
+      "before_sha256": "cb345cd03205fa4444b3d3e2e78390eea2e48d6aa4cf717748ce1af85cccd05c",
+      "after_sha256": "e63dab5901b4724c6f025c633424346cf4e187b7a036e502c5693e630fd7dcf6",
+      "token_sha256": "8cd18952d91dc8d0d2f17fcd9580b5ab55661bacc76140c25476df705f4a422d"
+    },
+    {
+      "path": "lib/rtc/channel-stream.sh",
+      "saved": 20,
+      "before_sha256": "44e2c4758c0cbb0a82f24f55227926c5833bec41e7ef954b7e1bafa0c74873ce",
+      "after_sha256": "78416c88db63f13d6be09ec14986b05579a4d8b46644145322957c532586a988",
+      "token_sha256": "b1b1c94705d477237cfb82dc84eac49086a7fe026954f30b4401fbf17da0569c"
+    },
+    {
+      "path": "lib/rtc/browser-resolve.sh",
+      "saved": 10,
+      "before_sha256": "e1bac077022e01aeff4daa9df4d83fd6fad9cde2264832826c51018cb3aab473",
+      "after_sha256": "e881a37717b069d6b6ed6c5349028108243950b6d08792eeb8b4b73ea4a8e739",
+      "token_sha256": "257751289f298a9bebb6b8a306371ef07b037e9d8e8a3a20a0be0fbddf03a60e"
+    },
+    {
+      "path": "lib/rtc/turn-network.sh",
+      "saved": 2,
+      "before_sha256": "799315a8473c7fb1319f2cea3fbb83b7c7b96e987964fd9fac70d3f99d9d5445",
+      "after_sha256": "11e64a70c6ab346bf906befe69157745bcbdfab5348b7d591d6c3fb3b8612d7b",
+      "token_sha256": "aa63f4c4010d4316d140514d874fe24ca9342dc194971ebdd107053a185296f6"
+    },
+    {
+      "path": "lib/rtc/channel-stream-io.sh",
+      "saved": 50,
+      "before_sha256": "f0f8e3ffd1ab413f5a5180cf321b538bfa15a3d61a01fb0144ca3c63b549b2e0",
+      "after_sha256": "881530b6a999177bff9a74916448438cd58386189bb9165bc7bfa4c034730ff1",
+      "token_sha256": "6421ea512dcc662568749b1e092977e05f4a684bce3d0e77f7592fb15055c4d9"
+    },
+    {
+      "path": "lib/rtc/turn-base-io.sh",
+      "saved": 46,
+      "before_sha256": "e81fdef4d8a4904055bdcaf40eb5cad44a66a56946c13531244763b91996eb06",
+      "after_sha256": "ac67d28d2272493dd6f97cfa370cbaa0b70fb58908fcd46a35fe78c061ba05ec",
+      "token_sha256": "c81d6b0374f13a80e89d289f10f43203eeb0e5fa137cd2e7326998bd7bd12c30"
+    },
+    {
+      "path": "lib/rtc/browser-receive.sh",
+      "saved": 52,
+      "before_sha256": "361861441e26d4dd4abae1e1232e0f00f26d6179ac7c13dffcce49cf5c9d133d",
+      "after_sha256": "f3fb2c88e2f353784aedffa542383c5d82e22dd2327cc972cbaba7a9146fa59c",
+      "token_sha256": "3d2b84744385400f7b2b50e663af46245dae5fb95ea720404ccfdecd5c83f8ed"
+    },
+    {
+      "path": "lib/rtc/base-worker.sh",
+      "saved": 14,
+      "before_sha256": "a8f61700ba1176ecf135da3ef397ed199086004be8ec8d1062ef39a134a03d5a",
+      "after_sha256": "8b3e5dbe22dd1a842e6e2f764b67f9f5595b130c2507dcb2c945de57a173fb8b",
+      "token_sha256": "c2ffb4c66b4e1c7cd74f9a41c84961335dfaf192851ab1d199c594bbd49aca16"
+    },
+    {
+      "path": "lib/rtc/turn-exchange.sh",
+      "saved": 56,
+      "before_sha256": "7bd3ad8eae24ab198ea728b80b396794cb566ef50091ab707c1e22e016d31b65",
+      "after_sha256": "c2ae5ae8fa52e9db9f5cd77b7d39d4abb358e4823528b1741f965348f0ee770e",
+      "token_sha256": "d7dd0c403be0302909020dc84d5e6414924ee9a710367b9553f3be1998411101"
+    },
+    {
+      "path": "lib/rtc/metadata.sh",
+      "saved": 47,
+      "before_sha256": "d7eb60e1c6c7a4f6202df7f574adace56d42673ad8f18fe035a7c35c06d3314e",
+      "after_sha256": "92ee699cd29c14fc738f0218430c8b27e7ba74eaa043defc198ed776d5209af0",
+      "token_sha256": "f479929b832393e657244d7a99b72877eb909a3c6b5c155ac97a790fff37c666"
+    },
+    {
+      "path": "lib/rtc/turn-crypto.sh",
+      "saved": 26,
+      "before_sha256": "cd44d6d534e6d245e6687ab5b0e2daeae6a9e010228d96b851f889706199ddc8",
+      "after_sha256": "e2e8e264421391f2b12d65123afc88b219ebf9a79d3d80ba397c0d842716f45c",
+      "token_sha256": "7bdad8eb6c1d67e65e15c48711303461c2197c8e3fac4736a00cf9ac52223af7"
+    },
+    {
+      "path": "lib/rtc/browser-server.sh",
+      "saved": 6,
+      "before_sha256": "1e3c1131dd35d3569f9201d471cfe187e2ebb0c21034aa299395ded15683bd96",
+      "after_sha256": "202f18b3ba33d32a0603e25ab109dcc33ceca8f41ad07bdae6d368a6d369e8a5",
+      "token_sha256": "c717661f56444d280e393ce85df908166fa9fc89796d7802e59481a8a4b75cb7"
+    },
+    {
+      "path": "lib/rtc/seed-sessions.sh",
+      "saved": 12,
+      "before_sha256": "3fc5aebaf083a9a94650c29fb7269ee39b0500eccd4e1c227f563e179935d5b1",
+      "after_sha256": "5a5574f4aae2d8fd83b3f0eb669b0f86ff2ada565246b494ad1e14b518dafc11",
+      "token_sha256": "7fe4da886589415aa02bae36fbd16ef1b904a1ef69eed5d39270f421fed83359"
+    },
+    {
+      "path": "lib/rtc/browser-dtls.sh",
+      "saved": 26,
+      "before_sha256": "6ffb6e6702f19183ea2a26ae2ea28f03a6fbe652586ba97a8c708fab7534b59b",
+      "after_sha256": "7632f90e9ddb90094efa5207ca069d072d71144ab3618620a7ea735b59d4a8cd",
+      "token_sha256": "bcac4d519c8c9dc61524710ecb3081c3844d737b9c51cca528667ca98b38718d"
+    },
+    {
+      "path": "lib/rtc/channel.sh",
+      "saved": 16,
+      "before_sha256": "bb4f789ef5c8391c5810799008d01712a49cbd3b915db9c235ee88c6cadf080f",
+      "after_sha256": "b4a10889bf25f2913e9d7ebf54f97cb2588aaa07ebf79a1798691f29a11d90ff",
+      "token_sha256": "dd7da35d1dcbcfd9f48b5cfb3f98b7907c1c4c77ee36111653a1541bb584a36c"
+    },
+    {
+      "path": "lib/rtc/srflx-gather.sh",
+      "saved": 32,
+      "before_sha256": "d7e8a8ffa5f96e4a1318d603ea7e9e9e627e3e19958b8c9e5413f257afce480c",
+      "after_sha256": "ac78682d3c487470ca54c8f0d5f16c30d46cda1bac3efbc7e21b9395797b814c",
+      "token_sha256": "5d95e57dc96998c7091a2d8eebee77100399880fd3f898afc10eed6ab9c58522"
+    },
+    {
+      "path": "lib/rtc/channel-worker.sh",
+      "saved": 6,
+      "before_sha256": "323e1b53670784c004a58261eb07547e5511f2290d6587896957ba1477cc869c",
+      "after_sha256": "550dde51278871571a717c5e5b9b677cef83fa972a8ab3a4437206c7846f0041",
+      "token_sha256": "2c38592a6c73cc42e2e7aded30b184f76cf97cf66192831c6b536c84cba2b24f"
+    },
+    {
+      "path": "lib/rtc/base-consent.sh",
+      "saved": 22,
+      "before_sha256": "951d2001a45e0051b90f8f3eb031a7e88b7c63c24b76d6015ca84c6c37327f56",
+      "after_sha256": "34b86963607ff0eb06edf26b014d8eab2e3b25f239f6c92b975e2058c22f0d78",
+      "token_sha256": "400d195692d02529f41853451f34608576ec019fcf1a680a93179321b9f0af32"
+    },
+    {
+      "path": "lib/rtc/turn-base-worker.sh",
+      "saved": 6,
+      "before_sha256": "02587ed66518d161aadfa802f6e0ad9eb29b90b5f910aaf41a74694e95fe75cf",
+      "after_sha256": "e186830c2a56bab6ab746d2f15e74d8798707ff10277873d192be6d906ce64dc",
+      "token_sha256": "f3fa697df9ab65bc85d7d69cb1d27625d81ac7ff2bdb8cf5c6f64d85349ff28f"
+    },
+    {
+      "path": "lib/rtc/browser-candidates.sh",
+      "saved": 20,
+      "before_sha256": "b58e180b9d0e99b23f8bcbbd08caed448c8c4c962b83bd913c45a3078e9248d8",
+      "after_sha256": "76cc05ccd067d7889cc3bc1d8cd8b39e89242b03db0960fbbbb865c63ffeb641",
+      "token_sha256": "e7e547582359d8657556ef39ee0acb06890e44e764b80ef6f7879d3c972cc047"
+    },
+    {
+      "path": "lib/rtc/multi-helper.sh",
+      "saved": 16,
+      "before_sha256": "80f063982471d9ff0b581f20304cf9bb875a905c06b630280bb27184fc81b5d1",
+      "after_sha256": "5be7552e03cd80abd699381d94d0333f14627201aab2c2b638f1da365ad6bc99",
+      "token_sha256": "864bc92d8755bb83aa629336d78fda740b5aee9f4a74f883e1ac2a12b6ed8d37"
+    },
+    {
+      "path": "lib/rtc/base-trace.sh",
+      "saved": 8,
+      "before_sha256": "e3c32bd42542e24a1ec3fcb5093b027dfe08cde68edafc3bf86ded1c6d2463b9",
+      "after_sha256": "c37b78d4fa63b9362402e9dd766b82afc47e07425a3278c03530f6c216845f42",
+      "token_sha256": "7eea216470bf6db08ecab231ff74e40dc169371dba7f9d812d3968afe01dad72"
+    },
+    {
+      "path": "lib/rtc/nomination-buffer.sh",
+      "saved": 42,
+      "before_sha256": "1afbec25df53f68062b58707d2d9dd9f44b812210424c3230b32f4cc2cf81bd6",
+      "after_sha256": "5a41e50ec4f12c3dbbea92678cb42261248b3cf01d0d02055e88f9891704cc2b",
+      "token_sha256": "86feac53dc029d73210c6c3e1e7d940a3930672d508602820df56c1c0f963aea"
+    },
+    {
+      "path": "lib/rtc/turn-credentials.sh",
+      "saved": 32,
+      "before_sha256": "971d391feb5801ed0d4c34807fc013b004f80b3eb5942d79976aa95ee593c220",
+      "after_sha256": "6002ed85bb8812f6c090aa6e3e3e3717be1059ed9040937af1ab7f348a10a25d",
+      "token_sha256": "6aaa0c412ac3d4a3cd5b7013430ded562efed72630525a54766e317eeaa6b8d0"
+    },
+    {
+      "path": "lib/rtc/browser-proxy.sh",
+      "saved": 14,
+      "before_sha256": "ee41f2e1301f554167139131a7bebb396d634024950a54e3c17c78226280ee9c",
+      "after_sha256": "a0621ec8ad0bdd850a2f9a28ccaad9003dc17556f6a9df8e5426f40f40edb6d1",
+      "token_sha256": "9bb87a3c1acb1272fe97a8624c16ce1eead2af4751e5a2695b0878106578e988"
+    },
+    {
+      "path": "lib/rtc/browser-local.sh",
+      "saved": 14,
+      "before_sha256": "8a348d4228880e422417b81c1aa8bf1dabb28610f5d4132e65339d4fbd4e3994",
+      "after_sha256": "1a6ae4304e7d977d3043dd5e639f8e61738afd249fbbf08987f9c769da123611",
+      "token_sha256": "27ba94d55e7d5469afb8097023d4be93f20034674ec8ffebfe47955a546b62ba"
+    },
+    {
+      "path": "lib/utp/listener.sh",
+      "saved": 34,
+      "before_sha256": "51f864d3cbfdfc0db471e97e196d19e154d923fe52f3feb320883ee8e65e8aca",
+      "after_sha256": "6ef370f0ce2df5e17a8e35664ad90500fa37331a178a7ef7a9cda8d9d0211f69",
+      "token_sha256": "6ecb14627f92af36c651224d9d631823e29267887f4ff353f34dd73ddf599d97"
+    },
+    {
+      "path": "lib/utp/stream-pipes.sh",
+      "saved": 30,
+      "before_sha256": "6d840d75268f91ccc63430c61487d58be66489267dc962c207dd7c6f03b26866",
+      "after_sha256": "f2f93234d7214cf2862ac20d393c8e58e74c6ccf51e5c9634ffff8e44b195961",
+      "token_sha256": "11210c77f3a29cbcf1bd9cf714d57dfa3159cb945ae4f440c6319fe57708c9ef"
+    },
+    {
+      "path": "lib/utp/stream.sh",
+      "saved": 22,
+      "before_sha256": "ae5ca34c64522d617d3983b94cd454b177c49602302631cf5d4296eca982e1bf",
+      "after_sha256": "cbef710a4cf8ef99a34944bddf9bed4ce59281f779ced1b34d759f11d3209c5b",
+      "token_sha256": "90a227ff3cd3560377247e6304fc0e2e88aa6258c3290d9cdf6dba950038e112"
+    },
+    {
+      "path": "lib/ws/tracker-live-read.sh",
+      "saved": 4,
+      "before_sha256": "c16dc61ac0e3f14c382f4739bcbc636ed32ecd02cd62f5c0537f8a082f10f505",
+      "after_sha256": "34b9252fd64e272a853f77f52f14d02c3cde74f8439392588051ceaa087fff6e",
+      "token_sha256": "6c8b389e76b6f1413e3134c1fd227844313f799e0c983b6c09ca3ea7b56f0054"
+    },
+    {
+      "path": "lib/ws/peer-session.sh",
+      "saved": 12,
+      "before_sha256": "60ecfc5d749a5d5be0e38cf89593551e5d7848d78f1cd6679a3ffbddbee5e020",
+      "after_sha256": "5965b8702c2be7b495ebf227a5c8d731b14cb282a4b8d8bd8b2018f3e64e5294",
+      "token_sha256": "2cf370c6a94b0de0cfc6b5083d0e44c421aff9bc14ee184c72272beebebca959"
+    },
+    {
+      "path": "lib/ws/peer-schedule.sh",
+      "saved": 14,
+      "before_sha256": "072d5a82f73a8d82778690d845d7d87e7f0a2ebf22d92b13cd62af91a6d67ef9",
+      "after_sha256": "22674fc30167d2d55ec449c318a9adb29520470b004f324def2bfe6c84281077",
+      "token_sha256": "ae351e86c394a1407fc2987fb34459e877df3da24b1479447e608e71427c0011"
+    },
+    {
+      "path": "lib/ws/peer-reconnect.sh",
+      "saved": 47,
+      "before_sha256": "883e60679a78512810cb6712022ea7e41469f3d46b1e8c62f18106a2fcd8bc1d",
+      "after_sha256": "7caf6652a02274636c1541cc49c0971bf795f509075b6f04b9b139710bdb5f2d",
+      "token_sha256": "ded2c84185e2434a63d0e265ac57be2f67c2017c9c29c81b335d2546f390cc38"
+    },
+    {
+      "path": "lib/ws/challenge.sh",
+      "saved": 6,
+      "before_sha256": "eaadc58b6e45635f5b0f0d810ae5e8c0ae59aaac052330666fce209081d31b7d",
+      "after_sha256": "1c4c4997ffd1dcbc941b65ff51093080edb442bb28ba801ce3f1b0c5e15c8e3b",
+      "token_sha256": "1ba2ba526ddd6f05091d552fdf0556d8a6d518fb406e7d72f5d23d3e28e2b78b"
+    },
+    {
+      "path": "lib/ws/peer-offer.sh",
+      "saved": 33,
+      "before_sha256": "437e44e2bb68cbc39a732fee099abd69046a5344d1dbb890d7ce360b37495d56",
+      "after_sha256": "0748554f0590bd184e2d16a84f3c97c4f664354c87b404e29e2a658076d1d047",
+      "token_sha256": "3ea84e77d3648d8efbac6cde7f65000bc3594d256a422511d92efe6ae2eea69a"
+    },
+    {
+      "path": "lib/ws/peer-close.sh",
+      "saved": 14,
+      "before_sha256": "6acd35fba2481b099fabfa6b35d0418cfbf4e1cde9079e417dc22104e40c3d19",
+      "after_sha256": "39fffaff0fdaf5d8af4f481e5e4a2b6c331ea1901e69576349e342128ca827d6",
+      "token_sha256": "0ec52625c715e911406eacbabed5270e0da013f1779674aa3b6e793bc4d64c00"
+    },
+    {
+      "path": "lib/ws/peer-slots.sh",
+      "saved": 32,
+      "before_sha256": "5d56965b5c495b0f46a2f2ac3dbf9bc28b97001274dc3ee0c2af6b87e5354715",
+      "after_sha256": "91015d720de033cd6b53d98a7c49a3229e4ff64d80a1e57e9e17a66d3de68d86",
+      "token_sha256": "8a9fc429581248a60c3d5577616cbfab4ce04ce6b6fa7fee811f8a3dba91079d"
+    },
+    {
+      "path": "lib/ws/peer-network.sh",
+      "saved": 15,
+      "before_sha256": "066d5d3a1a124585a789f33d194abe78d0c436495f62ac8e0849ae3e3977589c",
+      "after_sha256": "546e54ed8a4f9bee43100d222f13dca8b4c525d1d0647bb61158eaad430b2f60",
+      "token_sha256": "990fb6bce3e636105efcef602a33788e0ca3d9b21d84c57f7a7d00b1140cf048"
+    },
+    {
+      "path": "lib/ws/peer-retire.sh",
+      "saved": 14,
+      "before_sha256": "4627febbe19a953bb25f09e9477adbc1e0801ae4565b937b26d4399169e0af59",
+      "after_sha256": "0906b6e6064498512c204be4c4d8168c386f3fdb7a4b3cd5198f4ebb92db0782",
+      "token_sha256": "5b5f6195393f76ac536738549a934139671b5f71a738b23cba9f89f4700a4a7a"
+    }
+  ],
+  "method": "Remove spaces adjacent to shell && and || only when the complete POSIX shlex token vector remains identical. Exclude heredocs, backticks and tokenization failures. No changed line has logical operators inside braced parameter expansion. All non-whitespace bytes remain identical; whitespace-insensitive git diff is empty. shlex is an extra guard, not a complete POSIX parser; dash syntax and runtime checks provide separate evidence.",
+  "regression_session": 49069,
+  "regression_exit": 0,
+  "regression_scope": "Both shells: bindings/cache, bencode/metainfo/Merkle owners, complete v2 suite with its local TCP/uTP/DHT/UDP discovery and proof lifecycles, magnet rejection, tracker/DHT/uTP codecs, PMTU model, DTLS mapping, SCTP send/receive and ICE consent/rejection. No full default suite or new protocol claim.",
+  "initial_attempt": {
+    "session": 34676,
+    "exit": 1,
+    "reason": "Sandbox denied ps in the Merkle cancellation check. The replacement job was started only after the original terminal status was observed and ran with approved process inspection."
+  }
+}

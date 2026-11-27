@@ -17,7 +17,7 @@ mkdir "$base" "$base/in" "$base/out" "$base/host"
 printf '%s\n' "$$" >"$base/worker-pid"
 cp "$base/worker-pid" "$base/owner-pid"
 : >"$base/optional"
-[ "${ICE_REQUIRE_CONSENT-no}" != yes ] || : >"$base/consent-required"
+[ "${ICE_REQUIRE_CONSENT-no}" != yes ]||: >"$base/consent-required"
 turn_socket_open
 (exec 7>&- 8<&-;watch_parent "$owner" "$$") &guard=$!
 (exec 7>&-;base_native_guard "$$") &native_guard=$!
@@ -36,11 +36,11 @@ while [ ! -f "$base/stop" ];do
 	turn_pump
 	turn_base_permission
 	if [ "$(transport_now "$udp_binary")" -ge "$turn_refresh_due" ];then turn_refresh 600;fi
-	code=0;turn_packet_read 10 || code=$?
+	code=0;turn_packet_read 10||code=$?
 	case $code in
 		0) if udp_same_peer "$udp_dir/from" "$turn_dir/server";then turn_store_data;fi;;
 		2) ;;*) exit 1;;
 	esac
 done
 turn_rpc_deadline=$(($(transport_now "$udp_binary")+2000))
-turn_refresh 0 || :
+turn_refresh 0||:

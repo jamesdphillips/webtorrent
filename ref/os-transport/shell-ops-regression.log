@@ -1,0 +1,194 @@
+PASS: PATH entry, internal verb-object lookup, direct binding, default download, exact arguments and no advertised build command
+PASS: native cache reuse, relocation, missing compiler, corruption repair, source/compiler invalidation, failure preservation and concurrent publication
+PASS: binary dictionary keys, exact ordering, no NUL alias to text keys
+PASS: local torrent JSON, binary info hash, UTF-8 paths, invalid data, cleanup
+PASS: pinned Merkle roots, 1000/1001-node padding, malformed input, I/O failures, isolated state and cancellation
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+PASS: filter TERM stops its paused hashing job and guards, clears state, and leaves its caller alive
+owner: line 4: 47188 Killed: 9               /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec 0' < "$1/input" > "$1/output"
+PASS: filter KILL stops its paused hashing job and guards, clears state, and leaves its caller alive
+PASS: v2-only info, SHA-256 identity, authenticated layers, aligned pieces, empty files, malformed metadata, URL and cleanup
+PASS: v2 piece map has contiguous storage and file-aligned wire indexes; short pieces hash to the selected layer
+PASS: published libtorrent root authenticates all 2/4/8/16-hash ranges; omitted proofs and corrupt-layer rejection
+PASS: BEP 52 whole-layer and all left/right partial proofs reach the pinned root; missing or corrupt hashes fail
+PASS: v2 transfers, rooted paths, file-aligned short pieces, TCP/uTP and offline verified resume
+PASS: tcp choked hash exchange, authenticated leaf/piece proofs, short data, padding and correlated rejections
+PASS: utp choked hash exchange, authenticated leaf/piece proofs, short data, padding and correlated rejections
+PASS: IPv4/IPv6 TCP/uTP btmh metadata and payloads, full SHA-256 identity, and offline payload resume
+PASS: TCP/uTP btmh metadata-only peer, 512-hash proofs and three published 1000/1001-node piece layers
+PASS: btmh rejects corrupt, short, mismatched and rejected hash replies; a later honest peer still resolves
+PASS: dual-topic hybrid fallback checks both digests and v2 shape without fetching unused layers; legacy, missing-tree and future metadata fail
+PASS: v2 dht discovery uses truncated wire identity with full magnet identity; IPv4/TCP, IPv6/uTP, exact payloads and torrent source discovery
+PASS: v2 udp discovery uses truncated wire identity with full magnet identity; IPv4/TCP, IPv6/uTP, exact payloads and torrent source discovery
+PASS: dash tcp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+PASS: dash utp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+PASS: /bin/sh tcp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+PASS: /bin/sh utp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+owner: line 8:  5836 Killed: 9               v2_proof 0 0 2 0 1 0000000000000000000000000000000000000000000000000000000000000000 < "$1/input" > "$1/output"
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+owner: line 8:  5878 Killed: 9               /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec 0 1 proof 0 2 0 0000000000000000000000000000000000000000000000000000000000000000' < "$1/input" > "$1/output"
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+owner: line 8:  5999 Killed: 9               v2_hash 0 < "$1/input" > "$1/output"
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+owner: line 8:  6040 Killed: 9               /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec 0 0 data' < "$1/input" > "$1/output"
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+/Users/jamesphillips/Projects/james.phillips.pub/webtorrent-cli/lib/merkle/proof.sh: line 22:  6081 Killed: 9               ( [ "$#" -eq 6 ] || exit 1; merkle_launch "$1" "$5" proof "$2" "$3" "$4" "$6" )
+PASS: proof filter SIGKILL retires its blocked input, guards and private state while its caller stays alive
+PASS: filter TERM stops its paused hashing job and guards, clears state, and leaves its caller alive
+owner: line 4:  6171 Killed: 9               /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec 0 1 proof 0 2 0 0000000000000000000000000000000000000000000000000000000000000000' < "$1/input" > "$1/output"
+PASS: filter KILL stops its paused hashing job and guards, clears state, and leaves its caller alive
+PASS: rejected corrupt, wrong-part, and oversized magnet metadata
+PASS: compact and original tracker peers, IDs, failures, invalid endpoints
+PASS: UDP tracker wire vectors, opaque cookies, 64-bit counts, IPv6, URL chunks, retry expiry
+PASS: DHT ping, binary tokens, IPv4/IPv6 peers, implied ports, source/ID/transaction checks
+PASS: DHT buckets, verified contacts, IPv6 isolation, refresh, stale-node pings, peer bounds
+PASS: iterative DHT discovery, unverified contacts, hybrid peers, seed announce, bounded parallelism
+PASS: uTP header vectors, binary DATA, SACK bit order/wrap, extension chains, malformed rejection
+PASS: uTP connection IDs, non-consuming STATE, initial ACK, duplicates, wrap, reset, future-ACK rejection
+PASS: uTP ordered bytes, gaps/SACKs, duplicates, bounded windows, ring wrap, FIN and EOF
+PASS: uTP multi-packet queue, SACK/fast retry, Karn, pacing, credit, FIN, fractional deadlines, and bounds
+PASS: PMTU states, confirmed packet binding, stale/path rejection, losses, recovery and raise timer (127 checks)
+PASS: PMTU input atomicity, DF requirement, path budgets, deadline and nonce bounds (55 checks)
+PASS: PMTU simulated capacities, loss patterns, path changes and separate association counters (4110 checks)
+PASS: production channel emitter bounds its plaintext queue at64 and continues after overflow
+PASS: proxy mapping, malformed states, cipher changes, lost records and safe forwarding fallback
+PASS: production weighted queue, I-DATA fragments, flow-limited FSNs, metadata retirement and DATA fallback (20578 checks)
+PASS: production immutable retry, blocked allocation and scheduled-message expiry (2088 checks)
+PASS: production DCEP priorities, control MIDs, ordered/unordered counters and wrap (41 checks)
+PASS: MTU shrink preserves immutable retries; new DATA and I-DATA fit budget (8440 checks)
+PASS: production I-DATA receipt, I-FORWARD, inbox delivery and mixed-mode rejection (30 checks)
+PASS: production RE-CONFIG, deferred old/new messages, binary inbox notices, channel reuse and both MID resets (72 checks)
+PASS: production reset of a stream discovered after its request, empty generation and unaffected channel (50 checks)
+PASS: production DATA fallback, unordered receipt and I-FORWARD mode rejection (21 checks)
+PASS: SCTP idle probes, correlated ACKs, malformed requests, retry backoff, shared errors and shutdown (110 checks)
+PASS: production receive/reset notice files preserve binary payloads
+PASS: wrong MAC with fresh CRC, bad fingerprint, unsupported-algorithm downgrade, authenticated bad ICE fields, post-integrity role injection and bounded input rejection
+PASS: consent pacing, one-shot transactions, endpoint binding, renewal, replay, revocation and expiry (53 checks)
+PASS: PATH entry, internal verb-object lookup, direct binding, default download, exact arguments and no advertised build command
+PASS: native cache reuse, relocation, missing compiler, corruption repair, source/compiler invalidation, failure preservation and concurrent publication
+PASS: binary dictionary keys, exact ordering, no NUL alias to text keys
+PASS: local torrent JSON, binary info hash, UTF-8 paths, invalid data, cleanup
+PASS: pinned Merkle roots, 1000/1001-node padding, malformed input, I/O failures, isolated state and cancellation
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+PASS: filter TERM stops its paused hashing job and guards, clears state, and leaves its caller alive
+owner: line 4:  9909 Killed: 9               /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec 0' < "$1/input" > "$1/output"
+PASS: filter KILL stops its paused hashing job and guards, clears state, and leaves its caller alive
+PASS: v2-only info, SHA-256 identity, authenticated layers, aligned pieces, empty files, malformed metadata, URL and cleanup
+PASS: v2 piece map has contiguous storage and file-aligned wire indexes; short pieces hash to the selected layer
+PASS: published libtorrent root authenticates all 2/4/8/16-hash ranges; omitted proofs and corrupt-layer rejection
+PASS: BEP 52 whole-layer and all left/right partial proofs reach the pinned root; missing or corrupt hashes fail
+PASS: v2 transfers, rooted paths, file-aligned short pieces, TCP/uTP and offline verified resume
+PASS: tcp choked hash exchange, authenticated leaf/piece proofs, short data, padding and correlated rejections
+PASS: utp choked hash exchange, authenticated leaf/piece proofs, short data, padding and correlated rejections
+PASS: IPv4/IPv6 TCP/uTP btmh metadata and payloads, full SHA-256 identity, and offline payload resume
+PASS: TCP/uTP btmh metadata-only peer, 512-hash proofs and three published 1000/1001-node piece layers
+PASS: btmh rejects corrupt, short, mismatched and rejected hash replies; a later honest peer still resolves
+PASS: dual-topic hybrid fallback checks both digests and v2 shape without fetching unused layers; legacy, missing-tree and future metadata fail
+PASS: v2 dht discovery uses truncated wire identity with full magnet identity; IPv4/TCP, IPv6/uTP, exact payloads and torrent source discovery
+PASS: v2 udp discovery uses truncated wire identity with full magnet identity; IPv4/TCP, IPv6/uTP, exact payloads and torrent source discovery
+PASS: dash tcp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+PASS: dash utp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+PASS: /bin/sh tcp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+PASS: /bin/sh utp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+owner: line 8: 56525 Killed: 9               v2_proof 0 0 2 0 1 0000000000000000000000000000000000000000000000000000000000000000 < "$1/input" > "$1/output"
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+owner: line 8: 56566 Killed: 9               /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec 0 1 proof 0 2 0 0000000000000000000000000000000000000000000000000000000000000000' < "$1/input" > "$1/output"
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: exec cancellation stops the blocked Merkle filter, wrapper and input reader
+Killed: 9
+PASS: public cancellation stops the blocked Merkle filter, wrapper and input reader
+owner: line 8: 56687 Killed: 9               v2_hash 0 < "$1/input" > "$1/output"
+PASS: cancel cancellation stops the blocked Merkle filter, wrapper and input reader
+owner: line 8: 56729 Killed: 9               /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec 0 0 data' < "$1/input" > "$1/output"
+PASS: filter cancellation stops the blocked Merkle filter, wrapper and input reader
+/Users/jamesphillips/Projects/james.phillips.pub/webtorrent-cli/lib/merkle/proof.sh: line 22: 56770 Killed: 9               ( [ "$#" -eq 6 ] || exit 1; merkle_launch "$1" "$5" proof "$2" "$3" "$4" "$6" )
+PASS: proof filter SIGKILL retires its blocked input, guards and private state while its caller stays alive
+PASS: filter TERM stops its paused hashing job and guards, clears state, and leaves its caller alive
+owner: line 4: 56861 Killed: 9               /bin/sh -c '. "$LIB_DIR/merkle/root.sh";merkle_exec 0 1 proof 0 2 0 0000000000000000000000000000000000000000000000000000000000000000' < "$1/input" > "$1/output"
+PASS: filter KILL stops its paused hashing job and guards, clears state, and leaves its caller alive
+PASS: rejected corrupt, wrong-part, and oversized magnet metadata
+PASS: compact and original tracker peers, IDs, failures, invalid endpoints
+PASS: UDP tracker wire vectors, opaque cookies, 64-bit counts, IPv6, URL chunks, retry expiry
+PASS: DHT ping, binary tokens, IPv4/IPv6 peers, implied ports, source/ID/transaction checks
+PASS: DHT buckets, verified contacts, IPv6 isolation, refresh, stale-node pings, peer bounds
+PASS: iterative DHT discovery, unverified contacts, hybrid peers, seed announce, bounded parallelism
+PASS: uTP header vectors, binary DATA, SACK bit order/wrap, extension chains, malformed rejection
+PASS: uTP connection IDs, non-consuming STATE, initial ACK, duplicates, wrap, reset, future-ACK rejection
+PASS: uTP ordered bytes, gaps/SACKs, duplicates, bounded windows, ring wrap, FIN and EOF
+PASS: uTP multi-packet queue, SACK/fast retry, Karn, pacing, credit, FIN, fractional deadlines, and bounds
+PASS: PMTU states, confirmed packet binding, stale/path rejection, losses, recovery and raise timer (127 checks)
+PASS: PMTU input atomicity, DF requirement, path budgets, deadline and nonce bounds (55 checks)
+PASS: PMTU simulated capacities, loss patterns, path changes and separate association counters (4110 checks)
+PASS: production channel emitter bounds its plaintext queue at64 and continues after overflow
+PASS: proxy mapping, malformed states, cipher changes, lost records and safe forwarding fallback
+PASS: production weighted queue, I-DATA fragments, flow-limited FSNs, metadata retirement and DATA fallback (20578 checks)
+PASS: production immutable retry, blocked allocation and scheduled-message expiry (2088 checks)
+PASS: production DCEP priorities, control MIDs, ordered/unordered counters and wrap (41 checks)
+PASS: MTU shrink preserves immutable retries; new DATA and I-DATA fit budget (8440 checks)
+PASS: production I-DATA receipt, I-FORWARD, inbox delivery and mixed-mode rejection (30 checks)
+PASS: production RE-CONFIG, deferred old/new messages, binary inbox notices, channel reuse and both MID resets (72 checks)
+PASS: production reset of a stream discovered after its request, empty generation and unaffected channel (50 checks)
+PASS: production DATA fallback, unordered receipt and I-FORWARD mode rejection (21 checks)
+PASS: SCTP idle probes, correlated ACKs, malformed requests, retry backoff, shared errors and shutdown (110 checks)
+PASS: production receive/reset notice files preserve binary payloads
+PASS: wrong MAC with fresh CRC, bad fingerprint, unsupported-algorithm downgrade, authenticated bad ICE fields, post-integrity role injection and bounded input rejection
+PASS: consent pacing, one-shot transactions, endpoint binding, renewal, replay, revocation and expiry (53 checks)

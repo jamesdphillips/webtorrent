@@ -11,9 +11,9 @@ dtls_role_choose() {
     ' "$1") || return 1
     case $dtls_context:$dtls_remote_setup in answer:actpass) return 1;;esac
     case $dtls_remote_setup in
-        actpass) dtls_selected=client;[ "$dtls_preference" != server ] || dtls_selected=server ;;
-        active) [ "$dtls_preference" != client ] || return 1;dtls_selected=server ;;
-        passive) [ "$dtls_preference" != server ] || return 1;dtls_selected=client ;;
+        actpass) dtls_selected=client;[ "$dtls_preference" != server ]||dtls_selected=server ;;
+        active) [ "$dtls_preference" != client ]||return 1;dtls_selected=server ;;
+        passive) [ "$dtls_preference" != server ]||return 1;dtls_selected=client ;;
         *) return 1 ;;
     esac
     if [ "$dtls_selected" = client ];then DTLS_SETUP=active;CHANNEL_DTLS_CLIENT=yes

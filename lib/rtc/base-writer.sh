@@ -7,12 +7,12 @@ base_writer() {
 	trap 'exit 143' INT HUP TERM
 	out=0
 	while [ ! -f "$base/stop" ];do
-		srflx_keepalive || exit 1
+		srflx_keepalive||exit 1
 		batch=0
-		while [ "$batch" -lt 8 ] && [ -f "$base/out/$out" ];do
+		while [ "$batch" -lt 8 ]&&[ -f "$base/out/$out" ];do
 			mv "$base/out/$out" "$base/sending"
 			size=$(wc -c < "$base/sending")
-			[ "$size" -ge 28 ] && [ "$size" -le 65563 ]
+			[ "$size" -ge 28 ]&&[ "$size" -le 65563 ]
 			if ! base_permitted;then out=$(((out+1)%32));batch=$((batch+1));continue;fi
 			awk -v n="$size" 'BEGIN{for(i=0;i<4;i++){printf "%c",n%256;n=int(n/256)}}' > "$base/header"
 			cat "$base/header" "$base/sending" >&7 & sender=$!

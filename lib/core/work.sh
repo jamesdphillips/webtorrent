@@ -4,8 +4,8 @@ work_close() {
 	stop_children ${peer_jobs-}
 	stop_children ${rtc_jobs-}
 	stop_children "${udp_request-}" "${fetch_child-}" "${dht_pid-}"
-	[ -z "${http_pending-}" ] || resume_http_close || :
-	[ -z "${stage-}" ] || rm -rf "$stage"
+	[ -z "${http_pending-}" ]||resume_http_close||:
+	[ -z "${stage-}" ]||rm -rf "$stage"
 	rm -rf "$work"
 }
 work_open() {
