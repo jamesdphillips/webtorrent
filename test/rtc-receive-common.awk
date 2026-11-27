@@ -19,6 +19,7 @@ function init(mode){
 	association["pr"]=association["reset"]=1;association["idata"]=mode
 	first_tsn=10;now=0;dtls_client=1;stage="open";aq["head"]=aq["send-head"]=1
 	check(channel_peer_init()&&rx_ready&&rx["idata"]==mode,"production receive-mode initialization")
+	if(mode)check(rx["i-reserve"]==256,"production policy reserves all current and held MID prefixes")
 }
 function deliver(p,n){
 	check(n&&sctp_valid(p,n,101),"peer packet wire");now++

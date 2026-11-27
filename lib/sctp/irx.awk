@@ -1,7 +1,9 @@
 # I-DATA payload, receipt and credit share one state. Validate CRC/tag first.
-function sctp_irx_init(s,first,streams,capacity,slots){
-	if(!uint(slots,1024)||slots<1||!uint(capacity,4194304)||capacity<1||!sctp_rx_init(s,first,streams,(capacity>65536?65536:capacity)))return 0
+function sctp_irx_init(s,first,streams,capacity,slots,reserve){
+	if(reserve=="")reserve=1
+	if(!uint(slots,1024)||slots<1||!uint(reserve,slots)||reserve<1||!uint(capacity,4194304)||capacity<1||!sctp_rx_init(s,first,streams,(capacity>65536?65536:capacity)))return 0
 	s["capacity"]=capacity
+	s["i-reserve"]=reserve
 	s["idata"]=1;s["pr"]=0;s["i-slots"]=slots;s["i-count"]=0;s["i-head"]="";return 1
 }
 function sctp_irx_key(sid,u,mid,generation){return sid SUBSEP u SUBSEP sprintf("%.0f",mid) (generation?SUBSEP 1:"")}
@@ -42,7 +44,7 @@ function sctp_irx_put(s,p,at,n,    f,len,t,delta,k,u,sid,mid,fsn,old,i,freed,dro
 		if(s["i-delivered",k]||(("i-x",k,fsn) in s))return -1
 		if((("i-end",k) in s&&fsn>s["i-end",k])||(f["end"]&&s["i-high",k]>fsn))return -1
 	}
-	if(new&&(s["i-count"]>=s["i-slots"]||(s["i-count"]>=s["i-slots"]-1&&mid!=next_mid)))return 0
+	if(new&&(s["i-count"]>=s["i-slots"]||(s["i-count"]>=s["i-slots"]-s["i-reserve"]&&mid!=next_mid)))return 0
 	# Plan all evictions before changing either receipt or payload state.
 	for(old=u32_delta(s["high"],s["cum"]);len>s["capacity"]-s["used"]+freed&&old>delta;old--){
 		i=(s["cum"]+old)%4294967296
