@@ -323,3 +323,5 @@ b8b7017ee2248da5d93a560605c0a13c7230673f9811128ef51c97e04482e3b1  ref/os-transpo
 84a2b5df0430904b2eb2763b7322d8a2cc8f2362bbfb6c7347063962549709ac  ref/os-transport/relay-pmtu-dash.log
 ca771f7e1efcda9a18a73b726c7b87e99b26b7cac6ef684cb7023f051b683841  ref/os-transport/relay-pmtu-system.log
 79dfca6253567fe1de7c91f1344bfaf744abe2a57d4a545d5f072fe3f3c952f9  ref/os-transport/relay-pmtu-proof.json
+b1c710bdea09fa493d8d37689fa7ede15ace5d7b8245e9f47f54134e3d4c964a  ref/os-transport/rfc6544.txt
+a35adfff73ea31136763c8c38fef39fbd0ea4c20adb5038ba02c0e602a4de806  ref/os-transport/rfc6544-wayback.json
