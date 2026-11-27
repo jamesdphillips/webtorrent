@@ -2,10 +2,10 @@
 #include "dtls.h"
 #include "os-network.h"
 #include "os-security.h"
-void *q,*conn,*verify,*rx,*done,*st;
-int fail,ready,tcp,note;
-char *name;
-void tls_name(void *s,void *o){
+void*q,*conn,*verify,*rx,*sem,*st;
+int fail,up,tcp,note;
+char*name;
+void tls_name(void*s,void*o){
  o=nw_tls_copy_sec_protocol_options(o);
  sec_protocol_options_set_tls_server_name(o,name);
  sec_release(o);
@@ -14,38 +14,38 @@ void receive(void){
 	if(tcp)nw_connection_receive(conn,1,4096,rx);
 	else nw_connection_receive_message(conn,rx);
 }
-void dtls_receive(void *self,void *data,void *context,int end,void *err){
-	void *map,*buf;
+void dtls_receive(void*self,void*data,void*context,int end,void*err){
+	void*map,*buf;
 	long n;
 	if(data){
 		map=dispatch_data_create_map(data,&buf,&n);
 		if(frame(buf,n))fail=1;
 		dispatch_release(map);
 	}
-	if(err||!data||(tcp&&end))fail=1;
-	if(fail)frame(0,0);else receive();
+	if(err||!data||(tcp&&end)||fail)dtls_state(self,4,err);else receive();
 }
-void dtls_state(void *self,int st,void *err){
+void dtls_state(void*self,int st,void*err){
 	if(st==3||st==4){
 		if(st==3){
-			if(note){io(5,tls,4,1);ready=-1;io(1,&ready,4,1);}
-			ready=1;receive();
+			if(note){io(5,tls,4,1);up=-1;io(1,&up,4,1);}
+			up=1;receive();
 		}
-		else { fail=1;if(ready)frame(0,0);}
-		dispatch_semaphore_signal(done);
+		else{fail=1;if(up)frame(0,0);}
+		dispatch_semaphore_signal(sem);
 	}
 }
-static void run(void){
+void sent(void*s,void*e){if(e)fail=1;dispatch_semaphore_signal(sem);}
+void run(void){
 	nw_connection_set_queue(conn,q);
 	nw_connection_set_state_changed_handler(conn,st);
 	nw_connection_start(conn);
 }
-void dtls_accept(void *self,void *c){
+void dtls_accept(void*self,void*c){
 	if(conn){nw_connection_cancel(c);return;}
 	conn=c;nw_retain(c);run();
 }
-int main(int argc,char **argv){
-	void *ep,*p,*cfg,*data,*def;
+int main(int argc,char**argv){
+	void*ep,*p,*cfg,*data,*def;
 	char buf[4096];
 	int n,nr,secure,srv;
 	if(argc==1)return os_clock();
@@ -58,15 +58,17 @@ int main(int argc,char **argv){
 	if(srv&&(!secure||argc!=10))return 1;
 	if(secure&&load_auth(argv[7]))return 1;
 	q=dispatch_queue_create(argv[1],0);
-	done=dispatch_semaphore_create(0);
+	sem=dispatch_semaphore_create(0);
 	def=_nw_parameters_configure_protocol_default_configuration;
 	cfg=secure?os_block(argv[3]):tcp==3?os_block("tls_name"):tcp==2?def:_nw_parameters_configure_protocol_disable;
 	verify=os_block(argv[4]);
 	st=os_block(argv[5]);
 	rx=os_block(argv[6]);
 	if(!cfg||!verify||!st||!rx)return 2;
+	data=os_block("sent");if(!data)return 2;
 	p=(tcp?nw_parameters_create_secure_tcp:nw_parameters_create_secure_udp)(cfg,def);
-	if(argc==10) nw_parameters_set_local_endpoint(p,nw_endpoint_create_host(argv[8],argv[9]));
+	def=data;
+	if(argc==10)nw_parameters_set_local_endpoint(p,nw_endpoint_create_host(argv[8],argv[9]));
 	if(srv){
 		ep=nw_listener_create(p);if(!ep)return 2;
 		nw_listener_set_queue(ep,q);
@@ -76,11 +78,12 @@ int main(int argc,char **argv){
 		ep=nw_endpoint_create_host(argv[1],argv[2]);
 		conn=nw_connection_create(ep,p);run();
 	}
-	if(dispatch_semaphore_wait(done,dispatch_time(0,60000000000L))||fail||(secure&&!valid))return 3;
-	while(!fail&&(nr=io(0,&n,4,0))!=0){
+	for(nr=0;;){
+		if(dispatch_semaphore_wait(sem,nr?-1:dispatch_time(0,60000000000L))||fail||!nr&&secure&&!valid)return 3;
+		nr=io(0,&n,4,0);if(!nr)break;
 		if(nr!=4||n<1||n>4096||io(0,buf,n,0)!=n)return 4;
 		data=dispatch_data_create(buf,n,q,0);
-		nw_connection_send(conn,data,_nw_content_context_default_message,1,_nw_connection_send_idempotent_content);
+		nw_connection_send(conn,data,_nw_content_context_default_message,1,def);
 		dispatch_release(data);
 	}
 	nw_connection_cancel(conn);

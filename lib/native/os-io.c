@@ -1,6 +1,6 @@
 #include "os.h"
-int io(int fd,void *data,int sz,int out){
- char *buf;int at;long n;
+int io(int fd,void*data,int sz,int out){
+ char*buf;int at;long n;
  buf=data;at=0;
  while(at<sz){
   n=out?write(fd,buf+at,sz-at):read(fd,buf+at,sz-at);
@@ -9,5 +9,5 @@ int io(int fd,void *data,int sz,int out){
  }
  return at;
 }
-int frame(void *buf,int n){return io(1,&n,4,1)!=4||io(1,buf,n,1)!=n;}
+int frame(void*buf,int n){return io(1,&n,4,1)!=4||io(1,buf,n,1)!=n;}
 int os_clock(void){long n=clock_gettime_nsec_np(4);return io(1,&n,8,1)!=8;}

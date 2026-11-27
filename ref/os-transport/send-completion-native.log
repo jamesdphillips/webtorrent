@@ -1,0 +1,28 @@
+PASS: plaintext 32 bytes, encrypted UDP payload 69 bytes
+PASS: plaintext 512 bytes, encrypted UDP payload 549 bytes
+PASS: plaintext 1024 bytes, encrypted UDP payload 1061 bytes
+PASS: plaintext 4096 bytes, encrypted UDP payload 4133 bytes
+PASS: native carrier, negotiated suite 49195, plaintext sizes32/512/1024/4096, exact bytes
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.TSrPWFPy
+PASS: plaintext 32 bytes, encrypted UDP payload 69 bytes
+PASS: plaintext 512 bytes, encrypted UDP payload 549 bytes
+PASS: plaintext 1024 bytes, encrypted UDP payload 1061 bytes
+PASS: plaintext 4096 bytes, encrypted UDP payload 4133 bytes
+PASS: native carrier, negotiated suite 49196, plaintext sizes32/512/1024/4096, exact bytes
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.HeaOlhkR
+PASS: plaintext 32 bytes, encrypted UDP payload 69 bytes
+PASS: plaintext 512 bytes, encrypted UDP payload 549 bytes
+PASS: plaintext 1024 bytes, encrypted UDP payload 1061 bytes
+PASS: plaintext 4096 bytes, encrypted UDP payload 4133 bytes
+PASS: native carrier, negotiated suite 49195, plaintext sizes32/512/1024/4096, exact bytes
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.6yLIUuh9
+PASS: plaintext 32 bytes, encrypted UDP payload 69 bytes
+PASS: plaintext 512 bytes, encrypted UDP payload 549 bytes
+PASS: plaintext 1024 bytes, encrypted UDP payload 1061 bytes
+PASS: plaintext 4096 bytes, encrypted UDP payload 4133 bytes
+PASS: native carrier, negotiated suite 49196, plaintext sizes32/512/1024/4096, exact bytes
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.r2wlWI0Q
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+RTC magnet files: /tmp/webtorrent-rtc-magnet.y467eH1Y
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+RTC magnet files: /tmp/webtorrent-rtc-magnet.EglHLm1Z

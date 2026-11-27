@@ -1,0 +1,99 @@
+{
+  "date_utc": "2026-11-27T09:15:47.504359+00:00",
+  "base_revision": "384f9b2",
+  "runtime_and_test_sha256": {
+    "lib/native/datagram.c": "dda18736599be6899782ee2a0f53009b0ae21d24bf5b4dbc87f79f4443c48a99",
+    "lib/native/dtls-client.c": "816190bd65ca7c0b5d3921b60e6e02b08df6621690b492da0d924c9cc68084ad",
+    "lib/native/dtls-verify.c": "35eb62119bebacd5c6d42b4b34750ce316ae78e39dc9eda242323b01815b8a3c",
+    "lib/native/dtls.h": "b19c73dc27254e9fbba9b4edc3e00e3934aba15043efe029905cb208d52f8dc3",
+    "lib/native/os-block.c": "087e2ccb23d1e0ec24f2ebd2c927bc81fde8bb9750399b0affc91eadc7e87fa5",
+    "lib/native/os-io.c": "6b272b689c38406ff1a37437fc9d7e424553892d91e9d4c0b8d64c952755eb4e",
+    "lib/native/os-network.h": "c466a99b234365c086f08394b8afab54bf1a860f26ea6c815222a065699cb55e",
+    "test/all.sh": "36b079c94c805346bf34452a803756e084a9b787492e67dd8b804115ac2fcf63",
+    "test/tcp-send-error.sh": "e0032b4747a2b6005400167cbc25e0b4805acb16f1bd3841467171e85bdb0b91"
+  },
+  "source_bytes": 520951,
+  "interfaces_bytes": 4730,
+  "c_bytes": 8191,
+  "binary_sha256": "b0f6e4a6a6e94946e93d694e3c9f3348d8e1faac2bd40254704001196935c019",
+  "binary_bytes": 73168,
+  "sdk_connection_header_sha256": "133b5ab70b01c760bd83063e81a0293eecc23b6b8728512c8a4aa54e76b9a328",
+  "sdk_contract": "Installed connection.h lines434..467: explicit completion is called once with processing success/error; the idempotent override permits replay across attempts and suppresses completions. Completion does not prove peer receipt or even departure from the host. Header bytes remain pinned by sdk-header-hashes.txt.",
+  "implementation": "One retained sent block replaces the idempotent override. Main waits for ready, then for each write completion before reading another plaintext frame. nr begins0 for the60-second initial deadline and later records a complete4-byte header, selecting an indefinite backpressure wait. The original pin check runs only on the first wait. A send error wakes the waiter and returns3 before any later plaintext frame is read. Receive errors share dtls_state failure handling, including wakeup and error framing.",
+  "regression_session": 7756,
+  "regression_exit": 0,
+  "regressions": "Both-shell TCP/UDP, metadata/legacy frame and certificate/pin checks, IPv4/IPv6 DTLS listeners, TLS trust/SNI rejection, and native DF.",
+  "native_session": 36347,
+  "native_exit": 0,
+  "native": [
+    {
+      "mode": "I-DATA",
+      "bytes": 40000,
+      "sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "phases": [
+        {
+          "phase": 1,
+          "statuses": {
+            "owner": 0,
+            "client_owner": 0,
+            "handler": 0
+          },
+          "association": "CLOSED",
+          "shutdown": "complete",
+          "dtls_settings_hex": "2cc0fdfe"
+        },
+        {
+          "phase": 2,
+          "statuses": {
+            "owner": 0,
+            "client_owner": 0,
+            "handler": 0
+          },
+          "association": "CLOSED",
+          "shutdown": "complete",
+          "dtls_settings_hex": "2cc0fdfe"
+        }
+      ]
+    },
+    {
+      "mode": "DATA fallback",
+      "bytes": 40000,
+      "sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "phases": [
+        {
+          "phase": 1,
+          "statuses": {
+            "owner": 0,
+            "client_owner": 0,
+            "handler": 0
+          },
+          "association": "CLOSED",
+          "shutdown": "complete",
+          "dtls_settings_hex": "2cc0fdfe"
+        },
+        {
+          "phase": 2,
+          "statuses": {
+            "owner": 0,
+            "client_owner": 0,
+            "handler": 0
+          },
+          "association": "CLOSED",
+          "shutdown": "complete",
+          "dtls_settings_hex": "2cc0fdfe"
+        }
+      ]
+    }
+  ],
+  "error_session": 69951,
+  "error_exit": 0,
+  "error_cases": "Both shells reset an owned TCP peer while a4MiB framed producer remains pending; helper exits3 within fixture bounds and all owned actors retire. This tests shutdown under queued input; it does not distinguish whether a send completion or a receive/state callback first reports the reset.",
+  "large_records": "Both shells and AES128/AES256-GCM preserve all32/512/1024/4096 plaintext sizes and37-byte encrypted expansion through the production carrier.",
+  "scope": "C stays strictly below8192 bytes. Extra whitespace/name compaction preserves all non-client native algorithms; map condition parentheses rely on standard && precedence over ||. No complete default-suite or new browser/NAT/TURN claim.",
+  "next_probe_invariants": [
+    "Correlate existing channel.stats emitted count with outgoing application records only after validating the local DTLS epoch/sequence and one-record-per-message model. Cancel pending probe acceptance when mapping is ambiguous; do not infer success from unrelated encrypted traffic.",
+    "Apply DF only to the identified probe datagram. Ordinary/outstanding immutable DATA must retain fragmentation capability. A matching fresh nonce ACK and an observed final size, with UDP/IP and relay accounting, are required before confirmation.",
+    "Path changes invalidate old probe nonces and learned limits; record counters belong to the DTLS connection, not an ICE path. Size-probe loss stays outside association failure counts.",
+    "The record correlator, PMTU state/search/blackhole logic and direct/TURN carrier control are still unimplemented."
+  ]
+}

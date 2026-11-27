@@ -191,3 +191,7 @@ Permission from a peer to keep sending application data on a selected network pa
 ## Cipher suite
 
 The negotiated set of cryptographic algorithms for a TLS or DTLS connection.
+
+## Idempotent
+
+An operation whose effect stays the same when repeated. The OS send override permits replay, so its caller must ensure that repeating the content is safe.

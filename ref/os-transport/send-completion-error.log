@@ -1,0 +1,2 @@
+PASS: TCP peer reset during framed sends, producer pending=yes, helper status3 without a stuck write wait
+PASS: TCP peer reset during framed sends, producer pending=yes, helper status3 without a stuck write wait

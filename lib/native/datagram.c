@@ -1,48 +1,48 @@
 #include "os-datagram.h"
 #include "os.h"
-int map(char *a){
- if((a[1]!=2&&a[1]!=30)||a[0]!=(a[1]==2?16:28))return 0;
+int map(char*a){
+ if(a[1]!=2&&a[1]!=30||a[0]!=(a[1]==2?16:28))return 0;
  if(a[1]==2){
   memcpy(a+20,a+4,4);memset(a+4,0,16);memset(a+24,0,4);
   a[0]=28;a[1]=30;a[18]=-1;a[19]=-1;
  }
  return 1;
 }
-void unmap(char *a){
+void unmap(char*a){
  if(a[1]==30&&!memcmp(a+8,"\0\0\0\0\0\0\0\0\0\0\377\377",12)){
   memcpy(a+4,a+20,4);memset(a+8,0,20);a[0]=16;a[1]=2;
  }
 }
-int main(int argc,char **argv){
+int main(int argc,char**argv){
  struct addrinfo hint,*list,*p;
  struct pollfd fds[2];
- char *buf;
+ char*buf;
  int fd,z,sz,port,ms,tcp;unsigned len;long n;
  if(argc==1)return os_clock();
- if(argc==5 && !strcmp(argv[1],"accept")){
+ if(argc==5&&!strcmp(argv[1],"accept")){
   if(setpgid(0,0))return 2;
   fd=accept(3,0,0);if(fd<0)return 2;close(3);
-  if(dup2(fd,0)<0 || dup2(fd,1)<0)return 2;
+  if(dup2(fd,0)<0||dup2(fd,1)<0)return 2;
   if(fd>1)close(fd);return execv(argv[2],argv+2);
  }
- tcp=argc==6 && !strcmp(argv[1],"listen");if(tcp)argv++;
+ tcp=argc==6&&!strcmp(argv[1],"listen");if(tcp)argv++;
  buf=malloc(65564);if(!buf)return 1;
  if((argc==4||(argc==5&&!strcmp(argv[4],"all")))&&!strcmp(argv[1],"resolve")){
   memset(&hint,0,sizeof(hint));hint.type=2;
   if(getaddrinfo(argv[2],argv[3],&hint,&list))return 1;
   n=0;
   for(p=list;p;p=p->next){
-   if((p->family!=2&&p->family!=30)||p->length>28) continue;
+   if((p->family!=2&&p->family!=30)||p->length>28)continue;
    memset(buf,0,28);memcpy(buf,p->address,p->length);unmap(buf);
    if(io(1,buf,28,1)!=28)return 1;
-   n++;if(argc==4) break;
+   n++;if(argc==4)break;
   }
   return !n;
  }
- if(argc!=2 && !tcp)return 1;
+ if(argc!=2&&!tcp)return 1;
  port=atoi(argv[1]);if(port<0||port>65535)return 1;
  fd=socket(30,tcp?1:2,0);if(fd<0)return 2;
- sz=1;if(tcp && setsockopt(fd,65535,4,&sz,4))return 2;
+ sz=1;if(tcp&&setsockopt(fd,65535,4,&sz,4))return 2;
  sz=131072;
  for(z=4097;z<4099;z++)if(setsockopt(fd,65535,z,&sz,4))return 2;
  z=0;if(setsockopt(fd,41,27,&z,4))return 2;
@@ -52,7 +52,7 @@ int main(int argc,char **argv){
  if(!map(buf))return 4;
  if(bind(fd,buf,28))return 2;
  if(tcp){
-  if(listen(fd,32) || dup2(fd,3)<0)return 2;
+  if(listen(fd,32)||dup2(fd,3)<0)return 2;
   if(fd!=3)close(fd);return execv(argv[2],argv+2);
  }
  len=28;if(getsockname(fd,buf,&len))return 2;
@@ -74,7 +74,7 @@ int main(int argc,char **argv){
   }
   if(fds[1].returned){
    memset(buf,0,28);len=28;
-   n=recvfrom(fd,buf+28,65535,0,buf,&len);if(n<0) continue;ms=-1;
+   n=recvfrom(fd,buf+28,65535,0,buf,&len);if(n<0)continue;ms=-1;
    unmap(buf);sz=n+28;
    n=clock_gettime_nsec_np(4)/1000;memcpy(buf+(buf[1]==2?8:4),&n,4);
    if(frame(buf,sz))return 3;

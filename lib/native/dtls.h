@@ -6,5 +6,6 @@ extern void *q, *verify;
 extern int valid;
 extern unsigned short tls[2];
 int load_auth(char *);
+void dtls_state(void *,int,void *);
 
 #endif

@@ -29,7 +29,7 @@ void nw_listener_start(void *);
 void nw_listener_cancel(void *);
 extern void *_nw_parameters_configure_protocol_default_configuration,
     *_nw_parameters_configure_protocol_disable,
-    *_nw_connection_send_idempotent_content, *_nw_content_context_default_message;
+    *_nw_content_context_default_message;
 extern void *__stdinp, *__stdoutp;
 long fread(void *, long, long, void *);
 long fwrite(void *, long, long, void *);
