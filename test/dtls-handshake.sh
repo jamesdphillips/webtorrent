@@ -11,7 +11,7 @@ sleep 1
 mkfifo "$work/client.in"
 exec 8<>"$work/client.in"
 "$work/client" 127.0.0.1 "$port" dtls_configure dtls_verify dtls_state dtls_receive probe \
-    <"$work/client.in" 3<"$work/identity.p12" 4<"$fingerprint" 8>&- 9>&- >"$work/actual" & client=$!
+    <"$work/client.in" 3<"$work/identity.p12" 4<"$fingerprint" 5>"$work/metadata" 8>&- 9>&- >"$work/actual" & client=$!
 wait_size() {
     tries=0
     until [ "$(wc -c < "$1")" -ge "$2" ]; do
@@ -38,6 +38,7 @@ cmp "$work/expected" "$work/actual"
 exec 8>&-
 wait "$client"
 client=
+[ ! -s "$work/metadata" ]
 grep 'verify return:1' "$work/server.err" >/dev/null
 grep webtorrent-client "$work/server.err" >/dev/null
 status=0

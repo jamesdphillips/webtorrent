@@ -13,7 +13,7 @@ File descriptors:
 - 3: [PKCS#12](glossary.md#pkcs12) client identity, smaller than 8192 bytes. Imported into process memory only.
 - 4: expected peer SHA-256 fingerprint, exactly 32 raw bytes.
 
-Close input only after expected replies arrive. The parent must supervise the child and close input on an error frame; a blocked input reader is not an independent network timeout. The initial handshake has a ten-second limit.
+Close input only after expected replies arrive. The parent must supervise the child and close input on an error frame; a blocked input reader is not an independent network timeout. The initial handshake has a 60-second limit.
 
 Trust comes from the supplied fingerprint. No keychain or trust settings change. This needs macOS 15+ on arm64; tested on 27.2.1. [Safari proof and limits](browser.md).
 [TLS](tls.md) · [Plain TCP](plain-tcp.md).

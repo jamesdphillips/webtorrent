@@ -1,0 +1,6 @@
+CIPHER ECDHE-ECDSA-AES128-GCM-SHA256
+PASS: mutual DTLS and binary datagrams through the shared-port router
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.3sXXAxvr
+CIPHER ECDHE-ECDSA-AES256-GCM-SHA384
+PASS: mutual DTLS and binary datagrams through the shared-port router
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.9xEsR08I

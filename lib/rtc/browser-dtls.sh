@@ -26,7 +26,7 @@ browser_dtls_open() {
     fi
     if [ "${CHANNEL_WAIT_DTLS-no}" = yes ];then set -- "$@" +;fi
     "$root/client" "$@" \
-        < "$root/app.in" > "$root/app.out" 3< "$root/identity.p12" 4< "$root/fingerprint" 5>&- 6>&- & client=$!
+        < "$root/app.in" > "$root/app.out" 3< "$root/identity.p12" 4< "$root/fingerprint" 5>"$root/dtls-info" 6>&- & client=$!
     (exec 5>&- 6>&-;watch_parent "$$" "$client") & dtls_guard=$!
     [ "${CHANNEL_DTLS_CLIENT-yes}" != no ] || browser_server_bind
     channel= channel_guard=

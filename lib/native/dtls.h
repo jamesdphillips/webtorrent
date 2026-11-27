@@ -2,8 +2,9 @@
 #define WEBTORRENT_DTLS_H
 
 /* Framed DTLS pipe, certificate and identity calls. */
-extern void *queue, *verify_block;
-extern int verified;
+extern void *q, *verify;
+extern int valid;
+extern unsigned short tls[2];
 int load_auth(char *);
 
 #endif

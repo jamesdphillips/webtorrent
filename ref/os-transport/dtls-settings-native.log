@@ -1,0 +1,14 @@
+CHECK AES128 dash
+PASS: ordinary DTLS metadata suite=49195 version=65277 before ready
+PASS: bound DTLS metadata suite=49195 version=65277 before ready
+PASS: opt-in authenticated DTLS ready notice, payload order, bound mode and rejected pin
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.BuAkIrpX
+CHECK AES128 /bin/sh
+PASS: ordinary DTLS metadata suite=49195 version=65277 before ready
+PASS: bound DTLS metadata suite=49195 version=65277 before ready
+PASS: opt-in authenticated DTLS ready notice, payload order, bound mode and rejected pin
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.8wJJKD99
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+RTC magnet files: /tmp/webtorrent-rtc-magnet.yoeEYuov
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+RTC magnet files: /tmp/webtorrent-rtc-magnet.moslJLiv

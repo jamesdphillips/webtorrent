@@ -1,0 +1,5 @@
+CIPHER ECDHE-ECDSA-AES128-GCM-SHA256
+verify depth is 1, must return a certificate
+depth=0 CN = webtorrent-client
+verify return:1
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.VYcDFCtn

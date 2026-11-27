@@ -1,0 +1,181 @@
+{
+  "date_utc": "2026-11-27T08:32:16.760829+00:00",
+  "base_revision": "74108bc",
+  "runtime_and_test_sha256": {
+    "lib/native/dtls-client.c": "b560b4b9e2323d83c5b9b066fd91ece6b6b92d976ff4c3c079721fd26e8a7787",
+    "lib/native/dtls-verify.c": "b782ac7e912f329b3c104602b31015b70b317b5e75fcdd0a14f7d6db9c0e44f4",
+    "lib/native/dtls.h": "2aad3b90ed875bbccc4dc47a3a05d72f862d1f45b3f4716840ad5db5a429dcc8",
+    "lib/native/os-block.c": "3d33656f5d7d27ddb45d5b24f0364f7ff0ed49bc38f72fbfae795502551c5077",
+    "lib/native/os-security.h": "223fec1bde2b88fec0e4e07098073cced60e6945de0b1f5be11b86d6c0bc2bbc",
+    "lib/rtc/browser-dtls.sh": "1d61f9f8623929b75222d1f706e3a73a9dc65ef7ed544f4d979032ba33f27dbd",
+    "test/dtls-handshake.sh": "5cf2e17df00fdfb9174c1ca95651e9da6df3d0a0594149f8c5b07c54e77b0f77",
+    "test/dtls-ready.sh": "4d07a7678e3e84fd066b2079fdcd678002dc6b2c33273f04a20c22a80a6c58ad",
+    "test/dtls-server.sh": "d051144a6403412eba452b2737e6cd024dbdb3d922ef50f3b0c30d3c0711960b",
+    "test/tcp.sh": "bb6793cac8abb944b37a09ecd63ac347bd9db189da73ab93a4433c6deb8335e9"
+  },
+  "source_bytes": 524273,
+  "interface_bytes": 4735,
+  "c_bytes": 8180,
+  "regression_session": 19269,
+  "regression_exit": 0,
+  "native_session": 47808,
+  "native_exit": 0,
+  "closed_fd_session": 30157,
+  "closed_fd_exit": 0,
+  "shells": [
+    "dash",
+    "/bin/sh"
+  ],
+  "native": [
+    {
+      "mode": "I-DATA",
+      "bytes": 40000,
+      "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "phases": [
+        {
+          "phase": 1,
+          "metadata_hex": "2cc0fdfe",
+          "owner": 0,
+          "client_owner": 0,
+          "handler": 0,
+          "association": "CLOSED",
+          "stream_status": "0 shutdown",
+          "shutdown": "complete"
+        },
+        {
+          "phase": 2,
+          "metadata_hex": "2cc0fdfe",
+          "owner": 0,
+          "client_owner": 0,
+          "handler": 0,
+          "association": "CLOSED",
+          "stream_status": "0 shutdown",
+          "shutdown": "complete"
+        }
+      ]
+    },
+    {
+      "mode": "DATA fallback",
+      "bytes": 40000,
+      "payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "phases": [
+        {
+          "phase": 1,
+          "metadata_hex": "2cc0fdfe",
+          "owner": 0,
+          "client_owner": 0,
+          "handler": 0,
+          "association": "CLOSED",
+          "stream_status": "0 shutdown",
+          "shutdown": "complete"
+        },
+        {
+          "phase": 2,
+          "metadata_hex": "2cc0fdfe",
+          "owner": 0,
+          "client_owner": 0,
+          "handler": 0,
+          "association": "CLOSED",
+          "stream_status": "0 shutdown",
+          "shutdown": "complete"
+        }
+      ]
+    }
+  ],
+  "wire": [
+    {
+      "plaintext_bytes": [
+        4
+      ],
+      "udp_payload_bytes": [
+        41
+      ],
+      "observed_expansion_bytes": [
+        37
+      ],
+      "peer_received_plaintext_bytes": 4,
+      "peer_mtu_option": null
+    },
+    {
+      "plaintext_bytes": [
+        4
+      ],
+      "udp_payload_bytes": [
+        41
+      ],
+      "observed_expansion_bytes": [
+        37
+      ],
+      "peer_received_plaintext_bytes": 4,
+      "peer_mtu_option": null
+    },
+    {
+      "plaintext_bytes": [
+        32,
+        512,
+        1024,
+        4096
+      ],
+      "udp_payload_bytes": [
+        69,
+        549,
+        1061,
+        4133
+      ],
+      "observed_expansion_bytes": [
+        37,
+        37,
+        37,
+        37
+      ],
+      "peer_received_plaintext_bytes": 1568,
+      "peer_mtu_option": null
+    },
+    {
+      "plaintext_bytes": [
+        32,
+        512,
+        1024,
+        4096
+      ],
+      "udp_payload_bytes": [
+        69,
+        549,
+        1061,
+        4133
+      ],
+      "observed_expansion_bytes": [
+        37,
+        37,
+        37,
+        37
+      ],
+      "peer_received_plaintext_bytes": 1568,
+      "peer_mtu_option": 8192
+    }
+  ],
+  "wire_sessions": [
+    {
+      "id": 32356,
+      "exit": 0,
+      "scope": "four-byte payload succeeds for AES128-GCM and AES256-GCM"
+    },
+    {
+      "id": 91677,
+      "exit": 1,
+      "scope": "AES128-GCM emits all four sizes; peer receives only first1568 plaintext bytes"
+    },
+    {
+      "id": 51311,
+      "exit": 1,
+      "scope": "same large-payload result with installed LibreSSL peer MTU8192; cause unresolved"
+    }
+  ],
+  "interrupted_capture": {
+    "session": 85814,
+    "exit": 143,
+    "reason": "Tool-side tee inherited a FIFO writer; exact owned loop and tee were terminated after inspection. Actors verified retired. Corrected fixture tracks tee and closes descriptors6..9; no production teardown change."
+  },
+  "contract": "Existing + readiness mode writes optional fd5 cipher then protocol, each native16-bit word, before unchanged stdout notice. Only pinned DTLS supplies settings; other modes zero. No + and rejected peers emit no settings. Closed fd5 stays compatible. Browser adapter retains the report as dtls-info.",
+  "scope": "OS metadata and observed wire expansion only. No cipher overhead mapping, SCTP PMTU search, DF/relay integration, reset default or new browser/NAT/TURN interoperability claim. Full default suite not rerun on this tip."
+}

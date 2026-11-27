@@ -29,10 +29,12 @@ for mode in ordinary bound;do
     test_listen_port "$server" "$dir/port";read -r port <"$dir/port"
     set -- "$host" "$port" tcp dtls_verify dtls_state dtls_receive -
     [ "$mode" != bound ] || set -- "$@" "$host" 0
-    "$work/client" "$@" + <"$dir/client.in" >"$dir/client.out" 8>&- 9>&- & client=$!
+    "$work/client" "$@" + <"$dir/client.in" >"$dir/client.out" 5>"$dir/metadata" 8>&- 9>&- & client=$!
     exec 5<"$dir/client.out"
     dd bs=1 count=4 <&5 >"$dir/notice" 2>/dev/null
     cmp "$work/notice" "$dir/notice"
+    printf '\000\000\000\000' >"$dir/zero"
+    cmp "$dir/zero" "$dir/metadata"
     printf '\004\000\000\000' >&8;cat "$work/sent" >&8
     wait_size "$dir/server.out" 4;cmp "$work/sent" "$dir/server.out"
     cat "$work/expected" >&9

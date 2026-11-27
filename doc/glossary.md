@@ -187,3 +187,7 @@ Retransmission timeout: the wait before retrying a chunk or probe. SCTP adjusts 
 ## Consent
 
 Permission from a peer to keep sending application data on a selected network path. ICE renews it with authenticated STUN checks. [RFC 7675](../ref/os-transport/rfc7675.txt).
+
+## Cipher suite
+
+The negotiated set of cryptographic algorithms for a TLS or DTLS connection.

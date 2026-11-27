@@ -1,0 +1,56 @@
+CHECK dash tcp
+PASS: OS plaintext TCP, IPv4/IPv6, bound endpoints, opt-in readiness and exact duplex binary bytes
+CHECK dash udp
+PASS: bound OS UDP pipes, datagram boundaries, binary bytes, reply, bad frame
+CHECK dash dtls-ready
+PASS: ordinary DTLS metadata suite=49196 version=65277 before ready
+PASS: bound DTLS metadata suite=49196 version=65277 before ready
+PASS: opt-in authenticated DTLS ready notice, payload order, bound mode and rejected pin
+CHECK dash dtls-handshake
+/var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.0HWZ5X8p/client:
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 62460.40.78)
+	/System/Library/Frameworks/Network.framework/Versions/A/Network (compatibility version 1.0.0, current version 6681.41.1)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 5027.1.8)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+Transport binary bytes: 73200
+PASS: mutual OS DTLS, payload, rejected bad identities/fingerprints
+CHECK dash dtls-server
+PASS: OS DTLS listener 127.0.0.1 good
+PASS: OS DTLS listener 127.0.0.1 wrong-pin
+PASS: OS DTLS listener 127.0.0.1 no-certificate
+PASS: OS DTLS listener ::1 good
+PASS: OS DTLS listener ::1 wrong-pin
+PASS: OS DTLS listener ::1 no-certificate
+PASS: selected OS DTLS listener cases
+CHECK dash tls
+PASS: OS TLS rejects a local untrusted certificate despite matching DTLS pin
+CHECK dash tls-name
+PASS: numeric-IP TLS sends the distinct peer name and retains OS trust despite DTLS credentials
+CHECK /bin/sh tcp
+PASS: OS plaintext TCP, IPv4/IPv6, bound endpoints, opt-in readiness and exact duplex binary bytes
+CHECK /bin/sh udp
+PASS: bound OS UDP pipes, datagram boundaries, binary bytes, reply, bad frame
+CHECK /bin/sh dtls-ready
+PASS: ordinary DTLS metadata suite=49196 version=65277 before ready
+PASS: bound DTLS metadata suite=49196 version=65277 before ready
+PASS: opt-in authenticated DTLS ready notice, payload order, bound mode and rejected pin
+CHECK /bin/sh dtls-handshake
+/var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.AwUurosM/client:
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 62460.40.78)
+	/System/Library/Frameworks/Network.framework/Versions/A/Network (compatibility version 1.0.0, current version 6681.41.1)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 5027.1.8)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+Transport binary bytes: 73200
+PASS: mutual OS DTLS, payload, rejected bad identities/fingerprints
+CHECK /bin/sh dtls-server
+PASS: OS DTLS listener 127.0.0.1 good
+PASS: OS DTLS listener 127.0.0.1 wrong-pin
+PASS: OS DTLS listener 127.0.0.1 no-certificate
+PASS: OS DTLS listener ::1 good
+PASS: OS DTLS listener ::1 wrong-pin
+PASS: OS DTLS listener ::1 no-certificate
+PASS: selected OS DTLS listener cases
+CHECK /bin/sh tls
+PASS: OS TLS rejects a local untrusted certificate despite matching DTLS pin
+CHECK /bin/sh tls-name
+PASS: numeric-IP TLS sends the distinct peer name and retains OS trust despite DTLS credentials

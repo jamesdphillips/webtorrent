@@ -10,7 +10,7 @@ for host in ${DTLS_SERVER_HOSTS-127.0.0.1 ::1};do
         if [ "$mode" = wrong-pin ];then dd if=/dev/zero bs=32 count=1 >"$dir/wrong.pin" 2>/dev/null;pin=$dir/wrong.pin;fi
         "$work/pipe" - 0 dtls_configure dtls_verify dtls_state dtls_receive probe "$host" 0 + \
             <"$dir/native.in" >"$dir/native.out" 3<"$work/identity.p12" 4<"$pin" \
-            8>&- 9>&- 2>"$dir/native.err" &native=$!
+            5>"$dir/metadata" 8>&- 9>&- 2>"$dir/native.err" &native=$!
         exec 5<"$dir/native.out"
         listen_port
         if [ "${DTLS_SERVER_START_DELAY-0}" -eq 12 ];then
@@ -25,6 +25,8 @@ for host in ${DTLS_SERVER_HOSTS-127.0.0.1 ::1};do
         if [ "$mode" = good ];then
             dd bs=1 count=4 <&5 >"$dir/notice" 2>/dev/null
             cmp "$work/notice" "$dir/notice"
+            set -- $(od -An -v -tu2 "$dir/metadata")
+            [ "$#" -eq 2 ] && [ "$1" -gt 0 ] && [ "$2" -eq 65277 ]
             printf '\004\000\000\000' >&8;cat "$work/from-server" >&8
             wait_client_bytes;cmp "$work/from-server" "$dir/client.out"
             cat "$work/from-client" >&9
@@ -36,7 +38,7 @@ for host in ${DTLS_SERVER_HOSTS-127.0.0.1 ::1};do
         else
             cat <&5 >"$dir/rejected"
             status=0;wait "$native" || status=$?;native=
-            [ "$status" -eq 3 ] && [ ! -s "$dir/rejected" ] && [ ! -s "$dir/client.out" ]
+            [ "$status" -eq 3 ] && [ ! -s "$dir/metadata" ] && [ ! -s "$dir/rejected" ] && [ ! -s "$dir/client.out" ]
             exec 8>&-
         fi
         exec 5<&- 9>&-
