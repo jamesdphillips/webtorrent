@@ -1,9 +1,11 @@
 # WebRTC seeding
 
-The CLI advertises through ws/wss trackers and connects [WebRTC](glossary.md#webrtc) offers to seed workers sharing its verified file snapshot and identity. Worker data includes the existing native clock for [PEX](glossary.md#pex) polling.
+The CLI advertises through ws/wss trackers and connects [WebRTC](glossary.md#webrtc) offers to seed workers sharing its verified file snapshot and identity.
 
-Run `dash test/rtc-seed.sh`. Both CLI/channel shell profiles serve 40000 binary bytes through an owned loopback tracker to a real CLI downloader, which verifies the pieces. [Clock regression and CLI evidence](../ref/os-transport/rtc-seed-clock-proof.json) records the missing-helper failure and fix. Concurrent WebRTC seed-manager coverage remains open.
+Run `dash test/rtc-seed.sh`. In each CLI/channel shell profile, one real CLI seed serves two simultaneous CLI downloaders. Every client verifies 40000 binary bytes; the fixture requires overlapping live workers and exactly 80000 uploaded bytes. [Concurrent evidence](../ref/os-transport/rtc-seed-concurrent-proof.json).
 
-The older [Safari proof](../ref/os-transport/safari-native-seed-proof.json) verifies native worker transfers over IPv4/IPv6 but bypasses CLI discovery and snapshot setup. It does not establish current independent browser behavior.
+Worker data includes the native clock for [PEX](glossary.md#pex) polling. [Clock regression](../ref/os-transport/rtc-seed-clock-proof.json).
+
+The older [Safari proof](../ref/os-transport/safari-native-seed-proof.json) checks IPv4/IPv6 worker transfers but bypasses CLI discovery and snapshot setup. Current independent browser validation remains open.
 
 [Opposite direction](browser-torrent.md) · [Remaining work](rtc-work.md) · [Run records](../ref/UPSTREAM).

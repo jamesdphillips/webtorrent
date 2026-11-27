@@ -6,7 +6,8 @@ hub=$1;jobs=
 trap 'stop_children $jobs' 0
 trap 'exit 143' HUP INT TERM
 test_listen_port "$$" "$hub/port"
-for role in seed download;do
+roles="seed download1";[ "$RTC_SEED_CLIENTS" != 2 ]||roles="$roles download2"
+for role in $roles;do
  root=$hub/$role;mkdir "$root"
  "$hub/clock" accept "$peer_shell" "$RTC_SEED_TEST_DIR/handler.sh" "$root" &child=$!
  jobs="$jobs $child"

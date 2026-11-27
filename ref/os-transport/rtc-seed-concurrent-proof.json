@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "08725e6b12d9460758e52f0756f0ee5e6cd14ed3",
+  "library_git_tree": "32dc3d836c1893d0bf85175ddf5fce09051bbd3f",
+  "runtime_change": "None. The previously committed seed clock fix35e79f3 is present. This change extends tracker fixtures and default tests.",
+  "session": 4603,
+  "exit": 0,
+  "command": "KEEP_WORK=yes dash test/rtc-seed.sh",
+  "cases": [
+    {
+      "shell": "dash",
+      "downloaders": 2,
+      "verified_bytes_each": 40000,
+      "uploaded_total": 80000,
+      "observed_live_workers": 2,
+      "tracker_complete": true
+    },
+    {
+      "shell": "/bin/sh",
+      "downloaders": 2,
+      "verified_bytes_each": 40000,
+      "uploaded_total": 80000,
+      "observed_live_workers": 2,
+      "tracker_complete": true
+    }
+  ],
+  "live_observation": "rtc-seed-concurrent-live.json records two system-shell-profile seed workers, each at20000 uploaded bytes while alive. Their PID commands matched the exact owned seed data directory; identifiers and commands are omitted from the record.",
+  "scope": "Two sequential CLI/channel shell profiles, each with one actual CLI seed and two concurrently launched CLI downloaders through an owned loopback tracker. Offers/answers route by peer and offer identity; each output is compared byte-for-byte, overlapping live worker processes are required, aggregate seed accounting is exact and tracker handlers complete. Production managers retain their /bin/sh entry points.",
+  "file_sha256": {
+    "test/rtc-seed/check.sh": "08e2f6365d551a1ad44dc5a892d10713cdf8be2b4873133cb59d34f05b60d7d2",
+    "test/rtc-seed/frame.sh": "c03662438f970374f9aa7f7b002f4c675a5378841f66c2b61d409645613376c4",
+    "test/rtc-seed/handler.sh": "d98e94666969367b6f246c26d0dbe1492e90490b8bd9a75d0291db891f8e2f46",
+    "test/rtc-seed/listener.sh": "95f60597afc9a2789636b23f82f2b2c2d310f578515655edfb38f21ab2d3331b",
+    "test/rtc-seed/observe.sh": "4fa43aaac4cd90ea1cb237af7f76c90dc7bd3ea0fb299ac3c0e3d94ae94ab89c",
+    "test/rtc-seed/payload.sh": "7df9f1f58672cc305ce387e0fa30d3e49f976aaedb28470690c2580086346215",
+    "test/rtc-seed/route.sh": "ca91e833eca04820fae14325c4220f03da77d9fcb8bcad7c63597d2f042416a3",
+    "test/rtc-seed/send.sh": "baf4e7297ce5d5b0a93fdfb33d1fa68583d7a2ed337c2c8213050c1c0d6179ae",
+    "test/rtc-seed.sh": "13314e16170934718c301de9e6a25f9bb65c64aff702dcd05bb2ef0832c091b3"
+  },
+  "source_bytes": 558324,
+  "interface_bytes": 4730,
+  "authored_c_bytes": 8191,
+  "source_remaining": 31500,
+  "limits": "Native shared-code WebRTC peers, not current independent Safari/NAT or trusted native TLS proof. Two workers are covered, not the four-worker capacity bound. No throughput or all-descendant retirement claim. Complete default-suite success remains tied to a0888c8 before later scoped seed fixes/tests."
+}

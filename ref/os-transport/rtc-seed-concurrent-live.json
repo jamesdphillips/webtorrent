@@ -1,0 +1,15 @@
+{
+  "profile": "/bin/sh",
+  "session": 4603,
+  "scope": "Read-only live observation during the imported concurrent test; each PID command matched this exact seed data directory. Counts are sampled, not throughput measurements.",
+  "workers": [
+    {
+      "uploaded": 20000,
+      "owned_worker_live": true
+    },
+    {
+      "uploaded": 20000,
+      "owned_worker_live": true
+    }
+  ]
+}
