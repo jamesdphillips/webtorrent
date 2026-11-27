@@ -9,7 +9,16 @@ LIB_DIR="$V2_PROJECT/lib";export LIB_DIR
 client_shell=${1-/bin/sh};transport=${2-tcp}
 work=$(mktemp -d /tmp/webtorrent-v2-outgoing-hash.XXXXXXXX)
 server=;client=;watchdog=;driver=
-trap 'stop_children "$watchdog" "$driver" "$client" "$server";v2_work_close' 0
+finish(){
+    result=$?
+    stop_children "$watchdog" "$driver" "$client" "$server"
+    if [ "$result" -ne 0 ];then
+        KEEP_WORK=yes
+        [ ! -f "$work/timed-out" ]||printf 'FAIL: %s %s outgoing hash watchdog expired\n' "$client_shell" "$transport" >&2
+    fi
+    v2_work_close
+}
+trap finish 0
 trap 'exit 143' INT HUP TERM
 mkdir -p "$work/pieces" "$work/downloads/1"
 od -An -v -tu1 "$V2_FIXTURE/source.torrent" > "$work/bytes"
