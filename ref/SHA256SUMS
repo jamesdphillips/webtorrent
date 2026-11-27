@@ -275,3 +275,6 @@ e773b9e72e33cf6099df4382e19bed1e689da5bb99ff9d212dd3b86e85f052fb  ref/os-transpo
 63532bf012bef51f4739c96f90c30e4e6ccb54c8d407cc10d044ccd4103eba50  ref/os-transport/dtls-settings-large-wire.sh
 3a76340869535cefa5fd53a886e923fce130cd50e6ec9bfb40fc5cef0adfda52  ref/os-transport/dtls-settings-large-mtu.log
 bca3c564d630dbc52cec5d99752208c23ab77104369301629503ab1c794b71da  ref/os-transport/dtls-settings-proof.json
+b1d729b01edc26d0f6708314f87bbef644f2f7e96cb2c3aea132c3c4ce7bddaa  ref/os-transport/probe-carrier-proof.json
+97c4140a02b7881a2abfa36ac2fe112805d2208ae075635362cb1b2c6157147f  ref/os-transport/probe-carrier-regression.log
+c132f8d6d788774c4caaa34c7889951a5dbf81f988c01d64d1c9680f163542d3  ref/os-transport/probe-carrier-legacy-gate.log

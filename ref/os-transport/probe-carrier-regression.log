@@ -1,0 +1,28 @@
+CHECK dash AES128
+PASS: plaintext 32 bytes, encrypted UDP payload 69 bytes
+PASS: plaintext 512 bytes, encrypted UDP payload 549 bytes
+PASS: plaintext 1024 bytes, encrypted UDP payload 1061 bytes
+PASS: plaintext 4096 bytes, encrypted UDP payload 4133 bytes
+PASS: native carrier, negotiated suite 49195, plaintext sizes32/512/1024/4096, exact bytes
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.z9lTd5VI
+CHECK dash AES256
+PASS: plaintext 32 bytes, encrypted UDP payload 69 bytes
+PASS: plaintext 512 bytes, encrypted UDP payload 549 bytes
+PASS: plaintext 1024 bytes, encrypted UDP payload 1061 bytes
+PASS: plaintext 4096 bytes, encrypted UDP payload 4133 bytes
+PASS: native carrier, negotiated suite 49196, plaintext sizes32/512/1024/4096, exact bytes
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.bPPttvrn
+CHECK /bin/sh AES128
+PASS: plaintext 32 bytes, encrypted UDP payload 69 bytes
+PASS: plaintext 512 bytes, encrypted UDP payload 549 bytes
+PASS: plaintext 1024 bytes, encrypted UDP payload 1061 bytes
+PASS: plaintext 4096 bytes, encrypted UDP payload 4133 bytes
+PASS: native carrier, negotiated suite 49195, plaintext sizes32/512/1024/4096, exact bytes
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.RdAuGAi7
+CHECK /bin/sh AES256
+PASS: plaintext 32 bytes, encrypted UDP payload 69 bytes
+PASS: plaintext 512 bytes, encrypted UDP payload 549 bytes
+PASS: plaintext 1024 bytes, encrypted UDP payload 1061 bytes
+PASS: plaintext 4096 bytes, encrypted UDP payload 4133 bytes
+PASS: native carrier, negotiated suite 49196, plaintext sizes32/512/1024/4096, exact bytes
+Test files: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-dtls.2EvXDtlI

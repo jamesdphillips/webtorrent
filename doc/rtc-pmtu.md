@@ -5,3 +5,5 @@
 DTLS uses a loopback proxy; the separate native UDP helper owns the network socket. [Per-packet fragmentation control](datagram-df.md) now exists there. It is not yet wired to SCTP size probes. The [carrier audit](../ref/os-transport/pmtu-carrier-audit.json) records the kernel capability checks.
 
 Next: carrier control, path epochs, probe loss, blackholes and limits for new chunks, with intact outstanding retransmissions. [RFC 4821](../ref/os-transport/rfc4821.txt).
+
+[Large-probe carrier check](rtc-probe-carrier.md).

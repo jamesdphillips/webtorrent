@@ -1,0 +1,100 @@
+{
+  "date_utc": "2026-11-27T08:38:20.520659+00:00",
+  "runtime_revision": "769147b",
+  "session": 90057,
+  "exit": 0,
+  "shells": [
+    "dash",
+    "/bin/sh"
+  ],
+  "cases": [
+    {
+      "cipher": 49195,
+      "version": 65277,
+      "received_plaintext_bytes": 5664,
+      "native_reply_hex": "ffffffff04000000ff000d0a",
+      "plaintext_sizes": [
+        32,
+        512,
+        1024,
+        4096
+      ],
+      "encrypted_udp_payload_sizes": [
+        69,
+        549,
+        1061,
+        4133
+      ]
+    },
+    {
+      "cipher": 49196,
+      "version": 65277,
+      "received_plaintext_bytes": 5664,
+      "native_reply_hex": "ffffffff04000000ff000d0a",
+      "plaintext_sizes": [
+        32,
+        512,
+        1024,
+        4096
+      ],
+      "encrypted_udp_payload_sizes": [
+        69,
+        549,
+        1061,
+        4133
+      ]
+    },
+    {
+      "cipher": 49195,
+      "version": 65277,
+      "received_plaintext_bytes": 5664,
+      "native_reply_hex": "ffffffff04000000ff000d0a",
+      "plaintext_sizes": [
+        32,
+        512,
+        1024,
+        4096
+      ],
+      "encrypted_udp_payload_sizes": [
+        69,
+        549,
+        1061,
+        4133
+      ]
+    },
+    {
+      "cipher": 49196,
+      "version": 65277,
+      "received_plaintext_bytes": 5664,
+      "native_reply_hex": "ffffffff04000000ff000d0a",
+      "plaintext_sizes": [
+        32,
+        512,
+        1024,
+        4096
+      ],
+      "encrypted_udp_payload_sizes": [
+        69,
+        549,
+        1061,
+        4133
+      ]
+    }
+  ],
+  "source_sha256": {
+    "test/dtls-probe-carrier.sh": "a87f192e0fd5d393bcf9308be245502222ff9f8837dafd44a132721634f4dcfa",
+    "test/dtls-probe-records.awk": "69d84bab283588af99c8a9eb519c50c912de60156e9647aa3556c39eccf73d94",
+    "test/all.sh": "28dfad73ef68994cf65d316c2c4be8d1e3c05481c39e3b5fbada3500f57a0666",
+    "lib/core/frame.sh": "764e39a75e31de31505cb027d0bd92c6c5f8509bb970b77297e7a4f6cccf277d",
+    "lib/native/dtls-client.c": "b560b4b9e2323d83c5b9b066fd91ece6b6b92d976ff4c3c079721fd26e8a7787",
+    "lib/native/datagram.c": "e3d7fd9d0cac99e4d7f13fe1ae8270d73de0c43bc8972558e5ea8d00fc42cdec",
+    "lib/native/datagram.sh": "52b63fd33005f7a9ffc875d0515bff6bf01406f2f5e3c3c535559c0635ee4485"
+  },
+  "prior_failure_correction": {
+    "old_evidence": "dtls-settings-proof.json wire sessions91677/51311",
+    "old_observation": "Captured4133-byte outgoing record; peer received only1568 bytes. Earlier text attributed non-acceptance to the peer.",
+    "verified_gate": "Replaying actual1061-byte ciphertext to core/frame.sh succeeds; actual4133-byte ciphertext returns2 before forwarding. The old route helper uses this gate. Its raw UDP transport also has4096-byte input capacity.",
+    "conclusion": "The large record never traverses the old test relay. The native production carrier transports it successfully to the same installed LibreSSL peer with no peer MTU override. Earlier failure is a fixture-capacity result, not evidence of a peer DTLS size limit. Historical raw evidence stays intact."
+  },
+  "limits": "No production source change or path discovery implementation. Records are measured at the native proxy and exact full plaintext receipt confirms delivery. No DF, IP-fragmentation, alternate-version/cipher, browser, public network, TURN or PMTU state-machine claim. Both process owners return zero before record checks; test cleanup retires its own server."
+}
