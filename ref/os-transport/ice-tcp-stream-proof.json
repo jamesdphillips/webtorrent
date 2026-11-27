@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-27",
+  "base": "fb254ab",
+  "session": 78443,
+  "exit": 0,
+  "command": "XDG_CACHE_HOME=/private/tmp/webtorrent-isend-cache dash test/ice-tcp-wire.sh",
+  "shells": [
+    "dash",
+    "/bin/sh"
+  ],
+  "native_cases": 8,
+  "turn_tcp_cases": 8,
+  "native_families": [
+    4,
+    6
+  ],
+  "turn_control_relay_family_cross_product": true,
+  "maximum_frame_payload": 65535,
+  "native_payload_bytes_each_direction": 65556,
+  "native_framed_bytes_each_direction": 65566,
+  "requested_source_port_verified": true,
+  "duplicate_established_tuple_rejected": true,
+  "clean_reader_exit": 0,
+  "native_remote_close_exit": 3,
+  "source_bytes": 524283,
+  "interface_bytes": 4730,
+  "authored_c_bytes": 8191,
+  "runtime_changes": "Optional source host/port exposed through existing native bind API; no C change. Existing TURN/TCP callers retain their layout.",
+  "fixture_origins": "Locally authored; codec, passive listener and TURN/TCP harness adapted from private Git a17a8a7. Fixed framing vectors are test oracles, not imported runtime encoders. IPv6 Send indication expected lengths account for the longer XOR-PEER-ADDRESS.",
+  "limits": [
+    "Shared-code owned-loopback evidence; no independent browser, NAT or public TURN result.",
+    "TCP candidate roles, transport-aware identity, compatible pairing, reliable checks, nomination and restart routing are not implemented by this checkpoint."
+  ],
+  "sha256": {
+    "lib/rtc/turn-stream.sh": "c3703dd0c17e9b14090385bef86004dcb75d3669e6a8dc48e4d2946b9920edb4",
+    "test/ice-tcp-wire.sh": "6309c64b4134aacb665b57237fd414e83dd0475c233bb5263417b960232da1ab",
+    "test/ice-tcp-runtime.sh": "0624c4a343faf6f3e453a9fe0c95466b594a15a203b3e0af44b80057eeffa049",
+    "test/tcp-frame-native.sh": "8fc38bbfd4c1bc1dd0b08ca9d23cfa935e2cd6c3ab888ed9dfea9656d813e084",
+    "test/tcp-frame-source.sh": "0ce366adf759fce64fa761ede85342e05aa029dc21b6aa0515146e0b52f4d3ab",
+    "test/tcp-frame-echo.sh": "786a9e58ad94ac4e979ceb8938972a761d6fc80ea80553e8d7099035d6c6e029",
+    "test/tcp-frame-listener.sh": "74d2cff37a2a91795e9056ae40f05b678eb8e7ca5782d480cd57f8bf732413eb",
+    "test/tcp-frame-codec.sh": "8de4f6ff2883b2443644915741e562566c1091415a65b7840005e6ce140cb113",
+    "test/turn-tcp-fixture.sh": "343fa62083cb4a9db2a1d98695150039948c34e586a5acf107b247026ed6735c",
+    "test/turn-tcp-base.sh": "2d8bbdaa666112b8729af1acd9505f2fb07ca3d1f659517bac751912a3770b81",
+    "test/turn-base-transfer.sh": "ee8b4e5cc6a654781fe3c83d56e871405af1c66dba311936ef7f7731fba78a08"
+  }
+}

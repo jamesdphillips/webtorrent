@@ -1,0 +1,34 @@
+PASS: TCP packet lengths, null/max frames, split/coalesced input, queue bounds and malformed EOF
+PASS: native TCP 127.0.0.1 default, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+PASS: native TCP 127.0.0.1 bound, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+PASS: native TCP ::1 default, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+PASS: native TCP ::1 bound, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+TURN TCP: dash control=127.0.0.1 relay=127.0.0.1
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+TURN TCP: dash control=127.0.0.1 relay=::1
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+TURN TCP: dash control=::1 relay=127.0.0.1
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+TURN TCP: dash control=::1 relay=::1
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+PASS: TCP packet lengths, null/max frames, split/coalesced input, queue bounds and malformed EOF
+PASS: native TCP 127.0.0.1 default, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+PASS: native TCP 127.0.0.1 bound, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+PASS: native TCP ::1 default, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+PASS: native TCP ::1 bound, exact source endpoint, 65556 payload/65566 framed bytes each way, null packets and clean EOF
+TURN TCP: /bin/sh control=127.0.0.1 relay=127.0.0.1
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+TURN TCP: /bin/sh control=127.0.0.1 relay=::1
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+TURN TCP: /bin/sh control=::1 relay=127.0.0.1
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+TURN TCP: /bin/sh control=::1 relay=::1
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset

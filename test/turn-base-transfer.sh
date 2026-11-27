@@ -35,9 +35,11 @@ awk '{print $1}' "$relay_server/relayed" >"$work/relay-counts"
 printf '4097\n513\n' >"$work/expected-counts";cmp "$work/relay-counts" "$work/expected-counts"
 if [ "${TURN_BASE_EXPIRE-no}" = yes ];then printf 'PASS: relay consent expiry stops its owner and prevents a third payload\n'
 else printf 'PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion\n';fi
+address_extra=0
+[ "$(cut -d: -f1 "$work/peer/peer-endpoint")" != 6 ]||address_extra=12
 if [ "${TURN_DF_TEST-support}" = support ] || [ "${TURN_DF_TEST-support}" = redirect ];then
-    printf '1 4148\n0 560\n' >"$work/df-expected"
-else printf '0 4144\n0 560\n' >"$work/df-expected";fi
+    printf '1 %s\n0 %s\n' "$((4148+address_extra))" "$((560+address_extra))" >"$work/df-expected"
+else printf '0 %s\n0 %s\n' "$((4144+address_extra))" "$((560+address_extra))" >"$work/df-expected";fi
 awk '{print $1,$2}' "$relay_server/df-sends" >"$work/df-actual"
 cmp "$work/df-expected" "$work/df-actual"
 printf 'PASS: TURN DF %s, exact Send indication sizes, flag propagation and normal send reset\n' "${TURN_DF_TEST-support}"
