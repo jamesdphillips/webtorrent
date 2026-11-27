@@ -191,3 +191,4 @@ dd52ca5469e23e90c5cb063cd0ad4e88f0f971d6fae81a1f3acf53f131b72c55  ref/os-transpo
 393170a95e5615942d7f4117eef1d33680de6a8fc4ee390628ab15d23bf02493  ref/os-transport/reduced-native-fallback.log
 2d599a0711f7f83b8ed447ac248ec191506ec699bb71d2d9e2ad6136790a0869  ref/os-transport/stream-reset-proof.json
 a17e809674e03984f70475c62a385248647290cf7ba0a1d78a1d8bd7cb68cef1  ref/os-transport/stream-reset-before.log
+c4942cf98aa4ada20c69655e719dc9d353d45a819b06b294adb2cfa8bb2545b2  ref/os-transport/rfc8841.txt
