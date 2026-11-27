@@ -1,6 +1,6 @@
 # I-DATA payload, receipt and credit share one state. Validate CRC/tag first.
 function sctp_irx_init(s,first,streams,capacity,slots){
-	if(!sctp_uint(slots,1024)||slots<1||!sctp_uint(capacity,4194304)||capacity<1||!sctp_rx_init(s,first,streams,(capacity>65536?65536:capacity)))return 0
+	if(!uint(slots,1024)||slots<1||!uint(capacity,4194304)||capacity<1||!sctp_rx_init(s,first,streams,(capacity>65536?65536:capacity)))return 0
 	s["capacity"]=capacity
 	s["idata"]=1;s["pr"]=0;s["i-slots"]=slots;s["i-count"]=0;s["i-head"]="";return 1
 }

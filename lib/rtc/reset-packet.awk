@@ -1,7 +1,7 @@
 # Caller authenticates the association and verifies CRC before parsing a chunk.
 # -1 rejects malformed input atomically; otherwise returns recognized count.
 function sr_parse(p,n,at,out,    d,key,end,pos,len,type,k,scanned,unknown){
-	if(!sr_uint(n,4096)||n%4||at<13||at!=int(at)||at+3>n||p[at]!=130)return -1
+	if(!uint(n,4096)||n%4||at<13||at!=int(at)||at+3>n||p[at]!=130)return -1
 	len=be_get(p,at+2,2);end=at+len
 	if(len<8||end>n+1)return -1
 	for(pos=at+4;pos<end;pos+=4*int((len+3)/4)){

@@ -1,21 +1,20 @@
-function sr_uint(n,max){return n>=0&&n<=max&&n==int(n)}
 function sr_pair(a,b){return (a==13&&b==14)||(a==17&&b==18)||(a==16&&(b==13||b==16))}
 function sr_length(d,k,    type,count,i,len){
 	type=d[k,"type"];count=d[k,"count"]+0
-	if(type<13||!sr_uint(type,18)||!sr_uint(d[k,"seq"],4294967295))return 0
+	if(type<13||!uint(type,18)||!uint(d[k,"seq"],4294967295))return 0
 	if(type==13||type==14){
-		if(!sr_uint(count,2038))return 0
-		for(i=1;i<=count;i++)if(!sr_uint(d[k,i],65534))return 0
-		if(type==13&&(!sr_uint(d[k,"response"],4294967295)||!sr_uint(d[k,"last"],4294967295)))return 0
+		if(!uint(count,2038))return 0
+		for(i=1;i<=count;i++)if(!uint(d[k,i],65534))return 0
+		if(type==13&&(!uint(d[k,"response"],4294967295)||!uint(d[k,"last"],4294967295)))return 0
 		return (type==13?16:8)+2*count
 	}
 	if(type==15)return 8
 	if(type==16){
-		if(!sr_uint(d[k,"result"],4294967295)||(d[k,"tsns"]!=0&&d[k,"tsns"]!=1))return 0
-		if(d[k,"tsns"]&&(!sr_uint(d[k,"sender"],4294967295)||!sr_uint(d[k,"receiver"],4294967295)))return 0
+		if(!uint(d[k,"result"],4294967295)||(d[k,"tsns"]!=0&&d[k,"tsns"]!=1))return 0
+		if(d[k,"tsns"]&&(!uint(d[k,"sender"],4294967295)||!uint(d[k,"receiver"],4294967295)))return 0
 		return d[k,"tsns"]?20:12
 	}
-	return sr_uint(d[k,"add"],65535)?12:0
+	return uint(d[k,"add"],65535)?12:0
 }
 function sr_parameter(p,at,len,d,k,    type,i,count){
 	type=be_get(p,at,2);d[k,"type"]=type

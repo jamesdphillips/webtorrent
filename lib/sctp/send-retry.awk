@@ -9,7 +9,7 @@ function sctp_send_retry_slot(s,    i,id){
 	return -1
 }
 function sctp_send_retry(s,id,now,    oldest){
-	if(!sctp_send_time(s,now)||!sctp_send_uint(id,63)||!s[id,"marked"]||id!=sctp_send_retry_slot(s))return 0
+	if(!sctp_send_time(s,now)||!uint(id,63)||!s[id,"marked"]||id!=sctp_send_retry_slot(s))return 0
 	if((s["timeout-hold"]&&s["flight"])||(!s["fast-allow"]&&s["flight"]>=s["cwnd"]))return 0
 	oldest=sctp_send_oldest(s);s["clock"]=now;s[id,"marked"]=0;s["marked"]--
 	s[id,"inflight"]=1;s[id,"resent"]=1;s["flight"]+=s[id,"wire"];s["retransmissions"]++

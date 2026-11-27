@@ -18,7 +18,7 @@ function sr_hold(s,sid,tsn,    delta){
 	delta=(tsn-s["receive-last"]+4294967296)%4294967296
 	return s["receive-pending"]&&delta>0&&delta<2147483648&&sr_contains(s,"receive",sid)
 }
-function sr_receive_ready(s,cum){return s["receive-pending"]&&sr_uint(cum,4294967295)&&(cum-s["receive-last"]+4294967296)%4294967296<2147483648}
+function sr_receive_ready(s,cum){return s["receive-pending"]&&uint(cum,4294967295)&&(cum-s["receive-last"]+4294967296)%4294967296<2147483648}
 # The caller has drained old messages and applied incoming SSN=0 before commit.
 function sr_receive_done(s,cum){
 	if(!sr_receive_ready(s,cum))return 0

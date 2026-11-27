@@ -13,7 +13,7 @@ function idata_extensions(p,n,out,    key,at,len,end,found,start,size,i){
 	return 1
 }
 function idata_extensions_append(p,n,reset,interleave,forward,    offered,count,pad,i,pos){
-	if(!idata_uint(reset,1)||!idata_uint(interleave,1)||!idata_uint(forward,1)||(forward&&!interleave))return 0
+	if(!uint(reset,1)||!uint(interleave,1)||!uint(forward,1)||(forward&&!interleave))return 0
 	if(!sctp_valid(p,n,-1)||!idata_extensions(p,n,offered)||offered["present"])return 0
 	count=reset+interleave+forward;if(!count)return n
 	pad=int((4+count+3)/4)*4;if(n+pad>4096)return 0
@@ -26,7 +26,7 @@ function idata_extensions_append(p,n,reset,interleave,forward,    offered,count,
 }
 function idata_negotiate(local,peer,local_pr,peer_pr,out,    key){
 	for(key in out)delete out[key]
-	if(!idata_uint(local_pr,1)||!idata_uint(peer_pr,1))return 0
+	if(!uint(local_pr,1)||!uint(peer_pr,1))return 0
 	out["idata"]=!!local[64]&&!!peer[64]
 	out["reset"]=!!local[130]&&!!peer[130]
 	out["pr"]=local_pr&&peer_pr&&(!out["idata"]||(local[194]&&peer[194]))

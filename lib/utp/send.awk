@@ -1,5 +1,5 @@
 function utp_tx_init(t,first,capacity,window,now,    key){
-	if(!utp_uint(first,65535) || !utp_uint(capacity,65536) || !capacity || !utp_uint(window,4294967295) || !utp_uint(now,9007199254740991))return 0
+	if(!uint(first,65535) || !uint(capacity,65536) || !capacity || !uint(window,4294967295) || !uint(now,9007199254740991))return 0
 	for(key in t)delete t[key]
 	t["ack"]=(first+65535)%65536;t["next"]=first;t["capacity"]=capacity;t["window"]=window
 	t["clock"]=now;t["rto"]=1000;t["used"]=t["count"]=t["flight"]=0
@@ -7,8 +7,8 @@ function utp_tx_init(t,first,capacity,window,now,    key){
 }
 # Caller retains immutable payloads while queued.
 function utp_tx_queue(t,type,size,    seq){
-	if(!t["capacity"] || t["failed"] || ("fin" in t) || !utp_uint(type,4) || type==2 || type==3)return -1
-	if(!utp_uint(size,65515) || (type==0 && !size) || (type==4 && (size || t["count"])))return -1
+	if(!t["capacity"] || t["failed"] || ("fin" in t) || !uint(type,4) || type==2 || type==3)return -1
+	if(!uint(size,65515) || (type==0 && !size) || (type==4 && (size || t["count"])))return -1
 	if(t["count"]>=1024 || size>t["capacity"]-t["used"])return -1
 	seq=t["next"];t["next"]=(seq+1)%65536;t["len",seq]=size;t["type",seq]=type
 	t["used"]+=size;t["count"]++
@@ -28,9 +28,9 @@ function utp_tx_forget(t,seq){
 	delete t["got",seq];delete t["due",seq];delete t["fast_done",seq]
 }
 function utp_tx_ack(t,h,p,now,arrival,    delta,span,i,seq,oldest,later){
-	if(!t["capacity"] || t["failed"] || !utp_uint(now,9007199254740991) || now<t["clock"] || h["type"]>2)return 0
+	if(!t["capacity"] || t["failed"] || !uint(now,9007199254740991) || now<t["clock"] || h["type"]>2)return 0
 	if(arrival=="")arrival=now
-	if(!utp_uint(arrival,now))return 0
+	if(!uint(arrival,now))return 0
 	delta=utp_delta(h["ack"],t["ack"]);span=utp_delta(t["next"],(t["ack"]+1)%65536)
 	if(delta>=32768 || delta>span)return 0
 	for(i=1;i<=delta;i++)if(!(("sent",(t["ack"]+i)%65536) in t))return 0
@@ -62,7 +62,7 @@ function utp_tx_ack(t,h,p,now,arrival,    delta,span,i,seq,oldest,later){
 }
 # Returns a sequence to send, -1 to wait, -2 on failure; retries preserve payload.
 function utp_tx_poll(t,now,cwnd,    i,seq,span,oldest,timeout){
-	if(!t["capacity"] || t["failed"] || !utp_uint(now,9007199254740991) || now<t["clock"] || !utp_uint(cwnd,4294967295))return -2
+	if(!t["capacity"] || t["failed"] || !uint(now,9007199254740991) || now<t["clock"] || !uint(cwnd,4294967295))return -2
 	t["clock"]=now;t["loss"]=t["timeout"]=0
 	span=utp_delta(t["next"],(t["ack"]+1)%65536);oldest=-1
 	for(i=1;i<=span;i++){

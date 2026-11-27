@@ -1,7 +1,7 @@
 # One byte per call. 0 waits, 1 message, 2 ping, 3 pong, 4 close, -1 fails.
 function ws_byte(s,m,b,out,    opcode,small,value){
 	if(s["failed"])return -1
-	if(!s["ready"]||!ws_uint(b,255)||s["got-close"])return ws_bad(s,m,1002)
+	if(!s["ready"]||!uint(b,255)||s["got-close"])return ws_bad(s,m,1002)
 	if(s["phase"]=="first"){
 		opcode=b%16
 		if(int(b/16)%8||(opcode!=0&&opcode!=1&&opcode!=2&&opcode!=8&&opcode!=9&&opcode!=10))return ws_bad(s,m,1002)

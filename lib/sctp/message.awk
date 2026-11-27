@@ -1,10 +1,9 @@
-function sctp_uint(n,max){return n>=0&&n<=max&&n==int(n)}
 # DATA and I-DATA share payload validation, framing, padding and checksums.
 function sctp_user_packet(r,source,dest,tag,tsn,sid,seq,value,data,n,flags,mode,    header,size,i){
 	if(mode!=0&&mode!=1)return 0
 	header=16+4*mode
-	if(n<1||!sctp_uint(n,4084-header)||!sctp_uint(sid,65535)||!sctp_uint(seq,mode?4294967295:65535)||!sctp_uint(value,4294967295)||!sctp_uint(flags,15))return 0
-	for(i=1;i<=n;i++)if(!(i in data)||!sctp_uint(data[i],255))return 0
+	if(n<1||!uint(n,4084-header)||!uint(sid,65535)||!uint(seq,mode?4294967295:65535)||!uint(value,4294967295)||!uint(flags,15))return 0
+	for(i=1;i<=n;i++)if(!(i in data)||!uint(data[i],255))return 0
 	if(!sctp_init(r,source,dest,tag,tsn))return 0
 	size=12+int((header+n+3)/4)*4
 	for(i=13;i<=size;i++)r[i]=0

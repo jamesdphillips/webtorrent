@@ -20,7 +20,7 @@ channel_worker_open() {
     "$channel_awk" -f "$LIB_DIR/sctp/packet.awk" -f "$LIB_DIR/sctp/cookie.awk" \
         -f "$LIB_DIR/sctp/message.awk" \
         -f "$LIB_DIR/sctp/sack.awk" -f "$LIB_DIR/core/utf8.awk" -f "$LIB_DIR/sctp/dcep.awk" \
-        -f "$LIB_DIR/core/rto.awk" -f "$LIB_DIR/sctp/tx.awk" -f "$ICE_ROOT/idata.awk" -f "$ICE_ROOT/idata-negotiate.awk" -f "$ICE_ROOT/association-pr.awk" -f "$ICE_ROOT/association.awk" \
+        -f "$LIB_DIR/core/rto.awk" -f "$LIB_DIR/sctp/tx.awk" -f "$ICE_ROOT/idata-negotiate.awk" -f "$ICE_ROOT/association-pr.awk" -f "$ICE_ROOT/association.awk" \
         -f "$ICE_ROOT/shutdown-wire.awk" -f "$ICE_ROOT/shutdown.awk" -f "$ICE_ROOT/channel-shutdown.awk" \
         -f "$ICE_ROOT/passive.awk" -f "$ICE_ROOT/passive-cookie.awk" \
         -v output="$root/channel.out" -v ready="$root/channel.ready" -v stats="$root/channel.stats" \

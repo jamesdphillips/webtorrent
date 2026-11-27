@@ -1,6 +1,6 @@
 # The caller adds error-increment to the association/path timeout counters.
 function sr_tick(s,now,errors){
-	if(!sr_time(s,now)||!sr_uint(errors,4294967295))return -1
+	if(!sr_time(s,now)||!uint(errors,4294967295))return -1
 	s["clock"]=now;s["error-increment"]=0
 	if(!s["pending"]||!s["due"]||now<s["due"])return 0
 	if(!s["in-progress"]){
@@ -11,7 +11,7 @@ function sr_tick(s,now,errors){
 	s["due"]=0;s["emit"]=1;return 1
 }
 function sr_response(s,seq,result,now){
-	if(!sr_time(s,now)||!sr_uint(seq,4294967295)||!sr_uint(result,4294967295)||!s["pending"]||!s["wire-size"]||seq!=s["seq"])return 0
+	if(!sr_time(s,now)||!uint(seq,4294967295)||!uint(result,4294967295)||!s["pending"]||!s["wire-size"]||seq!=s["seq"])return 0
 	s["clock"]=now
 	if(result==6){s["in-progress"]=1;s["emit"]=0;s["due"]=now+s["rto"];return 2}
 	s["pending"]=s["emit"]=s["due"]=0;s["complete"]=1;s["result"]=result

@@ -1,9 +1,8 @@
-function shutdown_uint(n,max){return n>=0&&n<=max&&n==int(n)}
 function shutdown_packet(s,type,cum,reflect,out,    n,i,tag){
 	if(type!=7&&type!=8&&type!=14)return 0
 	tag=(reflect>=0?reflect:s["peer-tag"])
-	if(!shutdown_uint(s["source"],65535)||!s["source"]||!shutdown_uint(s["dest"],65535)||!s["dest"]||!shutdown_uint(tag,4294967295))return 0
-	if((reflect>=0&&type!=14)||(type==7&&!shutdown_uint(cum,4294967295)))return 0
+	if(!uint(s["source"],65535)||!s["source"]||!uint(s["dest"],65535)||!s["dest"]||!uint(tag,4294967295))return 0
+	if((reflect>=0&&type!=14)||(type==7&&!uint(cum,4294967295)))return 0
 	n=(type==7?20:16)
 	for(i in out)delete out[i]
 	for(i=1;i<=n;i++)out[i]=0

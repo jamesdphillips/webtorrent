@@ -20,7 +20,7 @@ function sr_urgent(s,d,result,cum,next_tsn,    i,k){
 # D must come from sr_parse. NEXT is the caller's next local DATA TSN.
 # 1 new request; 2 duplicate; 3 error response; 0 responses only; -1 invalid call.
 function sr_input(s,d,cum,next_tsn,now,    i,j,k,type,expected,signature,key,limit,valid){
-	if(!sr_time(s,now)||!sr_uint(cum,4294967295)||!sr_uint(next_tsn,4294967295))return -1
+	if(!sr_time(s,now)||!uint(cum,4294967295)||!uint(next_tsn,4294967295))return -1
 	s["clock"]=now;expected=s["peer-next"];signature=sr_identity(d)
 	for(i=1;i<=d["count"];i++)if(d[i,"type"]==16&&!d[i,"tsns"])sr_response(s,d[i,"seq"],d[i,"result"],now)
 	if(signature=="")return 0

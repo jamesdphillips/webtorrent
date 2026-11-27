@@ -6,7 +6,7 @@ function app_mode(mode,value,f,    type){
 	else if(mode=="timed")type=2
 	else if(mode=="timed-unordered")type=130
 	else return 0
-	if(type%128){if(!association["pr"]||value==""||!sctp_send_uint(value,4294967295))return 0}
+	if(type%128){if(!association["pr"]||value==""||!uint(value,4294967295))return 0}
 	else if(value!=""&&value!=0)return 0
 	f["type"]=type;f["policy"]=type%128;f["value"]=value+0
 	return 1

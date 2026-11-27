@@ -1,5 +1,5 @@
 function utp_init(s,id,seq,window,    key){
-	if(!utp_uint(id,65535) || !utp_uint(seq,65535) || !utp_uint(window,4294967295))return 0
+	if(!uint(id,65535) || !uint(seq,65535) || !uint(window,4294967295))return 0
 	for(key in s)delete s[key]
 	s["phase"]="syn-sent";s["recv"]=id;s["send"]=(id+1)%65536
 	s["syn"]=seq;s["next"]=(seq+1)%65536;s["ack"]=0
@@ -7,7 +7,7 @@ function utp_init(s,id,seq,window,    key){
 	return 1
 }
 function utp_accept(s,h,seq,window,now){
-	if(h["type"]!=4 || !utp_uint(now,9007199254740991) || !utp_init(s,h["id"],seq,window))return 0
+	if(h["type"]!=4 || !uint(now,9007199254740991) || !utp_init(s,h["id"],seq,window))return 0
 	s["phase"]="syn-recv";s["recv"]=(h["id"]+1)%65536;s["send"]=h["id"]
 	s["syn"]=h["seq"];s["synack"]=seq;s["next"]=seq;s["ack"]=h["seq"]
 	s["peer_window"]=h["window"];s["reply"]=(now%4294967296-h["time"]+4294967296)%4294967296
@@ -15,7 +15,7 @@ function utp_accept(s,h,seq,window,now){
 }
 # 0: ignore, 1: accepted, 2: repeat SYN/STATE exchange, -1: reset.
 function utp_control(s,h,now,    delta){
-	if(!utp_uint(now,9007199254740991) || s["phase"]=="reset" || s["phase"]=="")return 0
+	if(!uint(now,9007199254740991) || s["phase"]=="reset" || s["phase"]=="")return 0
 	if(h["type"]==3){
 		if(h["id"]!=s["recv"] && h["id"]!=s["send"])return 0
 		s["phase"]="reset";return -1
@@ -36,7 +36,7 @@ function utp_control(s,h,now,    delta){
 	return 1
 }
 function utp_header(s,h,type,now,    key){
-	if(!utp_uint(type,4) || !utp_uint(now,9007199254740991) || s["phase"]=="reset" || s["phase"]=="")return 0
+	if(!uint(type,4) || !uint(now,9007199254740991) || s["phase"]=="reset" || s["phase"]=="")return 0
 	if(s["phase"]=="syn-sent" && type!=4 && type!=3)return 0
 	if(type==4 && s["phase"]!="syn-sent")return 0
 	for(key in h)delete h[key]
@@ -48,6 +48,6 @@ function utp_header(s,h,type,now,    key){
 function utp_sent(s,type){if(type==0 || type==1)s["next"]=(s["next"]+1)%65536}
 # Call only after retaining or delivering the next complete packet's payload.
 function utp_received(s,seq){
-	if(!utp_uint(seq,65535) || seq!=(s["ack"]+1)%65536)return 0
+	if(!uint(seq,65535) || seq!=(s["ack"]+1)%65536)return 0
 	s["ack"]=seq;return 1
 }

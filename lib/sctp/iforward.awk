@@ -1,6 +1,6 @@
 function sctp_iforward(r,source,dest,tag,cum,streams,count,    size,i,at){
-    if(!sctp_uint(cum,4294967295)||!sctp_uint(count,509))return 0
-    for(i=1;i<=count;i++)if(!((i,"sid") in streams)||!((i,"unordered") in streams)||!((i,"mid") in streams)||!sctp_uint(streams[i,"sid"],65535)||!sctp_uint(streams[i,"unordered"],1)||!sctp_uint(streams[i,"mid"],4294967295))return 0
+    if(!uint(cum,4294967295)||!uint(count,509))return 0
+    for(i=1;i<=count;i++)if(!((i,"sid") in streams)||!((i,"unordered") in streams)||!((i,"mid") in streams)||!uint(streams[i,"sid"],65535)||!uint(streams[i,"unordered"],1)||!uint(streams[i,"mid"],4294967295))return 0
     if(!sctp_init(r,source,dest,tag,cum))return 0
     size=20+8*count;for(i=13;i<=size;i++)r[i]=0
     be_put(r,5,tag,4);r[13]=194;be_put(r,15,size-12,2);be_put(r,17,cum,4)

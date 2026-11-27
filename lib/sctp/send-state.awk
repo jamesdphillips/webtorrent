@@ -1,7 +1,6 @@
-function sctp_send_uint(n,max){return n>=0&&n<=max&&n==int(n)}
-function sctp_send_time(s,now){return s["ready"]&&!s["failed"]&&sctp_send_uint(now,9007199254680991)&&now>=s["clock"]}
+function sctp_send_time(s,now){return s["ready"]&&!s["failed"]&&uint(now,9007199254680991)&&now>=s["clock"]}
 function sctp_send_init(s,first,window,now,    key){
-	if(!sctp_send_uint(first,4294967295)||!sctp_send_uint(window,4294967295)||!sctp_send_uint(now,9007199254680991))return 0
+	if(!uint(first,4294967295)||!uint(window,4294967295)||!uint(now,9007199254680991))return 0
 	for(key in s)delete s[key]
 	s["ready"]=1;s["ack"]=u32_delta(first,1);s["next"]=first
 	s["clock"]=now;s["rto"]=1000;s["window"]=s["advertised"]=window
@@ -20,7 +19,7 @@ function sctp_send_forget(s,id,    keys,n,i){
 }
 # Returns slot 0..63, or -1 if new DATA must wait. Caller retains immutable bytes.
 function sctp_send_start(s,size,now,probe,    id){
-	if(!sctp_send_time(s,now)||!sctp_send_uint(size,1024)||!size||(probe!=0&&probe!=1)||s["count"]>=64||s["marked"]||s["timeout-hold"])return -1
+	if(!sctp_send_time(s,now)||!uint(size,1024)||!size||(probe!=0&&probe!=1)||s["count"]>=64||s["marked"]||s["timeout-hold"])return -1
 	if(s["count"]&&s[(s["head"]+0)%64,"probe"])return -1
 	s["clock"]=now;sctp_send_idle(s,now)
 	if(s["flight"]>=s["cwnd"])return -1

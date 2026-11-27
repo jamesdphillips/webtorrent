@@ -1,13 +1,13 @@
 function utp_cc_delta(a,b){return (a-b+6442450944)%4294967296-2147483648}
 function utp_cc_init(c,packet,capacity,now,    key){
-	if(!utp_uint(packet,1400) || packet<150 || !utp_uint(capacity,65536) || capacity<packet || !utp_uint(now,9007199254740991))return 0
+	if(!uint(packet,1400) || packet<150 || !uint(capacity,65536) || capacity<packet || !uint(now,9007199254740991))return 0
 	for(key in c)delete c[key]
 	c["packet"]=packet;c["capacity"]=capacity;c["clock"]=now
 	c["window"]=(2*packet<capacity?2*packet:capacity)
 	return 1
 }
 function utp_cc_ack(c,delay,acked,limited,now,minrtt,    epoch,slot,i,base,current,d,gain,weight){
-	if(!c["packet"] || !utp_uint(delay,4294967295) || !utp_uint(acked,65536) || !utp_uint(limited,1) || !utp_uint(now,9007199254740991) || now<c["clock"])return 0
+	if(!c["packet"] || !uint(delay,4294967295) || !uint(acked,65536) || !uint(limited,1) || !uint(now,9007199254740991) || now<c["clock"])return 0
 	if(minrtt!="" && (minrtt<0 || minrtt>60000))return 0
 	c["clock"]=now
 	if(!delay && !("sample" in c))return 1
@@ -33,7 +33,7 @@ function utp_cc_ack(c,delay,acked,limited,now,minrtt,    epoch,slot,i,base,curre
 	return 1
 }
 function utp_cc_loss(c,timeout,now){
-	if(!c["packet"] || !utp_uint(timeout,1) || !utp_uint(now,9007199254740991) || now<c["clock"])return 0
+	if(!c["packet"] || !uint(timeout,1) || !uint(now,9007199254740991) || now<c["clock"])return 0
 	c["clock"]=now
 	if(timeout)c["window"]=150
 	else if(!("loss_at" in c) || now-c["loss_at"]>=100){
@@ -50,7 +50,7 @@ function utp_cc_size(c,    size){
 }
 # Sub-packet windows allow one paced packet only when flight is empty.
 function utp_cc_window(c,flight,now,rtt){
-	if(!c["packet"] || !utp_uint(flight,65536) || !utp_uint(now,9007199254740991) || now<c["clock"])return -1
+	if(!c["packet"] || !uint(flight,65536) || !uint(now,9007199254740991) || now<c["clock"])return -1
 	if(rtt!="" && (rtt<=0 || rtt>60000))return -1
 	c["clock"]=now
 	if(rtt!="")c["rtt"]=rtt
@@ -59,7 +59,7 @@ function utp_cc_window(c,flight,now,rtt){
 	return !flight && now>=c["next"]?c["packet"]:0
 }
 function utp_cc_sent(c,size,now,rtt){
-	if(!c["packet"] || !utp_uint(size,c["packet"]) || !utp_uint(now,9007199254740991) || now<c["clock"] || rtt<=0 || rtt>60000)return 0
+	if(!c["packet"] || !uint(size,c["packet"]) || !uint(now,9007199254740991) || now<c["clock"] || rtt<=0 || rtt>60000)return 0
 	c["clock"]=c["sent_at"]=now;c["sent_size"]=size;c["rtt"]=rtt
 	c["next"]=now+rtt*size/c["window"]
 	return 1
