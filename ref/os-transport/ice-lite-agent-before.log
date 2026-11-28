@@ -1,0 +1,2 @@
+FAIL: full peer becoming lite changes role: INVALID   != RESTARTED 2 controlling
+TCP controller files: /private/tmp/webtorrent-tcp-agents.8FiAy4V4

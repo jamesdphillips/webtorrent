@@ -1,0 +1,172 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "fdbed53da586c8caee31b04d59df7ebbbefed40d",
+  "library_git_tree": "3f4f3658d13f7058dd8545be2df987a96655da8e",
+  "scope": "Full ICE role selection with remote ICE-Lite. Initial lite offer forces controlling; new-generation checks change role when peer becomes lite while old-path consent/authentication retains the former role.",
+  "primary_sources": [
+    "Saved RFC8445 section6.1.1",
+    "Saved RFC8839 section5.3"
+  ],
+  "before": {
+    "native_session": 60157,
+    "native_exit": 1,
+    "runtime": "95bb6d7",
+    "observed": "Full answerer emits ICE-CONTROLLED to passive lite offerer",
+    "agent_session": 27620,
+    "agent_exit": 1,
+    "agent_observed": "Old API rejects peer-lite restart argument"
+  },
+  "prototype": {
+    "native_session": 31486,
+    "native_exit": 0,
+    "agent_session": 90757,
+    "agent_exit": 0,
+    "scope": "Isolated four-file prototype before import; final test fixture adjusts path and cleanup only."
+  },
+  "matrix_gate": {
+    "session": 2855,
+    "exit": 0,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "parser_cases_per_shell": 6,
+    "framed_restart_checks_per_shell": 65,
+    "native_cases": [
+      {
+        "shell": "dash",
+        "family": 4,
+        "root": "/private/tmp/webtorrent-ice-lite.q15Q00n0",
+        "observed_requests": [
+          "controlling ordinary",
+          "controlling nominated"
+        ],
+        "passive_peer_requests_sent": 0,
+        "selected_path": true,
+        "browser_peer_exit": 0
+      },
+      {
+        "shell": "/bin/sh",
+        "family": 4,
+        "root": "/private/tmp/webtorrent-ice-lite.4txmOH5p",
+        "observed_requests": [
+          "controlling ordinary",
+          "controlling nominated"
+        ],
+        "passive_peer_requests_sent": 0,
+        "selected_path": true,
+        "browser_peer_exit": 0
+      }
+    ]
+  },
+  "framed_assertions": [
+    "Reject invalid peer-lite value without changing role.",
+    "Switch from controlled to controlling for the new generation when remote peer becomes lite.",
+    "Decode old-path consent wire as ICE-CONTROLLED, and authenticate/respond to an old ICE-CONTROLLING request.",
+    "Decode new-generation wire as ICE-CONTROLLING while previous consent generation remains live."
+  ],
+  "regression_gate": {
+    "session": 55647,
+    "exit": 0,
+    "full_peer_agent_profiles": 4,
+    "agent_checks_per_profile": 163,
+    "sdp_cases_per_shell": 33,
+    "zero_sdp_cases_per_shell": 6,
+    "tcp_sdp_cases_per_shell": 69,
+    "native_traffic": [
+      {
+        "shell": "dash",
+        "carrier": "UDP-to-TCP",
+        "family": 4,
+        "root": "/private/tmp/webtorrent-restart-traffic.1N1akAvF",
+        "verified": [
+          [
+            1,
+            512,
+            512
+          ],
+          [
+            2,
+            512,
+            512
+          ],
+          [
+            3,
+            512,
+            512
+          ],
+          [
+            4,
+            512,
+            512
+          ]
+        ],
+        "retained_dtls_and_sctp_identity": true,
+        "final_states": [
+          "CLOSED",
+          "CLOSED"
+        ]
+      },
+      {
+        "shell": "/bin/sh",
+        "carrier": "TCP-to-TCP",
+        "family": 6,
+        "root": "/private/tmp/webtorrent-restart-traffic.WHMyJ9wD",
+        "verified": [
+          [
+            1,
+            512,
+            512
+          ],
+          [
+            2,
+            512,
+            512
+          ],
+          [
+            3,
+            512,
+            512
+          ],
+          [
+            4,
+            512,
+            512
+          ]
+        ],
+        "retained_dtls_and_sctp_identity": true,
+        "final_states": [
+          "CLOSED",
+          "CLOSED"
+        ]
+      }
+    ],
+    "note": "Serial execution without overlapping protocol or compile tests. Includes contribution/hash/quotas and diff check."
+  },
+  "final_checks": {
+    "session": 41381,
+    "exit": 0,
+    "commands": [
+      "dash test/contrib.sh",
+      "dash test/check-project-quotas.sh",
+      "git diff --check"
+    ]
+  },
+  "source_bytes": 574036,
+  "interface_bytes": 4730,
+  "authored_c_bytes": 8191,
+  "source_remaining": 15788,
+  "file_sha256": {
+    "doc/ice-check.md": "015ef47bf827bafd5954dd974f687d091ed6a7788d5c81f9e0d00a088eae8e18",
+    "doc/ice-lite.md": "9e1f8a3a52ee44cdf5e0d37574ff6bf754c1353dd34f3e27c2083d584828f861",
+    "lib/rtc/browser-offer.awk": "7c413c2d0b7b76b236c0854e1fcc2c5dcc8bd6116f79e67a44a8e06ec0fdf32d",
+    "lib/rtc/browser-peer.sh": "9d0b1035110a5ce7e95520a3c117bc33adfca95812a5219b4b1738b873434cff",
+    "lib/rtc/browser-restart-stage.sh": "02df4abb0236b3dfdfc7137aa5ecfeadf3cc3a92b8fe938c276aa6b7e1ce28a4",
+    "lib/rtc/restart-agent.awk": "ab52e818f585b001d88c7f3a34e9053cff4c9789bd7bae2e4321a250eebb5466",
+    "test/ice-lite-agent.sh": "b1eb9443a8553ee5314b06a2e3b7818a532aa5aae753fc96090c2e5d0d95baf8",
+    "test/ice-lite-native.sh": "8a8a98bdfcc78ffd6800f9e25fe6416de888dfa1344ccd9df866b8131707cd9d",
+    "test/ice-lite-sdp.sh": "103ea63606ab817bf27d18525573fdf2bd6a189fa59330a4f57f3eeb9222afab",
+    "test/rtc-tcp.sh": "b727f536c4cd421416ee97cd96aebf3531322394cdb63ddd8b632f0793b09c7c"
+  },
+  "limits": "Local authored fixtures, not independent ICE-Lite implementation/browser/NAT proof. New DTLS identities, rejected media, current independent browser/NAT, reset-default promotion, build profiles and final full suite/merge remain open. Main and frozen browser candidate unchanged. No public runtime traffic or external implementation imported."
+}

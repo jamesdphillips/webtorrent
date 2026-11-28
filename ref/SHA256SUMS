@@ -484,3 +484,11 @@ d1f64ce5d2b5703543d2535c7805a7ad6d78fedc253f100060c3a3b4ff7c636f  ref/os-transpo
 7db672fd30fdd5066b8c38c0900bb84e3493da4e0a2b2fb23820f3abc8ca272a  ref/os-transport/sctp-sdp-port-regressions.log
 27ae1adbc020a341ae6cdcc53148544bf11763cc8a13e70ae86bb35591b90d3c  ref/os-transport/sctp-sdp-port-strict.log
 25567f52e825ce279294336fc71f62ce4de8309c3905b93475f40f17c0faaa8a  ref/os-transport/sctp-sdp-port-zero-restart.log
+d24bb91b4780ea01ddde1ab36f9c23f28d512021c5115fa4df78a94adc5820e5  ref/os-transport/ice-lite-after.log
+41759a73e15b6aef55ff5327873a10c636e526096af2bad95a57b17b80612840  ref/os-transport/ice-lite-agent-before.log
+389f34a545bf797f0924e2ac20576c61651509e3d8e54fbe9e75d7c930ecd779  ref/os-transport/ice-lite-agent-prototype.log
+3b297a0b6c5e803af98af79abfe16731401de16675f42a2f09819c3bdbe6d441  ref/os-transport/ice-lite-before.log
+eeb573b649bdf7a00f05f89a7a1b217de5045ae779a27e99915e2353c3ff0c67  ref/os-transport/ice-lite-checks.log
+8b571c34e2c9de17557ca113b790efff8ce438ca9f8d710d0fc36a60e3457f3c  ref/os-transport/ice-lite-matrix.log
+46c6b59158bebf7b342e42adb2c941409ab19bd6411a6243191d332a4617cb7e  ref/os-transport/ice-lite-proof.json
+dd9d85ec49ad8bf3a3e0496f1e5217960ae419016a1cbbf320e393d46994be6d  ref/os-transport/ice-lite-regressions.log

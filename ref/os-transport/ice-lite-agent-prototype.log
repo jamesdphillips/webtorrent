@@ -1,0 +1,2 @@
+PASS: full-to-lite restart changes new check role, retains old role for consent and authenticated old requests (65 checks)
+TCP controller files: /private/tmp/webtorrent-tcp-agents.3ck4xZiU
