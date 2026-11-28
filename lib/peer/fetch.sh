@@ -10,7 +10,7 @@ peer_fetch_exec() {
 	pool_root=$1;work=$1/downloads/$2;host=$3;port=$4;expected_id=$5;resume=$6;state=$7
 	peer_transport=${8-auto}
 	peer_stream_owner=${9-}
-	. "$LIB_DIR/dht/client.sh"
+	. "$LIB_DIR/peer/dht.sh"
 	. "$LIB_DIR/peer/hello.sh"
 	read_child=;net=;watcher=;peer_timer=;peer_poll=yes
 	pex_root=$pool_root;pex_fixed_port=$port;pex_due=0;pex_scan=0;pex_listen=0

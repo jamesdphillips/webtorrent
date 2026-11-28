@@ -1,5 +1,5 @@
 set -eu
-export WEBTORRENT_DHT=no
+export WEBTORRENT_DHT=${SEED_TEST_DHT-no}
 seed_shell=${SEED_POOL_SHELL-dash}
 cd "$(dirname "$0")/.."
 if [ -r lib/rtc/seed-sessions.sh ];then

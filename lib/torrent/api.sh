@@ -1,6 +1,6 @@
 . "$LIB_DIR/core/work.sh"
 . "$LIB_DIR/core/http.sh"
-. "$LIB_DIR/dht/client.sh"
+. "$LIB_DIR/peer/dht.sh"
 . "$LIB_DIR/metainfo/read.sh"
 torrent_run() ( torrent_exec "$@"; )
 torrent_exec() {

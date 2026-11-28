@@ -1,5 +1,6 @@
 . "$LIB_DIR/utp/listener.sh"
-. "$LIB_DIR/dht/shared.sh"
+if [ -r "$LIB_DIR/dht/shared.sh" ];then . "$LIB_DIR/dht/shared.sh"
+else dht_shared_open(){ :; };dht_shared_in(){ :; };dht_shared_out(){ :; };fi
 utp_pool_application() {
 	exec /bin/sh -c '. "$LIB_DIR/peer/worker.sh";seed_peer_exec "$@"' seed-peer "$SEED_ROOT" "$utp_root/to"
 }
