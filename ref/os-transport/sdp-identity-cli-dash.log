@@ -1,0 +1,5 @@
+PASS: phase 1 uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: phase 2 uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: phase 2 uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: verified32768-byte CLI piece before DTLS identity/ICE change; SCTP/reactor retained; remaining7232 bytes released afterward
+RTC magnet files: /tmp/webtorrent-rtc-magnet.bVi4ak25

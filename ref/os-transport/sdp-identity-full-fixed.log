@@ -1,0 +1,12 @@
+PASS: identity/role/legacy SDP rules, malformed rejection, UDP restart requirement and staged keys (18 vectors plus plan checks)
+PASS: SDP identities replace DTLS over fresh ICE paths or retained TCP, preserving SCTP/reactor/channels and exact binary messages
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.EIFNOvnY
+PASS: combined DTLS identity and SCTP-port replacement, zero closure and same-port reactivation over new nominated paths
+PASS: SDP identities replace DTLS over fresh ICE paths or retained TCP, preserving SCTP/reactor/channels and exact binary messages
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.0ATdmY4C
+PASS: identity/role/legacy SDP rules, malformed rejection, UDP restart requirement and staged keys (18 vectors plus plan checks)
+PASS: SDP identities replace DTLS over fresh ICE paths or retained TCP, preserving SCTP/reactor/channels and exact binary messages
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.Gcjag8vO
+PASS: SDP identities replace DTLS over fresh ICE paths or retained TCP, preserving SCTP/reactor/channels and exact binary messages
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.ncGmaeYv
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.MBTEZjeT

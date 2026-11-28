@@ -1,0 +1,15 @@
+PASS: identity/role/legacy SDP rules, malformed rejection, UDP restart requirement and staged keys (18 vectors plus plan checks)
+PASS: old DTLS failure may await negotiated handoff; pending, ready-new and ordinary DTLS failures terminate with native status3
+PASS: SDP identities replace DTLS over fresh ICE paths or retained TCP, preserving SCTP/reactor/channels and exact binary messages
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.pKR6l94K
+PASS: combined DTLS identity and SCTP-port replacement, zero closure and same-port reactivation over new nominated paths
+PASS: SDP identities replace DTLS over fresh ICE paths or retained TCP, preserving SCTP/reactor/channels and exact binary messages
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.xLPuTRu9
+PASS: identity/role/legacy SDP rules, malformed rejection, UDP restart requirement and staged keys (18 vectors plus plan checks)
+PASS: old DTLS failure may await negotiated handoff; pending, ready-new and ordinary DTLS failures terminate with native status3
+PASS: SDP identities replace DTLS over fresh ICE paths or retained TCP, preserving SCTP/reactor/channels and exact binary messages
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.dLXwSw9e
+PASS: SDP identities replace DTLS over fresh ICE paths or retained TCP, preserving SCTP/reactor/channels and exact binary messages
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.UCIXD5Jh
+PASS: new native DTLS rejects the changed mismatching certificate pin (error3); neither fresh context becomes ready or publishes a generation
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.0f93UUwX

@@ -1,0 +1,46 @@
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: stale origins, partial credentials and changed ICE options, pacing or lite mode rejected without changing live state
+PASS: same-credential SDP update 1 cap128 retains both socket owners, ICE paths and DTLS/SCTP identity
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: same-credential SDP update 2 cap1024 retains both socket owners, ICE paths and DTLS/SCTP identity
+PASS: ordinary SDP updates, exact duplex bytes and graceful shutdown
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.BGZKQBmy
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: stale origins, partial credentials and changed ICE options, pacing or lite mode rejected without changing live state
+PASS: same-credential SDP update 1 cap128 retains both socket owners, ICE paths and DTLS/SCTP identity
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: same-credential SDP update 2 cap1024 retains both socket owners, ICE paths and DTLS/SCTP identity
+PASS: ordinary SDP updates, exact duplex bytes and graceful shutdown
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.ri9y0eRI
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: stale origins, partial credentials and changed ICE options, pacing or lite mode rejected without changing live state
+PASS: same-credential SDP update 1 cap128 retains both socket owners, ICE paths and DTLS/SCTP identity
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: same-credential SDP update 2 cap1024 retains both socket owners, ICE paths and DTLS/SCTP identity
+PASS: ordinary SDP updates, exact duplex bytes and graceful shutdown
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.GAfBNc9a
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: stale origins, partial credentials and changed ICE options, pacing or lite mode rejected without changing live state
+PASS: same-credential SDP update 1 cap128 retains both socket owners, ICE paths and DTLS/SCTP identity
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: same-credential SDP update 2 cap1024 retains both socket owners, ICE paths and DTLS/SCTP identity
+PASS: ordinary SDP updates, exact duplex bytes and graceful shutdown
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.fHMNe41Z
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: exact duplex application bytes before, during asymmetric ICE restart checks and after nomination; unchanged DTLS/SCTP identity, old owners retired and graceful SCTP shutdown
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.OLa9RBDU
+PASS: mixed SDP advertises UDP and TCP, defaults to UDP, and selects owned UDP sockets matching consent/DTLS endpoints
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: exact duplex application bytes before, during asymmetric ICE restart checks and after nomination; unchanged DTLS/SCTP identity, old owners retired and graceful SCTP shutdown
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.sMNPNSgw
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: exact duplex application bytes before, during asymmetric ICE restart checks and after nomination; unchanged DTLS/SCTP identity, old owners retired and graceful SCTP shutdown
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.dDetRNi6
+PASS: mixed SDP advertises UDP and TCP, defaults to UDP, and selects owned UDP sockets matching consent/DTLS endpoints
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: exact duplex application bytes before, during asymmetric ICE restart checks and after nomination; unchanged DTLS/SCTP identity, old owners retired and graceful SCTP shutdown
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.tvs3Y9Nw

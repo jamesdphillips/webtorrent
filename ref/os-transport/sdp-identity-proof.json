@@ -1,0 +1,432 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "a4352b6089018cdf41c0c9fbe7553a9a02f83340",
+  "library_git_tree": "05a01298bd66a4147aab8be62e0dc210eb71762a",
+  "scope": "SDP certificate/fingerprint, TLS-ID and role changes replace DTLS while preserving SCTP unless ports also change. UDP uses fresh gathered/nominated ICE paths; ordinary TCP can reuse its ordered connection. Staged keys/roles do not change the live identity before accepted signaling.",
+  "primary_sources": [
+    "Saved RFC8842 sections3-6",
+    "Saved RFC8841 section10.5",
+    "Saved RFC6544 sections4/9"
+  ],
+  "prototype_gates": [
+    {
+      "session": 76588,
+      "exit": 0,
+      "scope": "Fresh-ICE certificate/TLS-ID exchange on TCP."
+    },
+    {
+      "session": 35500,
+      "exit": 0,
+      "scope": "Additional ordinary TLS-ID-only TCP offer with retained offerer certificate."
+    },
+    {
+      "session": 51460,
+      "exit": 0,
+      "scope": "Pure UDP-to-UDP replacement; prototype harness labels carrier mixed but overrides its local fixture with the pure loopback UDP gatherer."
+    },
+    {
+      "session": 68211,
+      "exit": 0,
+      "scope": "Promoted four basic shell/carrier profiles before expanded edge fixtures."
+    }
+  ],
+  "expanded_draft_gate": {
+    "session": 15397,
+    "exit": 1,
+    "scope": "Four positive profiles, combined ports/zero/reopen and role flip pass; negative fixture incorrectly requires the wrong-pin endpoint to record error first. Peer TLS alert can reach the other endpoint first. Corrected standalone41235 exits0, then final gate below repeats it."
+  },
+  "post_ready_failure_regression": {
+    "before_command": "dash test/rtc-identity-dead.sh",
+    "before_exit": 1,
+    "before_scope": "Uncommitted identity draft on03aea7e incorrectly treats a dead new-ready DTLS process as old transport awaiting handoff.",
+    "before_observed": "dead ready DTLS returned0 instead of terminating",
+    "correction": "Only defer old-process death before identity-started; pending/new-ready/ordinary native failures terminate.",
+    "final_shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "cases_per_shell": 4,
+    "note": "Uses real owned child exits3 and the production lifecycle function; no mocked process liveness."
+  },
+  "cli_fixture_failures": [
+    {
+      "session": 75602,
+      "exit": 1,
+      "root": "/tmp/webtorrent-rtc-magnet.bVi4ak25",
+      "scope": "Product verifies40000 bytes and all phase owners0; fixture fails its whitespace-sensitive EOF comparison. Changed to numeric -ne."
+    },
+    {
+      "session": 99212,
+      "exit": 1,
+      "scope": "Corrected dash transfer passes. IPv6 fixture relay expires because its30-second handoff timer starts before piece delivery/verification; verification24.4s plus handoff9.2s exceeds it.",
+      "failed_root": "/tmp/webtorrent-rtc-magnet.XRw8ijQv",
+      "correction": "Controller existing deadline bounds verified-piece checkpoint; unchanged30-second handoff budget begins after that checkpoint. No runtime deadlines changed."
+    }
+  ],
+  "final_gate": {
+    "session": 53361,
+    "exit": 0,
+    "serial_commands": [
+      "Both-shell process-death cases",
+      "IPv6 system-shell mid-download v2 magnet",
+      "KEEP_WORK=yes dash test/rtc-sdp-identity.sh",
+      "KEEP_WORK=yes dash test/rtc-sdp-update.sh",
+      "RTC_TRAFFIC_NEW_LIMIT=128 KEEP_WORK=yes dash test/rtc-tcp-traffic.sh",
+      "dash test/contrib.sh",
+      "dash test/check-project-quotas.sh",
+      "git diff --check"
+    ],
+    "models_per_shell": {
+      "sdp_vectors": 18,
+      "additional_staged_key_udp_and_role_policy_checks": true,
+      "process_death_cases": 4
+    },
+    "native_cases": [
+      {
+        "root": "/private/tmp/webtorrent-restart-traffic.pKR6l94K",
+        "shell": "dash",
+        "carrier": "TCP",
+        "family": 4,
+        "duplex_stages": [
+          [
+            1,
+            512,
+            512
+          ],
+          [
+            2,
+            512,
+            512
+          ],
+          [
+            3,
+            512,
+            512
+          ],
+          [
+            4,
+            512,
+            512
+          ],
+          [
+            5,
+            512,
+            512
+          ]
+        ],
+        "ordinary_tls_id_only_offer": true,
+        "ordinary_offer_certificate_retained": true,
+        "combined_ports_zero_and_reactivation": false,
+        "legacy_explicit_role_and_lowercase_fingerprint": false,
+        "sides": [
+          {
+            "side": "a",
+            "retained_reactor_and_guard": true,
+            "retained_sctp_identity_until_explicit_port_change": true,
+            "crypto_generations": 2,
+            "new_certificate_and_tls_id": true,
+            "role": "no",
+            "channels_at_shutdown": 1,
+            "final_state": "CLOSED"
+          },
+          {
+            "side": "b",
+            "retained_reactor_and_guard": true,
+            "retained_sctp_identity_until_explicit_port_change": true,
+            "crypto_generations": 2,
+            "new_certificate_and_tls_id": true,
+            "role": "yes",
+            "channels_at_shutdown": 1,
+            "final_state": "CLOSED"
+          }
+        ],
+        "note": ""
+      },
+      {
+        "root": "/private/tmp/webtorrent-restart-traffic.xLPuTRu9",
+        "shell": "dash",
+        "carrier": "UDP",
+        "family": 4,
+        "duplex_stages": [
+          [
+            1,
+            512,
+            512
+          ],
+          [
+            2,
+            512,
+            512
+          ],
+          [
+            3,
+            512,
+            512
+          ],
+          [
+            6,
+            512,
+            512
+          ],
+          [
+            8,
+            512,
+            512
+          ]
+        ],
+        "ordinary_tls_id_only_offer": false,
+        "ordinary_offer_certificate_retained": false,
+        "combined_ports_zero_and_reactivation": true,
+        "legacy_explicit_role_and_lowercase_fingerprint": false,
+        "sides": [
+          {
+            "side": "a",
+            "retained_reactor_and_guard": true,
+            "retained_sctp_identity_until_explicit_port_change": true,
+            "crypto_generations": 4,
+            "new_certificate_and_tls_id": true,
+            "role": "no",
+            "channels_at_shutdown": 1,
+            "final_state": "CLOSED"
+          },
+          {
+            "side": "b",
+            "retained_reactor_and_guard": true,
+            "retained_sctp_identity_until_explicit_port_change": true,
+            "crypto_generations": 4,
+            "new_certificate_and_tls_id": true,
+            "role": "yes",
+            "channels_at_shutdown": 1,
+            "final_state": "CLOSED"
+          }
+        ],
+        "note": "Intermediate ICE gather stages are retired by production cleanup; combined zero/port assertions are checked live by the fixture, with retained identity snapshots."
+      },
+      {
+        "root": "/private/tmp/webtorrent-restart-traffic.dLXwSw9e",
+        "shell": "/bin/sh",
+        "carrier": "TCP",
+        "family": 6,
+        "duplex_stages": [
+          [
+            1,
+            512,
+            512
+          ],
+          [
+            2,
+            512,
+            512
+          ],
+          [
+            3,
+            512,
+            512
+          ],
+          [
+            4,
+            512,
+            512
+          ],
+          [
+            5,
+            512,
+            512
+          ],
+          [
+            9,
+            512,
+            512
+          ]
+        ],
+        "ordinary_tls_id_only_offer": true,
+        "ordinary_offer_certificate_retained": true,
+        "combined_ports_zero_and_reactivation": false,
+        "legacy_explicit_role_and_lowercase_fingerprint": true,
+        "sides": [
+          {
+            "side": "a",
+            "retained_reactor_and_guard": true,
+            "retained_sctp_identity_until_explicit_port_change": true,
+            "crypto_generations": 2,
+            "new_certificate_and_tls_id": true,
+            "role": "yes",
+            "channels_at_shutdown": 2,
+            "final_state": "CLOSED"
+          },
+          {
+            "side": "b",
+            "retained_reactor_and_guard": true,
+            "retained_sctp_identity_until_explicit_port_change": true,
+            "crypto_generations": 2,
+            "new_certificate_and_tls_id": true,
+            "role": "no",
+            "channels_at_shutdown": 2,
+            "final_state": "CLOSED"
+          }
+        ],
+        "note": ""
+      },
+      {
+        "root": "/private/tmp/webtorrent-restart-traffic.UCIXD5Jh",
+        "shell": "/bin/sh",
+        "carrier": "UDP",
+        "family": 4,
+        "duplex_stages": [
+          [
+            1,
+            512,
+            512
+          ],
+          [
+            2,
+            512,
+            512
+          ],
+          [
+            3,
+            512,
+            512
+          ]
+        ],
+        "ordinary_tls_id_only_offer": false,
+        "ordinary_offer_certificate_retained": false,
+        "combined_ports_zero_and_reactivation": false,
+        "legacy_explicit_role_and_lowercase_fingerprint": false,
+        "sides": [
+          {
+            "side": "a",
+            "retained_reactor_and_guard": true,
+            "retained_sctp_identity_until_explicit_port_change": true,
+            "crypto_generations": 1,
+            "new_certificate_and_tls_id": true,
+            "role": "no",
+            "channels_at_shutdown": 1,
+            "final_state": "CLOSED"
+          },
+          {
+            "side": "b",
+            "retained_reactor_and_guard": true,
+            "retained_sctp_identity_until_explicit_port_change": true,
+            "crypto_generations": 1,
+            "new_certificate_and_tls_id": true,
+            "role": "yes",
+            "channels_at_shutdown": 1,
+            "final_state": "CLOSED"
+          }
+        ],
+        "note": ""
+      }
+    ],
+    "negative_pin": {
+      "root": "/private/tmp/webtorrent-restart-traffic.0f93UUwX",
+      "native_errors": [
+        3
+      ],
+      "owner_statuses": [
+        1,
+        0
+      ],
+      "both_new_contexts_never_ready": true,
+      "received_pin_all_zero": true
+    },
+    "regressions": "Four ordinary-update plus four ICE-restart native traffic cases: both shells, UDP/TCP and IPv6 TCP; exact duplex bytes, changed128-byte limits, unchanged DTLS/SCTP identity and owner retirement."
+  },
+  "cli_midstream_cases": [
+    {
+      "root": "/private/tmp/webtorrent-rtc-magnet.AkooWi9a",
+      "shell": "dash",
+      "family": 4,
+      "verified_before_handoff": 32768,
+      "released_after_handoff": 7232,
+      "verified_total": 40000,
+      "phase_owner_statuses": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "retained_reactor_and_sctp_peer_tag": true,
+      "new_dtls_processes_and_certificates": true,
+      "handoff_ms": 10778,
+      "new_context_wire_records": 10,
+      "total_sctp_emissions": 64,
+      "scope": "Before final post-ready process-death guard; happy-path runtime otherwise unchanged."
+    },
+    {
+      "root": "/private/tmp/webtorrent-rtc-magnet.5Rs88QKV",
+      "shell": "/bin/sh",
+      "family": 6,
+      "verified_before_handoff": 32768,
+      "released_after_handoff": 7232,
+      "verified_total": 40000,
+      "phase_owner_statuses": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "retained_reactor_and_sctp_peer_tag": true,
+      "new_dtls_processes_and_certificates": true,
+      "handoff_ms": 10853,
+      "new_context_wire_records": 11,
+      "total_sctp_emissions": 66,
+      "scope": "Final runtime and corrected verification/handoff phase barrier."
+    }
+  ],
+  "input_manifest": {
+    "file": "sdp-identity-inputs.sha256",
+    "files": 916,
+    "observation": "Manifest recorded during the final serialized gate; all916 authored inputs matched after completion. No overlapping protocol/compile/contribution tests."
+  },
+  "file_sha256": {
+    "doc/rtc-dtls-replace.md": "0ae17118f8601167054a8c3dcd67a6fc1fc38ca4458de77cdaae7b28926876c6",
+    "doc/rtc-sdp-identity.md": "099f77b82d34d8ae9b40e714b1f38a91d532d7e41e98dde5ced50a4153b42566",
+    "doc/rtc-sdp-port.md": "9f195d12ad9e0eaeb7cbf36ca28fe79364a61c27270aae2967f54c8a721cd4b7",
+    "doc/sctp-work.md": "16e56d178b0d86610f137f768534843944abff49d5e24ec1bbdb1714ff6720e6",
+    "lib/rtc/browser-association-plan.sh": "3860cec7f5f839bba4d762f5bf884c28bf22f75a925c916ef4d31b475eaecc6b",
+    "lib/rtc/browser-description.sh": "a8ebd95fe2ed8fbc0b840c1a1ce4a9d8b72b00536f000cbcc13cde71dfff0e2d",
+    "lib/rtc/browser-dtls-path.sh": "951a51b4b6e23e07d23fc9f9ae6f968bdb8d3053439da79f29473d196d6dded9",
+    "lib/rtc/browser-dtls.sh": "d087a2ed0668bc446f893a54873adb1d317993bbe8e9eeb3408695122d6c3a68",
+    "lib/rtc/browser-restart-command.sh": "ea2809569094d83655eaf176fe0500fec74b52689c521cc110d28cf30c563a33",
+    "lib/rtc/browser-restart-commit.sh": "2a5306c4af46b46e3a32f92f86c4c38be6e65b06475638d43cdf6652f375f7b4",
+    "lib/rtc/browser-restart-input.sh": "fb134b5d52c69a419a77274b55d149fd2bff53e10b29c5a554fe39f6361fce7f",
+    "lib/rtc/browser-restart-stage.sh": "a19c074f1698206deb349f65c01c58d1ea8e00a12e7c102be15ae1cdfd16c797",
+    "lib/rtc/browser-restart.sh": "35d48f83c32150fb7d376506d642b519f4a674105ec4472cff3c11ef804dada2",
+    "lib/rtc/browser-sdp-identity.sh": "a2e502de6366edd68e3cd0c0c8394a67ee56ee645234727563ff4f260cdf3890",
+    "lib/rtc/browser-update-description.sh": "a1b9cdc865882916ea5d77d7a8fae27687d859d8e090e97ec850f1a396d2988c",
+    "lib/rtc/browser-update.sh": "bb911312c03793c775a0d4c31cc15df49edf0ba8b65ca6949302b004e7ed8ce1",
+    "lib/rtc/restart-validate.awk": "510a97c60601827f278e32cfecebb9b0f17f6f3224fb5a09d11d243942f54b34",
+    "test/rtc-identity-cli/exchange.sh": "8fd6fd08664e1c8ec98b67c6dd6fcfd04519489a05e131bfb0be343eedc91307",
+    "test/rtc-identity-cli/relay.sh": "aa8382c3b80743306f3a3774a43a92f29644eb547b56b70f40ed8ed4664b17a9",
+    "test/rtc-identity-dead.sh": "b9e82e9de2d1606918cce7fcf1181b9908383d0ddaedbdda5aa9de4d1283cdab",
+    "test/rtc-identity-model.sh": "7e9d0c341e7b82b20919acf3827142456540b1da5d61ea1aa6bf582c12462254",
+    "test/rtc-identity/combined.sh": "2ae190f5032733dae0510657e5023d12f50ef7987a96dfc063ba4d2fd93c275b",
+    "test/rtc-identity/exchange.sh": "aaf389e7cbeef112ea7c3120c52a05fc3b272a21a764354f90f72ba385dfce01",
+    "test/rtc-identity/io.sh": "3989c960c26ab2b24a88cac814140363c912b7a1d5e8a981d9e1abea84d4b52d",
+    "test/rtc-identity/ordinary.sh": "480ea185b00cc5a4e35d472ddbc15fd70b46003f5d1f70595d98f680b9049167",
+    "test/rtc-identity/reject/exchange.sh": "11e4d95d64f205929fd8711ea8bb0bdcc8674b68b85c8f71381d7f39408bd5e2",
+    "test/rtc-identity/reject/io.sh": "a21bf2df6fa82919060ce58962557986f1163a1cab7a1e71e7edfa80517e2b48",
+    "test/rtc-magnet-exchange.sh": "fc47ec0be2724b19d8ce80670579d3ed0702d4ae51fbb01f7307dca89be493fd",
+    "test/rtc-magnet-fixture.sh": "86a3f5613100fcc468f3d15664e5b1664f6a2cb7dab03b0f1471ef4982f35c7d",
+    "test/rtc-magnet-mapping.sh": "e10c46b7c9ccf711d2fcf209becaf086f8426a96fe3b1e2687871c7227e9b61e",
+    "test/rtc-magnet-seeder.sh": "fe492b49495ac2b5143c173ea6d31695b5f0ecdbedce076bd22f0afce86229ed",
+    "test/rtc-sdp-identity-download.sh": "7dba0b54937064288f98c8d73e2c5e14a4d03480b10d634a71560baecdedc9bb",
+    "test/rtc-sdp-identity.sh": "4f46061c104de668f8848de7901ed3220db4a5d281cd9227c63c04c397657746",
+    "test/rtc-tcp.sh": "e5f745ba165b470ce2adcd75818e8676bac7d68b128b5fba2336e8c8bc7ca999",
+    "test/rtc-traffic/run.sh": "3b7784aa898c104e2eb87720fe166a3a3f6f95ac5f9171b3c716caa9d9197df5"
+  },
+  "source_bytes": 580971,
+  "interface_bytes": 4730,
+  "authored_c_bytes": 8191,
+  "source_remaining": 8853,
+  "limits": "Matching native peers and production CLI engine, not current independent Safari/NAT/TURN or trusted-native-TLS-redirect proof. Rejected media, reset-default promotion, configurable build profiles and final full suite/merge remain open. Main and frozen browser candidate unchanged. No public runtime traffic, new C or external implementation imported."
+}
