@@ -1,18 +1,4 @@
-. "$ICE_ROOT/browser-dtls-path.sh"
-. "$ICE_ROOT/browser-proxy.sh"
-. "$ICE_ROOT/channel.sh"
-. "$ICE_ROOT/channel-app-command.sh"
-. "$ICE_ROOT/browser-server.sh"
-. "$ICE_ROOT/browser-drain.sh"
-browser_dtls_open() {
-	channel_wire=$root/wire-map;mkdir "$channel_wire"
-	if [ "${CHANNEL_APP_MODE-general}" = general ];then
-		mkdir "$root/commands" "$root/responses";application_request=0
-	fi
-	printf '%s\n' "$1" > "$root/dtls-base"
-	printf '%s\n' "${3-}" >"$root/dtls-connection"
-	ice_route "$2" "$root/dtls-remote"
-	browser_pmtu_route "$1" "$route_host" "$2" "${3-}"
+browser_dtls_client() {
 	awk '/^a=fingerprint:sha-256 /{
 	gsub(/[:\r]/,"",$2);if(length($2)!=64||$2~/[^0-9A-F]/)exit 1
 	for(i=1;i<=64;i+=2){n=0;for(j=i;j<i+2;j++)n=n*16+index("0123456789ABCDEF",substr($2,j,1))-1;printf "%c",n}exit
@@ -28,11 +14,30 @@ browser_dtls_open() {
 	if [ "${CHANNEL_DTLS_CLIENT-yes}" = no ];then
 		set -- - 0 dtls_configure dtls_verify dtls_state dtls_receive probe 127.0.0.1 0
 	fi
-	if [ "${CHANNEL_WAIT_DTLS-no}" = yes ];then set -- "$@" +;fi
+	if [ "${CHANNEL_WAIT_DTLS-no}" = yes ]||[ "${dtls_replacing-no}" = yes ];then set -- "$@" +;fi
 	"$root/client" "$@" \
-		< "$root/app.in" > "$root/app.out" 3< "$root/identity.p12" 4< "$root/fingerprint" 5>"$root/dtls-info" 6>&- & client=$!
+		< "$root/app.in" >> "$root/app.out" 3< "$root/identity.p12" 4< "$root/fingerprint" 5>"$root/dtls-info" 6>&- & client=$!
 	(exec 5>&- 6>&-;watch_parent "$$" "$client") & dtls_guard=$!
 	[ "${CHANNEL_DTLS_CLIENT-yes}" != no ]||browser_server_bind
+}
+. "$ICE_ROOT/browser-dtls-path.sh"
+. "$ICE_ROOT/browser-proxy.sh"
+. "$ICE_ROOT/channel.sh"
+. "$ICE_ROOT/channel-app-command.sh"
+. "$ICE_ROOT/browser-server.sh"
+. "$ICE_ROOT/browser-drain.sh"
+. "$ICE_ROOT/browser-dtls-replace.sh"
+browser_dtls_open() {
+	channel_wire=$root/wire-map;mkdir "$channel_wire"
+	if [ "${CHANNEL_APP_MODE-general}" = general ];then
+		mkdir "$root/commands" "$root/responses";application_request=0
+	fi
+	printf '%s\n' "$1" > "$root/dtls-base"
+	printf '%s\n' "${3-}" >"$root/dtls-connection"
+	ice_route "$2" "$root/dtls-remote"
+	browser_pmtu_route "$1" "$route_host" "$2" "${3-}"
+ : >"$root/app.out"
+ browser_dtls_client
 	channel= channel_guard=
 	[ "${CHANNEL_WAIT_DTLS-no}" = yes ]||channel_open
 	printf '%s\n' "$client" "$dtls_guard" "$proxy" "$channel" "$channel_guard" > "$root/dtls-actors"
@@ -45,6 +50,10 @@ browser_dtls_tick() {
 		printf '%s\n' "$result" > "$root/client.status";return 1
 	fi
 	browser_proxy_tick
+ if [ "${dtls_replacing-no}" = yes ];then
+  browser_dtls_resume||return $?
+  [ "$dtls_replacing" = no ]||return 0
+ fi
 	if [ -z "$channel" ];then
 		[ "$(wc -c <"$root/app.out")" -ge 4 ]||return 0
 		marker=$(dd if="$root/app.out" bs=4 count=1 2>/dev/null|od -An -v -tx1|tr -d ' \n')

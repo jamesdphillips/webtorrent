@@ -16,7 +16,7 @@ function channel_pmtu_tick(    n,id){
  hb["serial"]=(hb["serial"]+1)%4294967296
  if(!sctp_heartbeat(r,association["source"],association["dest"],peer_tag,now,hb["serial"],n))exit 1
  pmtu["nonce"]=bytes_hex(r,17,16)
- printf "%.0f %.0f %.0f %d\n",pmtu["epoch"],id,emitted+1,n>pmtu_probe;close(pmtu_probe)
+ printf "%.0f %.0f %.0f %d\n",pmtu["epoch"],id,wire_emitted+1,n>pmtu_probe;close(pmtu_probe)
  channel_emit(r,n)
 }
 function channel_pmtu_ack(p,at,len,    file){

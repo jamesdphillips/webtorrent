@@ -26,3 +26,4 @@ dash test/rtc-tcp-traffic.sh
 dash test/rtc-sdp-restart.sh
 dash test/rtc-sdp-update.sh
 dash test/rtc-sdp-port.sh
+dash test/rtc-dtls-replace.sh

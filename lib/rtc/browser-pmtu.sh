@@ -49,6 +49,7 @@ browser_pmtu_tick() {
 }
 browser_pmtu_wire() {
  pmtu_to=$root/dtls-remote
+ [ "${dtls_replacing-no}" != yes ]||return 0
  if [ -f "$root/wire-map/failed" ];then
   if [ "${pmtu_lost-no}" != yes ]&&[ -n "$channel" ];then channel_event pmtu-off "$(transport_now "$udp_binary")";fi
   pmtu_lost=yes;return 0
