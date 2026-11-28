@@ -1,4 +1,5 @@
-. "$LIB_DIR/rtc/seed-rtc.sh"
+if [ -r "$LIB_DIR/rtc/seed-rtc.sh" ];then . "$LIB_DIR/rtc/seed-rtc.sh"
+else seed_rtc_open(){ :; };seed_rtc_close(){ :; };fi
 seed_accept_publish() {
 	rtc_uploaded=0
 	if [ -s "$root/rtc-uploaded" ];then IFS= read -r rtc_uploaded <"$root/rtc-uploaded"||return 1;fi

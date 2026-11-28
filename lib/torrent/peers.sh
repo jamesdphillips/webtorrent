@@ -8,7 +8,8 @@ peer_download() {
 	[ "$piece_length" -le 4294967295 ]&&[ "$num_pieces" -le 4294967295 ]||return 1
 	mkdir -p "$work/pieces"||return 1
 	[ -x "$work/udp-pipe" ]||build_datagram "$work/udp-pipe"||return 1
-	. "$LIB_DIR/rtc/pool.sh"
+	if [ -r "$LIB_DIR/rtc/pool.sh" ];then . "$LIB_DIR/rtc/pool.sh"
+	else rtc_pool_open(){ :; };rtc_pool_close(){ :; };fi
 	rtc_pool_open||return 1
 	rm -f "$work/dht-seen" "$work/pex-seen"
 	while :; do
