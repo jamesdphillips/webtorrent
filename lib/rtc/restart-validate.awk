@@ -19,7 +19,18 @@ function bounded(text){return text~/^[0-9]+$/&&!greater(decimal(text),"922337203
 /^a=tls-id:/{tls[side]=substr($0,10);if(++tls_count[side]!=1||length(tls[side])<20||length(tls[side])>255||tls[side]!~/^[A-Za-z0-9+\/_-]+$/)bad=1}
 /^a=setup:/{setup[side]=substr($0,9);if(++setup_count[side]!=1)bad=1}
 /^a=sctp-port:/{port[side]=substr($0,13)}
+/^a=ice-options:/{
+ count=split(substr($0,15),terms,/ +/)
+ for(i=1;i<=count;i++)if(terms[i]!=""){options[side,terms[i]]=1;option_keys[terms[i]]=1}
+}
+/^a=ice-pacing:/{pacing[side]=substr($0,14)}
+/^a=ice-lite$/{lite[side]=1}
 END{
+ if(change=="update"){
+  if(pacing[1]!=pacing[2]||lite[1]!=lite[2])exit 1
+  for(key in option_keys)if(options[1,key]!=options[2,key])exit 1
+ }
+
 	if(bad||side!=2||origins[1]!=1||origins[2]!=1||"x"session[1]!="x"session[2]||!greater(version[2],version[1])||media[1]!=1||media[2]!=1||mid[1]!=mid[2]||pin[1]==""||pin[1]!=pin[2]||tls[1]!=tls[2]||port[1]!=port[2])exit 1
 	if(tls[1]==""&&(m[1]!=m[2]||c[1]!=c[2]))exit 1
 	wanted=(client=="yes"?"passive":"active")

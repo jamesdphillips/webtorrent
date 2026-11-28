@@ -21,3 +21,4 @@ ICE_PEER_SHELL=/bin/sh RTC_TCP_HOST=::1 RTC_METADATA_SHELL=/bin/sh /bin/sh test/
 dash test/rtc-tcp-isolation.sh
 dash test/rtc-tcp-traffic.sh
 dash test/rtc-sdp-restart.sh
+dash test/rtc-sdp-update.sh

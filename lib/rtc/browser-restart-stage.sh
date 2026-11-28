@@ -8,9 +8,7 @@ browser_restart_describe() {
 	local_sdp_version=$description_version
 	own_ufrag=$saved_ufrag;own_password=$saved_password;DTLS_SETUP=$saved_setup
 	unset description_bases description_target description_version description_remote_offer
-	cp "$restart_stage/local.sdp" "$root/restart.out.next"&&mv "$root/restart.out.next" "$root/restart.out.sdp"||return 1
-	printf '%s %s\n' "$restart_serial" "$1" >"$root/restart.out.meta"||return 1
-	printf '%s\n' "$restart_serial" >"$root/restart.out.ready"
+ browser_restart_publish "$1"
 }
 browser_restart_discard() {
 	if [ -d "$restart_stage/gather" ];then : >"$restart_stage/gather/stop";browser_owned_wait "$restart_manager";fi
@@ -52,4 +50,10 @@ browser_restart_commit() {
 	unset old_password old_own_password
 	rm -f "$root/restart-data-paused" "$root/restart.failed"
 	printf '%s\n' "$restart_serial" >"$root/restart.done"
+}
+
+browser_restart_publish() {
+	cp "$restart_stage/local.sdp" "$root/restart.out.next"&&mv "$root/restart.out.next" "$root/restart.out.sdp"||return 1
+	printf '%s %s\n' "$restart_serial" "$1" >"$root/restart.out.meta"||return 1
+	printf '%s\n' "$restart_serial" >"$root/restart.out.ready"
 }

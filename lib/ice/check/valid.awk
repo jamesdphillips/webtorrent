@@ -12,7 +12,7 @@ function ice_local(s,address,priority,base,list,component,foundation,type,tcp,  
 		s["local",id,"list"]=list+0;s["local",id,"component"]=component+0
 	}else if(s["local",id,"priority"]>=priority)return id
 	s["local",id,"priority"]=priority
-	s["local",id,"foundation"]=foundation
+	s["local",id,"foundation"]=foundation;s["local",id,"type"]=type
 	return id
 }
 function ice_local_match(s,address,list,component,tcp,    i,best,exact,bestexact) {

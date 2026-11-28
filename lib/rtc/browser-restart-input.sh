@@ -1,10 +1,13 @@
 browser_restart_validate() {
 	awk -v dir="$restart_stage" -f "$ICE_ROOT/browser-offer.awk" "$restart_stage/remote.sdp" >"$restart_stage/remote-plan"||return 1
-	awk -v kind="$1" -v client="${CHANNEL_DTLS_CLIENT-yes}" -f "$ICE_ROOT/restart-validate.awk" \
-		"$remote_sdp" "$restart_stage/remote.sdp"||return 1
 	read -r next_remote_ufrag <"$restart_stage/ufrag"&&read -r next_password <"$restart_stage/password"||return 1
 	read -r next_mid <"$restart_stage/mid"||return 1
-	[ "$next_mid" = "$mid" ]&&[ "$next_remote_ufrag" != "$remote_ufrag" ]&&[ "$next_password" != "$password" ]
+	[ "$next_mid" = "$mid" ]||return 1
+ if [ "$next_remote_ufrag" = "$remote_ufrag" ]&&[ "$next_password" = "$password" ];then next_change=update
+ elif [ "$next_remote_ufrag" != "$remote_ufrag" ]&&[ "$next_password" != "$password" ];then next_change=restart
+ else return 1;fi
+	awk -v kind="$1" -v change="$next_change" -v client="${CHANNEL_DTLS_CLIENT-yes}" -f "$ICE_ROOT/restart-validate.awk" \
+		"$remote_sdp" "$restart_stage/remote.sdp"||return 1
 }
 browser_restart_snapshot() {
 	[ "${restart_previous-no}" != yes ]||return 0

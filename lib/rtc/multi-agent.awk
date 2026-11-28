@@ -64,6 +64,11 @@ $1=="selected"{
 	}
 	answer(id!=""?"PATH " p[id,"base"] " " p[id,"remote"]:"PENDING");next
 }
+$1=="description"{
+ id=s["selected",$2,$3];candidate=p[id,"candidate"]
+ if(NF!=3||!id){answer("PENDING");next}
+ answer("DESCRIPTION " p[id,"local"] " " p[id,"local-priority"] " " s["local",candidate,"type"] " " (p[id,"tcp"]!=""?p[id,"tcp"]:"-") " " s["role"] " " p[id,"remote"]);next
+}
 $1=="status"{ice_status(s,p);answer("STATUS " s["state"] " " s["role"] " " triggered+0 " " conflicts+0);next}
 $1=="learned"{
 	learned=0;for(i=1;i<=s["remote-count"];i++)if(s["remote",i,"type"]=="prflx")learned++
