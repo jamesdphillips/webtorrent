@@ -1,0 +1,54 @@
+PASS: rejected-media SDP origin/version, optional attributes, MID, canonical zero, media count, format and timing (18 vectors)
+PASS: initial media offer rejection, dash/tcp, stream=no; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.oL0XPoYP
+PASS: initial media offer rejection, dash/tcp, stream=yes; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.VEUTRfkO
+PASS: initial media answer rejection, dash/tcp, stream=no; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.T1RCHdJZ
+PASS: initial media answer rejection, dash/tcp, stream=yes; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.dk2rJCOG
+PASS: minimal zero-port media negotiation stops SCTP/DTLS and socket owners; positive answer rejected; pending media remains frozen
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.1BEGc7R9
+PASS: initial media offer rejection, dash/udp, stream=no; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.ejRO3CS1
+PASS: initial media offer rejection, dash/udp, stream=yes; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.e6KDDtce
+PASS: initial media answer rejection, dash/udp, stream=no; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.c7N32Ywx
+PASS: initial media answer rejection, dash/udp, stream=yes; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.iSsOvIt3
+PASS: minimal zero-port media negotiation stops SCTP/DTLS and socket owners; positive answer rejected; pending media remains frozen
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.afVVr58f
+PASS: connected byte-stream wrappers verify duplex binary bytes and exit cleanly on media rejection without shutdown hang
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.2sjJOwNd
+PASS: rejected-media SDP origin/version, optional attributes, MID, canonical zero, media count, format and timing (18 vectors)
+PASS: initial media offer rejection, /bin/sh/tcp, stream=no; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.pYK6r2E4
+PASS: initial media offer rejection, /bin/sh/tcp, stream=yes; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.GLR6L6WZ
+PASS: initial media answer rejection, /bin/sh/tcp, stream=no; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.1CcGai1e
+PASS: initial media answer rejection, /bin/sh/tcp, stream=yes; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.0Onw747b
+PASS: minimal zero-port media negotiation stops SCTP/DTLS and socket owners; positive answer rejected; pending media remains frozen
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.tsfBhGs0
+PASS: initial media offer rejection, /bin/sh/udp, stream=no; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.yc6FnD6J
+PASS: initial media offer rejection, /bin/sh/udp, stream=yes; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.GMSip1w6
+PASS: initial media answer rejection, /bin/sh/udp, stream=no; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.sdeusapA
+PASS: initial media answer rejection, /bin/sh/udp, stream=yes; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.T7Di1SyR
+PASS: minimal zero-port media negotiation stops SCTP/DTLS and socket owners; positive answer rejected; pending media remains frozen
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.YsSLdHy9
+PASS: connected byte-stream wrappers verify duplex binary bytes and exit cleanly on media rejection without shutdown hang
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.Ci0YxTPY
+PASS: rejected answer to update offer stops existing SCTP/DTLS and pending ICE owners
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.eske1aC3
+PASS: rejected answer to offer offer stops existing SCTP/DTLS and pending ICE owners
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.sEkDBSi4
+PASS: rejected answer to identity-offer offer stops existing SCTP/DTLS and pending ICE owners
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.dRzAvrHf
+PASS: unanswered removal closes the local media owner after the existing 50-second answer deadline
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.VMXRMla5

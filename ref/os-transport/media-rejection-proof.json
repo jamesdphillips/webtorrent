@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "5b0b738ccb3d8ec5466169086dbff737e5633089",
+  "library_git_tree": "699275c3fbb914eb23ac78bddc69070a5c149047",
+  "scope": "Initial and later single-application media-line zero rejects the stream and retires SCTP/DTLS/carrier owners. Local remove freezes media until a zero answer or the existing 50-second answer timeout. Removal terminates the owner; later sessions use a new owner. SCTP attribute port zero remains distinct and retains DTLS.",
+  "primary_sources": [
+    "ref/os-transport/rfc8841.txt sections10.3-10.5",
+    "ref/os-transport/rfc3264.txt sections6 and8.2"
+  ],
+  "current_gate": {
+    "session": 65911,
+    "exit": 0,
+    "command": "KEEP_WORK=yes dash test/rtc-sdp-media.sh",
+    "pass_groups": 28,
+    "scope": [
+      "Both dash and /bin/sh run 18 SDP validation vectors each.",
+      "16 initial rejection cases: both shells, TCP/UDP, zero offer/answer, raw worker/stream wrapper. No ICE agent, DTLS or SCTP startup; offer-side gathered owners retire.",
+      "Four live worker cases: both shells and TCP/UDP; system-shell TCP is IPv6. Duplex512 bytes precede removal. A positive answer fails while media remains frozen. Wrong MID fails without closing the responder. Minimal attribute-free offer is answered with zero. Recorded DTLS and socket owner PIDs retire.",
+      "Two connected stream wrapper cases: both shells, IPv4TCP; exact512-byte duplex transfer followed by clean owner status0/phase media.",
+      "Zero answers to pending ordinary update, ICE restart and identity restart offers retire old and pending owners.",
+      "Unanswered local removal closes after 49-65 seconds, records media-answer-timeout, and never claims negotiated removal."
+    ]
+  },
+  "regressions": {
+    "session": 48198,
+    "exit": 0,
+    "scope": [
+      "Both shell launchers: TCP SDP69 checks, SDP ports/limits33 cases, initial SCTP attribute-zero6 cases, identity18 vectors plus staging/UDP/role checks.",
+      "Four normal same-credential SDP update cases: both peer shells, TCP/mixed, IPv6 system-shell TCP; lowered128/increased1024 limits, exact duplex bytes, retained owners/identity and graceful shutdown.",
+      "TCP port changes6001, zero closure, same-port reopen6001 and combined ICE/SCTP replacement; retained DTLS/reactor and exact binary traffic.",
+      "One ordinary identity UDP exchange, system-shell launcher with default dash peer workers.",
+      "Contribution/shell/mode/source-hash/doc-link checks, quotas and git diff --check.",
+      "All922 recorded src/lib/test file hashes matched before/after current gate and regressions."
+    ]
+  },
+  "prototype_evidence": {
+    "initial_matrix_session": 68904,
+    "initial_matrix_exit": 0,
+    "live_matrix_session": 79359,
+    "live_matrix_exit": 0,
+    "pending_and_stream_session": 15345,
+    "pending_and_stream_exit": 0,
+    "limits": "Prototype stream /bin/sh profile additionally used IPv6 TCP. Current gate stream profiles use IPv4; its raw-worker system TCP case uses IPv6.",
+    "fixed_drafts": [
+      "Initial live draft omitted the MID value in its local removal plan; corrected before both-shell matrices.",
+      "Initial wrapper prototype raced between its setup tick and browser liveness check. System-shell initial rejection exited with a generic dead-PID message. Rechecking setup after observed owner death fixes the diagnostic race; current16-case initial matrix passes."
+    ]
+  },
+  "before_feature_model": {
+    "exit": 1,
+    "scope": "The media model run against parent35639b9 rejects its first expected-valid minimal-zero case; the implemented validator passes all18 cases in both shells."
+  },
+  "sizes": {
+    "source": 586642,
+    "interface": 4730,
+    "authored_c": 8191,
+    "source_cap": 589824,
+    "source_free": 3182
+  },
+  "limits": [
+    "Native peers share this implementation; this is not current independent browser or NAT/TURN interoperability proof.",
+    "Media removal is immediate retirement, not graceful SCTP shutdown. Old channel.stats may retain its last ESTABLISHED snapshot; media-closed is written after owned cleanup.",
+    "Current browser/reset promotion, trusted-native-TLS redirect proof, configurable build profiles and the final complete gate/merge remain outstanding."
+  ]
+}

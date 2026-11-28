@@ -1,0 +1,46 @@
+PASS: TCP SDP parsing, resolution, registration, defaults and restart aliases (69 checks)
+PASS: SDP ports, message limits, defaults, unbounded values, CRLF and atomic rejection (33 cases)
+PASS: initial zero offers/answers, reciprocal zero, invalid positive answer and unchanged active settings (6 cases)
+PASS: identity/role/legacy SDP rules, malformed rejection, UDP restart requirement and staged keys (18 vectors plus plan checks)
+PASS: TCP SDP parsing, resolution, registration, defaults and restart aliases (69 checks)
+PASS: SDP ports, message limits, defaults, unbounded values, CRLF and atomic rejection (33 cases)
+PASS: initial zero offers/answers, reciprocal zero, invalid positive answer and unchanged active settings (6 cases)
+PASS: identity/role/legacy SDP rules, malformed rejection, UDP restart requirement and staged keys (18 vectors plus plan checks)
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: stale origins, partial credentials and changed ICE options, pacing or lite mode rejected without changing live state
+PASS: same-credential SDP update 1 cap128 retains both socket owners, ICE paths and DTLS/SCTP identity
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: same-credential SDP update 2 cap1024 retains both socket owners, ICE paths and DTLS/SCTP identity
+PASS: ordinary SDP updates, exact duplex bytes and graceful shutdown
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.ije1a8fV
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: stale origins, partial credentials and changed ICE options, pacing or lite mode rejected without changing live state
+PASS: same-credential SDP update 1 cap128 retains both socket owners, ICE paths and DTLS/SCTP identity
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: same-credential SDP update 2 cap1024 retains both socket owners, ICE paths and DTLS/SCTP identity
+PASS: ordinary SDP updates, exact duplex bytes and graceful shutdown
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.uM3o84Ll
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: stale origins, partial credentials and changed ICE options, pacing or lite mode rejected without changing live state
+PASS: same-credential SDP update 1 cap128 retains both socket owners, ICE paths and DTLS/SCTP identity
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: same-credential SDP update 2 cap1024 retains both socket owners, ICE paths and DTLS/SCTP identity
+PASS: ordinary SDP updates, exact duplex bytes and graceful shutdown
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.5ldjyV8R
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: stale origins, partial credentials and changed ICE options, pacing or lite mode rejected without changing live state
+PASS: same-credential SDP update 1 cap128 retains both socket owners, ICE paths and DTLS/SCTP identity
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: same-credential SDP update 2 cap1024 retains both socket owners, ICE paths and DTLS/SCTP identity
+PASS: ordinary SDP updates, exact duplex bytes and graceful shutdown
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.DEfm4OJx
+PASS: SDP port generation 1 (6001), retained DTLS/reactor/socket owners and ICE path
+PASS: SDP port generation 2 (0), retained DTLS/reactor/socket owners and ICE path
+PASS: SDP port generation 3 (6001), retained DTLS/reactor/socket owners and ICE path
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: combined ICE and SCTP-port restart replaces carriers and SCTP identity while retaining DTLS/reactor and retiring old owners
+PASS: negotiated replacement, zero closure and same-port reopening with exact binary payloads
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.tX7G0OIV
+PASS: SDP identities replace DTLS over fresh ICE paths or retained TCP, preserving SCTP/reactor/channels and exact binary messages
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.e4KYzRKg
+PASS: project quotas (src/ + lib/: source 586642 bytes; interfaces 4730 bytes)
