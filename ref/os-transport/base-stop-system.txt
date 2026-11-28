@@ -1,0 +1,3 @@
+PASS: one CLI WebRTC seed serves 2 verified40000-byte downloads and exact upload sum
+PASS: two WebRTC seed workers overlap for the same seed snapshot
+CLI RTC seed files: /private/tmp/webtorrent-cli-seed.Ltwb5x61

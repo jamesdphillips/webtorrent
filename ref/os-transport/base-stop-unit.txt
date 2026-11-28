@@ -1,0 +1,12 @@
+Idle timeout records before payload: 0
+PASS: idle writer emits no timeout backlog, forwards exact payload and wakes its reader once on stop
+PASS: stopped base reader acknowledges its writer and every recorded actor retires
+Idle fixture: /private/tmp/webtorrent-base-idle.AmpSVqoy (exit0)
+PASS: stopped base terminates a blocked sender and retires all recorded actors
+Pressure fixture: /private/tmp/webtorrent-base-pressure.u5QJZW2a (exit0)
+Idle timeout records before payload: 0
+PASS: idle writer emits no timeout backlog, forwards exact payload and wakes its reader once on stop
+PASS: stopped base reader acknowledges its writer and every recorded actor retires
+Idle fixture: /private/tmp/webtorrent-base-idle.HlnI21uL (exit0)
+PASS: stopped base terminates a blocked sender and retires all recorded actors
+Pressure fixture: /private/tmp/webtorrent-base-pressure.VM3mvIHK (exit0)

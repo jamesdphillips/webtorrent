@@ -1,0 +1,2 @@
+Idle timeout records before payload: 58
+Idle fixture: /private/tmp/webtorrent-base-idle.FsNMnT6O (exit1)

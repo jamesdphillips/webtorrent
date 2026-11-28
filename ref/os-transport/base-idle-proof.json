@@ -1,0 +1,121 @@
+{
+  "date_utc": "2026-11-28",
+  "runtime_commit": "11ef260f799970345a3742e7d21e6be7f8eee217",
+  "library_git_tree": "dfb53ef9d2e99a7ccb1ffedfb3ca02d47ca1bf8c",
+  "base_fix_commit": "1df63f1",
+  "optional_boundary_commit": "11ef260",
+  "diagnostic_commit": "3431351",
+  "scope": "Remove idle native UDP timeout-record backlog. Send one stop-time wakeup, acknowledge reader completion, and terminate/reap its writer even when a send is blocked. Consent expiry30 seconds and existing transaction timers are unchanged. Separately allow classic workflows to omit complete WebRTC modules.",
+  "primary_sources": [
+    "ref/os-transport/rfc7675.txt",
+    "ref/os-transport/rfc8489.txt"
+  ],
+  "before_evidence": [
+    {
+      "session": 63926,
+      "exit": 1,
+      "scope": "Pruned classic checks pass. Installed WebRTC dash profile verifies two40000-byte outputs and80000 uploads; system-shell profile fails channel/browser startup.",
+      "roots": [
+        "/private/tmp/webtorrent-cli-seed.wCAzsGzA",
+        "/private/tmp/webtorrent-cli-seed.wDPMIqqL"
+      ]
+    },
+    {
+      "session": 38762,
+      "exit": 1,
+      "scope": "Isolated baseline lib files all byte-verified against parent faa32d8 before launch. Same system-shell startup failure reproduces without optional-module hooks.",
+      "root": "/private/tmp/webtorrent-cli-seed.r2P475Z3"
+    },
+    {
+      "session": 80530,
+      "exit": 1,
+      "scope": "Private shell trace identifies consent expiry and dead-owned-socket exits. Raw credentials/traces are not retained here."
+    },
+    {
+      "session": 10484,
+      "exit": 1,
+      "scope": "Old writer fails without shell trace, with bounded STUN capture. Filtered timing records5.3-6.8 seconds from native receive to browser processing for four consent replies; no network RTT is inferred.",
+      "root": "/private/tmp/webtorrent-cli-seed.SQdJzCwO"
+    },
+    {
+      "session": 85506,
+      "command_exit": 0,
+      "regression_exit": 1,
+      "scope": "Command explicitly checks expected old-code failure:58 timeout records precede the exact payload after two idle seconds."
+    },
+    {
+      "session": 94073,
+      "exit": 124,
+      "scope": "After idle fix but before teardown refinement, paused reader plus six queued60000-byte local datagrams confirms a live sender. Reader acknowledgement exists, but waiting for its blocked writer reaches the10-second fixture guard.",
+      "root": "/private/tmp/webtorrent-base-pressure.2OCRNK1B"
+    }
+  ],
+  "prototype": {
+    "session": 57867,
+    "exit": 0,
+    "scope": "Zero idle backlog, one stop wakeup/ack and previously failing system-shell concurrent WebRTC case pass: two40000-byte outputs, overlap and80000 uploads. This precedes blocked-writer refinement.",
+    "root": "/private/tmp/webtorrent-cli-seed.S6GsYRtU"
+  },
+  "stage1_gate": {
+    "session": 67601,
+    "exit": 0,
+    "source_bytes": 587209,
+    "input_hashes": 930,
+    "scope": [
+      "Both shells: real idle/managed-stop regression,32 DF/consent and53 consent state checks; security timing constants unchanged.",
+      "Both installed/default WebRTC peer shells: two simultaneous40000-byte outputs and80000 uploads per seed; workers overlap and trackers complete.",
+      "Four TCP/mixed UDP-to-TCP restart profiles, including system-shell IPv6 TCP: duplex512-byte messages before/during/after nomination, stable DTLS/SCTP identity, old owners retired and graceful SCTP shutdown.",
+      "Physically pruned classic library/resume and both-shell concurrent magnet/native transfers.",
+      "Contribution/source hashes/doc links/modes, quotas and diff checks pass; all930 recorded src/lib/test hashes match."
+    ],
+    "seed_roots": [
+      "/private/tmp/webtorrent-cli-seed.crllOajq",
+      "/private/tmp/webtorrent-cli-seed.MJdLNE0j"
+    ],
+    "limit": "Old reader-stopped/wait-writer ordering remains in this stage; pressure test then reveals its teardown hang."
+  },
+  "final_gate": {
+    "session": 92883,
+    "exit": 0,
+    "input_hashes": 931,
+    "scope": [
+      "Both shells: zero idle timeout records before exact payload, one stop wakeup, managed reader acknowledgement and actor retirement.",
+      "Both shells: pause only owned reader, queue six60000-byte loopback datagrams, confirm a live sender, stop/resume reader. Sender and all recorded actors retire before10-second fixture guard.",
+      "System-shell concurrent WebRTC repeats on final teardown: both40000-byte outputs verify,80000 upload sum, worker overlap and tracker completion.",
+      "Contribution/source-hash/mode/doc, quota and diff checks pass; all931 input hashes match before/after."
+    ],
+    "seed_roots": [
+      "/private/tmp/webtorrent-cli-seed.Ltwb5x61"
+    ]
+  },
+  "optional_boundary": {
+    "before": "Seed accept import with rtc absent fails; see optional-rtc-before.txt.",
+    "behavior": "Fallback pool/seed hooks exist only when their WebRTC entry file is absent. Existing native peer hooks remain; installed providers load normally. Magnet metadata already checks provider presence.",
+    "pruned_directories": [
+      "rtc",
+      "sctp",
+      "ice",
+      "dtls",
+      "ws"
+    ],
+    "measured_source_bytes": 176046,
+    "measured_interface_bytes": 4730,
+    "root": "/private/tmp/webtorrent-optional-rtc.sgFhmuuj/project",
+    "checks": "Copied project physically lacks all five directories. Library-only calls, cached resume, two overlapping40000-byte magnet downloads, summed uploads and supervision pass in both seed shells. Full checkout retains WebRTC seed-data checks.",
+    "suite_partition": "Optional test pushed all.sh over4KiB. Moving its existing variant tail to all-variants.sh preserves byte-for-byte expanded command order and keeps both files under4KiB.",
+    "limit": "This is the tested module boundary. Configurable bare/default/full manifests, packaging and bundled prebuilt selection remain unimplemented."
+  },
+  "sizes": {
+    "source": 587204,
+    "interface": 4730,
+    "authored_c": 8191,
+    "source_cap": 589824,
+    "source_free": 2620
+  },
+  "limits": [
+    "Native peers share implementation. Current independent Safari/reset/NAT/TURN checks remain outstanding.",
+    "Bounded capture adds diagnostic I/O; observed delays are not a clean benchmark or an attribution of every delay to expiry records. Real-socket before/after directly proves idle backlog.",
+    "No deadline increased, no public tracker/DNS bootstrap/external TURN/browser gathering run. Native source files unchanged against faa32d8.",
+    "Final uninterrupted full suite and main promotion/merge remain outstanding."
+  ]
+}

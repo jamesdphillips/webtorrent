@@ -1,0 +1,1 @@
+dash: 1: .: cannot open /private/tmp/webtorrent-profile-prototype.cm7ymsfq/project/lib/rtc/seed-rtc.sh: No such file

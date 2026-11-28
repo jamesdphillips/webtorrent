@@ -1,0 +1,12 @@
+Idle timeout records before payload: 0
+PASS: idle writer emits no timeout backlog, forwards exact payload and wakes its reader once on stop
+PASS: stopped base reader acknowledges its writer and every recorded actor retires
+Idle fixture: /private/tmp/webtorrent-base-idle.ki2DcR0x (exit0)
+PASS: DF metadata preserves consent target identity, port/address/scope checks, expiry and STUN renewal (32 checks)
+PASS: consent pacing, one-shot transactions, endpoint binding, renewal, replay, revocation and expiry (53 checks)
+Idle timeout records before payload: 0
+PASS: idle writer emits no timeout backlog, forwards exact payload and wakes its reader once on stop
+PASS: stopped base reader acknowledges its writer and every recorded actor retires
+Idle fixture: /private/tmp/webtorrent-base-idle.AIfqvZBk (exit0)
+PASS: DF metadata preserves consent target identity, port/address/scope checks, expiry and STUN renewal (32 checks)
+PASS: consent pacing, one-shot transactions, endpoint binding, renewal, replay, revocation and expiry (53 checks)

@@ -1,0 +1,42 @@
+{
+  "source_root": "/private/tmp/webtorrent-cli-seed.SQdJzCwO",
+  "method": "Only STUN success replies whose nonce appears in the saved consent-sent list and generic ICE match audit. Unwrap native32-bit microsecond stamp to the latest past epoch relative to browser receive time. Generic ICE routing demonstrates the consent transaction was no longer found; no network RTT is inferred.",
+  "rows": [
+    {
+      "side": "client1-failure/1",
+      "transaction_hash": "c621041170b1b57c",
+      "issued_ms": 516189444,
+      "native_receive_ms": 516195462.168,
+      "browser_receive_ms": 516202294,
+      "local_pipeline_delay_ms": 6831.832,
+      "issued_to_browser_ms": 12850
+    },
+    {
+      "side": "seed-failure/2",
+      "transaction_hash": "5fe277cf6bda3235",
+      "issued_ms": 516184224,
+      "native_receive_ms": 516192531.563,
+      "browser_receive_ms": 516198572,
+      "local_pipeline_delay_ms": 6040.437,
+      "issued_to_browser_ms": 14348
+    },
+    {
+      "side": "seed-failure/2",
+      "transaction_hash": "a2dbd821d57dc3b3",
+      "issued_ms": 516190658,
+      "native_receive_ms": 516202217.256,
+      "browser_receive_ms": 516208111,
+      "local_pipeline_delay_ms": 5893.744,
+      "issued_to_browser_ms": 17453
+    },
+    {
+      "side": "seed-failure/2",
+      "transaction_hash": "625e89b4ae674357",
+      "issued_ms": 516194944,
+      "native_receive_ms": 516206027.235,
+      "browser_receive_ms": 516211329,
+      "local_pipeline_delay_ms": 5301.765,
+      "issued_to_browser_ms": 16385
+    }
+  ]
+}

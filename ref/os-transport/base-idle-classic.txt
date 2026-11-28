@@ -1,0 +1,7 @@
+webtorrent: fetching tiny
+webtorrent: downloaded and verified /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-library.OWIJmLjd/output/tiny
+PASS: libraries without CLI files, isolated calls, spaced paths, native builder API
+PASS: concurrent seed peers, shared snapshot/identity, summed uploads and supervision
+PASS: concurrent seed peers, shared snapshot/identity, summed uploads and supervision
+PASS: physical WebRTC exclusion retains library isolation/resume and both-shell concurrent magnet/TCP seed transfers
+Optional RTC files: /private/tmp/webtorrent-optional-rtc.sgFhmuuj
