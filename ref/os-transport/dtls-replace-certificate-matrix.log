@@ -1,0 +1,6 @@
+PASS: two native DTLS handoffs retain SCTP/reactor/TCP/ICE, recover dropped accepted messages, reload certificates, reset wire mapping and change DCEP parity after role flip
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.tyLqQVEO
+DTLS view: /private/tmp/webtorrent-dtls-view.oQbojNaA
+PASS: two native DTLS handoffs retain SCTP/reactor/TCP/ICE, recover dropped accepted messages, reload certificates, reset wire mapping and change DCEP parity after role flip
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.OE2fWayA
+DTLS view: /private/tmp/webtorrent-dtls-view.wDCI53iv

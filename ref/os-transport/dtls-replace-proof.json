@@ -1,0 +1,377 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "358f4ca24142ed0617375e17b3c2575bb85b458c",
+  "library_git_tree": "6ff404c0c20eb9e2467d5f605a3c3e297f98e066",
+  "scope": "Internal browser_dtls_replace foundation. A negotiated replacement can keep SCTP state while replacing native DTLS actors; SDP identity negotiation is not implemented by this commit.",
+  "primary_source": "Saved RFC8841 section10.5: replacing a DTLS association must not affect the overlying SCTP state. RFC8842 requires fresh ICE candidates for new DTLS over unordered transport; these private tests retain ordered TCP.",
+  "prototype_gates": [
+    {
+      "session": 54448,
+      "exit": 0,
+      "scope": "Same-certificate single handoff on retained TCP; original isolated prototype."
+    },
+    {
+      "session": 93538,
+      "exit": 0,
+      "scope": "Two same-certificate handoffs, pending data and role reversal; earlier fixture without final drop ledger."
+    }
+  ],
+  "fixture_failure": {
+    "session": 30837,
+    "exit": 124,
+    "root": "/private/tmp/webtorrent-restart-traffic.yh521yK3",
+    "observed": "No drop ledger; od leading spaces defeat string equality with 23. Changed fixture comparison to numeric -eq. Scoped stop requested; no runtime handoff failure claim."
+  },
+  "role_only_gate": {
+    "session": 77446,
+    "exit": 0,
+    "scope": "Final numeric drop guard, two handoffs per shell, no certificate rotation yet."
+  },
+  "certificate_failure": {
+    "session": 6700,
+    "exit": 1,
+    "scope": "IPv4 passes; IPv6 second handoff stalls before old proxy directory is moved. Retired client status0, generation remains1, old proxy directory remains. Inference from source and files: blocked waiting for file-based proxy retirement. No stack sample captured.",
+    "root": "/private/tmp/webtorrent-restart-traffic.4GaT2HcV",
+    "correction": "Terminate/reap the owned private proxy through its normal cleanup path before replacing its directory. Restore initial app.out truncation while handoffs append."
+  },
+  "final_matrix": {
+    "session": 90614,
+    "exit": 0,
+    "cases": [
+      {
+        "shell": "dash",
+        "family": 4,
+        "root": "/private/tmp/webtorrent-restart-traffic.tyLqQVEO",
+        "duplex_stages": [
+          [
+            1,
+            512,
+            512
+          ],
+          [
+            2,
+            512,
+            512
+          ],
+          [
+            3,
+            512,
+            512
+          ],
+          [
+            4,
+            512,
+            512
+          ]
+        ],
+        "recovered_pending_messages_per_side": 2,
+        "verified_total_bytes_per_direction": 3072,
+        "handoffs": 2,
+        "second_handoff": "new local certificates, changed peer pins and reversed DTLS roles; new DCEP channel uses reversed parity",
+        "sides": [
+          {
+            "side": "a",
+            "in_flight_chunks_before_each_handoff": [
+              1,
+              1
+            ],
+            "old_ciphertext_drops": [
+              [
+                0,
+                65
+              ],
+              [
+                0,
+                581
+              ],
+              [
+                1,
+                65
+              ],
+              [
+                1,
+                581
+              ]
+            ],
+            "retired_native_client_statuses": [
+              0,
+              0
+            ],
+            "reactor_and_guard_retained": true,
+            "sctp_ids_and_key_retained": true,
+            "outer_socket_path_and_ice_credentials_retained": true,
+            "new_certificate_and_matching_peer_pin": true,
+            "certificate_pem_sha256": "9d45d2ba75e098e050ef1515bb3cf282c669ddbede052f3f64f1d041ff63484e",
+            "consumed_application_notices": 8,
+            "final_wire_record_count": 11,
+            "total_emitted_sctp_frames": 30,
+            "final_state": "CLOSED"
+          },
+          {
+            "side": "b",
+            "in_flight_chunks_before_each_handoff": [
+              1,
+              1
+            ],
+            "old_ciphertext_drops": [
+              [
+                0,
+                581
+              ],
+              [
+                1,
+                581
+              ]
+            ],
+            "retired_native_client_statuses": [
+              0,
+              0
+            ],
+            "reactor_and_guard_retained": true,
+            "sctp_ids_and_key_retained": true,
+            "outer_socket_path_and_ice_credentials_retained": true,
+            "new_certificate_and_matching_peer_pin": true,
+            "certificate_pem_sha256": "be376b68b62bf19944f65c3f4a9d392ba2ed5bc6c003abc1c23505458ea1fa0a",
+            "consumed_application_notices": 8,
+            "final_wire_record_count": 10,
+            "total_emitted_sctp_frames": 29,
+            "final_state": "CLOSED"
+          }
+        ]
+      },
+      {
+        "shell": "/bin/sh",
+        "family": 6,
+        "root": "/private/tmp/webtorrent-restart-traffic.OE2fWayA",
+        "duplex_stages": [
+          [
+            1,
+            512,
+            512
+          ],
+          [
+            2,
+            512,
+            512
+          ],
+          [
+            3,
+            512,
+            512
+          ],
+          [
+            4,
+            512,
+            512
+          ]
+        ],
+        "recovered_pending_messages_per_side": 2,
+        "verified_total_bytes_per_direction": 3072,
+        "handoffs": 2,
+        "second_handoff": "new local certificates, changed peer pins and reversed DTLS roles; new DCEP channel uses reversed parity",
+        "sides": [
+          {
+            "side": "a",
+            "in_flight_chunks_before_each_handoff": [
+              1,
+              1
+            ],
+            "old_ciphertext_drops": [
+              [
+                0,
+                65
+              ],
+              [
+                0,
+                581
+              ],
+              [
+                1,
+                65
+              ],
+              [
+                1,
+                581
+              ]
+            ],
+            "retired_native_client_statuses": [
+              0,
+              0
+            ],
+            "reactor_and_guard_retained": true,
+            "sctp_ids_and_key_retained": true,
+            "outer_socket_path_and_ice_credentials_retained": true,
+            "new_certificate_and_matching_peer_pin": true,
+            "certificate_pem_sha256": "53b1e5044b573510dd1d72c5aa212e13bdb601229857288c740ac8a8c7689465",
+            "consumed_application_notices": 8,
+            "final_wire_record_count": 11,
+            "total_emitted_sctp_frames": 29,
+            "final_state": "CLOSED"
+          },
+          {
+            "side": "b",
+            "in_flight_chunks_before_each_handoff": [
+              1,
+              1
+            ],
+            "old_ciphertext_drops": [
+              [
+                0,
+                581
+              ],
+              [
+                1,
+                581
+              ]
+            ],
+            "retired_native_client_statuses": [
+              0,
+              0
+            ],
+            "reactor_and_guard_retained": true,
+            "sctp_ids_and_key_retained": true,
+            "outer_socket_path_and_ice_credentials_retained": true,
+            "new_certificate_and_matching_peer_pin": true,
+            "certificate_pem_sha256": "631841a3cb153b5a73a2b8a853a9ded1b4c8b7bc37483217159fa16d6301fbab",
+            "consumed_application_notices": 8,
+            "final_wire_record_count": 10,
+            "total_emitted_sctp_frames": 28,
+            "final_state": "CLOSED"
+          }
+        ]
+      }
+    ],
+    "runtime_frozen": true
+  },
+  "ipv6_repeat_and_checks": {
+    "session": 7700,
+    "exit": 0,
+    "case": {
+      "shell": "/bin/sh",
+      "family": 6,
+      "root": "/private/tmp/webtorrent-restart-traffic.6WTg9gdv",
+      "duplex_stages": [
+        [
+          1,
+          512,
+          512
+        ],
+        [
+          2,
+          512,
+          512
+        ],
+        [
+          3,
+          512,
+          512
+        ],
+        [
+          4,
+          512,
+          512
+        ]
+      ],
+      "recovered_pending_messages_per_side": 2,
+      "verified_total_bytes_per_direction": 3072,
+      "handoffs": 2,
+      "second_handoff": "new local certificates, changed peer pins and reversed DTLS roles; new DCEP channel uses reversed parity",
+      "sides": [
+        {
+          "side": "a",
+          "in_flight_chunks_before_each_handoff": [
+            1,
+            1
+          ],
+          "old_ciphertext_drops": [
+            [
+              0,
+              65
+            ],
+            [
+              1,
+              65
+            ],
+            [
+              1,
+              581
+            ]
+          ],
+          "retired_native_client_statuses": [
+            0,
+            0
+          ],
+          "reactor_and_guard_retained": true,
+          "sctp_ids_and_key_retained": true,
+          "outer_socket_path_and_ice_credentials_retained": true,
+          "new_certificate_and_matching_peer_pin": true,
+          "certificate_pem_sha256": "8fff1dcb22ab6bdb25500c08a420e07c7a4fca2b05e630ecd567c057ac9c8100",
+          "consumed_application_notices": 8,
+          "final_wire_record_count": 11,
+          "total_emitted_sctp_frames": 30,
+          "final_state": "CLOSED"
+        },
+        {
+          "side": "b",
+          "in_flight_chunks_before_each_handoff": [
+            1,
+            1
+          ],
+          "old_ciphertext_drops": [
+            [
+              0,
+              581
+            ],
+            [
+              1,
+              581
+            ]
+          ],
+          "retired_native_client_statuses": [
+            0,
+            0
+          ],
+          "reactor_and_guard_retained": true,
+          "sctp_ids_and_key_retained": true,
+          "outer_socket_path_and_ice_credentials_retained": true,
+          "new_certificate_and_matching_peer_pin": true,
+          "certificate_pem_sha256": "da5183f35ee40103c56f4386aabfb81a81a0c99969b56a54bd6c803548f16130",
+          "consumed_application_notices": 8,
+          "final_wire_record_count": 10,
+          "total_emitted_sctp_frames": 29,
+          "final_state": "CLOSED"
+        }
+      ]
+    },
+    "checks": [
+      "dash test/contrib.sh",
+      "dash test/check-project-quotas.sh",
+      "git diff --check"
+    ]
+  },
+  "regressions": {
+    "session": 18356,
+    "exit": 0,
+    "scope": "Both-shell receive/reset, sender, DTLS map, PMTU actor and route/parent checks; native UDP SCTP rebind retaining DTLS; contribution/hash/quotas. Before the private-proxy stop and initial-output truncation correction; those paths are covered by the final matrix."
+  },
+  "file_sha256": {
+    "doc/rtc-dtls-replace.md": "88ba32af8b4972cd3dc368505e91fc2130dbe310c660561f7b1917d17b241efe",
+    "doc/rtc-sctp-replace.md": "5905bcd28a191b3b2851009d63a5249cfeac0c0a9923dc1bcf2844d5a9aae508",
+    "lib/rtc/browser-dtls-replace.sh": "f1ef4fb637656a7c61e02469c978567486a4f8c8d1f59ab510e9d6f6fd8f1864",
+    "lib/rtc/browser-dtls.sh": "8a25ff623e0da6f8349c91dbd81f8aa7de79a17f59449fe13f0ad066d0f81645",
+    "lib/rtc/browser-pmtu.sh": "cd5a058e97cd0175c8752d9ee11c48de3298ca4fb58ee6be370ea95dabd2e755",
+    "lib/rtc/channel-pmtu.awk": "0d7805d287b4078df822a11e3deb884f963a022c9d02064df362fa5ef200b247",
+    "lib/rtc/channel.awk": "08d6623982ce794123c814d295bd18a73ac60de86d0c2ec0ac4217b1360784be",
+    "test/rtc-dtls-replace.sh": "8abed84fcb0c87bfa0dd564828339f9909b37bfa0b2937ff247dd9cc25f97ca2",
+    "test/rtc-dtls-replace/exchange.sh": "5434751d86257476e29a2ab7bdb88ca25be988aa46a2f2e4abaadc511a271e65",
+    "test/rtc-dtls-replace/identity.sh": "26f68b6b826b4e5e689effadf73e3950237c2602b242f51e4fc603ff8c6a3595",
+    "test/rtc-dtls-replace/io.sh": "ef45bf0f385850092fafdf4229b0f0cc8598eae5f94e14864f3364d558d6be5d",
+    "test/rtc-dtls-replace/run.sh": "dcaa037b9f051e9baab5fb588cb5efa61a91fbc70668b6a1b5e1e687bcfd3386",
+    "test/rtc-tcp.sh": "91aae4e3f2e10447a49e86cebbfda53e893c6a7d03f2d5fdfbfbba77b2d0c8ca"
+  },
+  "source_bytes": 576522,
+  "interface_bytes": 4730,
+  "authored_c_bytes": 8191,
+  "source_remaining": 13302,
+  "limits": "Private lifecycle API only. Test hooks trigger replacement after supplying certificate files/pins and roles directly; no SDP exchange is claimed. Matching native peers, not independent browser/NAT proof. SDP identity negotiation, rejected media, current independent browser/NAT, reset-default promotion, build profiles and final full suite/merge remain open. Main and frozen browser candidate unchanged. No public runtime traffic or external implementation imported."
+}
