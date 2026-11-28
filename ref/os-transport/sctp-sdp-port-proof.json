@@ -1,0 +1,426 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "afd90e0330002499c698a7d0edb63123de36bc90",
+  "library_git_tree": "d24ba45989f1ed2980c87f82d8797572a67b7997",
+  "scope": "SCTP SDP port changes, reciprocal zero decline/disable, initial zero and later enable, retained native DTLS/reactor, combined ICE changes. Native shared-code peers only.",
+  "primary_sources": [
+    "Saved RFC8841 section10.5",
+    "Saved RFC8842"
+  ],
+  "before": {
+    "session": 51650,
+    "exit": 1,
+    "runtime": "b52c0cf",
+    "observed": "Valid port request ignored; no restart.out.ready"
+  },
+  "native_matrix": {
+    "session": 65984,
+    "exit": 0,
+    "cases": [
+      {
+        "root": "/private/tmp/webtorrent-restart-traffic.lcK111yx",
+        "kind": "warm",
+        "verified": [
+          [
+            1,
+            512,
+            512
+          ],
+          [
+            2,
+            512,
+            512
+          ],
+          [
+            4,
+            512,
+            512
+          ],
+          [
+            5,
+            512,
+            512
+          ],
+          [
+            6,
+            512,
+            512
+          ]
+        ]
+      },
+      {
+        "root": "/private/tmp/webtorrent-restart-traffic.13jnmbCv",
+        "kind": "initial-zero",
+        "verified": [
+          [
+            1,
+            512,
+            512
+          ]
+        ]
+      },
+      {
+        "root": "/private/tmp/webtorrent-restart-traffic.zVrA3ayr",
+        "kind": "warm",
+        "verified": [
+          [
+            1,
+            512,
+            512
+          ],
+          [
+            2,
+            512,
+            512
+          ],
+          [
+            4,
+            512,
+            512
+          ],
+          [
+            5,
+            512,
+            512
+          ],
+          [
+            6,
+            512,
+            512
+          ]
+        ]
+      },
+      {
+        "root": "/private/tmp/webtorrent-restart-traffic.eTScGneX",
+        "kind": "initial-zero",
+        "verified": [
+          [
+            1,
+            512,
+            512
+          ]
+        ]
+      },
+      {
+        "root": "/private/tmp/webtorrent-restart-traffic.wsc5n8Pr",
+        "kind": "warm",
+        "verified": [
+          [
+            1,
+            512,
+            512
+          ],
+          [
+            2,
+            512,
+            512
+          ],
+          [
+            4,
+            512,
+            512
+          ],
+          [
+            5,
+            512,
+            512
+          ],
+          [
+            6,
+            512,
+            512
+          ]
+        ]
+      },
+      {
+        "root": "/private/tmp/webtorrent-restart-traffic.RLjNO7cX",
+        "kind": "initial-zero",
+        "verified": [
+          [
+            1,
+            512,
+            512
+          ]
+        ]
+      },
+      {
+        "root": "/private/tmp/webtorrent-restart-traffic.qAAu0qYF",
+        "kind": "warm",
+        "verified": [
+          [
+            1,
+            512,
+            512
+          ],
+          [
+            2,
+            512,
+            512
+          ],
+          [
+            4,
+            512,
+            512
+          ],
+          [
+            5,
+            512,
+            512
+          ],
+          [
+            6,
+            512,
+            512
+          ]
+        ]
+      },
+      {
+        "root": "/private/tmp/webtorrent-restart-traffic.BhlRR6PJ",
+        "kind": "initial-zero",
+        "verified": [
+          [
+            1,
+            512,
+            512
+          ]
+        ]
+      },
+      {
+        "root": "/private/tmp/webtorrent-restart-traffic.4K4ZD0Y2",
+        "kind": "stream-decline",
+        "owner_statuses": [
+          1,
+          1
+        ]
+      },
+      {
+        "root": "/private/tmp/webtorrent-restart-traffic.YQxNinBc",
+        "kind": "stream-decline",
+        "owner_statuses": [
+          1,
+          1
+        ]
+      }
+    ],
+    "note": "Runtime source frozen. Fixture guards subsequently strengthened; retained artifacts independently checked afterward."
+  },
+  "additional_cases": [
+    {
+      "root": "/private/tmp/webtorrent-restart-traffic.q4UOEKoY",
+      "kind": "zero-restart",
+      "verified": [
+        [
+          1,
+          512,
+          512
+        ],
+        [
+          2,
+          512,
+          512
+        ],
+        [
+          4,
+          512,
+          512
+        ],
+        [
+          5,
+          512,
+          512
+        ],
+        [
+          6,
+          512,
+          512
+        ]
+      ],
+      "retained_dtls_actors": true,
+      "fresh_sctp_ids_and_key": true,
+      "final_states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    {
+      "root": "/private/tmp/webtorrent-restart-traffic.1cQwi5g4",
+      "kind": "strict-zero-restart",
+      "verified": [
+        [
+          1,
+          512,
+          512
+        ],
+        [
+          2,
+          512,
+          512
+        ],
+        [
+          4,
+          512,
+          512
+        ],
+        [
+          5,
+          512,
+          512
+        ],
+        [
+          6,
+          512,
+          512
+        ]
+      ],
+      "retained_dtls_actors": true,
+      "fresh_sctp_ids_and_key": true,
+      "final_states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    {
+      "root": "/private/tmp/webtorrent-restart-traffic.pPqXyeyQ",
+      "kind": "strict-initial-zero",
+      "verified": [
+        [
+          1,
+          512,
+          512
+        ]
+      ],
+      "retained_dtls_actors": true,
+      "fresh_sctp_ids_and_key": true,
+      "final_states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    {
+      "root": "/private/tmp/webtorrent-restart-traffic.0ZHGWHlb",
+      "kind": "idle-initial-zero",
+      "verified": [
+        [
+          1,
+          512,
+          512
+        ]
+      ],
+      "retained_dtls_actors": true,
+      "fresh_sctp_ids_and_key": true,
+      "final_states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    }
+  ],
+  "model_gate": {
+    "session": 54571,
+    "exit": 0,
+    "cases_per_shell": 39,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ]
+  },
+  "idle_gate": {
+    "session": 85929,
+    "exit": 0,
+    "disabled_elapsed_ms": 181235,
+    "unchanged_startup_budget_ms": 180000
+  },
+  "strict_gate": {
+    "session": 42135,
+    "exit": 0,
+    "cases": "Combined ICE/zero/reopen UDP to TCP; initial zero answer IPv6 TCP /bin/sh",
+    "note": "Final explicit failure guards. Loopback browser-local fixture; other runtime modules are symlinks into unchanged library source."
+  },
+  "cli_regressions": {
+    "session": 60570,
+    "exit": 0,
+    "cases": [
+      {
+        "shell": "dash",
+        "root": "/private/tmp/webtorrent-rtc-magnet.XU2GVNRz",
+        "verified_bytes": 40000,
+        "uploaded_payload_bytes": 40000,
+        "phase_owner_statuses": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "shell": "/bin/sh",
+        "root": "/private/tmp/webtorrent-rtc-magnet.4MyAeLjY",
+        "verified_bytes": 40000,
+        "uploaded_payload_bytes": 40000,
+        "phase_owner_statuses": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "note": "Four ordinary-update and four ICE-restart regressions also pass. These CLI cases do not themselves negotiate zero/changed ports."
+  },
+  "core_regressions": {
+    "session": 72779,
+    "exit": 0,
+    "cases": "Five framed rebind profiles; both-shell 69 TCP SDP and six initial-zero cases; contribution/hash/quotas; diff check"
+  },
+  "source_bytes": 573660,
+  "interface_bytes": 4730,
+  "authored_c_bytes": 8191,
+  "source_remaining": 16164,
+  "file_sha256": {
+    "doc/rtc-sctp-replace.md": "86be45c3f644fc63ba5e5f4ac62dc5255d34a8294eed5fe95d16c58c0c33e8c9",
+    "doc/rtc-sdp-port.md": "c3bcf1949b372410a83d3274cb44fba62ce91e089fc185ea2f05a5b250356624",
+    "doc/rtc-sdp-update.md": "9cebc26d8db12a66b934df02607847efb0ee10d266b9ead82bdfbedc9267b6f9",
+    "doc/rtc-sdp.md": "bfa8064fd6a0266569a279e3669124f49405bfeb5c331d254495ee0382b1ef74",
+    "doc/sctp-work.md": "b823e30008dd999cdcbf054563358831e064e20ff1482f189001af68e92f61fa",
+    "lib/rtc/browser-association-plan.sh": "cfa559dc0d7eb08a4e11eae64214488bbb4653accae294fe427da79a49e0bab4",
+    "lib/rtc/browser-association.sh": "17e7703a2d4b71ad805648542f954b51220ee87f4cd68c41ae57d29cbadd6ef2",
+    "lib/rtc/browser-description.sh": "0178c01ec9d4c4f04fb1a9f86395aeac107a62a5bf297535c31128f614970ed6",
+    "lib/rtc/browser-drain.sh": "784d02da820f3a8c3c081bcb62aef8149aaefd95fdfcc7c9310586321885fd55",
+    "lib/rtc/browser-loop.sh": "82fb73acff470a49edd93e585d3f18260c06fe7274f52a9d30228754c7c2cd06",
+    "lib/rtc/browser-offer.awk": "93d19ccc5976683e9259ecd19e9e9645e08147117e6daab93b22905e8b9a2adf",
+    "lib/rtc/browser-peer-limit.sh": "c1cdcfe5677d56c84132ef7b41c32f4ae419841fd23fb810bfdef67eadd6dc10",
+    "lib/rtc/browser-remote.sh": "0d80da38a7204cebef60ddf10154ce47c4740dc147ed203e23327894a45d7917",
+    "lib/rtc/browser-restart-command.sh": "6fa3e267fab9b27c16e793fb8e5531090ea3fee7c0f42ab9bab80dc727d245e7",
+    "lib/rtc/browser-restart-stage.sh": "58b9cb38cf5c3b6ec64e3101b708ba0e76480c4c2a85e53e1f5f8a2a1f585f92",
+    "lib/rtc/browser-restart.sh": "b3c8e35628ac293433d9952b2b5b8b63c153aa60c5f67ce9f09525d0be84ed49",
+    "lib/rtc/browser-update-description.sh": "e9e7303e8aff80766f184f74b725080b1f36005de6c165a98c65223890e79bfd",
+    "lib/rtc/browser-update.sh": "0679356fe1f9569a6cc75543caf4498ee022b56d88440799138e7e66692c4e2f",
+    "lib/rtc/channel-rebind.awk": "7894fd9cda2593d3bd2c1d8df599ca4aefeebca7da6579e8eb15bdaad6c8abb6",
+    "lib/rtc/restart-validate.awk": "0444786b7232dcd0db1c7d9fc2552d58f463db72081a832d44b38a04fcc45aa4",
+    "lib/rtc/transport-stream.sh": "a4de8ec8b5607d2486f16a35defc1ff9ef4b0742d0bb9775fc4ef78f3a1e11ca",
+    "test/rtc-port/cold/exchange.sh": "d8f1e31304ca6a54b431f332e2e8c82955d826ebf68b925a7f167c827349e501",
+    "test/rtc-port/cold/io.sh": "7b28464794f8fb24db4639bd47eca9aedec84b27c45a9a886759c4582e31e94e",
+    "test/rtc-port/decline/exchange.sh": "ceec402dbbad877f495e6d52a7d052acec4f8b963acbd347cd49b0ee186ddd95",
+    "test/rtc-port/decline/io.sh": "7b28464794f8fb24db4639bd47eca9aedec84b27c45a9a886759c4582e31e94e",
+    "test/rtc-port/traffic/exchange.sh": "85582d533211e14cb13e8783cd02626610be0a1a21fd2653e0320a7967d0b023",
+    "test/rtc-port/traffic/ice-zero.sh": "b1e2e6c6023e7e2de098d222910245a53735af6c0b1587568116d7909619bdf8",
+    "test/rtc-port/traffic/ice.sh": "510005ee68deb22b608708edf30052fda9c5cdeac59de24cbec8ef557ab3ca1e",
+    "test/rtc-port/traffic/io.sh": "7b28464794f8fb24db4639bd47eca9aedec84b27c45a9a886759c4582e31e94e",
+    "test/rtc-port/traffic/ports.sh": "84ae0a3ffc1ed90d21de2953bbdf93c082e749768660815a37f0ba23a0d16607",
+    "test/rtc-sdp-port-idle.sh": "a6c124d099ea58d83897d8dc363033bf43fa584923a1e14f0f3eb3a47a1701b6",
+    "test/rtc-sdp-port-zero-restart.sh": "a6ff6bcc13189585e5ddd8ba4fdcb2d0490bbec903a37efe326afe0c6d651101",
+    "test/rtc-sdp-port.sh": "b427599351c0fae2ff94adf432c98bfa8c1de0668ce20ae8bce7e34242674ee7",
+    "test/rtc-sdp-zero.sh": "7c93891f492dd3b86bace13ab90bc8d072e531753501b72dbfb5800b105073ad",
+    "test/rtc-sdp.sh": "01d4006a44f910aad550cc73765731c4815f974da667ed45e4e497c1e3f3334a",
+    "test/rtc-tcp.sh": "14b9459a8929987ad858b4edf7927de1295320d44f5a12dfc23fac1b1455cd2f",
+    "test/rtc-traffic/run.sh": "5db460a78ce08ceff1336649dbd18175fd4dd83996fe8ea40071cdda0657b6aa"
+  },
+  "limits": "No current independent Safari/NAT proof. New DTLS identities, rejected media, ICE-Lite role correction, reset-default promotion, configurable build profiles and final full suite/merge remain open. Main and frozen browser candidate unchanged. No external implementation imported or public runtime traffic."
+}

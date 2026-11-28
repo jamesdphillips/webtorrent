@@ -1,0 +1,41 @@
+PASS: SDP port generation 1 (6001), retained DTLS/reactor/socket owners and ICE path
+PASS: SDP port generation 2 (0), retained DTLS/reactor/socket owners and ICE path
+PASS: SDP port generation 3 (6001), retained DTLS/reactor/socket owners and ICE path
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: combined ICE and SCTP-port restart replaces carriers and SCTP identity while retaining DTLS/reactor and retiring old owners
+PASS: negotiated replacement, zero closure and same-port reopening with exact binary payloads
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.lcK111yx
+PASS: initial zero offer emits no SCTP handshake, reciprocates zero, then enables first association over retained DTLS/ICE owners with exact duplex bytes
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.13jnmbCv
+PASS: SDP port generation 1 (6001), retained DTLS/reactor/socket owners and ICE path
+PASS: SDP port generation 2 (0), retained DTLS/reactor/socket owners and ICE path
+PASS: SDP port generation 3 (6001), retained DTLS/reactor/socket owners and ICE path
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: combined ICE and SCTP-port restart replaces carriers and SCTP identity while retaining DTLS/reactor and retiring old owners
+PASS: negotiated replacement, zero closure and same-port reopening with exact binary payloads
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.zVrA3ayr
+PASS: initial zero answer emits no SCTP handshake, reciprocates zero, then enables first association over retained DTLS/ICE owners with exact duplex bytes
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.eTScGneX
+PASS: SDP port generation 1 (6001), retained DTLS/reactor/socket owners and ICE path
+PASS: SDP port generation 2 (0), retained DTLS/reactor/socket owners and ICE path
+PASS: SDP port generation 3 (6001), retained DTLS/reactor/socket owners and ICE path
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: combined ICE and SCTP-port restart replaces carriers and SCTP identity while retaining DTLS/reactor and retiring old owners
+PASS: negotiated replacement, zero closure and same-port reopening with exact binary payloads
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.wsc5n8Pr
+PASS: initial zero answer emits no SCTP handshake, reciprocates zero, then enables first association over retained DTLS/ICE owners with exact duplex bytes
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.RLjNO7cX
+PASS: SDP port generation 1 (6001), retained DTLS/reactor/socket owners and ICE path
+PASS: SDP port generation 2 (0), retained DTLS/reactor/socket owners and ICE path
+PASS: SDP port generation 3 (6001), retained DTLS/reactor/socket owners and ICE path
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: combined ICE and SCTP-port restart replaces carriers and SCTP identity while retaining DTLS/reactor and retiring old owners
+PASS: negotiated replacement, zero closure and same-port reopening with exact binary payloads
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.qAAu0qYF
+PASS: initial zero offer emits no SCTP handshake, reciprocates zero, then enables first association over retained DTLS/ICE owners with exact duplex bytes
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.BhlRR6PJ
+PASS: byte-stream wrappers reject initial zero offer promptly with owned child cleanup
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.4K4ZD0Y2
+PASS: byte-stream wrappers reject initial zero answer promptly with owned child cleanup
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.YQxNinBc
+EXIT 0

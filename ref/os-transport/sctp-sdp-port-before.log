@@ -1,0 +1,3 @@
+FAIL: port update 1 missing restart.out.ready
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.LXrI8VvS
+EXIT 1

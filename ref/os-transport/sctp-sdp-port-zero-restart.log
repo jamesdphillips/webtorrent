@@ -1,0 +1,8 @@
+PASS: SDP port generation 1 (6001), retained DTLS/reactor/socket owners and ICE path
+PASS: SDP port generation 2 (0), retained DTLS/reactor/socket owners and ICE path
+PASS: SDP port generation 3 (6001), retained DTLS/reactor/socket owners and ICE path
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: combined ICE/zero-port closure retains DTLS, replaces carriers while disabled, then reopens SCTP on the nominated path
+PASS: negotiated replacement, zero closure and same-port reopening with exact binary payloads
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.q4UOEKoY
+EXIT 0

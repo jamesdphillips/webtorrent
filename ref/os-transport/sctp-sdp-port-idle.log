@@ -1,0 +1,3 @@
+PASS: initial zero offer emits no SCTP handshake, reciprocates zero, then enables first association over retained DTLS/ICE owners with exact duplex bytes
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.0ZHGWHlb
+EXIT 0

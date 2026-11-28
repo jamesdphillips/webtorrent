@@ -1,0 +1,8 @@
+PASS: phase 1 uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: phase 2 uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: phase 2 uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: both live streams honor changed SDP message limit 512
+PASS: browser ICE restart retains old carriers during signaling, replaces the selected paths, preserves live DTLS/SCTP identity and retires old owners
+PASS: CLI WebRTC v2 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+RTC magnet files: /tmp/webtorrent-rtc-magnet.4MyAeLjY
+EXIT 0

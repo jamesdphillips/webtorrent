@@ -1,0 +1,4 @@
+PASS: SDP ports, message limits, defaults, unbounded values, CRLF and atomic rejection (33 cases)
+PASS: initial zero offers/answers, reciprocal zero, invalid positive answer and unchanged active settings (6 cases)
+PASS: SDP ports, message limits, defaults, unbounded values, CRLF and atomic rejection (33 cases)
+PASS: initial zero offers/answers, reciprocal zero, invalid positive answer and unchanged active settings (6 cases)
