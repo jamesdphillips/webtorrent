@@ -9,7 +9,7 @@ channel_worker_open() {
 			for channel_codec in rx reassemble rx-unordered forward-trim forward-receive send-state send-congestion send-retry send-sack send-receipt send-message send-abandon send-forward wfq;do
 				set -- "$@" -f "$LIB_DIR/sctp/$channel_codec.awk"
 			done
-			for channel_module in channel-app-schedule channel-policy channel-app-control channel-app-queue channel-app-send channel-heartbeat channel-pmtu channel-app-inbox channel-shutdown-ack;do
+			for channel_module in channel-app-schedule channel-policy channel-app-control channel-app-queue channel-app-send channel-heartbeat channel-pmtu channel-app-inbox channel-shutdown-ack channel-rebind;do
 				set -- "$@" -f "$ICE_ROOT/$channel_module.awk"
 			done
 			case ${CHANNEL_STREAM_RESET-yes} in yes) channel_reset=1;;no) ;;*) return 1;;esac

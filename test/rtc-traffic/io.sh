@@ -27,7 +27,7 @@ traffic_notice() (
  [ "$ready" = "$serial" ]||exit 1
  read -r seen type stream ppid size label protocol extra <"$path.meta"||exit 1
  [ "$seen" = "$serial" ]&&[ "$type" = "$wanted" ]&&[ "$stream" = "$sid" ]&&[ "$label" = - ]&&[ "$protocol" = - ]&&[ -z "$extra" ]||exit 1
- expected=53;[ "$wanted" != OPEN ]||expected=50
+ expected=53;case $wanted in OPEN) expected=50;;CLOSE) expected=0;;esac
  [ "$ppid" = "$expected" ]&&[ "$size" = "$(wc -c <"$payload"|tr -d ' ')" ]||exit 1
  cmp "$payload" "$path.data"||exit 1
  rm "$path.ready" "$path.meta" "$path.data"||exit 1

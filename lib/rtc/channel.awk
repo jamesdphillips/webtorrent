@@ -27,16 +27,8 @@ function channel_emit(b,n,    i,size,file,line){
 	if(now<clock||now!=int(now))exit 1
 	clock=now
 	if($1=="init"){
-		if(started||NF!=2||!sctp_tx_init(tx,first_tsn,65536,now))exit 1
-		if(!app_init())exit 1
-		started=1;stage="init"
-		if(association_mode=="passive"){
-			if(!assoc_listen(association,local_port,peer_port,65535,65535,now,pr_enabled,reset_enabled,idata_enabled))exit 1
-		}else{
-			handshake_size=assoc_start(association,handshake,local_port,peer_port,local_tag,first_tsn,65535,65535,now,pr_enabled,reset_enabled,idata_enabled)
-			if(!handshake_size)exit 1
-			channel_emit(handshake,handshake_size)
-		}
+		if(started||NF!=2)exit 1
+		if(!channel_begin())exit 1
 	}else if($1=="packet"){
 		if(!started||NF!=3||length($3)%2||length($3)>131070||$3!~/^[0-9a-f]+$/)exit 1
 		for(i in packet)delete packet[i]
@@ -46,7 +38,9 @@ function channel_emit(b,n,    i,size,file,line){
 		channel_receive(packet,n)
 	}else if($1=="shutdown"){
 		print (started&&rx_ready&&NF==2&&shutdown_open(association,now,tx["rto"])?"ACCEPTED":"REJECTED")>app_status;close(app_status)
-	}else if($1=="open"||$1=="send"||$1=="consume"||$1=="close"||$1=="data-mtu"||$1~/^peer-limit(-ready)?$/||$1~/^pmtu-(path|wire|off)$/){
+	}else if($1=="retire"||$1=="rebind"){
+  print (($1=="retire"?NF==2&&channel_retire():NF==7&&channel_rebind_control($3,$4,$5,$6,$7))?"ACCEPTED":"REJECTED")>app_status;close(app_status)
+ }else if($1=="open"||$1=="send"||$1=="consume"||$1=="close"||$1=="data-mtu"||$1~/^peer-limit(-ready)?$/||$1~/^pmtu-(path|wire|off)$/){
 		print (app_command()?"ACCEPTED":"REJECTED")>app_status;close(app_status)
 	}else if($1=="cookie-signed"||$1=="cookie-verified"||$1=="cookie-rejected"){
 		if(NF!=($1=="cookie-rejected"?2:3)||!started)exit 1
