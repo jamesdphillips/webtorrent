@@ -27,6 +27,7 @@ browser_dtls_drain() {
 	: >"$root/dtls-drained"
 }
 browser_closed_wait() {
+ [ ! -f "$root/media-pending" ]||return 1
  [ ! -f "$root/association-transition" ]&&[ ! -f "$root/sctp-disabled" ]||return 1
 	[ -f "$root/channel.shutdown" ]&&[ -f "$root/stream/shutdown-complete" ]||return 1
 	browser_dtls_drain||return 1

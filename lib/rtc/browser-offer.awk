@@ -1,6 +1,6 @@
 BEGIN{media=0}
 {sub(/\r$/,"")}
-/^m=/ {if($1!="m=application"||++media>1)bad=1}
+/^m=/ {if($1!="m=application"||$2!~/^[1-9][0-9]*$/||length($2)>5||$2+0>65535||++media>1)bad=1}
 /^a=ice-lite($|[: \t])/ {if($0!="a=ice-lite"||media||lite++)bad=1}
 /^a=ice-ufrag:/ {u[media]=substr($0,13)}
 /^a=ice-pwd:/ {p[media]=substr($0,11)}

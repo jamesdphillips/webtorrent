@@ -9,6 +9,7 @@ transport_pipes_open() {
 	exec 3<>"$root/send" 4<>"$root/receive"
 }
 transport_setup_tick() {
+ [ ! -f "$root/media-rejected" ]||{ printf 'webtorrent: SDP media stream is rejected\n' >&2;return 1; }
  if [ -f "$root/sctp-disabled" ]&&[ -f "$root/answer-ready" ];then printf 'webtorrent: SCTP association is disabled\n' >&2;return 1;fi
 	setup_now=$(transport_now "$root/udp") || return 1
 	[ "$setup_now" -lt "$deadline" ]||return 1
@@ -50,4 +51,12 @@ transport_stream_release() {
 	stop_children "$drain";drain=
 	exec 4<&-
 	[ ! -f "$root/stream/input-abandoned" ]
+}
+transport_media_tick() {
+ if [ -f "$root/media-pending" ]||[ -f "$root/media-rejected" ];then
+  phase=media;stop_children "$stream";stream=
+  wait "$browser"||return 1;browser=
+  [ -f "$root/media-closed" ]||return 1
+  exit 0
+ fi
 }

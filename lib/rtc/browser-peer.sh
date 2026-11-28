@@ -17,20 +17,25 @@ case $signal_role in offer|answer) ;;*) exit 1;;esac
 CHANNEL_APP_MODE=${CHANNEL_APP_MODE-probe};export CHANNEL_APP_MODE
 if [ "${BROWSER_CONSENT-yes}" = yes ];then ICE_REQUIRE_CONSENT=yes;export ICE_REQUIRE_CONSENT;fi
 jobs= agent= agent_guard= client= dtls_guard=
-trap 'trap "" INT HUP TERM;[ -z "${channel_crypto-}" ] || kill -KILL "$channel_crypto" 2>/dev/null || :;[ -z "${channel-}" ] || kill -KILL "$channel" 2>/dev/null || :;browser_turn_stop;browser_tcp_clean;stop_children "${resolver-}" "${channel_crypto-}" "$dtls_guard" "$client" "$agent_guard" "$agent" $jobs;exec 4>&- 5>&- 6>&-' 0
+. "$ICE_ROOT/browser-peer-clean.sh"
+trap browser_peer_clean 0
 trap 'exit 143' INT HUP TERM
 build_datagram "$udp_binary"
 if [ "${BROWSER_DTLS:-no}" = yes ];then
 	if [ -n "${BROWSER_DTLS_BINARY-}" ];then [ -x "$BROWSER_DTLS_BINARY" ];cp "$BROWSER_DTLS_BINARY" "$root/client"
 	else . "$LIB_DIR/native/build-transport.sh";build_transport "$root/client";fi
 fi
-if [ "$signal_role" = answer ];then browser_remote_read offer;else mid=0;fi
+if [ "$signal_role" = answer ];then
+ media_status=0;browser_media_initial offer||media_status=$?
+ [ "$media_status" != 0 ]||exit 0
+ browser_remote_read offer
+else mid=0;fi
 browser_local_open
 browser_tcp_open
 ice_role=controlled
 if [ "$signal_role" = offer ];then
 	. "$ICE_ROOT/browser-description.sh";browser_description offer
-	browser_remote_wait;ice_role=controlling
+	browser_remote_wait;[ ! -f "$root/media-rejected" ]||exit 0;ice_role=controlling
 fi
 read -r remote_lite <"$root/ice-lite"
 [ "$remote_lite" != 1 ]||ice_role=controlling

@@ -1,4 +1,6 @@
 browser_restart_command() {
+ media_status=0;browser_media_poll||media_status=$?
+ case $media_status in 0) return 0;;2) ;;*) return 1;;esac
  [ "${dtls_replacing-no}" != yes ]||return 0
 	[ -s "$root/restart.request" ]||return 0
 	read -r input_serial input_kind input_extra <"$root/restart.request"||return 1

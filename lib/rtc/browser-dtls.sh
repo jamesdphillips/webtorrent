@@ -45,6 +45,7 @@ browser_dtls_open() {
 	: > "$root/dtls-started"
 }
 browser_dtls_tick() {
+ [ ! -f "$root/media-pending" ]||return 0
 	if ! kill -0 "$client" 2>/dev/null;then
   if [ -f "$root/identity-transition" ]&&[ "${dtls_replacing-no}" != yes ]&&[ ! -f "$restart_stage/identity-started" ];then return 0;fi
 		result=0;wait "$client"||result=$?;client=

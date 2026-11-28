@@ -18,6 +18,7 @@ while [ ! -f "$root/stop" ];do
 		[ "$(transport_now "$udp_binary")" -lt "$deadline" ]
 	fi
 	[ "${BROWSER_DTLS-no}" != yes ]||browser_restart_tick
+ [ ! -f "$root/media-rejected" ]||break
 	for child in $jobs;do
 		if ! kill -0 "$child" 2>/dev/null;then
 			if [ "${BROWSER_DTLS-no}" = yes ]&&browser_restart_child_gone "$child";then continue;fi
@@ -65,6 +66,7 @@ EOF_SELECTED
 	[ ! -f "$root/dtls-started" ]||browser_dtls_tick
 	sleep .01
 done
+[ ! -f "$root/media-rejected" ]||return 0
 [ -s "$root/selected" ]
 if [ "${BROWSER_DTLS:-no}" = yes ];then
 	if [ "${CHANNEL_APP_MODE-probe}" = probe ];then [ -f "$root/verified" ]

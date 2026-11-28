@@ -1,3 +1,4 @@
+. "$ICE_ROOT/browser-media.sh"
 browser_remote_read() {
 	remote_sdp=$root/$1.sdp
 	DTLS_SETUP=active
@@ -19,6 +20,8 @@ browser_remote_wait() {
 		for child in $jobs;do kill -0 "$child"||return 1;done
 		sleep .025
 	done
+ media_status=0;browser_media_initial answer||media_status=$?
+ [ "$media_status" != 0 ]||return 0
 	local_mid=$mid
 	browser_remote_read answer||return 1
 	[ "$mid" = "$local_mid" ]||return 1

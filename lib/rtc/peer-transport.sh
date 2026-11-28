@@ -26,7 +26,7 @@ build_datagram "$root/udp";deadline=$(($(transport_now "$root/udp")+50000))
 phase=answer
 while [ ! -f "$root/channel-established" ]||{ [ "${BROWSER_SIGNAL_ROLE-answer}" = answer ]&&[ ! -f "$root/messages/0.ready" ]; };do
 	[ ! -f "$root/release" ]||exit 0
-	transport_setup_tick;kill -0 "$browser";sleep .025
+	transport_setup_tick;transport_alive "$browser" browser||{ transport_setup_tick;exit 1; };sleep .025
 done
 phase=stream
 stream_role=accept
@@ -46,7 +46,8 @@ done
 printf '%s\n' "$stream" >"$root/stream.owner"
 : >"$root/transport.ready"
 phase=connected
-while [ ! -f "$root/release" ]&&[ ! -f "$root/channel.shutdown" ];do transport_alive "$browser" browser;transport_alive "$stream" stream;sleep .025;done
+while [ ! -f "$root/release" ]&&[ ! -f "$root/channel.shutdown" ];do transport_media_tick;transport_alive "$browser" browser&&transport_alive "$stream" stream||{ transport_media_tick;exit 1; };sleep .025;done
+transport_media_tick
 close_mode=remote;[ ! -f "$root/release" ]||close_mode=local
 transport_stream_release "$close_mode"
 transport_dtls_drain

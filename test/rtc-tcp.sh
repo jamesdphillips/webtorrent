@@ -29,3 +29,4 @@ dash test/rtc-sdp-update.sh
 dash test/rtc-sdp-port.sh
 dash test/rtc-dtls-replace.sh
 dash test/rtc-sdp-identity.sh
+dash test/rtc-sdp-media.sh

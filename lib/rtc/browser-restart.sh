@@ -13,6 +13,14 @@ browser_restart_open() {
 }
 browser_restart_tick() {
 	browser_restart_command||return 1
+ [ ! -f "$root/media-rejected" ]||return 0
+ if [ "$restart_state" = await-media-answer ];then
+  if [ "$(transport_now "$udp_binary")" -ge "$restart_limit" ];then
+   printf '%s media-answer-timeout\n' "$restart_serial" >"$root/restart.failed"
+   browser_media_close
+  fi
+  return 0
+ fi
 	case $restart_state in idle|failed) return 0;;esac
 	if [ "$(transport_now "$udp_binary")" -ge "$restart_limit" ];then browser_restart_fail timeout;return;fi
 	case $restart_state in
