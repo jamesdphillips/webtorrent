@@ -525,3 +525,9 @@ bd11f76b5d5b8970b736927f71becd0d1c60f2015c74c04a00a6d430df719b52  ref/os-transpo
 cfa62c997ae963c64dda472dbe585f5767ae4cc5efefcaaed0b5ba441f1c5102  ref/os-transport/media-rejection-contrib.txt
 6affd24d15010aa9e4d9269ec6a2ea11c51c2268e98674d6c9bdade617fe88eb  ref/os-transport/media-rejection-inputs.sha256
 ecb7b816a17c5a89c94658b4d0fa57e3993705db5c35e86f31c424d3ef7fc1ab  ref/os-transport/media-rejection-proof.json
+5fd457cf93ddc050df0584883257aeb000ec8565c968ba7104994d840d1110c8  ref/os-transport/localhost-direct-upstream.md
+b3858d7a4d598b4ab6ed2892a1b8c0ee035154876dd40a082a3b05387eea11a4  ref/os-transport/lets-encrypt-root-yr-by-x1.pem
+daace306e00e347f99e32103b68024e24ef8ac19c628e4a571419f31a0224d25  ref/os-transport/turn-tls-offline-trust.txt
+b4e2acae00502ca0cc9667be4608f565c258cbee27c51cb2c60d9923dda58805  ref/os-transport/turn-tls-offline-wrong-name.txt
+96054065a34b79c6b3a18d2eb05b40d6de1bbc3a1c2c534eda18e2066e256366  ref/os-transport/localhost-direct-wayback.json
+a91986baddbb6a79c5b8ba1b3875a5861fc7c9ea0b6b19a7d4da1ad720c637e0  ref/os-transport/turn-tls-offline-proof.json

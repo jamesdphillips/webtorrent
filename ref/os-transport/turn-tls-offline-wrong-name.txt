@@ -1,0 +1,137 @@
+Cert Verify Result: Host name mismatch
+---
+Certificate chain
+ 0: *.localhost.direct
+    <cert(0x100ab6fe0) s: *.localhost.direct i: YR2>
+    Not Before: Sep 26, 2026 07:59
+    Not After : Dec 25, 2026 07:59
+ 1: YR2
+    <cert(0x100ab79a0) s: YR2 i: Root YR>
+    Not Before: Sep 3, 2025 00:00
+    Not After : Sep 2, 2028 23:59
+ 2: Root YR
+    <cert(0x7be2c48000) s: Root YR i: ISRG Root X1>
+    Not Before: May 13, 2026 00:00
+    Not After : Sep 2, 2032 23:59
+ 3: ISRG Root X1
+    <cert(0x100ab81a0) s: ISRG Root X1 i: ISRG Root X1>
+    Not Before: Jun 4, 2015 11:04
+    Not After : Jun 4, 2035 11:04
+---
+Certificate errors
+ 0: *.localhost.direct
+[31m    Host name not found in Subject Alternative Name extension [SSLHostname][0m
+ 1: YR2
+ 2: Root YR
+ 3: ISRG Root X1
+---
+No extended validation result found
+Certificate Transparency (CT) status: [31mnot verified[0m
+Unable to find at least 2 signed certificate timestamps (SCTs) from approved logs
+---
+Trust evaluation results
+{
+    RevocationInfo =     (
+                {
+            crlite =             {
+                generationUsed = 8;
+                isDefinitive = 1;
+                isRevoked = 0;
+                status = 1;
+                versionUsed = 29;
+            };
+            ocsp =             {
+            };
+            valid =             {
+                anchorHash = {length = 32, bytes = 0x96bcec06 264976f3 7460779a cf28c5a7 ... fcee05c0 bddf08c6 };
+                certHash = {length = 32, bytes = 0xa747b1c2 1a3f5269 462e0c00 5b41f32d ... 9380e26b c03af2d7 };
+                checkOCSP = 0;
+                complete = 1;
+                format = 1;
+                hasDateConstraints = 0;
+                hasNameConstraints = 0;
+                hasPolicyConstraints = 0;
+                isDefinitive = 1;
+                isOnList = 0;
+                isRevoked = 0;
+                issuerHash = {length = 32, bytes = 0x238b85a0 099c65b9 70477d57 24f1a1d4 ... 8733899b db863c47 };
+                knownOnly = 0;
+                noCACheck = 0;
+                overridable = 0;
+                requireCT = 0;
+                valid = 0;
+            };
+        },
+                {
+            ocsp =             {
+            };
+            valid =             {
+                anchorHash = {length = 32, bytes = 0x96bcec06 264976f3 7460779a cf28c5a7 ... fcee05c0 bddf08c6 };
+                certHash = {length = 32, bytes = 0x238b85a0 099c65b9 70477d57 24f1a1d4 ... 8733899b db863c47 };
+                checkOCSP = 0;
+                complete = 1;
+                format = 1;
+                hasDateConstraints = 0;
+                hasNameConstraints = 0;
+                hasPolicyConstraints = 0;
+                isDefinitive = 1;
+                isOnList = 0;
+                isRevoked = 0;
+                issuerHash = {length = 32, bytes = 0x072639d0 b140d5bf fae16ad9 c3f6cc60 ... 6d46a891 5c07cf76 };
+                knownOnly = 0;
+                noCACheck = 0;
+                overridable = 0;
+                requireCT = 0;
+                valid = 0;
+            };
+        },
+                {
+            ocsp =             {
+            };
+            valid =             {
+                anchorHash = {length = 32, bytes = 0x96bcec06 264976f3 7460779a cf28c5a7 ... fcee05c0 bddf08c6 };
+                certHash = {length = 32, bytes = 0x072639d0 b140d5bf fae16ad9 c3f6cc60 ... 6d46a891 5c07cf76 };
+                checkOCSP = 0;
+                complete = 1;
+                format = 1;
+                hasDateConstraints = 0;
+                hasNameConstraints = 0;
+                hasPolicyConstraints = 1;
+                isDefinitive = 1;
+                isOnList = 0;
+                isRevoked = 0;
+                issuerHash = {length = 32, bytes = 0x96bcec06 264976f3 7460779a cf28c5a7 ... fcee05c0 bddf08c6 };
+                knownOnly = 0;
+                noCACheck = 0;
+                overridable = 0;
+                policyConstraints = {length = 3, bytes = 0x020102};
+                requireCT = 0;
+                valid = 0;
+            };
+        },
+                {
+            ocsp =             {
+            };
+        }
+    );
+    TrustEvaluationDate = "2026-11-28 03:35:55 +0000";
+    TrustEvaluationID = "A8D70D7F-A737-4649-A044-95890AA90955";
+    TrustResultDetails =     (
+                {
+            SSLHostname = 0;
+            StatusCodes =             (
+                "-2147408896"
+            );
+        },
+                {
+        },
+                {
+        },
+                {
+        }
+    );
+    TrustResultValue = 5;
+}
+Error Domain=NSOSStatusErrorDomain Code=-67602 "\u201c*.localhost.direct\u201d certificate name does not match input" UserInfo={NSLocalizedDescription=\u201c*.localhost.direct\u201d certificate name does not match input, NSUnderlyingError=0x7be2c0c180 {Error Domain=NSOSStatusErrorDomain Code=-67602 "Certificate 0 \u201c*.localhost.direct\u201d has errors: SSL hostname does not match name(s) in certificate;" UserInfo={NSLocalizedDescription=Certificate 0 \u201c*.localhost.direct\u201d has errors: SSL hostname does not match name(s) in certificate;}}}
+---
+Trust evaluation errors

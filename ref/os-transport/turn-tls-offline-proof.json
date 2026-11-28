@@ -1,0 +1,51 @@
+{
+  "date_utc": "2026-11-28",
+  "runtime_commit": "5b0b738ccb3d8ec5466169086dbff737e5633089",
+  "scope": "Prerequisite only: OS trust accepts a current published local-development certificate with its complete chain, and rejects a mismatched hostname. No native TLS handshake or TURN redirect was run.",
+  "upstream_documentation_commit": "0f5331ed1bcc5d730b53630ae86dabf47c784302",
+  "bundle_url": "https://get.localhost.direct/localhost.direct.OP.zip",
+  "bundle_sha256": "775a3517f5c7c1b62165d72dff98e092b432502d454a0dcd687b2463c2832ad8",
+  "leaf_sha256_der": "a747b1c21a3f5269462e0c005b41f32dbca8e5da59f20f879380e26bc03af2d7",
+  "leaf_validity_utc": [
+    "2026-09-26 07:59:51",
+    "2026-12-25 07:59:50"
+  ],
+  "names": [
+    "*.localhost.direct",
+    "saks-industries.sec.localhost.direct"
+  ],
+  "chain": [
+    "*.localhost.direct",
+    "YR2",
+    "Root YR cross-signed by ISRG Root X1",
+    "OS-trusted ISRG Root X1"
+  ],
+  "issuer_source": "https://letsencrypt.org/certs/gen-y/root-yr-by-x1.pem",
+  "checks": [
+    {
+      "tool": "security verify-cert -L -R offline -p ssl",
+      "reference_identity": "turn.localhost.direct",
+      "result": "certificate verification successful; TrustResultValue4; CT verified"
+    },
+    {
+      "tool": "security verify-cert -L -R offline -p ssl",
+      "reference_identity": "wrong.invalid",
+      "exit": 1,
+      "result": "Host name mismatch / SSLHostname"
+    }
+  ],
+  "findings": [
+    "The bundle also contains an expired2025 OP certificate; the current2026 OPEN leaf is distinct.",
+    "Supplying only the leaf and YR2 fails MissingIntermediate. Adding the published cross-signed RootYR completes the chain to the existing OS trust root.",
+    "No roots or trust settings were installed or changed. The verifier used local certificates and cached-only revocation checking.",
+    "Runtime-native trust can invoke OS certificate services; permission remains pending. The prepared private two-hop TURN/TLS fixture has only been checked with dash -n.",
+    "The certificate expires in December2026 and must not be treated as a permanent default-suite fixture."
+  ],
+  "retention": "Retain upstream README, public cross-signing certificate and raw verifier output only. The downloaded bundle, leaf certificate and private key material are not added to the repository. Temporary listener prototype reads key bytes from the password-protected archive through a pipe; no standalone private-key file remains.",
+  "prepared_fixture": "/private/tmp/webtorrent-trusted-turn-view/test/turn-tcp-fixture.sh",
+  "limitations": [
+    "Offline security CLI evaluation is not native Network.framework TLS or TURN interoperability proof.",
+    "No public TURN server, DNS lookup, local TLS socket, or browser ICE gathering was exercised.",
+    "TLS redirect validation, independent current browser/NAT/TURN, profiles, final suite and merge remain outstanding."
+  ]
+}
