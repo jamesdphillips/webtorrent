@@ -17,10 +17,11 @@ peer_slot_reap() {
 			[ ! -f "$path/$peer_log" ]||tail -c 4096 "$path/$peer_log" >"$peer_root/last-failed/$peer_log"
 		done
 		cp "$peer_root/peer-retired" "$peer_root/last-failed/peer"
-		for peer_log in owner.phase events.audit agent.error transcript remote-plan bases selected;do
+		for peer_log in owner.phase events.audit agent.error transcript remote-plan bases selected consent-started consent-ended consent-path consent-sent consent-received dtls-started dtls-ready dtls-server-bound dtls-client dtls-info dtls-actors server.sockets;do
 			[ ! -f "$path/$peer_log" ]||tail -c 4096 "$path/$peer_log" >"$peer_root/last-failed/$peer_log"
 		done
-		for peer_log in release-timeout stream/input-abandoned stream/remote-eof stream/shutdown-complete;do
+		if [ -f "$path/app.out" ];then wc -c <"$path/app.out" >"$peer_root/last-failed/app-bytes";fi
+		for peer_log in base1/consent-stopped base1/consent-until base1/actors release-timeout stream/input-abandoned stream/remote-eof stream/shutdown-complete;do
 			[ ! -f "$path/$peer_log" ]||tail -c 4096 "$path/$peer_log" >"$peer_root/last-failed/${peer_log##*/}"
 		done
 	fi

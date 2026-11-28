@@ -1,6 +1,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 dash test/rtc-failure-snapshot-check.sh
+dash test/peer-retire-metadata.sh
 for runner in dash /bin/sh;do
  "$runner" test/ice-lite-sdp.sh
  "$runner" test/ice-lite-agent.sh
