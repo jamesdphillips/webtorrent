@@ -462,3 +462,8 @@ a155a8f11809e69a588d4c3294aa236ec04007e248bf1fba6b4a94d9da6d2a5d  ref/os-transpo
 4f5298d6f3b777433cedf3cc5b3a799a26a31b52aea88ae6097199bcbefeb868  ref/os-transport/sdp-live-limit-stream-reset.log
 2e3c534dd761c4a1e21418a7ea14886aaa7730ea6bfabb09993dd054cbb6fc4d  ref/os-transport/sdp-live-limit-checks.log
 f07c2702522e9b04de346c0c49e6633ad7b0a9a8ea70377ba9c91775a652c437  ref/os-transport/sdp-live-limit-proof.json
+29a50b2a815ad642bff08e01c4ea6889a29b2b3020c19931f132b655ae11b915  ref/os-transport/rtc-sdp-update-before.log
+9b16b5b2c2e0fdc32d3cb9fa9812710497ce654bb9513200b9af017fb224831e  ref/os-transport/rtc-sdp-update-native.log
+6cde4a7d0dd1c95ce9601bcf52fb0e60b625a7d6d7c9b62f8984287416757c14  ref/os-transport/rtc-sdp-update-restart.log
+6a36e19159d55a6a2a156df255d761a446efd2616eb66a03e90a7139314686f3  ref/os-transport/rtc-sdp-update-checks.log
+210a08a0c6338f03027529060dd3d0c7edf1d5c7ab5d5305b252ab15aa43a4f8  ref/os-transport/rtc-sdp-update-proof.json

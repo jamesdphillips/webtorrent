@@ -1,0 +1,337 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "b592f51340ae650acea9e8775d18c6e2c54dc91d",
+  "library_git_tree": "341999f1c9de7d174221f375cb9263ee4bf5b74a",
+  "scope": "Ordinary max-message-size updates with unchanged ICE credentials and retained nominated sockets and DTLS/SCTP association; distinct update and ICE-restart answer modes.",
+  "primary_sources": [
+    "Saved RFC8839 sections4.4.1.2.2 and5.1",
+    "Saved RFC8841 sections10.5 and12.2",
+    "Saved RFC8842 section5.5"
+  ],
+  "before": {
+    "session": 48274,
+    "exit": 1,
+    "runtime_commit": "997c8ea",
+    "assertion": "Current runtime ignores the valid local update opcode and fails the bounded fixture wait for an offer. The initial prototype fixture has the same first request as the final fixture but is not byte-identical to it."
+  },
+  "native_gate": {
+    "session": 53011,
+    "exit": 0,
+    "commands": [
+      "KEEP_WORK=yes dash test/rtc-sdp-update.sh",
+      "RTC_TRAFFIC_NEW_LIMIT=128 KEEP_WORK=yes dash test/rtc-tcp-traffic.sh"
+    ],
+    "serialization": "Four ordinary-update cases finish before four ICE-restart regressions; no overlapping compiler/contribution/protocol suites."
+  },
+  "ordinary_cases": [
+    {
+      "shell": "dash",
+      "initial_and_final_carrier": "TCP",
+      "host": "127.0.0.1",
+      "retained_root": "/private/tmp/webtorrent-restart-traffic.jQh3OpG4",
+      "verified_duplex_stages": [
+        [
+          1,
+          512,
+          512
+        ],
+        [
+          3,
+          128,
+          128
+        ],
+        [
+          3,
+          512,
+          512
+        ]
+      ],
+      "final_peer_limits": [
+        1024,
+        1024
+      ],
+      "unchanged_identity_and_path_files": true,
+      "final_sctp_states": [
+        "CLOSED",
+        "CLOSED"
+      ],
+      "descriptions": [
+        {
+          "generation": 1,
+          "side": "a",
+          "sha256": "daf84e25faf171c30726b780de97acd260c59b5e0df73b193a7b1dd3c509bffe",
+          "m_line": "m=application 58666 TCP/DTLS/SCTP webrtc-datachannel",
+          "candidate_count": 1,
+          "remote_candidates_count": 1
+        },
+        {
+          "generation": 1,
+          "side": "b",
+          "sha256": "0702e8e2963fd52adbc4c5b86564e0d7f067b7cad16a10d72fa30456ff40615a",
+          "m_line": "m=application 58664 TCP/DTLS/SCTP webrtc-datachannel",
+          "candidate_count": 1,
+          "remote_candidates_count": 0
+        },
+        {
+          "generation": 2,
+          "side": "a",
+          "sha256": "a588d98779dc2ff91ddbf7d10d0d8f7a36c95651711b7c5b2859b50eae5e3e26",
+          "m_line": "m=application 58666 TCP/DTLS/SCTP webrtc-datachannel",
+          "candidate_count": 1,
+          "remote_candidates_count": 0
+        },
+        {
+          "generation": 2,
+          "side": "b",
+          "sha256": "4e61fcabee106c7b8fc5324e4fc914c5d7aa2c43001c3ccee2b3144009b0ce2f",
+          "m_line": "m=application 58664 TCP/DTLS/SCTP webrtc-datachannel",
+          "candidate_count": 1,
+          "remote_candidates_count": 0
+        }
+      ]
+    },
+    {
+      "shell": "dash",
+      "initial_and_final_carrier": "UDP",
+      "host": "127.0.0.1",
+      "retained_root": "/private/tmp/webtorrent-restart-traffic.XTi6S8PU",
+      "verified_duplex_stages": [
+        [
+          1,
+          512,
+          512
+        ],
+        [
+          3,
+          128,
+          128
+        ],
+        [
+          3,
+          512,
+          512
+        ]
+      ],
+      "final_peer_limits": [
+        1024,
+        1024
+      ],
+      "unchanged_identity_and_path_files": true,
+      "final_sctp_states": [
+        "CLOSED",
+        "CLOSED"
+      ],
+      "descriptions": [
+        {
+          "generation": 1,
+          "side": "a",
+          "sha256": "79cdbc48b9b1bbb7ae21b3a9cb17747059be536607d2a8039014edb3e2da38e9",
+          "m_line": "m=application 51379 UDP/DTLS/SCTP webrtc-datachannel",
+          "candidate_count": 1,
+          "remote_candidates_count": 1
+        },
+        {
+          "generation": 1,
+          "side": "b",
+          "sha256": "0669eba6f34fced1bf32c7ccb8b65048fd205f2b39bd211098ee0aea9a5cdbfb",
+          "m_line": "m=application 62552 UDP/DTLS/SCTP webrtc-datachannel",
+          "candidate_count": 1,
+          "remote_candidates_count": 0
+        },
+        {
+          "generation": 2,
+          "side": "a",
+          "sha256": "ac8f99c087e831293e4805025c48ad2fd769edc896bd02c5c21973a14f4bf89c",
+          "m_line": "m=application 51379 UDP/DTLS/SCTP webrtc-datachannel",
+          "candidate_count": 1,
+          "remote_candidates_count": 0
+        },
+        {
+          "generation": 2,
+          "side": "b",
+          "sha256": "aa896e958bb1468ed153bf34cb7f746206241f77e773ef595e5f33b9b4c00541",
+          "m_line": "m=application 62552 UDP/DTLS/SCTP webrtc-datachannel",
+          "candidate_count": 1,
+          "remote_candidates_count": 0
+        }
+      ]
+    },
+    {
+      "shell": "/bin/sh",
+      "initial_and_final_carrier": "TCP",
+      "host": "::1",
+      "retained_root": "/private/tmp/webtorrent-restart-traffic.128l4Y9x",
+      "verified_duplex_stages": [
+        [
+          1,
+          512,
+          512
+        ],
+        [
+          3,
+          128,
+          128
+        ],
+        [
+          3,
+          512,
+          512
+        ]
+      ],
+      "final_peer_limits": [
+        1024,
+        1024
+      ],
+      "unchanged_identity_and_path_files": true,
+      "final_sctp_states": [
+        "CLOSED",
+        "CLOSED"
+      ],
+      "descriptions": [
+        {
+          "generation": 1,
+          "side": "a",
+          "sha256": "cc3c33bdeb7a3c5b31c0aa1727eba32ac2a652790c4a97e9436cd9d34d8317ff",
+          "m_line": "m=application 58682 TCP/DTLS/SCTP webrtc-datachannel",
+          "candidate_count": 1,
+          "remote_candidates_count": 1
+        },
+        {
+          "generation": 1,
+          "side": "b",
+          "sha256": "1fba24b089bbb04c7417966d21291c13182720187ad9bb7552893cdd840883c8",
+          "m_line": "m=application 58680 TCP/DTLS/SCTP webrtc-datachannel",
+          "candidate_count": 1,
+          "remote_candidates_count": 0
+        },
+        {
+          "generation": 2,
+          "side": "a",
+          "sha256": "c93d3b11b503f7c855023d7f2499df3a8e92134c84964e57b8401111c4bc7a51",
+          "m_line": "m=application 58682 TCP/DTLS/SCTP webrtc-datachannel",
+          "candidate_count": 1,
+          "remote_candidates_count": 0
+        },
+        {
+          "generation": 2,
+          "side": "b",
+          "sha256": "0f2415bdc287f7c89787eaea2125ebbd35caa129687001ceba3b071c1369bc42",
+          "m_line": "m=application 58680 TCP/DTLS/SCTP webrtc-datachannel",
+          "candidate_count": 1,
+          "remote_candidates_count": 0
+        }
+      ]
+    },
+    {
+      "shell": "/bin/sh",
+      "initial_and_final_carrier": "UDP",
+      "host": "127.0.0.1",
+      "retained_root": "/private/tmp/webtorrent-restart-traffic.da9PeZ13",
+      "verified_duplex_stages": [
+        [
+          1,
+          512,
+          512
+        ],
+        [
+          3,
+          128,
+          128
+        ],
+        [
+          3,
+          512,
+          512
+        ]
+      ],
+      "final_peer_limits": [
+        1024,
+        1024
+      ],
+      "unchanged_identity_and_path_files": true,
+      "final_sctp_states": [
+        "CLOSED",
+        "CLOSED"
+      ],
+      "descriptions": [
+        {
+          "generation": 1,
+          "side": "a",
+          "sha256": "677a230d07ff5fc729293c5ca4a54bb8e8c04c192e1f9ee6a91ec5fde1b8dbb6",
+          "m_line": "m=application 59090 UDP/DTLS/SCTP webrtc-datachannel",
+          "candidate_count": 1,
+          "remote_candidates_count": 1
+        },
+        {
+          "generation": 1,
+          "side": "b",
+          "sha256": "63b4ca49af87f48c3537959df1661e95a5091cd1f4ac5cac0bc9abd229fe502d",
+          "m_line": "m=application 60042 UDP/DTLS/SCTP webrtc-datachannel",
+          "candidate_count": 1,
+          "remote_candidates_count": 0
+        },
+        {
+          "generation": 2,
+          "side": "a",
+          "sha256": "64386f7549ff9c314dbcb88a6ae69763793672dc4ebb9aca0b2c0cb311fe1c74",
+          "m_line": "m=application 59090 UDP/DTLS/SCTP webrtc-datachannel",
+          "candidate_count": 1,
+          "remote_candidates_count": 0
+        },
+        {
+          "generation": 2,
+          "side": "b",
+          "sha256": "8e72d206c59b2ade097ef0504b666901a8eadfa157d0cdac3d0f1de732ac4c6d",
+          "m_line": "m=application 60042 UDP/DTLS/SCTP webrtc-datachannel",
+          "candidate_count": 1,
+          "remote_candidates_count": 0
+        }
+      ]
+    }
+  ],
+  "ordinary_assertions": [
+    "Lower both directional peer caps to128, then raise to1024 with the other peer generating the offer. Reject sends above each cap.",
+    "Exact binary messages before and after each update; strict SID/PPID/length and notice sequencing.",
+    "Retain live socket owners, selected path, ICE credentials, DTLS native actors, SCTP IDs/key/tag and active base list.",
+    "One nominated candidate in each generated description; existing TCP connection marker; remote-candidates on controlling offer only. Related addresses redacted using RFC8839 permission.",
+    "Reject a restart answer to an ordinary offer, stale origins, partial ICE credential changes, and changed ICE options/pacing/lite mode. Continue with the later valid update and keep directional limits unchanged after rejected offers.",
+    "Both SCTP endpoints close and both coordinators exit0."
+  ],
+  "restart_assertions": "Both-shell TCP-to-TCP and UDP-to-TCP traffic with changed128-byte caps passes; system TCP usesIPv6. Exact duplex messages before/asymmetrically during/after checks, stable DTLS/SCTP identity, old-owner retirement, selected endpoints and consent agreement, CLOSED endpoints and zero coordinators.",
+  "checks": {
+    "session": 94182,
+    "exit": 0,
+    "commands": [
+      "Both shells: test/ice-check.sh",
+      "Both shells: test/tcp-sdp.sh",
+      "dash test/contrib.sh",
+      "dash test/check-project-quotas.sh",
+      "git diff --check"
+    ]
+  },
+  "file_sha256": {
+    "lib/ice/check/valid.awk": "b81859f16531fdf1bea73c2522d682af464fb5201a5e86bf5cab14afd508d137",
+    "lib/rtc/multi-agent.awk": "b774ed2ce2203a0f8c7c5f12430a84397b22c64a8d5f31ebd5d6a5a6e8834ac4",
+    "lib/rtc/browser-restart-input.sh": "28efb0e67a605290add69ce7520dbe207017891fee2d5dda8d0e57dc331a651b",
+    "lib/rtc/browser-restart-command.sh": "02b19d0d4091e6179a95b2ceca2974881805f88692bf60c780a2fc2d6c00f9bd",
+    "lib/rtc/browser-restart.sh": "b01302f37e0fad781450d6d1b47896f728f0d59b2cf3daef9b6f30ab9549cc67",
+    "lib/rtc/browser-restart-stage.sh": "6d84b0c9bb8ff9d594b3d19afbe88b8f99e5f9138e07d41d18e52cee2986554f",
+    "lib/rtc/restart-validate.awk": "5c304210b025475b481b3f54d7a3bb550e58aedbf9825a176aefbde63242150a",
+    "lib/rtc/browser-update.sh": "47428e4e638721b0fe2debc9810894a8a38f014d19f0f6f991c249bcad73cc5b",
+    "lib/rtc/browser-update-description.sh": "bcc339be22ca64bd2132ce7c80f57b46c72eeb0d2920c6e33b6e990fed3eba14",
+    "lib/rtc/browser-update-description.awk": "f9fb8cd83af0695566b021bccc6f919483509956338617bae7198a85222b67bc",
+    "test/rtc-sdp-update.sh": "14d03f8bceb0ea2991d07f3a5376c766f03ff5ed10c4007e59aa47b49bc5ccf7",
+    "test/rtc-update/exchange.sh": "1423e0505732e53cba9e2a46f6df8e6244cf67ff8edc9b82bb6df89dd2e89001",
+    "test/rtc-update/updates.sh": "84a8e103fe6f033cb32744fbfeac87a2f47cdd7ec6f3709e0772273615f194a2",
+    "test/rtc-update/reject.sh": "98847590c5f4f172d1c28e84667363d48329fd432ba4cc824ff7c187f0034919",
+    "test/rtc-update/io.sh": "7b28464794f8fb24db4639bd47eca9aedec84b27c45a9a886759c4582e31e94e",
+    "test/rtc-traffic/run.sh": "1fdd3ef3e66379b156d61073759bfdffbb8e88c78130275458cb1e0955c388a4",
+    "test/rtc-traffic/io.sh": "4e195789930a1c296d448d1332ed216424ee62850df6a89db82fab224b4d9ff0",
+    "test/rtc-traffic/exchange.sh": "e8953ceaa5354bf1e15dad851989eedcc534f986f2a0310c910a5682df38db6e"
+  },
+  "source_bytes": 564903,
+  "interface_bytes": 4730,
+  "authored_c_bytes": 8191,
+  "source_remaining": 24921,
+  "limits": "Native shared-code staged messages only; no independent browser/NAT or new bulk CLI proof from this matrix. Port changes/zero, fingerprint and TLS-ID replacement, reset-default promotion and full-suite validation of this runtime remain open. Main and the frozen browser candidate remain unchanged."
+}
