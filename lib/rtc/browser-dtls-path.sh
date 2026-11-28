@@ -1,4 +1,5 @@
 browser_dtls_in() {
+ browser_identity_receive "$1"||return 0
 	[ -f "$root/proxy-peer" ]||return 0
 	ice_event path-valid "$(transport_now "$udp_binary")" "$1" "$source_endpoint" "${tcp_connection:--}"||return 1
 	[ "$event" = VALID ]||return 0

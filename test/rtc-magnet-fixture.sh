@@ -6,7 +6,7 @@ PROJECT_TEST_ROOT=$project/test;export LIB_DIR WS_ROOT TEST_WS_ROOT PROJECT_TEST
 . "$LIB_DIR/native/build-datagram.sh"
 . "$project/test/listen-port.sh"
 base=$(mktemp -d /tmp/webtorrent-rtc-magnet.XXXXXXXX)
-server=;handler=;client=;answerer=;seeder=;observer=;turn_jobs=
+server=;handler=;client=;answerer=;seeder=;observer=;identity_relay=;turn_jobs=
 clean(){
     result=$?;trap '' INT HUP TERM
     if [ "$result" -ne 0 ];then
@@ -14,7 +14,7 @@ clean(){
         [ -z "${contact-}" ]||rtc_failure_snapshot "$contact" "$base/client-failure"||:
         [ -z "${answer-}" ]||rtc_failure_snapshot "$answer" "$base/peer-failure"||:
     fi
-    stop_children "$observer" "$client" "$seeder" "$answerer" "$handler" "$server" $turn_jobs
+    stop_children "$observer" "$client" "$seeder" "$answerer" "$identity_relay" "$handler" "$server" $turn_jobs
     exec 9>&-
     if [ "$result" -eq 0 ] && [ "${KEEP_WORK-no}" != yes ];then rm -rf "$base"
     else printf 'RTC magnet files: %s\n' "$base" >&2;fi

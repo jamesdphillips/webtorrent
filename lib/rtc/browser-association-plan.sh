@@ -22,7 +22,8 @@ browser_association_plan() {
  if [ "$association_local" != "$association_old_local" ]||[ "$association_peer" != "$association_old_peer" ]||[ "$association_local" = 0 ];then : >"$restart_stage/association-change";fi
 }
 browser_association_hold() {
- [ -f "$restart_stage/association-change" ]||return 0
+ [ -f "$restart_stage/association-change" ]||[ -f "$restart_stage/identity-change" ]||return 0
+ [ ! -f "$restart_stage/identity-change" ]||: >"$root/identity-transition"
  : >"$root/association-transition";rm -f "$root/dtls-drained"
 }
 browser_peer_settings() {

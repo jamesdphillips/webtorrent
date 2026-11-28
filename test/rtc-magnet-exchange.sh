@@ -41,8 +41,7 @@ rtc_magnet_exchange() {
 	    [ "$(cat "$tracker/answer-sctp")" = "5000 $RTC_EXPECT_LIMIT" ]
 	fi
 	expected=$(jq -r '.peer_id|explode[]' "$tracker/selected.json" | awk '{printf "%02x",$1}')
-	"$peer_shell" -c '. "$LIB_DIR/peer/worker.sh";seed_peer_exec "$@"' rtc-metadata-seed \
-	    "$seed_root" stream "$expected" <"$answer/receive" >"$answer/send" 9>&- 2>"$tracker/seed.log" &seeder=$!
+ . "$project/test/rtc-magnet-seeder.sh"
 	wait_file "$contact/release" "$client"
 	[ "${RTC_ICE_TCP-no}" != yes ]||rtc_tcp_metadata_snapshot
 	if [ "${RTC_CLOSE_TRACE-no}" = yes ];then
@@ -54,6 +53,7 @@ rtc_magnet_exchange() {
 	wait "$answerer";answerer=
 	awk '{n+=$1}END{print n+0}' "$seed_root"/peers/*/uploaded >"$tracker/uploaded"
 	stop_children "$seeder";seeder=
+ [ -z "$identity_relay" ]||{ wait "$identity_relay";identity_relay=; }
 	[ "$(cat "$tracker/client-owner.status")" -eq 0 ] && [ "$(cat "$answer/owner.status")" -eq 0 ]||return 1
 	[ -f "$tracker/client-shutdown-complete" ] && [ -f "$answer/stream/shutdown-complete" ]||return 1
 	[ -f "$tracker/pong-before-stop" ] && [ -f "$tracker/stopped" ]||return 1

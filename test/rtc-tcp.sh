@@ -19,6 +19,7 @@ for runner in dash /bin/sh;do
   TCP_CANCEL_MODE=$mode TCP_OWNER_HOST=$host ICE_PEER_SHELL=$runner "$runner" test/tcp-owner-cancel.sh
  done
  ICE_PEER_SHELL=$runner RTC_METADATA_SHELL=$runner "$runner" test/rtc-mixed-restart-download.sh
+ RTC_TCP_HOST=$host ICE_PEER_SHELL=$runner RTC_METADATA_SHELL=$runner "$runner" test/rtc-sdp-identity-download.sh
 done
 ICE_PEER_SHELL=/bin/sh RTC_TCP_HOST=::1 RTC_METADATA_SHELL=/bin/sh /bin/sh test/rtc-tcp-restart-download.sh
 dash test/rtc-tcp-isolation.sh
@@ -27,3 +28,4 @@ dash test/rtc-sdp-restart.sh
 dash test/rtc-sdp-update.sh
 dash test/rtc-sdp-port.sh
 dash test/rtc-dtls-replace.sh
+dash test/rtc-sdp-identity.sh

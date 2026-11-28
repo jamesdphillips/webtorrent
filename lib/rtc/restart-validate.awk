@@ -31,8 +31,9 @@ END{
   for(key in option_keys)if(options[1,key]!=options[2,key])exit 1
  }
 
-	if(bad||side!=2||origins[1]!=1||origins[2]!=1||"x"session[1]!="x"session[2]||!greater(version[2],version[1])||media[1]!=1||media[2]!=1||mid[1]!=mid[2]||pin[1]==""||pin[1]!=pin[2]||tls[1]!=tls[2])exit 1
-	if(tls[1]==""&&(m[1]!=m[2]||c[1]!=c[2]))exit 1
-	wanted=(client=="yes"?"passive":"active")
-	if(setup[2]!=wanted&&(kind!="offer"||setup[2]!="actpass"))exit 1
+	if(bad||side!=2||origins[1]!=1||origins[2]!=1||"x"session[1]!="x"session[2]||!greater(version[2],version[1])||media[1]!=1||media[2]!=1||mid[1]!=mid[2]||pin[1]==""||pin[2]=="")exit 1
+ if(setup_count[2]!=1||setup[2]!~/^(active|passive|actpass)$/||(kind=="answer"&&setup[2]=="actpass"))exit 1
+ next_client=(setup[2]=="actpass"?client:setup[2]=="passive"?"yes":"no")
+ changed=(pin[1]!=pin[2]||(tls[1]!=""&&tls[2]!=""&&tls[1]!=tls[2])||next_client!=client||((tls[1]==""||tls[2]=="")&&(m[1]!=m[2]||c[1]!=c[2])))
+ if(identity_plan!="")print changed+0,next_client>identity_plan
 }

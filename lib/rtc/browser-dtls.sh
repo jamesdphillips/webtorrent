@@ -1,6 +1,6 @@
 browser_dtls_client() {
 	awk '/^a=fingerprint:sha-256 /{
-	gsub(/[:\r]/,"",$2);if(length($2)!=64||$2~/[^0-9A-F]/)exit 1
+	 $2=toupper($2);gsub(/[:\r]/,"",$2);if(length($2)!=64||$2~/[^0-9A-F]/)exit 1
 	for(i=1;i<=64;i+=2){n=0;for(j=i;j<i+2;j++)n=n*16+index("0123456789ABCDEF",substr($2,j,1))-1;printf "%c",n}exit
     }' "${remote_sdp-$root/offer.sdp}" > "$root/fingerprint"
 	[ "$(wc -c < "$root/fingerprint")" -eq 32 ]
@@ -46,6 +46,7 @@ browser_dtls_open() {
 }
 browser_dtls_tick() {
 	if ! kill -0 "$client" 2>/dev/null;then
+  if [ -f "$root/identity-transition" ]&&[ "${dtls_replacing-no}" != yes ]&&[ ! -f "$restart_stage/identity-started" ];then return 0;fi
 		result=0;wait "$client"||result=$?;client=
 		printf '%s\n' "$result" > "$root/client.status";return 1
 	fi

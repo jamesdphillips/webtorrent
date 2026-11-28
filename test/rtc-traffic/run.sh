@@ -23,7 +23,7 @@ mkdir "$base/a" "$base/b" "$base/runtime" "$base/check"
 for file in "$LIB_DIR/rtc/"*.sh "$LIB_DIR/rtc/"*.awk;do ln -s "$file" "$base/runtime/${file##*/}";done
 rm "$base/runtime/browser-local.sh"
 RTC_TRAFFIC_CARRIER=${RTC_TRAFFIC_CARRIER-tcp}
-case $RTC_TRAFFIC_CARRIER in tcp) local_fixture=rtc-tcp-local;;mixed) local_fixture=rtc-mixed-local;;*) exit 2;;esac
+case $RTC_TRAFFIC_CARRIER in tcp) local_fixture=rtc-tcp-local;;mixed) local_fixture=rtc-mixed-local;;udp) local_fixture=rtc-loopback-local;;*) exit 2;;esac
 cp "$project/test/$local_fixture.sh" "$base/runtime/browser-local.sh"
 ICE_ROOT=$base/runtime;peer_shell=$(command -v "${RTC_METADATA_SHELL-dash}")
 ICE_PEER_SHELL=$peer_shell;BROWSER_STUN_ENDPOINTS=;BROWSER_TURN_CONFIG=

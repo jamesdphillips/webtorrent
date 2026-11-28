@@ -1,3 +1,4 @@
+. "$ICE_ROOT/browser-sdp-identity.sh"
 . "$ICE_ROOT/browser-association.sh"
 . "$ICE_ROOT/browser-restart-command.sh"
 . "$ICE_ROOT/browser-update.sh"
@@ -15,6 +16,7 @@ browser_restart_tick() {
 	case $restart_state in idle|failed) return 0;;esac
 	if [ "$(transport_now "$udp_binary")" -ge "$restart_limit" ];then browser_restart_fail timeout;return;fi
 	case $restart_state in
+  identity-wait) browser_identity_finish;;
   update-*|await-update-answer) browser_update_tick;;
 		gather-offer|gather-answer)
 			[ -f "$restart_stage/gather/ready" ]||return 0
