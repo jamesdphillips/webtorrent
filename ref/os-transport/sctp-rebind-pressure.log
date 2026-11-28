@@ -1,0 +1,16 @@
+PASS: full old inbox retains all64 messages, retries retirement and emits exactly one final close notice
+PASS: two association generations, changed and reused ports, fresh IDs/keys, stale replay rejection, same actors, monotonic inbox, binary duplex bytes and shutdown (dash,yes)
+Rebind pair files: /tmp/webtorrent-rtc-rebind.iRZ3gCqp
+PASS: full old inbox retains all64 messages, retries retirement and emits exactly one final close notice
+PASS: two association generations, changed and reused ports, fresh IDs/keys, stale replay rejection, same actors, monotonic inbox, binary duplex bytes and shutdown (dash,no)
+Rebind pair files: /tmp/webtorrent-rtc-rebind.yQvnChdE
+PASS: full old inbox retains all64 messages, retries retirement and emits exactly one final close notice
+PASS: two association generations, changed and reused ports, fresh IDs/keys, stale replay rejection, same actors, monotonic inbox, binary duplex bytes and shutdown (/bin/sh,yes)
+Rebind pair files: /tmp/webtorrent-rtc-rebind.iC7SdSmZ
+PASS: full old inbox retains all64 messages, retries retirement and emits exactly one final close notice
+PASS: two association generations, changed and reused ports, fresh IDs/keys, stale replay rejection, same actors, monotonic inbox, binary duplex bytes and shutdown (/bin/sh,no)
+Rebind pair files: /tmp/webtorrent-rtc-rebind.v202le5r
+PASS: full old inbox retains all64 messages, retries retirement and emits exactly one final close notice
+PASS: two association generations, changed and reused ports, fresh IDs/keys, stale replay rejection, same actors, monotonic inbox, binary duplex bytes and shutdown (dash,no)
+Rebind pair files: /tmp/webtorrent-rtc-rebind.Xa0h1Nmw
+EXIT 0

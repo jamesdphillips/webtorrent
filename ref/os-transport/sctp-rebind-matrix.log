@@ -1,0 +1,19 @@
+PASS: two association generations, changed and reused ports, fresh IDs/keys, stale replay rejection, same actors, monotonic inbox, binary duplex bytes and shutdown (dash,yes)
+Rebind pair files: /tmp/webtorrent-rtc-rebind.wE8Xy9iD
+PASS: two association generations, changed and reused ports, fresh IDs/keys, stale replay rejection, same actors, monotonic inbox, binary duplex bytes and shutdown (dash,no)
+Rebind pair files: /tmp/webtorrent-rtc-rebind.d6GCRHLa
+PASS: two association generations, changed and reused ports, fresh IDs/keys, stale replay rejection, same actors, monotonic inbox, binary duplex bytes and shutdown (/bin/sh,yes)
+Rebind pair files: /tmp/webtorrent-rtc-rebind.amQuuGgZ
+PASS: two association generations, changed and reused ports, fresh IDs/keys, stale replay rejection, same actors, monotonic inbox, binary duplex bytes and shutdown (/bin/sh,no)
+Rebind pair files: /tmp/webtorrent-rtc-rebind.1ONAuFj8
+PASS: two association generations, changed and reused ports, fresh IDs/keys, stale replay rejection, same actors, monotonic inbox, binary duplex bytes and shutdown (dash,no)
+Rebind pair files: /tmp/webtorrent-rtc-rebind.NZqkeSIe
+PASS: fresh SCTP ports/IDs/key over retained live native DTLS, reactor/socket owners and ICE path; exact duplex bytes and CLOSED endpoints
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.ei1ZbsMM
+PASS: fresh SCTP ports/IDs/key over retained live native DTLS, reactor/socket owners and ICE path; exact duplex bytes and CLOSED endpoints
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.H8OJvqu8
+PASS: fresh SCTP ports/IDs/key over retained live native DTLS, reactor/socket owners and ICE path; exact duplex bytes and CLOSED endpoints
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.XSulmoqJ
+PASS: fresh SCTP ports/IDs/key over retained live native DTLS, reactor/socket owners and ICE path; exact duplex bytes and CLOSED endpoints
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.KBS4S1IR
+EXIT 0

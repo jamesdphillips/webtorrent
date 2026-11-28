@@ -467,3 +467,9 @@ f07c2702522e9b04de346c0c49e6633ad7b0a9a8ea70377ba9c91775a652c437  ref/os-transpo
 6cde4a7d0dd1c95ce9601bcf52fb0e60b625a7d6d7c9b62f8984287416757c14  ref/os-transport/rtc-sdp-update-restart.log
 6a36e19159d55a6a2a156df255d761a446efd2616eb66a03e90a7139314686f3  ref/os-transport/rtc-sdp-update-checks.log
 210a08a0c6338f03027529060dd3d0c7edf1d5c7ab5d5305b252ab15aa43a4f8  ref/os-transport/rtc-sdp-update-proof.json
+6dbaee05f526ce4086db37b3e65cceecefe91c8cfe168f1708b44b0aaffac981  ref/os-transport/sctp-rebind-before.log
+473d9992f994ae32ac323afaf892d89be127b4c2e291c93b26cc15f74d0dc629  ref/os-transport/sctp-rebind-matrix.log
+33d3bdcbd00d724fb2d1ab0779e36171bd15d67a7fd2c3a457a2f308f4446d45  ref/os-transport/sctp-rebind-pressure.log
+1ed1d7f62adafd16e65258c6fe04885e29a2c5a86e143993b2f323bac896a96c  ref/os-transport/sctp-rebind-regressions.log
+3825d3426f003e4a609db5785267219d5fae7c5268007c21b8023ffb9dd3e65f  ref/os-transport/sctp-rebind-checks.log
+6668c2816cb897e3e0be5f4ebc76550233d6545592314f55f4571b7f3e2dd417  ref/os-transport/sctp-rebind-proof.json

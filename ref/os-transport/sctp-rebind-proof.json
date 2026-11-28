@@ -1,0 +1,297 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "3ff3f3b43328da699f46bbfc9fbeaef78a0f47b2",
+  "library_git_tree": "d8045294c6410f37f233a27c315d3c11d0f20438",
+  "scope": "Private association retirement/rebind API. A gracefully closed SCTP association can be replaced over the same native DTLS transport, reactor and socket owners. This does not implement SDP port negotiation.",
+  "primary_source": "Saved RFC8841 section10.5 requires independent SCTP-association replacement without replacing the underlying DTLS/TCP transport.",
+  "before": {
+    "session": 46952,
+    "exit": 1,
+    "runtime_commit": "f0292ab",
+    "retained_root": "/tmp/webtorrent-rtc-rebind.UTqEyBXL",
+    "request": 6,
+    "command": "retire",
+    "expected": "ACCEPTED",
+    "observed": "REJECTED",
+    "note": "Earlier prototype fixture; the first unsupported retirement request is shared with the final fixture, but the later pressure scenario was added afterward."
+  },
+  "matrix_gate": {
+    "session": 28197,
+    "exit": 0,
+    "command": "KEEP_WORK=yes dash test/rtc-rebind.sh",
+    "cases": 9,
+    "note": "Five framed profiles plus four native DTLS cases. Runtime code was frozen; final framed fixture later gained the separately verified full-inbox scenario."
+  },
+  "pressure_gate": {
+    "session": 59180,
+    "exit": 0,
+    "cases": 5,
+    "command": "Both shells, DATA/I-DATA; additional dash DATA with CHANNEL_STREAM_RESET=no; test/rtc-rebind/pair.sh",
+    "note": "Final framed fixture and current hashes; no overlapping protocol/compile/contribution tests."
+  },
+  "framed_cases": [
+    {
+      "shell": "dash",
+      "mode": "I-DATA",
+      "stream_reset_negotiated": 1,
+      "retained_root": "/tmp/webtorrent-rtc-rebind.iRZ3gCqp",
+      "replacement_generations": 2,
+      "pressure_messages_preserved": 64,
+      "close_notices_per_side": 2,
+      "reactor_actors_unchanged": true,
+      "fresh_identity_and_cookie_key": true,
+      "old_cookie_authentication_rejected": true,
+      "final_states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    {
+      "shell": "dash",
+      "mode": "DATA",
+      "stream_reset_negotiated": 1,
+      "retained_root": "/tmp/webtorrent-rtc-rebind.yQvnChdE",
+      "replacement_generations": 2,
+      "pressure_messages_preserved": 64,
+      "close_notices_per_side": 2,
+      "reactor_actors_unchanged": true,
+      "fresh_identity_and_cookie_key": true,
+      "old_cookie_authentication_rejected": true,
+      "final_states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    {
+      "shell": "/bin/sh",
+      "mode": "I-DATA",
+      "stream_reset_negotiated": 1,
+      "retained_root": "/tmp/webtorrent-rtc-rebind.iC7SdSmZ",
+      "replacement_generations": 2,
+      "pressure_messages_preserved": 64,
+      "close_notices_per_side": 2,
+      "reactor_actors_unchanged": true,
+      "fresh_identity_and_cookie_key": true,
+      "old_cookie_authentication_rejected": true,
+      "final_states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    {
+      "shell": "/bin/sh",
+      "mode": "DATA",
+      "stream_reset_negotiated": 1,
+      "retained_root": "/tmp/webtorrent-rtc-rebind.v202le5r",
+      "replacement_generations": 2,
+      "pressure_messages_preserved": 64,
+      "close_notices_per_side": 2,
+      "reactor_actors_unchanged": true,
+      "fresh_identity_and_cookie_key": true,
+      "old_cookie_authentication_rejected": true,
+      "final_states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    {
+      "shell": "dash",
+      "mode": "DATA",
+      "stream_reset_negotiated": 0,
+      "retained_root": "/tmp/webtorrent-rtc-rebind.Xa0h1Nmw",
+      "replacement_generations": 2,
+      "pressure_messages_preserved": 64,
+      "close_notices_per_side": 2,
+      "reactor_actors_unchanged": true,
+      "fresh_identity_and_cookie_key": true,
+      "old_cookie_authentication_rejected": true,
+      "final_states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    }
+  ],
+  "native_cases": [
+    {
+      "shell": "dash",
+      "carrier": "TCP",
+      "host": "127.0.0.1",
+      "retained_root": "/private/tmp/webtorrent-restart-traffic.ei1ZbsMM",
+      "sctp_ports": [
+        6001,
+        6002
+      ],
+      "peer_message_limits": [
+        512,
+        512
+      ],
+      "duplex_verified_stages": [
+        [
+          1,
+          512,
+          512
+        ],
+        [
+          2,
+          512,
+          512
+        ]
+      ],
+      "unchanged_dtls_reactor_socket_owners_and_ice_path": true,
+      "fresh_sctp_ids_and_key": true,
+      "final_states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    {
+      "shell": "dash",
+      "carrier": "UDP",
+      "host": "127.0.0.1",
+      "retained_root": "/private/tmp/webtorrent-restart-traffic.H8OJvqu8",
+      "sctp_ports": [
+        6001,
+        6002
+      ],
+      "peer_message_limits": [
+        512,
+        512
+      ],
+      "duplex_verified_stages": [
+        [
+          1,
+          512,
+          512
+        ],
+        [
+          2,
+          512,
+          512
+        ]
+      ],
+      "unchanged_dtls_reactor_socket_owners_and_ice_path": true,
+      "fresh_sctp_ids_and_key": true,
+      "final_states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    {
+      "shell": "/bin/sh",
+      "carrier": "TCP",
+      "host": "::1",
+      "retained_root": "/private/tmp/webtorrent-restart-traffic.XSulmoqJ",
+      "sctp_ports": [
+        6001,
+        6002
+      ],
+      "peer_message_limits": [
+        512,
+        512
+      ],
+      "duplex_verified_stages": [
+        [
+          1,
+          512,
+          512
+        ],
+        [
+          2,
+          512,
+          512
+        ]
+      ],
+      "unchanged_dtls_reactor_socket_owners_and_ice_path": true,
+      "fresh_sctp_ids_and_key": true,
+      "final_states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    {
+      "shell": "/bin/sh",
+      "carrier": "UDP",
+      "host": "127.0.0.1",
+      "retained_root": "/private/tmp/webtorrent-restart-traffic.KBS4S1IR",
+      "sctp_ports": [
+        6001,
+        6002
+      ],
+      "peer_message_limits": [
+        512,
+        512
+      ],
+      "duplex_verified_stages": [
+        [
+          1,
+          512,
+          512
+        ],
+        [
+          2,
+          512,
+          512
+        ]
+      ],
+      "unchanged_dtls_reactor_socket_owners_and_ice_path": true,
+      "fresh_sctp_ids_and_key": true,
+      "final_states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    }
+  ],
+  "assertions": [
+    "Retirement is rejected while active. After graceful shutdown, emit one CLOSE notice per channel; rebind waits for all old data and inbox notices.",
+    "With the old inbox full, reject retirement without deleting the channel. After one message is consumed, append the final close; preserve all64 old messages and consume the close last. Idempotent retirement emits no duplicate.",
+    "Reject invalid/zero/oversized/noncanonical ports and limits while retaining current IDs/key.",
+    "Use changed ports then reuse the same ports with fresh local tags, TSNs and cookie keys, retaining reactor PID and monotonic application notice sequence. Binary wire ports are checked directly.",
+    "Replay retired framed packets; no old application delivery or state change occurs. A replayed old cookie fails authentication after key rotation.",
+    "Native DTLS process, SCTP reactor, selected UDP/TCP owner, ICE credentials/path and wire mapping remain unchanged. Exact binary512-byte messages pass both directions before and after replacement."
+  ],
+  "regressions": {
+    "session": 82829,
+    "exit": 0,
+    "commands": [
+      "Both shells: rtc-receive, rtc-sender, dtls-map",
+      "Four both-shell DATA/I-DATA rtc-reset-pair cases",
+      "Eight both-shell DATA/I-DATA rtc-stream-reset reset/association cases",
+      "Contribution/hash/quotas and git diff --check"
+    ]
+  },
+  "final_checks": {
+    "session": 20277,
+    "exit": 0,
+    "commands": [
+      "dash test/contrib.sh",
+      "dash test/check-project-quotas.sh",
+      "git diff --check"
+    ]
+  },
+  "file_sha256": {
+    "lib/rtc/channel-reset-close.awk": "239ce33659bb9b56dbb1c75df4f03d88ee29786972c590a137b6260b15abedc0",
+    "lib/rtc/channel-rebind.awk": "63f7b36cf3fb0bed8b1f0e67b3757511c15ce3f573ccb614dddd105da0c4e1b9",
+    "lib/rtc/channel-rebind.sh": "dc440a0ef9666c8fee40d9fe8c040437d14974673266523d1ead7e4736ef8fb0",
+    "lib/rtc/channel-identity.sh": "0f98b6ef66eec2e0b20f6a599d587e6d8c6ec755368fbb8b49c8dbd38f09e0e0",
+    "lib/rtc/channel.sh": "2e68e4e38ce2ebb0cde98634a8229cc72de8809a5f1be068a6b7eeaddb534767",
+    "lib/rtc/channel-worker.sh": "39dac50be1f8e3796e61fe1c72c086d94c6d86dcc183d1f61108de467b3509d1",
+    "lib/rtc/channel-app-command.sh": "bad38688141c8f0f9002bf16a4b71e73595bf3ce0df62097a5c6b86631c09efd",
+    "lib/rtc/channel.awk": "b0ace761905db290a0bfb32475a7e1cdd1f01a7de9054e6fb43f70075b1228dd",
+    "test/rtc-rebind.sh": "e0ab04f1413a59430356239e4a9950bcc34f35766b2d8582145a54d89ff09a18",
+    "test/rtc-rebind/pair.sh": "0302042001213620e48f8717bbdf8d94194f5b81415e4cf7a5ba813109937ee7",
+    "test/rtc-rebind/cases.sh": "e4b5635b1d76a64ba73ae4edb0f5cdc3613977f328fd9431dd881dbf8ae768b9",
+    "test/rtc-rebind/replay.sh": "28db64b5f1eccc3393296399da5dd382fcb55ad06fef47c3edc78cbf6afdb8f6",
+    "test/rtc-rebind/frames.awk": "1193b4ce72a71cace0368b9c3376f9b4bc825c06bc3ddbde225ac9c62d1be639",
+    "test/rtc-rebind/pressure.sh": "403377be489629ff865aa4f181e3a25628ab1f32a9d92c42ac73b81941133fab",
+    "test/rtc-rebind/traffic/exchange.sh": "d1eba9892afdf8b24999a28e8e867c9f43aea7c1b584c539991efd31995088bc",
+    "test/rtc-rebind/traffic/io.sh": "7b28464794f8fb24db4639bd47eca9aedec84b27c45a9a886759c4582e31e94e",
+    "test/rtc-traffic/run.sh": "1fdd3ef3e66379b156d61073759bfdffbb8e88c78130275458cb1e0955c388a4",
+    "test/rtc-traffic/io.sh": "3b2274446d2e97027732c108c6f6e205d4c05fa18d8d452466c2145b177a936a",
+    "test/all.sh": "6f76d0bb5ea0abfe1ad9a61e870ac245a6ebd3bf5b5a4585e3f3de9169c5f70a"
+  },
+  "source_bytes": 567702,
+  "interface_bytes": 4730,
+  "authored_c_bytes": 8191,
+  "source_remaining": 22122,
+  "limits": "Direct private API binding only. SDP port/zero negotiation and DTLS fingerprint/TLS-ID replacement remain open. No independent browser/NAT, new bulk CLI or complete-suite claim. Reset-default promotion and the final full suite remain pending. Main and the frozen browser candidate were not edited by this change."
+}
