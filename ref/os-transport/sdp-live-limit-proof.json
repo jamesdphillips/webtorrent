@@ -1,0 +1,125 @@
+{
+  "date": "2026-11-27",
+  "runtime_commit": "86b5f68a6c29641cb4b4ecf5ca3b4ed05c7e1782",
+  "library_git_tree": "d9b31371bffcb3f415e9faad16e86e0db475eba2",
+  "source_git_tree": "180837014cec74838dbd6107683307797895568b",
+  "core_control_commit": "eaaa8b9",
+  "scope": "Changed peer max-message-size during ICE restart; same DTLS/SCTP identity. New admissions honor the new cap, accepted oversized messages drain before signaling/apply, and already buffered stream input is split without losing bytes.",
+  "worker_gate": {
+    "session": 99516,
+    "exit": 0,
+    "profiles": "dash and system shell, DATA and I-DATA",
+    "assertions": "Directional admission; invalid controls; lowered and raised caps; held512-byte message drains after lowering to64; readiness rejects until oversized queue drains but permits in-flight messages within the cap; identities unchanged."
+  },
+  "stream_gates": [
+    {
+      "session": 18578,
+      "exit": 0,
+      "profiles": "dash I-DATA"
+    },
+    {
+      "session": 72546,
+      "exit": 0,
+      "profiles": "dash DATA; system I-DATA and DATA"
+    }
+  ],
+  "stream_assertions": "Adapters start with65536 peer cap and4096-byte input chunks. A live peer control reduces cap to512; the full4096 bytes arrive in messages no larger than512, followed by graceful close and shutdown.",
+  "restart_gate": {
+    "session": 93699,
+    "exit": 0,
+    "profiles": "Four changed-cap native cases plus four unchanged-cap regression cases; both shells, TCP-to-TCP and UDP-to-TCP; system TCP usesIPv6",
+    "assertions": "Changed128-byte cap; reject129-byte sends both directions; exact duplex512-byte messages before change and128 after; stable association/DTLS identity; old-owner retirement and CLOSED states."
+  },
+  "cli_cases": [
+    {
+      "shell": "dash",
+      "host": "127.0.0.1",
+      "session": 48326,
+      "exit": 0,
+      "retained_root": "/private/tmp/webtorrent-rtc-magnet.c7oLLzYU",
+      "payload_bytes": 40000,
+      "phase_owner_statuses": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "upload_bytes": 40000,
+      "retained_answer_settings": "5000 512",
+      "client_settings": "5000 512 asserted before production cleanup; original path removed after graceful exit"
+    },
+    {
+      "shell": "/bin/sh",
+      "host": "::1",
+      "session": 41973,
+      "exit": 0,
+      "retained_root": "/private/tmp/webtorrent-rtc-magnet.XwMzK68T",
+      "payload_bytes": 40000,
+      "phase_owner_statuses": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "upload_bytes": 40000,
+      "retained_answer_settings": "5000 512",
+      "client_settings": "5000 512 asserted before production cleanup; original path removed after graceful exit"
+    }
+  ],
+  "reset_gate": {
+    "session": 15192,
+    "exit": 0,
+    "cases": 8,
+    "profiles": "Both shells, DATA/I-DATA, stream-reset and association shutdown; exact binary output and blocked-input EOF."
+  },
+  "checks": {
+    "session": 33896,
+    "exit": 0,
+    "assertions": "Contribution modes, dash syntax, thin commands, doc links, all reference hashes, quotas and git diff --check."
+  },
+  "before": {
+    "worker": {
+      "note": "Old0efab57 control rejects valid peer-limit; see log. Exact historical session identifier is not retained here."
+    },
+    "stream": {
+      "session": 19183,
+      "exit": 1,
+      "note": "Old adapter captures4096 at startup, then stalls on rejected sends after512 cap; bounded fixture deadline reports4096 bytes still buffered. This is a test deadline, not a changed production timer."
+    }
+  },
+  "file_sha256": {
+    "lib/rtc/channel-app-control.awk": "902f9b8b86b3959e8dc93f5816b8bf271dcd356933c088584cab59a915be3c46",
+    "lib/rtc/channel.awk": "007138408a3c5b799ca85d8f2b8f8b68cda445af510df4a798ca12b5d37ed85c",
+    "lib/rtc/channel-app-command.sh": "884e62e19ef4491f99c35bfda2624210275fd60659f0f449ea72770d98feac50",
+    "lib/rtc/browser-peer-limit.sh": "1b2d96b2bc2ad8646edb71c812f799ba786344842878efbc473a879adfd6f1d5",
+    "lib/rtc/browser-restart.sh": "fecbaa1062074e0ff0e03d70345210bca82ddb14ac604c0a112d3c8e38e0d3f0",
+    "lib/rtc/browser-restart-stage.sh": "1fd44b156ba5578fbad39c4eefb79b0a1963a041e2ca07d796170e94036646ef",
+    "lib/rtc/restart-validate.awk": "63aaa51e77bdbb117a1faad25bc19f5aeb311e20534f1641c373a53eb55bcd56",
+    "lib/rtc/channel-stream.sh": "2b93c8f96c1764b803eb398951b3b58d55cd45b99fe8ec49bce7a7d8e3727b7e",
+    "lib/rtc/channel-stream-send.sh": "f9fd7cfc4dac74ae00ac541ddda5714ccdce9b5c715010ed1aca4d5471b2e5a6",
+    "test/rtc-channel-peer.sh": "981f28bb39826c82cdd9b5066a6924badab565cf536645fc2dc4a79bb54fe416",
+    "test/rtc-limit-cases.sh": "732bd8ba367900a5e82693d7bced05c98759807e904c657adf827fee65328030",
+    "test/rtc-message-limit.sh": "e16ffaa3ad6d008d7f075f98eea9f139f5367f5a6e0c819a0205342166f2cb10",
+    "test/rtc-stream-limit.sh": "87bd1df9e8cc5d4b083b1ebfe45a0b74cc29aebdd23930f2d08b1735ce96413b",
+    "test/rtc-stream-limit-transfer.sh": "c744d4a3e8e7559715586fcac01c0562a7d2fbe1e9005da0a0b56a4757107c17",
+    "test/rtc-tcp-restart.sh": "1b93dceb0dcffed35f8f37bf6b8c3f4b0bf5ea4e5be9ee0a8c8add10bb3afe6d",
+    "test/rtc-sdp-restart.sh": "b537bac5aaf18b0e6df4004b17d1aed96482a2ff1376696519fb713afe9a8626",
+    "test/rtc-sdp-restart-download.sh": "bae6642255ea1695ed1b002a31a549cbcabc208eb93632684346b7764a4f8bf7",
+    "test/rtc-traffic/io.sh": "4e195789930a1c296d448d1332ed216424ee62850df6a89db82fab224b4d9ff0",
+    "test/rtc-traffic/exchange.sh": "e8953ceaa5354bf1e15dad851989eedcc534f986f2a0310c910a5682df38db6e",
+    "test/rtc-traffic/run.sh": "1fdd3ef3e66379b156d61073759bfdffbb8e88c78130275458cb1e0955c388a4"
+  },
+  "source_bytes": 560478,
+  "interface_bytes": 4730,
+  "authored_c_bytes": 8191,
+  "source_remaining": 29346,
+  "limits": "Local shared-code tests only. Independent Safari/NAT and default reset promotion remain pending. Same-ICE-credential SDP updates, changed/zero ports, fingerprint/TLS identity replacement and full-suite validation of this runtime remain open. Main remainsd875a1b; this branch descends from the isolated reset-default candidate."
+}

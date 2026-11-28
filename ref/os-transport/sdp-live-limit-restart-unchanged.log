@@ -1,0 +1,10 @@
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: exact duplex application bytes before, during asymmetric ICE restart checks and after nomination; unchanged DTLS/SCTP identity, old owners retired and graceful SCTP shutdown
+PASS: mixed SDP advertises UDP and TCP, defaults to UDP, and selects owned UDP sockets matching consent/DTLS endpoints
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: exact duplex application bytes before, during asymmetric ICE restart checks and after nomination; unchanged DTLS/SCTP identity, old owners retired and graceful SCTP shutdown
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: exact duplex application bytes before, during asymmetric ICE restart checks and after nomination; unchanged DTLS/SCTP identity, old owners retired and graceful SCTP shutdown
+PASS: mixed SDP advertises UDP and TCP, defaults to UDP, and selects owned UDP sockets matching consent/DTLS endpoints
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: exact duplex application bytes before, during asymmetric ICE restart checks and after nomination; unchanged DTLS/SCTP identity, old owners retired and graceful SCTP shutdown

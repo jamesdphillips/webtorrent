@@ -6,4 +6,4 @@ The stream adapter splits buffered input to fit a lowered bound and grants input
 
 [Worker checks](../test/rtc-message-limit.sh) cover directional limits and buffered input. [Restart checks](../test/rtc-sdp-restart.sh) cover duplex traffic and oversized-send rejection. [CLI checks](../test/rtc-sdp-restart-download.sh) transfer v2 metadata and 40000 bytes across a lowered limit.
 
-These are native checks using the same runtime at each end. Same-credential updates, changed ports, new fingerprints and new TLS identities remain unsupported. [Profile work](sctp-work.md).
+[Evidence](../ref/os-transport/sdp-live-limit-proof.json) uses matching native peers. Same-credential updates, changed ports, new fingerprints and new TLS identities remain unsupported. [Profile work](sctp-work.md).

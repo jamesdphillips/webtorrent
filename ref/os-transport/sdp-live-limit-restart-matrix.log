@@ -1,0 +1,18 @@
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: exact duplex application bytes before, during asymmetric ICE restart checks and after nomination; unchanged DTLS/SCTP identity, old owners retired and graceful SCTP shutdown
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.MXWbc5R0
+PASS: mixed SDP advertises UDP and TCP, defaults to UDP, and selects owned UDP sockets matching consent/DTLS endpoints
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: exact duplex application bytes before, during asymmetric ICE restart checks and after nomination; unchanged DTLS/SCTP identity, old owners retired and graceful SCTP shutdown
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.yTekknwJ
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: exact duplex application bytes before, during asymmetric ICE restart checks and after nomination; unchanged DTLS/SCTP identity, old owners retired and graceful SCTP shutdown
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.w3vIvof8
+PASS: mixed SDP advertises UDP and TCP, defaults to UDP, and selects owned UDP sockets matching consent/DTLS endpoints
+PASS: phase traffic uses selected TCP sockets and matching consent/DTLS endpoints
+PASS: changed SDP peer limits apply in both directions and reject oversized sends
+PASS: exact duplex application bytes before, during asymmetric ICE restart checks and after nomination; unchanged DTLS/SCTP identity, old owners retired and graceful SCTP shutdown
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.dmJFhIyT

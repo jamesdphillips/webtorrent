@@ -1,0 +1,4 @@
+PASS: live directional peer limits, pending oversized-message drain, admission, malformed controls and unchanged association
+PASS: dash binds peer SCTP port, enforces asymmetric message caps and DCEP bound, preserves exact/empty payloads (yes interleaving)
+PASS: buffered4096-byte input survives live512-byte peer limit, bounded messages, exact bytes and shutdown (dash,yes)
+EXIT 0
