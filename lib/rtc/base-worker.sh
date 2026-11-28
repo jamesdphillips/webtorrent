@@ -52,7 +52,7 @@ while [ ! -f "$base/stop" ];do
 		fi
 		base_trace in "$udp_dir/packet" "$udp_received" "$first"
 		base_input_queue
-	else code=$?;[ "$code" -eq 2 ];fi
+	else code=$?;[ "$code" -eq 2 ]||[ -f "$base/stop" ];fi
 done
-stop_children "$writer_guard";writer_guard=
-wait "$writer";writer=
+: >"$base/reader-stopped"
+stop_children "$writer_guard" "$writer";writer_guard=;writer=

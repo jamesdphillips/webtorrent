@@ -22,8 +22,10 @@ base_writer() {
 			rm -f "$base/sender"
 			out=$(((out+1)%32));batch=$((batch+1))
 		done
-		# Only this actor writes native commands. The reader accepts fixed tag 1.
-		udp_generation=0;udp_timeout 25
+		sleep .025 & sleeper=$!;wait "$sleeper";sleeper=
+	done
+	udp_generation=0;udp_timeout 0
+	until [ -f "$base/reader-stopped" ];do
 		sleep .025 & sleeper=$!;wait "$sleeper";sleeper=
 	done
 }

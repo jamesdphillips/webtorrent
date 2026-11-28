@@ -3,6 +3,8 @@ cd "$(dirname "$0")/.."
 dash test/rtc-failure-snapshot-check.sh
 dash test/peer-retire-metadata.sh
 for runner in dash /bin/sh;do
+ ICE_PEER_SHELL=$runner "$runner" test/base-idle.sh
+ ICE_PEER_SHELL=$runner "$runner" test/base-pressure.sh
  "$runner" test/ice-lite-sdp.sh
  "$runner" test/ice-lite-agent.sh
  LITE_SHELL=$runner "$runner" test/ice-lite-native.sh
