@@ -1,0 +1,36 @@
+PASS: initial media offer rejection, dash/tcp, stream=no; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.pTHPRwxx
+PASS: initial media offer rejection, dash/tcp, stream=yes; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.MMyFprDh
+PASS: initial media answer rejection, dash/tcp, stream=no; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.x0mz7RPg
+PASS: initial media answer rejection, dash/tcp, stream=yes; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.lcfRKOrd
+PASS: initial media offer rejection, dash/udp, stream=no; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.Zu0xYDLX
+PASS: initial media offer rejection, dash/udp, stream=yes; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.cEVNmQZE
+PASS: initial media answer rejection, dash/udp, stream=no; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.hrZjA7Q2
+PASS: initial media answer rejection, dash/udp, stream=yes; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.LjnGwDAX
+PASS: connected byte-stream wrappers verify duplex binary bytes and exit cleanly on media rejection without shutdown hang
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.etp6r7TV
+PASS: initial media offer rejection, /bin/sh/tcp, stream=no; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.uxf69CIJ
+PASS: initial media offer rejection, /bin/sh/tcp, stream=yes; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.NL7GJjiT
+PASS: initial media answer rejection, /bin/sh/tcp, stream=no; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.EUQP0Yew
+PASS: initial media answer rejection, /bin/sh/tcp, stream=yes; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.msNrvPb5
+PASS: initial media offer rejection, /bin/sh/udp, stream=no; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.I2ny3uln
+PASS: initial media offer rejection, /bin/sh/udp, stream=yes; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.IGbyAOjy
+PASS: initial media answer rejection, /bin/sh/udp, stream=no; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.ESglC3ZP
+PASS: initial media answer rejection, /bin/sh/udp, stream=yes; no ICE or DTLS starts and gathered owners retire
+0 /private/tmp/webtorrent-media-initial.EO4kpnVP
+PASS: connected byte-stream wrappers verify duplex binary bytes and exit cleanly on media rejection without shutdown hang
+Restart traffic files: /private/tmp/webtorrent-restart-traffic.WmLsdHRF

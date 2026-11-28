@@ -53,7 +53,7 @@ find "$root" -type f \( -name owner-pid -o -name worker-pid -o -name actors \) >
 while read -r file;do
  while read -r actor;do
   case $actor in ''|*[!0-9]*) exit 1;;esac
-  ! kill -0 "$actor" 2>/dev/null
+  if kill -0 "$actor" 2>/dev/null;then exit 1;fi
  done <"$file"
 done <"$base/pid-files"
 printf 'PASS: initial media %s rejection, %s/%s, stream=%s; no ICE or DTLS starts and gathered owners retire\n' "$role" "$peer_shell" "$carrier" "${RTC_TRAFFIC_STREAM-no}"

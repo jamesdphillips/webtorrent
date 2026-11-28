@@ -14,6 +14,7 @@ wait "$left";left=;wait "$right";right=
 for side in a b;do
  [ -f "$base/$side/media-negotiated" ];[ -f "$base/$side/media-closed" ]
  [ "$(cat "$base/$side/owner.status")" = 0 ];[ "$(cat "$base/$side/owner.phase")" = media ]
- read -r actor <"$base/$side/stream.owner";! kill -0 "$actor" 2>/dev/null
+ read -r actor <"$base/$side/stream.owner"
+ if kill -0 "$actor" 2>/dev/null;then exit 1;fi
 done
 printf 'PASS: connected byte-stream wrappers verify duplex binary bytes and exit cleanly on media rejection without shutdown hang\n'

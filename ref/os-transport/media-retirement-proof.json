@@ -1,0 +1,22 @@
+{
+  "date_utc": "2026-11-28",
+  "runtime_commit": "5b0b738ccb3d8ec5466169086dbff737e5633089",
+  "change": "Strengthen two media-test retirement assertions to use explicit failure on any live PID. A negated kill command suppresses POSIX errexit and must not be relied on as an implicit intermediate-loop assertion. Runtime source unchanged.",
+  "session": 48261,
+  "exit": 0,
+  "checks": [
+    "16 initial rejection profiles: both shells, UDP/TCP, zero offer/answer, worker/stream wrapper. Every recorded socket/worker/actor PID checked explicitly.",
+    "Two connected stream removal profiles: both shells, IPv6 TCP, exact512-byte duplex payload and clean owner status/phase; stream owner checked explicitly.",
+    "Contribution/source-hash/mode/doc checks, quotas and git diff --check."
+  ],
+  "test_hashes": {
+    "test/rtc-media-initial.sh": "faf064267891b4254d964b6de5033e778969df59bf2f7dfb6db09dbce15176f6",
+    "test/rtc-media/stream/exchange.sh": "00c409ab03950c744e2bd0d3a1e85a4afb8c332b51a9717b095cea55b7ec9e4a"
+  },
+  "sizes": {
+    "source": 586642,
+    "interface": 4730,
+    "c": 8191
+  },
+  "limits": "This strengthens the saved native cleanup gate; no new independent browser/NAT proof or runtime feature is claimed."
+}

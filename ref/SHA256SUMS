@@ -531,3 +531,6 @@ daace306e00e347f99e32103b68024e24ef8ac19c628e4a571419f31a0224d25  ref/os-transpo
 b4e2acae00502ca0cc9667be4608f565c258cbee27c51cb2c60d9923dda58805  ref/os-transport/turn-tls-offline-wrong-name.txt
 96054065a34b79c6b3a18d2eb05b40d6de1bbc3a1c2c534eda18e2066e256366  ref/os-transport/localhost-direct-wayback.json
 a91986baddbb6a79c5b8ba1b3875a5861fc7c9ea0b6b19a7d4da1ad720c637e0  ref/os-transport/turn-tls-offline-proof.json
+5ca75968f3d8b447d1fa3c8a8399ba498cfea22da136e3d93274084d25c5ce37  ref/os-transport/media-retirement-strict.txt
+a3700e07a0640b1c01767c0d6cfb0579c9171d401812bf9b0380a9b204bc2738  ref/os-transport/media-retirement-contrib.txt
+7f4a509d319ef85c3371db58b8dad87be402bbdc3ca741c43a0cf17ffd134ee8  ref/os-transport/media-retirement-proof.json
