@@ -4,4 +4,4 @@ The internal [TLS](glossary.md#tls) helper supports two stream modes. `tls` veri
 
 Both modes use OS default trust. Supplying [DTLS](glossary.md#dtls) identity and peer-pin descriptors does not replace TLS trust checks. The name also appears in the TLS server-name extension.
 
-[Test](../test/tls-name.sh) captures a ClientHello on loopback, checks a distinct reference name, and rejects an untrusted certificate despite matching DTLS material. It uses the existing peer selected by `DTLS_OPENSSL`. [OS API](../ref/os-transport/apple-tls-server-name.md) · [Redirect rules](../ref/os-transport/rfc8489.txt).
+[Test](../test/tls-name.sh) captures a ClientHello on loopback, checks a distinct reference name, and rejects an untrusted certificate despite matching DTLS material. It uses the existing peer selected by `DTLS_OPENSSL`. [OS API](../ref/os-transport/apple-tls-server-name.md) · [Redirect rules](../ref/os-transport/rfc8489.txt) · [Trusted TURN checks](turn-tls.md).

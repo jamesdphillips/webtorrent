@@ -4,4 +4,4 @@ The [WebRTC](glossary.md#webrtc) runtime discovers peers through ws/wss trackers
 
 Local native tests verify 40000 bytes through an IPv6 relay reached over IPv4 [TURN](glossary.md#turn)/TCP. These fixtures do not prove independent browser, [NAT](glossary.md#nat) or TURN interoperability. [Concurrent CLI seeding](browser-seed.md) has checks in both shells. Older Safari evidence is separate.
 
-[Interleaving](sctp-capabilities.md) defaults to I-DATA with DATA fallback. The [TCP path](ice-tcp-route.md) has restart and concurrent CLI checks. Trusted [TLS](glossary.md#tls) redirects and current independent interoperability remain. [Source budget](modules.md) · [Remaining work](rtc-work.md) · [Checks](checks.md).
+[Interleaving](sctp-capabilities.md) defaults to I-DATA with DATA fallback. The [TCP path](ice-tcp-route.md) has restart and concurrent CLI checks. [TLS](glossary.md#tls) [redirects](turn-tls.md) pass loopback checks. [Source budget](modules.md) · [Remaining work](rtc-work.md) · [Checks](checks.md).
