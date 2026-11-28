@@ -1,0 +1,15 @@
+009392FE01000000:error:0A000126:SSL routines::unexpected eof while reading:ssl/record/rec_layer_s3.c:702:
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+PASS: native trusted TLS redirect change retains the selected reference name, retires old helpers and verifies both payloads
+TURN TLS files: /tmp/webtorrent-turn-tcp.d1KgTO0T
+009392FE01000000:error:0A000126:SSL routines::unexpected eof while reading:ssl/record/rec_layer_s3.c:702:
+PASS: relay candidate/base identity, pre-consent rejection, binary queue forwarding and allocation deletion
+PASS: TURN DF support, exact Send indication sizes, flag propagation and normal send reset
+PASS: native trusted TLS redirect keep retains the selected reference name, retires old helpers and verifies both payloads
+TURN TLS files: /tmp/webtorrent-turn-tcp.ofBJm9EM
+009392FE01000000:error:0A000126:SSL routines::unexpected eof while reading:ssl/record/rec_layer_s3.c:702:
+PASS: wrong TLS redirect identity rejects before any target TURN request
+TURN TLS files: /tmp/webtorrent-turn-tcp.RkDGBf7A
+009392FE01000000:error:0A000126:SSL routines::unexpected eof while reading:ssl/record/rec_layer_s3.c:702:
+TURN TLS files: /tmp/webtorrent-turn-tcp.NTnpdkPR

@@ -534,3 +534,10 @@ a91986baddbb6a79c5b8ba1b3875a5861fc7c9ea0b6b19a7d4da1ad720c637e0  ref/os-transpo
 5ca75968f3d8b447d1fa3c8a8399ba498cfea22da136e3d93274084d25c5ce37  ref/os-transport/media-retirement-strict.txt
 a3700e07a0640b1c01767c0d6cfb0579c9171d401812bf9b0380a9b204bc2738  ref/os-transport/media-retirement-contrib.txt
 7f4a509d319ef85c3371db58b8dad87be402bbdc3ca741c43a0cf17ffd134ee8  ref/os-transport/media-retirement-proof.json
+66792895ed6004486c70efce7062bd7aaed76e431cd0a1a4a61ea9d0641b79e5  ref/os-transport/turn-tls-native-current.txt
+1ad46c890a252babb30eba7c9da92bee22e5a19728536f9c13dd1ecf91337861  ref/os-transport/turn-tls-native-contrib.txt
+e0b96abd5785fe3d627d80e38960cfcb28abc9cba10599e4b18fb2c08333a645  ref/os-transport/turn-tls-native-inputs.sha256
+8edb9399cc3137cea25849cd3a5968ed14c2a458fc9392813909ca2d8c894585  ref/os-transport/turn-tls-native-skip.txt
+13f9e0b26e9e04f496c1c71d473e4600bda9dcf32b7af4c4276cf7b454f4dbfb  ref/os-transport/turn-tls-native-environment.txt
+616e46bac6b97ea57e09861c0ff943a29d8d93e7026851f5590e1b93fee8d8e4  ref/os-transport/turn-tls-native-draft-failure.txt
+e9d3a908a085653aa8e876582d4708d12649364892a218338fb0813969d961b9  ref/os-transport/turn-tls-native-proof.json

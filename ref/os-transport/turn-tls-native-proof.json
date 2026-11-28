@@ -1,0 +1,155 @@
+{
+  "date_utc": "2026-11-28",
+  "fixture_commit": "73245f7b4e04034a322ce144e3f0bd9ecbb20a0e",
+  "runtime_commit": "5b0b738ccb3d8ec5466169086dbff737e5633089",
+  "library_git_tree": "699275c3fbb914eb23ac78bddc69070a5c149047",
+  "scope": "Native OS-default-trust TURN/TLS redirects, numeric IPv4/IPv6 loopback targets, authenticated ALTERNATE-DOMAIN replacement and absent-domain inheritance. No runtime source changes.",
+  "authorization": "User explicitly answered Allow OS certificate checks before native tests. This permission covers certificate services only; independent Safari/LAN/NAT/public TURN scope remains pending.",
+  "primary_sources": [
+    "ref/os-transport/rfc8489.txt",
+    "ref/os-transport/apple-tls-server-name.md",
+    "ref/os-transport/localhost-direct-upstream.md",
+    "ref/os-transport/lets-encrypt-root-yr-by-x1.pem"
+  ],
+  "certificate_prerequisite": "ref/os-transport/turn-tls-offline-proof.json",
+  "current_gate": {
+    "session": 36360,
+    "exit": 0,
+    "command": "Explicit TURN_TLS_* inputs and KEEP_WORK=yes dash test/turn-tls.sh",
+    "profiles": 6,
+    "passing_groups": 14,
+    "checks": [
+      "Both dash/IPv4 and /bin/sh/IPv6 run changed-name, inherited-name and wrong-name cases. All control, relay and payload endpoints use their selected loopback family.",
+      "Four positive profiles compare the live native helper argv with the resolved numeric redirect endpoint, tls-name mode and expected reference identity. The shared owner guard stays the same; retired native and transport guards are gone.",
+      "Each positive profile rejects data before consent, forwards and verifies exact4097-byte and513-byte payloads, checks DF indication sizes/capability binding, and deletes the final allocation.",
+      "Each negative profile receives an authenticated redirect but fails native TLS identity verification before any TURN request reaches the target; no relay base is published.",
+      "After worker completion, no process command retains the generated runtime base path. Recorded native actors are checked explicitly. Harness cleanup signals only children whose current PPID matches the harness, then waits.",
+      "Without explicit certificate inputs, the default entry point prints SKIP and starts no TLS fixture. It does not fetch or install certificates.",
+      "All926 src/lib/test file hashes match before/after. Contribution/source-hash/doc/mode checks, quotas and git diff --check pass."
+    ]
+  },
+  "profile_observations": [
+    {
+      "root": "/tmp/webtorrent-turn-tcp.9tpuHMua",
+      "shell": "dash",
+      "mode": "change",
+      "family": 4,
+      "survivors_file_empty": true,
+      "native_mode": "tls-name",
+      "native_reference_identity": "second.localhost.direct",
+      "native_target_is_loopback": true,
+      "relay_payload_sizes": [
+        4097,
+        513
+      ],
+      "allocation_deleted": true
+    },
+    {
+      "root": "/tmp/webtorrent-turn-tcp.umFIcSQ0",
+      "shell": "dash",
+      "mode": "keep",
+      "family": 4,
+      "survivors_file_empty": true,
+      "native_mode": "tls-name",
+      "native_reference_identity": "first.localhost.direct",
+      "native_target_is_loopback": true,
+      "relay_payload_sizes": [
+        4097,
+        513
+      ],
+      "allocation_deleted": true
+    },
+    {
+      "root": "/tmp/webtorrent-turn-tcp.kIO0G0YD",
+      "shell": "dash",
+      "mode": "reject",
+      "family": 4,
+      "survivors_file_empty": true,
+      "no_target_turn_requests": true,
+      "no_base_ready": true
+    },
+    {
+      "root": "/tmp/webtorrent-turn-tcp.drlvpKki",
+      "shell": "/bin/sh",
+      "mode": "change",
+      "family": 6,
+      "survivors_file_empty": true,
+      "native_mode": "tls-name",
+      "native_reference_identity": "second.localhost.direct",
+      "native_target_is_loopback": true,
+      "relay_payload_sizes": [
+        4097,
+        513
+      ],
+      "allocation_deleted": true
+    },
+    {
+      "root": "/tmp/webtorrent-turn-tcp.QPekKH6c",
+      "shell": "/bin/sh",
+      "mode": "keep",
+      "family": 6,
+      "survivors_file_empty": true,
+      "native_mode": "tls-name",
+      "native_reference_identity": "first.localhost.direct",
+      "native_target_is_loopback": true,
+      "relay_payload_sizes": [
+        4097,
+        513
+      ],
+      "allocation_deleted": true
+    },
+    {
+      "root": "/tmp/webtorrent-turn-tcp.OPXmv9Qm",
+      "shell": "/bin/sh",
+      "mode": "reject",
+      "family": 6,
+      "survivors_file_empty": true,
+      "no_target_turn_requests": true,
+      "no_base_ready": true
+    }
+  ],
+  "prototypes": [
+    {
+      "session": 36689,
+      "exit": 0,
+      "scope": "First two-hop TLS redirect and exact payload forwarding."
+    },
+    {
+      "session": 52067,
+      "exit": 0,
+      "scope": "Initial inherited-name case, before explicit old-native actor assertions were refined; do not use it as strict all-actor retirement evidence."
+    },
+    {
+      "session": 69483,
+      "exit": 0,
+      "scope": "Initial wrong-name rejection before target requests."
+    },
+    {
+      "session": 85546,
+      "exit": 0,
+      "scope": "Reusable archive-key pipe fixture with live named-native argv and explicit old-native/guard retirement."
+    },
+    {
+      "session": 42283,
+      "exit": 1,
+      "scope": "Draft matrix passed IPv4 and then failed its IPv6 helper-argv assertion: runtime resolves ::1 to expanded IPv6. This was a fixture normalization assumption; no runtime fix was needed."
+    },
+    {
+      "session": 63741,
+      "exit": 0,
+      "scope": "Corrected complete both-shell IPv4/IPv6 matrix; runtime/prototype input manifest matches."
+    }
+  ],
+  "sizes": {
+    "source": 586642,
+    "interface": 4730,
+    "c": 8191,
+    "source_free": 3182
+  },
+  "limitations": [
+    "TLS peer crypto/trust is independent OpenSSL versus Network.framework. TURN server fixture shares production STUN/TURN codecs and is not an independent TURN-server implementation.",
+    "The transport cancels retired TLS connections; OpenSSL reports unexpected EOF. These tests assert worker retirement and allocation deletion, not graceful TLS close_notify.",
+    "Certificate validity is time-bound to December25 2026. Keys, key archive and leaf certificate are not committed. Tests require explicit local inputs; certificates and trust policies are not modified.",
+    "No public TURN server or browser gathering was run. Current independent browser/reset/NAT/TURN, configurable build profiles and final full gate/promotion/merge remain outstanding."
+  ]
+}
