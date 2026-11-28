@@ -1,4 +1,5 @@
 browser_peer_limit() {
+ [ ! -f "$restart_stage/association-change" ]||return 0
  if [ ! -f "$restart_stage/limit-staged" ];then
   read -r peer_limit_port peer_limit_max <"$restart_stage/sctp"||return 1
   read -r peer_limit_old_port ignored <"$root/sctp"||return 1

@@ -29,7 +29,7 @@ BEGIN{media=0}
 }
 END{
 	ufrag=(1 in u?u[1]:u[0]);password=(1 in p?p[1]:p[0])
-	if(bad||!port||media!=1||!n||ufrag!~/^[A-Za-z0-9+\/]+$/||length(ufrag)<4||length(ufrag)>256||password!~/^[A-Za-z0-9+\/]+$/||length(password)<22||length(password)>256||mid!~/^[A-Za-z0-9_.-]+$/)exit 1
+	if(bad||!seen["a=sctp-port"]||media!=1||!n||ufrag!~/^[A-Za-z0-9+\/]+$/||length(ufrag)<4||length(ufrag)>256||password!~/^[A-Za-z0-9+\/]+$/||length(password)<22||length(password)>256||mid!~/^[A-Za-z0-9_.-]+$/)exit 1
 	print port,(maximum?maximum:65536)>(dir "/sctp");print ufrag>(dir "/ufrag");print password>(dir "/password");print mid>(dir "/mid")
 	for(i=1;i<=n;i++)print rows[i]
 }

@@ -14,7 +14,7 @@ restart_state=idle
 if [ "${BROWSER_DTLS-no}" = yes ];then . "$ICE_ROOT/browser-restart.sh";browser_restart_open;fi
 while [ ! -f "$root/stop" ];do
 	if [ "${BROWSER_DTLS-no}" = yes ]&&browser_closed_wait;then break;fi
-	if [ "${CHANNEL_APP_MODE-probe}" != general ]||[ ! -f "$root/channel-established" ];then
+	if [ "${CHANNEL_APP_MODE-probe}" != general ]||{ [ ! -f "$root/channel-established" ]&&{ [ ! -f "$root/sctp-disabled" ]||[ ! -f "$root/dtls-ready" ]; }; };then
 		[ "$(transport_now "$udp_binary")" -lt "$deadline" ]
 	fi
 	[ "${BROWSER_DTLS-no}" != yes ]||browser_restart_tick

@@ -43,10 +43,16 @@ for side in a b;do printf '0\n' >"$base/$side/request";printf '1\n' >"$base/$sid
 . "$project/test/rtc-tcp-path.sh"
 . "$project/test/rtc-mixed-path.sh"
 contact=$base/a;answer=$base/b;tracker=$base/check;rtc_phase=traffic
-BROWSER_SIGNAL_ROLE=offer "$peer_shell" "$ICE_ROOT/browser-peer.sh" "$contact" >"$base/a.log" 2>&1 &left=$!
+port_offer=${CHANNEL_LOCAL_PORT-5000};port_answer=$port_offer
+case ${RTC_PORT_INITIAL_ZERO-} in '') ;;offer) port_offer=0;;answer) port_answer=0;;*) exit 2;;esac
+set -- "$ICE_ROOT/browser-peer.sh" "$contact"
+[ "${RTC_TRAFFIC_STREAM-no}" != yes ]||set -- "$ICE_ROOT/peer-transport.sh" "$contact" "$$"
+CHANNEL_LOCAL_PORT=$port_offer BROWSER_SIGNAL_ROLE=offer "$peer_shell" "$@" >"$base/a.log" 2>&1 &left=$!
 traffic_wait "$contact/offer-ready"
 cp "$contact/offer.sdp" "$answer/offer.sdp"
-BROWSER_SIGNAL_ROLE=answer "$peer_shell" "$ICE_ROOT/browser-peer.sh" "$answer" >"$base/b.log" 2>&1 &right=$!
+set -- "$ICE_ROOT/browser-peer.sh" "$answer"
+[ "${RTC_TRAFFIC_STREAM-no}" != yes ]||set -- "$ICE_ROOT/peer-transport.sh" "$answer" "$$"
+CHANNEL_LOCAL_PORT=$port_answer BROWSER_SIGNAL_ROLE=answer "$peer_shell" "$@" >"$base/b.log" 2>&1 &right=$!
 traffic_wait "$answer/answer-ready"
 cp "$answer/answer.sdp" "$contact/answer.sdp"
 : >"$contact/remote-answer-ready"

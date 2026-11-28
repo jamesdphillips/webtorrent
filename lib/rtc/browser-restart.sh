@@ -1,3 +1,4 @@
+. "$ICE_ROOT/browser-association.sh"
 . "$ICE_ROOT/browser-restart-command.sh"
 . "$ICE_ROOT/browser-update.sh"
 . "$ICE_ROOT/browser-peer-limit.sh"

@@ -9,6 +9,7 @@ transport_pipes_open() {
 	exec 3<>"$root/send" 4<>"$root/receive"
 }
 transport_setup_tick() {
+ if [ -f "$root/sctp-disabled" ]&&[ -f "$root/answer-ready" ];then printf 'webtorrent: SCTP association is disabled\n' >&2;return 1;fi
 	setup_now=$(transport_now "$root/udp") || return 1
 	[ "$setup_now" -lt "$deadline" ]||return 1
 	if [ "$phase" = answer ]&&[ "${BROWSER_SIGNAL_ROLE-answer}" = offer ]&&[ -f "$root/offer-ready" ];then

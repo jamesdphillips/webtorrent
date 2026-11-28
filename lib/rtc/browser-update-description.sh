@@ -2,7 +2,9 @@ browser_update_describe() {
  description_bases=$root/active-bases;description_target=$restart_stage/local;description_version=$((local_sdp_version+1))
  description_remote_offer=$restart_stage/remote.sdp
  saved_setup=${DTLS_SETUP-active};DTLS_SETUP=passive;[ "${CHANNEL_DTLS_CLIENT-yes}" != yes ]||DTLS_SETUP=active
+ read -r description_sctp_port <"$restart_stage/local-port"||return 1
  browser_description "$1"||return 1
+ unset description_sctp_port
  DTLS_SETUP=$saved_setup
  ice_event description 1 1||return 1
  [ "$event" = DESCRIPTION ]||return 1

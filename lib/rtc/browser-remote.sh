@@ -4,6 +4,11 @@ browser_remote_read() {
 	if [ "${BROWSER_DTLS-no}" = yes ];then dtls_role_choose "$remote_sdp" "$1"||return 1;fi
 	awk -v dir="$root" -f "$ICE_ROOT/browser-offer.awk" "$remote_sdp" > "$root/remote-plan"||return 1
 	read -r remote_ufrag < "$root/ufrag"&&read -r password < "$root/password"&&read -r mid < "$root/mid"||return 1
+ read -r remote_sctp_port ignored <"$root/sctp"||return 1
+ if [ "$1" = answer ]&&[ "${CHANNEL_LOCAL_PORT-5000}" = 0 ];then [ "$remote_sctp_port" = 0 ]||return 1;fi
+ if [ "$remote_sctp_port" = 0 ]||[ "${CHANNEL_LOCAL_PORT-5000}" = 0 ];then
+  CHANNEL_LOCAL_PORT=0;CHANNEL_WAIT_DTLS=yes;: >"$root/sctp-disabled"
+ fi
 	printf '%s\n' "${CHANNEL_DTLS_CLIENT-yes}" >"$root/dtls-client"
 }
 browser_remote_wait() {

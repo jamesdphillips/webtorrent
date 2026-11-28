@@ -1,6 +1,6 @@
 # Initial SCTP settings
 
-[SDP](glossary.md#sdp) parsing binds the peer [SCTP](glossary.md#sctp) port and message limit at startup. [RFC 8841 §5–6](../ref/os-transport/rfc8841.txt) defines both fields. Port zero disables the association and is rejected for initial setup. Missing, duplicate and malformed ports fail before settings are published.
+[SDP](glossary.md#sdp) parsing binds the peer [SCTP](glossary.md#sctp) port and message limit at startup. [RFC 8841 §5–6](../ref/os-transport/rfc8841.txt) defines both fields. Port zero [disables SCTP](rtc-sdp-port.md), including startup. Missing, duplicate and malformed ports fail before settings are published.
 
 An absent message limit means 65536 bytes; zero means unbounded. The sender caps larger or unbounded peer limits at its own 65536-byte bound. All queued messages, including setup, obey the peer limit. The byte-stream adapter sends chunks no larger than that limit or 4096 bytes.
 

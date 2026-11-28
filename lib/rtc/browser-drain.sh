@@ -1,4 +1,5 @@
 browser_dtls_drain() {
+ [ ! -f "$root/association-transition" ]&&[ ! -f "$root/sctp-disabled" ]||return 0
 	[ -s "$root/channel.shutdown" ]||return 0
 	read -r close_state close_at close_rto close_sent close_extra <"$root/channel.shutdown"||return 0
 	[ "$close_state" = complete ]&&[ -z "$close_extra" ]||return 1
@@ -26,6 +27,7 @@ browser_dtls_drain() {
 	: >"$root/dtls-drained"
 }
 browser_closed_wait() {
+ [ ! -f "$root/association-transition" ]&&[ ! -f "$root/sctp-disabled" ]||return 1
 	[ -f "$root/channel.shutdown" ]&&[ -f "$root/stream/shutdown-complete" ]||return 1
 	browser_dtls_drain||return 1
 	[ -f "$root/dtls-drained" ]||return 1

@@ -31,7 +31,7 @@ END{
   for(key in option_keys)if(options[1,key]!=options[2,key])exit 1
  }
 
-	if(bad||side!=2||origins[1]!=1||origins[2]!=1||"x"session[1]!="x"session[2]||!greater(version[2],version[1])||media[1]!=1||media[2]!=1||mid[1]!=mid[2]||pin[1]==""||pin[1]!=pin[2]||tls[1]!=tls[2]||port[1]!=port[2])exit 1
+	if(bad||side!=2||origins[1]!=1||origins[2]!=1||"x"session[1]!="x"session[2]||!greater(version[2],version[1])||media[1]!=1||media[2]!=1||mid[1]!=mid[2]||pin[1]==""||pin[1]!=pin[2]||tls[1]!=tls[2])exit 1
 	if(tls[1]==""&&(m[1]!=m[2]||c[1]!=c[2]))exit 1
 	wanted=(client=="yes"?"passive":"active")
 	if(setup[2]!=wanted&&(kind!="offer"||setup[2]!="actpass"))exit 1

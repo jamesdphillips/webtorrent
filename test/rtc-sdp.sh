@@ -36,8 +36,8 @@ for limit in 1 21 512 65535;do
 done
 huge=$(awk 'BEGIN{for(i=1;i<=200;i++)printf "9"}')
 make_sdp 5000 "$huge";check_sdp huge '5000 65536'
-for port in 1 65535;do make_sdp "$port" 512;check_sdp "port-$port" "$port 512";done
-for port in missing 0 65536 005000 -1 +1 1.5;do
+for port in 0 1 65535;do make_sdp "$port" 512;check_sdp "port-$port" "$port 512";done
+for port in missing 65536 005000 -1 +1 1.5;do
     make_sdp "$port" missing;check_sdp "bad-port-$port" reject
 done
 for limit in '' 00 0512 -1 +1 1.5 '512 ' '512:1';do

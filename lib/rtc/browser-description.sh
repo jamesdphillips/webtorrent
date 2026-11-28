@@ -38,7 +38,7 @@ a=ice-ufrag:$own_ufrag
 a=ice-pwd:$own_password
 a=fingerprint:sha-256 $fingerprint
 a=setup:$setup
-a=sctp-port:${CHANNEL_LOCAL_PORT-5000}
+a=sctp-port:${description_sctp_port-${CHANNEL_LOCAL_PORT-5000}}
 a=max-message-size:65536
 EOF
     [ "$description_proto" != TCP ]||printf 'a=connection:%s\n' "${description_connection-new}"
