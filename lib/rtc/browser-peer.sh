@@ -32,6 +32,8 @@ if [ "$signal_role" = offer ];then
 	. "$ICE_ROOT/browser-description.sh";browser_description offer
 	browser_remote_wait;ice_role=controlling
 fi
+read -r remote_lite <"$root/ice-lite"
+[ "$remote_lite" != 1 ]||ice_role=controlling
 mkfifo "$root/events";exec 5<>"$root/events"
 ice_multi_awk -v output="$root/output" -v ready="$root/ready" -v audit="$root/events.audit" -f "$ICE_ROOT/multi-agent.awk" < "$root/events" 5>&- 2> "$root/agent.error" & agent=$!
 (exec 5>&-;watch_parent "$$" "$agent") & agent_guard=$!

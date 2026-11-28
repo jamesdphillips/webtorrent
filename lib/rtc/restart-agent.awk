@@ -1,6 +1,6 @@
 # Callers authenticate old-* with previous credentials; all other input uses new keys.
 $1=="restart"{
-	if(NF!=5||(restart_pending&&s["state"]!="Failed")||!s["generation"]||!ice_credentials_valid($3,$4)||!ice_credentials_valid($5,$4)||"x"$5=="x"remote_ufrag||(cs["state"]=="active"&&$2<cs["clock"])){answer("INVALID");next}
+	if((NF!=5&&NF!=6)||(NF==6&&$6!~/^[01]$/)||(restart_pending&&s["state"]!="Failed")||!s["generation"]||!ice_credentials_valid($3,$4)||!ice_credentials_valid($5,$4)||"x"$5=="x"remote_ufrag||(cs["state"]=="active"&&$2<cs["clock"])){answer("INVALID");next}
 	keep_previous=previous["live"]&&cs["generation"]==previous["generation"]
 	old_ufrag=s["ufrag"];old_remote=remote_ufrag;old_role=s["role"];old_tie=s["tie"];old_generation=s["generation"]
 	id=s["selected",1,1];old_priority=110*16777216+p[id,"local-priority"]%16777216
@@ -9,6 +9,7 @@ $1=="restart"{
 		if(!p[valid,"invalid"])association_paths[p[valid,"base"] SUBSEP p[valid,"remote"] SUBSEP p[valid,"connection"]]=1
 	}
 	if(!ice_restart(s,p,q,t,$3,$4,$2,50,"")){answer("INVALID");next}
+ if($6==1)ice_change_role(s,p,"controlling")
 	if(!keep_previous){
 		previous["ufrag"]=old_ufrag;previous["remote"]=old_remote
 		previous["role"]=old_role;previous["tie"]=old_tie;previous["generation"]=old_generation

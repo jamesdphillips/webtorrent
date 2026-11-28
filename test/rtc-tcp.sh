@@ -2,6 +2,9 @@ set -eu
 cd "$(dirname "$0")/.."
 dash test/rtc-failure-snapshot-check.sh
 for runner in dash /bin/sh;do
+ "$runner" test/ice-lite-sdp.sh
+ "$runner" test/ice-lite-agent.sh
+ LITE_SHELL=$runner "$runner" test/ice-lite-native.sh
  "$runner" test/ice-tcp/check.sh
  "$runner" test/ice-tcp/loss-check.sh
  "$runner" test/tcp-sdp.sh

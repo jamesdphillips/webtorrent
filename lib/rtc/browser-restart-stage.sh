@@ -30,12 +30,13 @@ browser_restart_apply() {
  case $peer_limit_code in 0) ;;2) return 0;;*) return 1;;esac
 	read -r next_own_ufrag next_own_password <"$restart_stage/gather/credentials"||return 1
 	read -r next_remote_ufrag <"$restart_stage/ufrag"&&read -r next_password <"$restart_stage/password"||return 1
-	ice_event restart "$(transport_now "$udp_binary")" "$next_own_ufrag" "$next_own_password" "$next_remote_ufrag"||return 1
+ read -r next_lite <"$restart_stage/ice-lite"||return 1
+	ice_event restart "$(transport_now "$udp_binary")" "$next_own_ufrag" "$next_own_password" "$next_remote_ufrag" "$next_lite"||return 1
 	[ "$event" = RESTARTED ]||return 1
 	own_ufrag=$next_own_ufrag;own_password=$next_own_password;remote_ufrag=$next_remote_ufrag;password=$next_password
 	cp "$restart_stage/remote.sdp" "$root/remote-current.next"&&mv "$root/remote-current.next" "$root/remote-current.sdp"||return 1
 	remote_sdp=$root/remote-current.sdp
-	cp "$restart_stage/ufrag" "$root/ufrag"&&cp "$restart_stage/password" "$root/password"||return 1
+	cp "$restart_stage/ice-lite" "$root/ice-lite"&&cp "$restart_stage/ufrag" "$root/ufrag"&&cp "$restart_stage/password" "$root/password"||return 1
 	rm -f "$root/nominations/"*;: >"$root/nominations/index"
 	nomination_done=no;nomination_serial=0;nomination_due=0
 	browser_candidates_local "$restart_stage/new-bases"&&browser_candidates_resolved "$restart_stage/gather/resolved"&&browser_candidates_start||return 1
