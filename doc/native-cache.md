@@ -6,4 +6,4 @@ Keys include native inputs, OS/SDK identity and compiler contents. Changed input
 
 `script/build-datagram OUTPUT` and `script/build-transport OUTPUT` are developer bindings, outside PATH. They warm the same cache and copy a helper to OUTPUT. User commands require no build step.
 
-`dash test/native-cache.sh` checks cache behavior. [Setup](setup.md) · [Library calls](library.md)
+`dash test/native-cache.sh` checks cache behavior. [Prebuilts](native-prebuilt.md) · [Setup](setup.md) · [Library calls](library.md)

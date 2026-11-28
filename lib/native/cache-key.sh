@@ -7,10 +7,12 @@ native_source_key() (
 	find -L . -type f ! -name .DS_Store -print0 > "$work/native-files"||exit 1
 	xargs -0 shasum -a 256 < "$work/native-files" > "$work/native-sums"||exit 1
 	LC_ALL=C sort "$work/native-sums" > "$work/native-key"||exit 1
+	if [ "${1-}" != portable ];then
 	uname -sm >> "$work/native-key"||exit 1
 	sw_vers -buildVersion >> "$work/native-key"||exit 1
 	xcrun --show-sdk-path >> "$work/native-key"||exit 1
 	xcrun --show-sdk-version >> "$work/native-key"||exit 1
+	fi
 	native_digest "$work/native-key"
 )
 native_compiler_key() (

@@ -16,6 +16,14 @@ native_build() {
  *) exit 1;;esac
  native_build_open "$@"
  . "$LIB_DIR/native/cache.sh"
+ native_bundle=$LIB_DIR/../data/native/$native_target
+ if [ -e "$native_bundle" ]||[ -L "$native_bundle" ]||[ -e "$native_bundle.meta" ]||[ -L "$native_bundle.meta" ];then
+  . "$LIB_DIR/native/prebuilt.sh"
+  if native_prebuilt_hit;then native_cache_copy;return;fi
+  [ -x "$LIB_DIR/../../shcc-cli/bin/cc" ]||{
+   printf 'webtorrent: incompatible or damaged native prebuilt; reinstall for this OS or provide shcc\n' >&2;exit 1;
+  }
+ fi
  native_cache_open "$native_target"||exit 1
  if native_cache_hit;then native_cache_copy;return;fi
  [ -n "$native_compiler" ]||{ printf 'webtorrent: initial native build needs the sibling shcc compiler\n' >&2;exit 1; }
