@@ -41,6 +41,7 @@ DTLS_PROBE_BITS=128 /bin/sh test/dtls-probe-carrier.sh
 
 /bin/sh test/rtc-pmtu.sh
 /bin/sh test/rtc-pmtu-parent.sh
+/bin/sh test/rtc-pmtu-carrier.sh
 
 /bin/sh test/rtc-pmtu-relay.sh
 

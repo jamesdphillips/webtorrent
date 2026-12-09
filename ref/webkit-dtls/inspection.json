@@ -1,0 +1,57 @@
+{
+  "inspected": "2026-12-09",
+  "source_repository": "https://github.com/WebKit/WebKit",
+  "source_commit": "2d08f09dd4f8a93b46ecfc6747d16b3c063fd55c",
+  "source_commit_date": "2026-12-09T17:57:05Z",
+  "scope": "Primary source inspection only; no RTC or native test run by this inspection.",
+  "source_prefix": "https://raw.githubusercontent.com/WebKit/WebKit/2d08f09dd4f8a93b46ecfc6747d16b3c063fd55c/Source/ThirdParty/libwebrtc/Source/webrtc/",
+  "installed_metadata": {
+    "Safari": {
+      "CFBundleIdentifier": "com.apple.Safari",
+      "CFBundleShortVersionString": "27.2",
+      "CFBundleVersion": "22625.2.8.11.9"
+    },
+    "WebKit": {
+      "CFBundleIdentifier": "com.apple.WebKit",
+      "CFBundleShortVersionString": "22625",
+      "CFBundleVersion": "22625.2.8.11.9"
+    }
+  },
+  "installed_source_identity": "Unknown; installed Safari/WebKit binaries were not matched to this Git commit.",
+  "findings": [
+    {
+      "file": "p2p/dtls/dtls_utils.h",
+      "lines": [
+        25,
+        26
+      ],
+      "fact": "kMaxDtlsPacketLen is2048."
+    },
+    {
+      "file": "p2p/dtls/dtls_transport.cc",
+      "lines": [
+        1018,
+        1050
+      ],
+      "fact": "OnDtlsEvent reads decrypted data into a kMaxDtlsPacketLen buffer; SR_ERROR makes DTLS failed."
+    },
+    {
+      "file": "rtc_base/openssl_stream_adapter.cc",
+      "lines": [
+        730,
+        750
+      ],
+      "fact": "After SSL_read in DTLS mode, pending plaintext triggers FlushInput, SSE_MSG_TRUNC and SR_ERROR."
+    },
+    {
+      "file": "rtc_base/buffer_queue.cc",
+      "lines": [
+        64,
+        82
+      ],
+      "fact": "WriteBack passes the input size to Buffer::SetData without a2048-byte admission check; the constructor value is a default allocation capacity."
+    }
+  ],
+  "inference": "A complete SCTP plaintext record above2048 can trigger this peer fatal path. This motivates a WebRTC plaintext compatibility ceiling independent of IP path MTU. It does not establish the installed Safari source revision or by itself prove the observed failure cause.",
+  "wayback": "Availability lookup for the pinned dtls_utils.h URL was inaccessible through the web tool; no archived-body comparison."
+}

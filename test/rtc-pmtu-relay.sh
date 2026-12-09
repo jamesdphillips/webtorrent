@@ -34,7 +34,7 @@ for mode in udp tcp tls;do
     case $mode:$server_family:$peer_family:$capability in
      udp:4:4:1|tcp:4:4:1|tls:4:4:1|tcp:6:6:1|tls:6:6:1) expected_df=1;;
     esac
-    [ "$pmtu_df:$pmtu_max" = "$expected_df:4096" ]
+    [ "$pmtu_df:$pmtu_max" = "$expected_df:2048" ]
     case $mode:$server_family:$peer_family in
      udp:4:4) expected='460 1084 79';;udp:4:6) expected='448 1072 91';;
      udp:6:4) expected='440 1064 99';;udp:6:6) expected='428 1052 111';;
@@ -42,9 +42,10 @@ for mode in udp tcp tls;do
     esac
     [ "$pmtu_min $pmtu_base $pmtu_overhead" = "$expected" ]
     : >"$root/events";browser_pmtu_tick
-    grep -qx "pmtu-path 5 $pmtu_epoch $pmtu_min $pmtu_base 4096" "$root/events"
+    grep -qx "pmtu-path 5 $pmtu_epoch $pmtu_min $pmtu_base 2048" "$root/events"
     if [ "$expected_df" = 0 ];then [ "$(tail -1 "$root/events")" = 'pmtu-off 5' ];fi
     relay_wire_check
+    [ "$expected_df" = 0 ]||relay_wire_check 2048
     profiles=$((profiles+1))
    done
   done

@@ -1,6 +1,6 @@
 browser_pmtu_route() {
  pmtu_epoch=$((${pmtu_epoch-0}+1));pmtu_max=0;pmtu_df=1;pmtu_extra=0;pmtu_mode=udp;pmtu_af=${1%%:*};pmtu_hop=$2
- if [ -n "${4-}" ];then pmtu_mode=direct-tcp;pmtu_df=0;pmtu_min=4096;pmtu_base=4096;pmtu_max=4096;return 0;fi
+ if [ -n "${4-}" ];then pmtu_mode=direct-tcp;pmtu_df=0;pmtu_min=2048;pmtu_base=2048;pmtu_max=2048;return 0;fi
  pmtu_id=$(awk -v address="$1" 'NF<5&&$2==address{print $1}' "$root/bases")
  [ -n "$pmtu_id" ]||return 0
  if [ -f "$root/base$pmtu_id/optional" ];then
@@ -29,7 +29,7 @@ browser_pmtu_route() {
  case $pmtu_limit in ''|*[!0-9]*) return 0;;esac
  pmtu_max=$(((pmtu_limit-pmtu_overhead-37)/4*4))
  [ "$pmtu_max" -ge 36 ]||{ pmtu_max=0;return 0; }
- [ "$pmtu_max" -le 4096 ]||pmtu_max=4096
+ [ "$pmtu_max" -le 2048 ]||pmtu_max=2048
  pmtu_min=$(((576-pmtu_overhead-37)/4*4));pmtu_base=$((pmtu_min+1200-576))
  [ "$pmtu_base" -le "$pmtu_max" ]||pmtu_base=$pmtu_max
  [ "$pmtu_min" -le "$pmtu_base" ]||pmtu_min=$pmtu_base

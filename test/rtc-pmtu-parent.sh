@@ -11,14 +11,14 @@ printf '1 4:7f000001:1000:0\n' >"$root/bases"
 transport_now(){ printf '5\n'; }
 channel_event(){ printf '%s\n' "$*" >>"$root/events"; }
 browser_pmtu_route 4:7f000001:1000:0 127.0.0.1
-[ "$pmtu_epoch:$pmtu_min:$pmtu_base:$pmtu_max:$pmtu_overhead" = 1:508:1132:4096:28 ]
+[ "$pmtu_epoch:$pmtu_min:$pmtu_base:$pmtu_max:$pmtu_overhead" = 1:508:1132:2048:28 ]
 : >"$root/channel-established"
 browser_pmtu_tick
-grep -qx 'pmtu-path 5 1 508 1132 4096' "$root/events"
+grep -qx 'pmtu-path 5 1 508 1132 2048' "$root/events"
 : >"$root/restart-data-paused";browser_pmtu_tick
 [ "$pmtu_epoch:$pmtu_bound" = 2:0 ]
 rm "$root/restart-data-paused";browser_pmtu_tick
-grep -qx 'pmtu-path 5 2 508 1132 4096' "$root/events"
+grep -qx 'pmtu-path 5 2 508 1132 2048' "$root/events"
 build_datagram "$work/native"
 "$work/native" resolve 127.0.0.1 1000 >"$root/dtls-remote"
 printf '2 7 9 1200\n' >"$root/pmtu.probe"
@@ -38,13 +38,13 @@ browser_pmtu_route 4:7f000001:1000:0 127.0.0.1 2>/dev/null
 rm "$root/base1/optional" "$root/wire-map/failed"
 printf '1 6:00000000000000000000000000000001:1000:0\n' >"$root/bases"
 browser_pmtu_route 6:00000000000000000000000000000001:1000:0 ::1
-[ "$pmtu_min:$pmtu_base:$pmtu_max:$pmtu_overhead" = 488:1112:4096:48 ]
+[ "$pmtu_min:$pmtu_base:$pmtu_max:$pmtu_overhead" = 488:1112:2048:48 ]
 "$work/native" resolve ::1 1000 >"$root/dtls-remote"
 printf '%s 7 9 1200\n' "$pmtu_epoch" >"$root/pmtu.probe"
 wire_id=9;wire_bytes=1237;browser_pmtu_wire
 last=$(tail -1 "$root/events");[ "$last" = "pmtu-wire 5 $pmtu_epoch 7 1285 1" ]
 browser_pmtu_route 4:7f000001:1000:0 127.0.0.1 4:7f000001:1001:0 7
-[ "$pmtu_mode:$pmtu_df:$pmtu_min:$pmtu_base:$pmtu_max" = direct-tcp:0:4096:4096:4096 ]
+[ "$pmtu_mode:$pmtu_df:$pmtu_min:$pmtu_base:$pmtu_max" = direct-tcp:0:2048:2048:2048 ]
 browser_pmtu_tick
 [ "$(tail -1 "$root/events")" = 'pmtu-off 5' ]
 printf 'PASS: route budget, path epochs, pause invalidation, exact probe-only DF, IPv4/IPv6 sizes, stale records and relay fallback\n'

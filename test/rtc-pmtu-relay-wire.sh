@@ -2,8 +2,9 @@
 turn_permitted(){ return 0; }
 turn_packet_send(){ cp "$1" "$work/send-target";cp "$2" "$work/send-indication"; }
 relay_wire_check() {
- printf '%s 7 9 1200\n' "$pmtu_epoch" >"$root/pmtu.probe"
- wire_id=9;wire_bytes=1237;before=$(wc -l <"$root/events")
+ probe_target=${1-1200}
+ printf '%s 7 9 %s\n' "$pmtu_epoch" "$probe_target" >"$root/pmtu.probe"
+ wire_id=9;wire_bytes=$((probe_target+37));before=$(wc -l <"$root/events")
  browser_pmtu_wire
  if [ "$expected_df" = 1 ];then
   [ "$pmtu_to" = "$root/pmtu.to" ]

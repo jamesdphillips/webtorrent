@@ -1,0 +1,101 @@
+{
+  "sha": "2d08f09dd4f8a93b46ecfc6747d16b3c063fd55c",
+  "node_id": "C_kwDOExyGPdoAKDJkMDhmMDlkZDRmOGE5M2I0NmVjZmM2NzQ3ZDE2YjNjMDYzZmQ1NWM",
+  "commit": {
+    "author": {
+      "name": "Jonathan Bedard",
+      "email": "jbedard@apple.com",
+      "date": "2026-12-09T17:57:05Z"
+    },
+    "committer": {
+      "name": "Jonathan Bedard",
+      "email": "jbedard@apple.com",
+      "date": "2026-12-09T17:57:05Z"
+    },
+    "message": "Unreviewed, reverting 329370@main (5683b1a4b719)\nhttps://bugs.webkit.org/show_bug.cgi?id=335031\nrdar://194655729\n\nBuild failure was resolved in 329358@main. Re-enable test.\n\nReverted change:\n\n    REGRESSION(329266@main): Builds are failing with Assertion failed: (resolved == atom && \"standalone atom file must serialize ever...\n    https://bugs.webkit.org/show_bug.cgi?id=335031\n    rdar://194655729\n    329370@main (5683b1a4b719)\n\nCanonical link: https://commits.webkit.org/329380@main",
+    "tree": {
+      "sha": "9f919cabeb175764cf28a3371b4462ebb9a67a6a",
+      "url": "https://api.github.com/repos/WebKit/WebKit/git/trees/9f919cabeb175764cf28a3371b4462ebb9a67a6a"
+    },
+    "url": "https://api.github.com/repos/WebKit/WebKit/git/commits/2d08f09dd4f8a93b46ecfc6747d16b3c063fd55c",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/WebKit/WebKit/commits/2d08f09dd4f8a93b46ecfc6747d16b3c063fd55c",
+  "html_url": "https://github.com/WebKit/WebKit/commit/2d08f09dd4f8a93b46ecfc6747d16b3c063fd55c",
+  "comments_url": "https://api.github.com/repos/WebKit/WebKit/commits/2d08f09dd4f8a93b46ecfc6747d16b3c063fd55c/comments",
+  "author": {
+    "login": "JonWBedard",
+    "id": 6426975,
+    "node_id": "MDQ6VXNlcjY0MjY5NzU=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/6426975?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/JonWBedard",
+    "html_url": "https://github.com/JonWBedard",
+    "followers_url": "https://api.github.com/users/JonWBedard/followers",
+    "following_url": "https://api.github.com/users/JonWBedard/following{/other_user}",
+    "gists_url": "https://api.github.com/users/JonWBedard/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/JonWBedard/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/JonWBedard/subscriptions",
+    "organizations_url": "https://api.github.com/users/JonWBedard/orgs",
+    "repos_url": "https://api.github.com/users/JonWBedard/repos",
+    "events_url": "https://api.github.com/users/JonWBedard/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/JonWBedard/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "JonWBedard",
+    "id": 6426975,
+    "node_id": "MDQ6VXNlcjY0MjY5NzU=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/6426975?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/JonWBedard",
+    "html_url": "https://github.com/JonWBedard",
+    "followers_url": "https://api.github.com/users/JonWBedard/followers",
+    "following_url": "https://api.github.com/users/JonWBedard/following{/other_user}",
+    "gists_url": "https://api.github.com/users/JonWBedard/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/JonWBedard/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/JonWBedard/subscriptions",
+    "organizations_url": "https://api.github.com/users/JonWBedard/orgs",
+    "repos_url": "https://api.github.com/users/JonWBedard/repos",
+    "events_url": "https://api.github.com/users/JonWBedard/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/JonWBedard/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "c4c8b70c9c45102619f82345de5549b2d4f90e7a",
+      "url": "https://api.github.com/repos/WebKit/WebKit/commits/c4c8b70c9c45102619f82345de5549b2d4f90e7a",
+      "html_url": "https://github.com/WebKit/WebKit/commit/c4c8b70c9c45102619f82345de5549b2d4f90e7a"
+    }
+  ],
+  "stats": {
+    "total": 3,
+    "additions": 0,
+    "deletions": 3
+  },
+  "files": [
+    {
+      "sha": "91b73367b5dfb48dc1483b9ed4d8f722d3537acc",
+      "filename": "Tools/TestWebKitAPI/Tests/WebKit/WKWebView/SiteIsolationNavigation.mm",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3,
+      "changes": 3,
+      "blob_url": "https://github.com/WebKit/WebKit/blob/2d08f09dd4f8a93b46ecfc6747d16b3c063fd55c/Tools%2FTestWebKitAPI%2FTests%2FWebKit%2FWKWebView%2FSiteIsolationNavigation.mm",
+      "raw_url": "https://github.com/WebKit/WebKit/raw/2d08f09dd4f8a93b46ecfc6747d16b3c063fd55c/Tools%2FTestWebKitAPI%2FTests%2FWebKit%2FWKWebView%2FSiteIsolationNavigation.mm",
+      "contents_url": "https://api.github.com/repos/WebKit/WebKit/contents/Tools%2FTestWebKitAPI%2FTests%2FWebKit%2FWKWebView%2FSiteIsolationNavigation.mm?ref=2d08f09dd4f8a93b46ecfc6747d16b3c063fd55c",
+      "patch": "@@ -5557,8 +5557,6 @@ HTTPServer server(HTTPServer::UseCoroutines::Yes, [&](Connection connection) ->\n     EXPECT_EQ([cookieCount unsignedIntegerValue], 0u);\n }\n \n-// FIXME: Linking TestWebKitAPI with this test in ASan builds trips a linker assertion (rdar://194655729).\n-#if !ASAN_ENABLED\n TEST(SiteIsolation, CrossSiteIframeCookieAccessDuringPageDismissal)\n {\n     HTTPServer server({\n@@ -5610,7 +5608,6 @@ HTTPServer server({\n     EXPECT_TRUE(sawPageHide);\n     EXPECT_TRUE(sawVisibilityChange);\n }\n-#endif // !ASAN_ENABLED\n \n } // namespace TestWebKitAPI\n "
+    }
+  ]
+}
