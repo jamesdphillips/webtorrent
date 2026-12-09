@@ -28,7 +28,7 @@ function app_partial_sync(    i,id,j){
 		aq["send-head"]=(id+1)%128
 	}
 	app_queue_collect()
-	if(association["idata"])app_schedule()
+	if(association["idata"]||!aq["unsent"])app_schedule()
 }
 function app_forward(p,n,at,    result,before){
 	if(!rx["pr"])return channel_unrecognized(p,n,at)

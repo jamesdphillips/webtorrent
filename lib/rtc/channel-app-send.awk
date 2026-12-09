@@ -23,7 +23,7 @@ function app_pump(    batch,id,size,left,slot,probe,tries,result,u,seq,n){
 			if(!result)break
 		}else{
 			if(!aq["unsent"])break
-			id=(association["idata"]?app_schedule():aq["send-head"]);if(id<0)break
+			id=aq["send-head"];if(association["idata"]||!aq[id,"sent"]||aq[id,"sent"]==aq[id,"size"])id=app_schedule();if(id<0)break
 			left=aq[id,"size"]-aq[id,"sent"];size=(association["idata"]?schedule[aq[id,"sid"],"size"]:(left>tx["payload"]?tx["payload"]:left));probe=0
 			if(size>tx["window"]){
 				if(!tx["advertised"]&&!tx["count"])probe=1
@@ -39,7 +39,8 @@ function app_pump(    batch,id,size,left,slot,probe,tries,result,u,seq,n){
 			slot=pr_send_start(tx,id,size,now,probe,aq[id,"sid"],seq,!u,aq[id,"sent"]+size==aq[id,"size"])
 			if(slot==-2){app_partial_sync();continue}
 			if(slot<0)break
-			if(association["idata"])app_schedule_sent(aq[id,"sid"])
+			if(association["idata"]||!aq[id,"sent"])app_schedule_sent(aq[id,"sid"])
+			if(!association["idata"])aq["send-head"]=id
 			if(!aq[id,"sent"]){
 				aq[id,"unordered"]=u;aq[id,"seq"]=seq
 				if(association["idata"])channels[aq[id,"sid"],"mid",u]=(seq+1)%4294967296

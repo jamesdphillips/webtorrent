@@ -33,7 +33,8 @@ BEGIN{
 	for(sid=0;sid<64;sid++)check(sctp_wfq_sent(s,sid),"equal tags drain by stream number")
 	keys=0;for(key in s)keys++
 	check(!s["count"]&&keys==2&&sctp_wfq_pick(s)==-1,"no metadata survives retired heads")
-	check(!sctp_wfq_offer(s,65535,1,1)&&!sctp_wfq_offer(s,0,0,1)&&!sctp_wfq_offer(s,0,1025,1)&&!sctp_wfq_offer(s,0,1,0)&&!sctp_wfq_offer(s,0,1,65536)&&!sctp_wfq_offer(s,0,1.5,1),"invalid bounds")
+	check(!sctp_wfq_offer(s,65535,1,1)&&!sctp_wfq_offer(s,0,0,1)&&!sctp_wfq_offer(s,0,65537,1)&&!sctp_wfq_offer(s,0,1,0)&&!sctp_wfq_offer(s,0,1,65536)&&!sctp_wfq_offer(s,0,1.5,1),"invalid bounds")
+	check(sctp_wfq_offer(s,0,65536,128)&&sctp_wfq_sent(s,0),"whole DATA message cost fits")
 	check(!sctp_wfq_sent(s,-1)&&!sctp_wfq_cancel(s,0)&&!s["count"],"empty commit and cancel preserve state")
 	print "PASS: weighted byte shares, packet lengths, idle return, cancellation, stable selection and bounded state ("checks" checks)"
 }
