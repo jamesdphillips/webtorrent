@@ -1,0 +1,207 @@
+{
+  "recorded_utc": "2026-12-09T18:44:35.095888+00:00",
+  "kind": "owned local Safari experiments; sanitized, no credentials or raw payloads",
+  "runtime_commit_with_identical_implementation": "034df2d",
+  "prototype_base": "13633453ee5570f183c90726ff89455da969fe95",
+  "prototype_change": "browser-pmtu.sh carrier ceiling4096 to2048; now committed byte-identically",
+  "implementation_files": 377,
+  "implementation_manifest_sha256": "8f187944ab54a4bd105b88c55281552cbe8aac1db408c42063f81136060f9216",
+  "manifest": "ref/os-transport/safari-current-files.sha256",
+  "actual_sdk_matches_manifest": true,
+  "owner_approval": "Local Safari and possible LAN mDNS approved2026-12-09; public STUN/TURN disabled",
+  "cases": [
+    {
+      "case": "v4-dash",
+      "shell": "dash",
+      "native_family": 4,
+      "browser_remote_address_matches_native_local": true,
+      "reciprocal_ports_match": true,
+      "browser_local_address_mdns_obfuscated": true,
+      "browser_remote_port": 56590,
+      "browser_local_port": 61032,
+      "browser_generations": [
+        {
+          "generation": 1,
+          "stream": 1,
+          "ordered": true,
+          "opened": true,
+          "closed": true,
+          "received": 1,
+          "verified": true,
+          "sent": 16384,
+          "buffered": 0
+        },
+        {
+          "generation": 2,
+          "stream": 1,
+          "ordered": false,
+          "opened": true,
+          "closed": false,
+          "received": 1,
+          "verified": true,
+          "sent": 16384,
+          "buffered": 0
+        }
+      ],
+      "browser_actual_buffered_bytes": 0,
+      "browser_dtls_before_close": "connected",
+      "browser_pc_final": "closed",
+      "close_initiators": [
+        "browser",
+        "native"
+      ],
+      "native_received": {
+        "packets_crc32c_valid": 158,
+        "duplicate_data_identical": 147,
+        "unique_data_chunks": 72,
+        "received_messages": [
+          {
+            "generation": 1,
+            "stream": 1,
+            "ssn": 1,
+            "ppid": 53,
+            "unordered": false,
+            "bytes": 16384,
+            "sha256": "8136cbfaf1d68a3fea63ff0b8085f6dda051e9e8b607ae164269c0fb1585625f"
+          },
+          {
+            "generation": 2,
+            "stream": 1,
+            "ssn": 1,
+            "ppid": 53,
+            "unordered": false,
+            "bytes": 16384,
+            "sha256": "7ad36a1a84bd33737fdeda1b2906c68d0d5f2dfa62d33e11daea08e3741ec2bb"
+          }
+        ]
+      },
+      "native_sent_pattern_sha256": [
+        "3d3dcfef8fb90e3d02545abc12dda1a4dced34409d365729ce85b8c5fa1ed268",
+        "ddf4420b247716c32509dbf4ea22d18b06a902deae8b5186534902184687eb96"
+      ],
+      "clear_metrics": [
+        {
+          "generation": 1,
+          "open_queued_pending_receive_flight_reset_fields_zero": true,
+          "completed_resets": 1
+        },
+        {
+          "generation": 2,
+          "open_queued_pending_receive_flight_reset_fields_zero": true,
+          "completed_resets": 2
+        }
+      ],
+      "native_sctp_final": "CLOSED",
+      "dtls_final_output_and_T2_drain_completed": true,
+      "pmtu_confirmed_sctp_bytes": 2048,
+      "pmtu_confirmed_ip_bytes": 2113,
+      "owner_exit": 0,
+      "owned_actors_retired": 18,
+      "app_out_sha256": "ffbe260c0b1b6292129e0f9a36c9fb3ca41f87f20f9f549e6229f817457f1aad"
+    },
+    {
+      "case": "v6-system",
+      "shell": "/bin/sh",
+      "native_family": 6,
+      "browser_remote_address_matches_native_local": true,
+      "reciprocal_ports_match": true,
+      "browser_local_address_mdns_obfuscated": false,
+      "browser_remote_port": 50508,
+      "browser_local_port": 52121,
+      "browser_generations": [
+        {
+          "generation": 1,
+          "stream": 1,
+          "ordered": true,
+          "opened": true,
+          "closed": true,
+          "received": 1,
+          "verified": true,
+          "sent": 16384,
+          "buffered": 0
+        },
+        {
+          "generation": 2,
+          "stream": 1,
+          "ordered": false,
+          "opened": true,
+          "closed": false,
+          "received": 1,
+          "verified": true,
+          "sent": 16384,
+          "buffered": 0
+        }
+      ],
+      "browser_actual_buffered_bytes": 0,
+      "browser_dtls_before_close": "connected",
+      "browser_pc_final": "closed",
+      "close_initiators": [
+        "native",
+        "browser"
+      ],
+      "native_received": {
+        "packets_crc32c_valid": 181,
+        "duplicate_data_identical": 309,
+        "unique_data_chunks": 79,
+        "received_messages": [
+          {
+            "generation": 1,
+            "stream": 1,
+            "ssn": 1,
+            "ppid": 53,
+            "unordered": false,
+            "bytes": 16384,
+            "sha256": "8136cbfaf1d68a3fea63ff0b8085f6dda051e9e8b607ae164269c0fb1585625f"
+          },
+          {
+            "generation": 2,
+            "stream": 1,
+            "ssn": 1,
+            "ppid": 53,
+            "unordered": false,
+            "bytes": 16384,
+            "sha256": "7ad36a1a84bd33737fdeda1b2906c68d0d5f2dfa62d33e11daea08e3741ec2bb"
+          }
+        ]
+      },
+      "native_sent_pattern_sha256": [
+        "3d3dcfef8fb90e3d02545abc12dda1a4dced34409d365729ce85b8c5fa1ed268",
+        "ddf4420b247716c32509dbf4ea22d18b06a902deae8b5186534902184687eb96"
+      ],
+      "clear_metrics": [
+        {
+          "generation": 1,
+          "open_queued_pending_receive_flight_reset_fields_zero": true,
+          "completed_resets": 1
+        },
+        {
+          "generation": 2,
+          "open_queued_pending_receive_flight_reset_fields_zero": true,
+          "completed_resets": 2
+        }
+      ],
+      "native_sctp_final": "CLOSED",
+      "dtls_final_output_and_T2_drain_completed": true,
+      "pmtu_confirmed_sctp_bytes": 2048,
+      "pmtu_confirmed_ip_bytes": 2133,
+      "owner_exit": 0,
+      "owned_actors_retired": 18,
+      "app_out_sha256": "cdbf99d0489f6be7ede9b03142c7b449362a90cc8fc51f0c976e44a1f2e4c3e9"
+    }
+  ],
+  "observed_prior_failure": {
+    "source_commit": "1363345",
+    "last_sctp_probe_bytes": 2216,
+    "browser_ice": "connected",
+    "browser_dtls": "failed",
+    "native_unique_user_bytes_before_failure": 13604,
+    "observation": "API state observed during original controlled run; last-probe and received bytes retained privately",
+    "installed_source_identity": "unknown; pinned WebKit source provides a matching truncation failure mechanism, not binary identity"
+  },
+  "limits": [
+    "Local-host UDP only; no independent NAT, public TURN, ICE-TCP browser or tracker/CLI-discovery proof.",
+    "Gen2 was configured unordered and DCEP mode1 verified, but its immediate first browser DATA was ordered; delayed post-ACK unordered-wire check is separate.",
+    "Browser receive verification checks the entire independent pattern; native received payloads also independently reassembled from CRC-valid stored SCTP records."
+  ],
+  "delayed_unordered_wire_evidence": "ref/os-transport/safari-unordered-wire-proof.json"
+}

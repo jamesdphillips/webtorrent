@@ -1,0 +1,112 @@
+{
+  "source_head": "034df2d623eb9d6fb79777562d0839d88236dabc",
+  "implementation_manifest_sha256": "69b8d24613727cc40796f89caf9230059eb93810d3f99169fc79d6617e3bf64e",
+  "case": "v4-dash",
+  "packets_crc32c_valid": 107,
+  "duplicate_DATA_identical": 7,
+  "unique_DATA_chunks": 53,
+  "readiness_markers": 1,
+  "sctp_chunk_types": {
+    "1": 1,
+    "2": 1,
+    "10": 1,
+    "11": 1,
+    "0": 60,
+    "5": 8,
+    "3": 32,
+    "130": 4,
+    "4": 3,
+    "8": 1
+  },
+  "dcep_opens": [
+    {
+      "generation": 1,
+      "stream": 1,
+      "label": "reset-1",
+      "unordered_requested": false,
+      "reliable": true
+    },
+    {
+      "generation": 2,
+      "stream": 1,
+      "label": "reset-2",
+      "unordered_requested": true,
+      "reliable": true
+    }
+  ],
+  "browser_to_native_messages": [
+    {
+      "generation": 1,
+      "stream": 1,
+      "ssn": 1,
+      "unordered": false,
+      "fragment_count": 19,
+      "after_second_send_boundary": false,
+      "bytes": 16384,
+      "sha256": "8136cbfaf1d68a3fea63ff0b8085f6dda051e9e8b607ae164269c0fb1585625f"
+    },
+    {
+      "generation": 2,
+      "stream": 1,
+      "ssn": 1,
+      "unordered": false,
+      "fragment_count": 16,
+      "after_second_send_boundary": false,
+      "bytes": 16384,
+      "sha256": "7ad36a1a84bd33737fdeda1b2906c68d0d5f2dfa62d33e11daea08e3741ec2bb"
+    },
+    {
+      "generation": 2,
+      "stream": 1,
+      "ssn": 0,
+      "unordered": true,
+      "fragment_count": 16,
+      "after_second_send_boundary": true,
+      "bytes": 16384,
+      "sha256": "7ad36a1a84bd33737fdeda1b2906c68d0d5f2dfa62d33e11daea08e3741ec2bb"
+    }
+  ],
+  "native_to_browser": {
+    "generations": 2,
+    "bytes_each": 16384,
+    "independent_pattern_verified": true
+  },
+  "extra_send": {
+    "after_initial_generation2_duplex": true,
+    "native_queued_retained_flight_before": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "browser_buffered_before": 0,
+    "wire_unordered_all_fragments": true
+  },
+  "reset": {
+    "same_stream": 1,
+    "completed": 2,
+    "pending": [
+      0,
+      0,
+      0
+    ]
+  },
+  "shutdown": {
+    "native_state": "CLOSED",
+    "dtls_drained": true,
+    "owner_exit": 0,
+    "wrapper_exit": 0,
+    "retired_recorded_actors": 23,
+    "browser_peer_closed": true,
+    "post_owner_stop_browser_ice_failure_observed": true
+  },
+  "scope": {
+    "host_udp": true,
+    "IPv4": true,
+    "public_STUN_TURN": false,
+    "second_unordered_browser_message": true,
+    "NAT_or_remote_TURN": false
+  },
+  "private_capture_sha256": "5923b01d4672d230dd93ab7043406df5fb3a4ab3d92c08855ba499bb333b80a0"
+}

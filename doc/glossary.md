@@ -203,3 +203,7 @@ Selective acknowledgment: an [SCTP](#sctp) report of contiguous received data an
 ## Forward TSN
 
 An [SCTP](#sctp) message telling a receiver to skip abandoned data. I-FORWARD-TSN adds [interleaved message identifiers](#message-interleaving). See [RFC 3758](../ref/os-transport/rfc3758.txt) and [RFC 8260](../ref/os-transport/rfc8260.txt).
+
+## mDNS
+
+Multicast DNS: local name lookup using queries on the local network. The saved [ICE candidate draft](../ref/os-transport/draft-ietf-mmusic-mdns-ice-candidates-03.txt) describes using temporary names to hide host addresses; it is expired work in progress, not an RFC.
