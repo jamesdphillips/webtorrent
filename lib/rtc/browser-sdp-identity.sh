@@ -32,8 +32,7 @@ browser_identity_start() {
  if [ -d "$restart_stage/identity" ];then
   for identity_file in key.pem cert.pem tls-id;do cp "$restart_stage/identity/$identity_file" "$root/$identity_file"||return 1;done
  fi
- cp "$restart_stage/remote.sdp" "$root/remote-current.next"&&mv "$root/remote-current.next" "$root/remote-current.sdp"||return 1
- remote_sdp=$root/remote-current.sdp
+ browser_remote_commit||return 1
  read -r ignored CHANNEL_DTLS_CLIENT <"$restart_stage/identity-plan"||return 1
  DTLS_SETUP=active;[ "$CHANNEL_DTLS_CLIENT" != no ]||DTLS_SETUP=passive
  browser_dtls_replace||return 1

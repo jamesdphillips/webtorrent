@@ -31,7 +31,7 @@ function channel_emit(b,n,    i,size,file,line){
 		if(!channel_begin())exit 1
 	}else if($1=="packet"){
 		if(!started||NF!=3||length($3)%2||length($3)>131070||$3!~/^[0-9a-f]+$/)exit 1
-		for(i in packet)delete packet[i]
+		array_clear(packet)
 		n=length($3)/2
 		for(i=1;i<=n;i++)packet[i]=hex_byte($3,i*2-1)
 		frames++

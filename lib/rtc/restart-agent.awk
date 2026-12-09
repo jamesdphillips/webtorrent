@@ -16,10 +16,10 @@ $1=="restart"{
 		previous["priority"]=old_priority;previous["clock"]=$2
 		previous["live"]=(cs["generation"]==old_generation&&cs["state"]=="active")
 	}
-	for(key in c)delete c[key]
-	for(key in owned)delete owned[key]
-	for(key in accepted)delete accepted[key]
-	for(key in confirmed)delete confirmed[key]
+	array_clear(c)
+	array_clear(owned)
+	array_clear(accepted)
+	array_clear(confirmed)
 	triggered=0;conflicts=0;policy_role="";policy_tie=""
 	remote_ufrag=$5;restart_pending=1
 	answer("RESTARTED " s["generation"] " " s["role"]);next
@@ -27,7 +27,7 @@ $1=="restart"{
 $1=="restart-commit"{
 	id=s["selected",1,1]
 	if(NF!=2||!restart_pending||!id||s["state"]!="Completed"||$2<s["clock"]||(previous["live"]&&cs["generation"]!=s["generation"])){answer("INVALID");next}
-	for(key in association_paths)delete association_paths[key]
+	array_clear(association_paths)
 	previous["live"]=0;restart_pending=0;answer("COMMITTED " s["generation"]);next
 }
 $1=="generation"{answer("GENERATION " s["generation"] " " restart_pending+0 " " previous["live"]+0);next}

@@ -8,7 +8,7 @@ $1=="tcp-ready"{
 }
 $1=="tcp-lost"{
 	connection=ice_tcp_id($3)
-	for(key in lost_accept)delete lost_accept[key]
+	array_clear(lost_accept)
 	for(key in accepted)if("x"p[accepted[key],"connection"]=="x"connection)lost_accept[key]=1
 	if(NF==3&&ice_tcp_lost(s,p,q,t,k,connection,$2,cs,ct)){
 		# A dead socket cannot retain the single live nomination for a component.

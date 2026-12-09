@@ -27,3 +27,7 @@ browser_remote_wait() {
 	[ "$mid" = "$local_mid" ]||return 1
 	: >"$root/answer-ready"
 }
+browser_remote_commit() {
+	cp "$restart_stage/remote.sdp" "$root/remote-current.next"&&mv "$root/remote-current.next" "$root/remote-current.sdp"||return 1
+	remote_sdp=$root/remote-current.sdp
+}

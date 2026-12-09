@@ -1,6 +1,6 @@
 # SHA256 precedes SHA1; only integrity and the final fingerprint survive after a MAC.
 function turn_layout(b,n,a,    i,at,type,len,mac,sha1){
-	for(i in a)delete a[i]
+	array_clear(a)
 	if(n<20||n>65552||n%4)return 0
 	for(i=1;i<=n;i++)if(!(i in b)||b[i]<0||b[i]>255||b[i]!=int(b[i]))return 0
 	if(b[1]>=64||be_get(b,3,2)!=n-20||be_get(b,5,4)!=554869826)return 0

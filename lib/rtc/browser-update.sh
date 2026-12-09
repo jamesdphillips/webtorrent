@@ -16,7 +16,7 @@ browser_update_tick() {
  peer_limit_code=0;browser_peer_settings||peer_limit_code=$?
  case $peer_limit_code in 0) ;;2) return 0;;*) return 1;;esac
  [ "$restart_state" != update-answer ]||browser_update_describe answer||return 1
- cp "$restart_stage/remote.sdp" "$root/remote-current.next"&&mv "$root/remote-current.next" "$root/remote-current.sdp"||return 1
+ browser_remote_commit||return 1
  rm -f "$root/association-transition" "$root/identity-transition"
  restart_state=idle
  printf '%s\n' "$restart_serial" >"$root/restart.done"

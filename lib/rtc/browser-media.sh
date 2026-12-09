@@ -12,11 +12,6 @@ browser_media_describe() {
   printf 'm=application 0 %s %s\na=mid:%s\n' "$media_proto" "$media_format" "$media_mid"
  } >"$media_target"
 }
-browser_media_publish() {
- cp "$root/media-local.sdp" "$root/restart.out.next"&&mv "$root/restart.out.next" "$root/restart.out.sdp"||return 1
- printf '%s %s\n' "$restart_serial" "$1" >"$root/restart.out.meta"||return 1
- printf '%s\n' "$restart_serial" >"$root/restart.out.ready"
-}
 browser_media_close() {
  printf '%s\n' "$restart_serial" >"$root/media-rejected"
  rm -f "$root/media-pending"
@@ -46,7 +41,7 @@ browser_media_poll() {
   rm "$root/restart.request";restart_serial=$media_serial
   restart_state=await-media-answer;restart_limit=$(($(transport_now "$udp_binary")+50000))
   : >"$root/media-pending"
-  browser_media_publish offer;return
+  browser_restart_publish offer "$root/media-local.sdp";return
  fi
  case $media_kind in
  remote-offer) [ "$media_serial" -gt "$restart_serial" ]||return 2;;
@@ -62,7 +57,7 @@ browser_media_poll() {
  fi
  rm "$root/restart.request";restart_serial=$media_serial
  if [ "$media_kind" = remote-offer ];then
-  browser_media_describe "$root/restart.in.sdp" "$root/media-local.sdp"&&browser_media_publish answer||return 1
+  browser_media_describe "$root/restart.in.sdp" "$root/media-local.sdp"&&browser_restart_publish answer "$root/media-local.sdp"||return 1
  fi
  : >"$root/media-negotiated";browser_media_close
  printf '%s\n' "$restart_serial" >"$root/restart.done"

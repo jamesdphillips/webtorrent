@@ -37,8 +37,7 @@ browser_restart_apply() {
 	ice_event restart "$(transport_now "$udp_binary")" "$next_own_ufrag" "$next_own_password" "$next_remote_ufrag" "$next_lite"||return 1
 	[ "$event" = RESTARTED ]||return 1
 	own_ufrag=$next_own_ufrag;own_password=$next_own_password;remote_ufrag=$next_remote_ufrag;password=$next_password
-	cp "$restart_stage/remote.sdp" "$root/remote-current.next"&&mv "$root/remote-current.next" "$root/remote-current.sdp"||return 1
-	remote_sdp=$root/remote-current.sdp
+	browser_remote_commit||return 1
 	cp "$restart_stage/ice-lite" "$root/ice-lite"&&cp "$restart_stage/ufrag" "$root/ufrag"&&cp "$restart_stage/password" "$root/password"||return 1
 	rm -f "$root/nominations/"*;: >"$root/nominations/index"
 	nomination_done=no;nomination_serial=0;nomination_due=0
@@ -48,7 +47,7 @@ browser_restart_apply() {
 . "$ICE_ROOT/browser-restart-commit.sh"
 
 browser_restart_publish() {
-	cp "$restart_stage/local.sdp" "$root/restart.out.next"&&mv "$root/restart.out.next" "$root/restart.out.sdp"||return 1
+	cp "${2-$restart_stage/local.sdp}" "$root/restart.out.next"&&mv "$root/restart.out.next" "$root/restart.out.sdp"||return 1
 	printf '%s %s\n' "$restart_serial" "$1" >"$root/restart.out.meta"||return 1
 	printf '%s\n' "$restart_serial" >"$root/restart.out.ready"
 }

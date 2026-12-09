@@ -19,7 +19,7 @@ function agent_incoming(now,source,base,hex,tcp,connection,    owned_key,code,ro
 			}
 			if(!code&&request["nominate"]&&nomination_policy=="single"){
 				if(policy_role!=s["role"]||policy_tie!=s["tie"]){
-					for(key in accepted)delete accepted[key]
+					array_clear(accepted)
 					policy_role=s["role"];policy_tie=s["tie"]
 				}
 				key=s["generation"] SUBSEP p[id,"list"] SUBSEP p[id,"component"]
@@ -42,7 +42,7 @@ function agent_incoming(now,source,base,hex,tcp,connection,    owned_key,code,ro
 	answer("REPLY " code " " bytes_hex(response,1,count));return
 }
 function agent_packet(hex,    i,key){
-	for(key in packet)delete packet[key]
+	array_clear(packet)
 	n=length(hex)/2
 	if(n<20||n>65552||n!=int(n)||hex!~/^[0-9a-f]+$/)return 0
 	for(i=1;i<=n;i++)packet[i]=hex_byte(hex,i*2-1)

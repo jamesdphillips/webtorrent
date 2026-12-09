@@ -19,7 +19,7 @@ $1=="consent-start"{
 		if(!ice_consent_begin(cs,ct,p[id,"base"],p[id,"remote"],confirmed[key],$2,$3,s["generation"],p[id,"connection"],k)){answer("INVALID");next}
 	}
 	if(restart_pending&&cs["generation"]==s["generation"]&&cs["state"]=="active"){
-		for(key in association_paths)delete association_paths[key]
+		array_clear(association_paths)
 		previous["live"]=0;restart_pending=0
 	}
 	consent_current($2);answer(consent_report());next
