@@ -33,6 +33,7 @@ original_path=$PATH
 . "$profile_tests/common.sh"
 . "$profile_tests/consumer.sh"
 . "$profile_tests/package.sh"
+. "$profile_tests/wss.sh"
 rm "$profiles_root/shims/xcrun"
 . "$profile_tests/config.sh"
 . "$profile_tests/quota.sh"

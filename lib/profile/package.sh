@@ -40,7 +40,7 @@ profile_make() (
  ln -s "$LIB_DIR/../../shcc-cli" "$stage/shcc-cli"||exit 1
  LIB_DIR=$tree/lib
  for target in datagram transport;do
-  [ "$target" != transport ]||[ -d "$LIB_DIR/rtc" ]||continue
+  [ "$target" != transport ]||[ -d "$LIB_DIR/rtc" ]||[ -d "$LIB_DIR/ws" ]||continue
   . "$LIB_DIR/native/build-$target.sh"
   "build_$target" "$tree/data/native/$target"||exit 1
  done

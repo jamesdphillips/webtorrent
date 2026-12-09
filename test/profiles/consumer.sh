@@ -13,9 +13,9 @@ profile_consumer() (
  "$profiles_root/$tag-$profile-udp" >"$profiles_root/clock"
  [ "$(wc -c <"$profiles_root/clock")" -eq 8 ]
  targets=datagram
- if [ "$profile" = full ];then
-  . "$LIB_DIR/native/build-transport.sh"
-  build_transport "$profiles_root/$tag-$profile-tls"
+ if [ -d "$LIB_DIR/ws" ];then
+  . "$LIB_DIR/ws/live-session.sh"
+  wss_build "$profiles_root/$tag-$profile-tls"
   "$profiles_root/$tag-$profile-tls" >"$profiles_root/clock"
   [ "$(wc -c <"$profiles_root/clock")" -eq 8 ]
   targets="$targets transport"
