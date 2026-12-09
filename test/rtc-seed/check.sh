@@ -75,5 +75,8 @@ kill -TERM "$seeder";seed_result=0;wait "$seeder"||seed_result=$?;seeder=
 case $seed_result in 0|143) ;;*) exit 1;;esac
 wait "$tracker";tracker=
 [ -f "$base/tracker/complete" ]
+for role in "$base/tracker/"*/;do
+ [ -f "$role/stopped" ]&&[ -f "$role/closed" ]
+done
 printf 'PASS: one CLI WebRTC seed serves %s verified40000-byte downloads and exact upload sum\n' "$RTC_SEED_CLIENTS"
 [ "$RTC_SEED_CLIENTS" != 2 ]||printf 'PASS: two WebRTC seed workers overlap for the same seed snapshot\n'

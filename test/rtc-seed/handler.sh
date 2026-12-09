@@ -15,11 +15,11 @@ ws_send_file "$root/update.json"
 "$peer_shell" "$RTC_SEED_TEST_DIR/send.sh" "$root" "$hub" "$role" &writer=$!
 while :;do
  if ! "$peer_shell" "$RTC_SEED_TEST_DIR/frame.sh" "$root" >"$root/message.next";then
-  [ "$role" = seed ]&&rtc_downloads_closed||exit 1
-  : >"$root/disconnected";break
+  printf 'FAIL: tracker EOF before stopped/Close1000\n' >&2;exit 1
  fi
  mv "$root/message.next" "$root/message.json"
  if jq -e '.control=="close" and .code==1000' "$root/message.json" >/dev/null;then
+  [ -f "$root/stopped" ]
   : >"$root/closed";printf '\210\002\003\350';break
  fi
  if jq -e '.event=="stopped"' "$root/message.json" >/dev/null;then : >"$root/stopped";continue;fi
