@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-09",
+  "runtime": "371b298d68af244df4ed2fac34e20943ccc60217",
+  "diagnostic_source_sha256": "4e46dc4e373e3051c4e939189d7334490e6cd55fade2ce94f1fc8004826e5e4f",
+  "resolution_observation": {
+    "resolved_records": 2,
+    "resolved_ipv4": 2,
+    "resolved_ipv6": 0,
+    "local_udp_family": 6,
+    "selected_local_family": 6,
+    "selected_remote_family": 6,
+    "first_observed_remote_ready_ms": 18978,
+    "first_observed_awaiting_remote_ms": 18978,
+    "interpretation": "Despite only wrong-family signaled resolutions, controlling native ICE awaited an authenticated IPv6 peer-reflexive candidate and completed metadata transfer. The new guard allows this; DNS remains synchronous."
+  },
+  "old_failure_observation": {
+    "runtime": "c5c6046ffdbbb84ccbbcbd854bb880f3588a43a8",
+    "samples_ms": [
+      10406,
+      12458
+    ],
+    "resolver_live_first_sample": true,
+    "remote_ready": false,
+    "stun_queued_samples": [
+      [
+        13,
+        13
+      ],
+      [
+        16,
+        15
+      ]
+    ],
+    "authenticated_audit_requests": 0,
+    "limits": "Owner vanished before the next sample; exact terminal branch/final DNS result were not captured. STUN-lane queue counts do not independently authenticate packets."
+  },
+  "phase1_native_close": {
+    "owner_status": 0,
+    "owner_phase": "transport-drain",
+    "sctp_state": "CLOSED",
+    "active_channels": 0,
+    "negotiated_reset": 1,
+    "closed_channels": 1,
+    "pending_reset_fields": [
+      0,
+      0,
+      0
+    ],
+    "held_and_queued_fields": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dtls_drained": true,
+    "owner_status_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "owner_phase_sha256": "304201101d72fdba94ba0c6c316007a40768f4ad18dfdc087ad96edd3289eaf7",
+    "channel_stats_sha256": "f3b28342b7533913c8b2167a918bf1022e4643f72ee66639326dac7539a644ac",
+    "app_metrics_sha256": "d6f26128642094a47e2fdbec403f3835d383c1e9a286dcf5a7ffbfb2e527fcbf"
+  },
+  "kind": "Authored filtered read-only observations of actual Safari CLI fixture",
+  "limits": "Times are approximate one-second observer samples. Old terminal branch was not captured; queue ingress is not independent authentication proof. No asynchronous resolution or public NAT/TURN claim. Addresses, mDNS names, SDP, credentials and packets remain private."
+}

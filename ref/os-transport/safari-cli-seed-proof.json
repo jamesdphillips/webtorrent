@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-09",
+  "kind": "authored owned-local execution evidence",
+  "runtime": "517cd6d144b0b3d9b824eea2e958b4beda65a0a6",
+  "source_files": 381,
+  "source_manifest_sha256": "06ebde0b48023068fe3e9f332ad9e0442f2355ade8f93d1c15cc670e07341488",
+  "source_manifest": "ref/os-transport/safari-cli-seed-inputs.sha256",
+  "fixture_files": 26,
+  "fixture_manifest_sha256": "1f46b481df51c636320cdd22ee2912e28bfe1a1a8640d0ef06fe0fd438192666",
+  "fixture_manifest": "ref/os-transport/safari-cli-seed-files.sha256",
+  "fixture_root": "/private/tmp/webtorrent-safari-leecher.DT3zrImq",
+  "source_note": "Original SDK and copied runtime hashes matched before each case and afterward. Preparation recorded pending manual test/doc files, outside lib/src/bin/script/data. Those runtime inputs did not change during either case. No production bindings/libraries were copied from a different tree.",
+  "compiler": {
+    "snapshot": "/private/tmp/webtorrent-shcc-snapshot.sNIBxepG",
+    "origin_revision": "c97fc2e015cc2df6fbca39ce80038ce68938a678",
+    "origin_had_local_changes": true,
+    "before_copied_after_manifest_sha256": "ac8639ce31e78e04d55dea4ab3c563d6366195cef39424d2fed77694d37e5816",
+    "note": "Existing owner compiler snapshot, not a clean upstream-source claim; the fixture sibling alias resolves this fixed snapshot."
+  },
+  "browser": "Safari27.2 AppleWebKit605.1.15 on macOS; file page secure context true",
+  "payload": {
+    "bytes": 40000,
+    "pattern": "byte i modulo256",
+    "sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+    "info_bytes": 20129,
+    "info_sha1": "1e0f3ea89b75bd9b1ea2ee3cfae9ddac0780bd63",
+    "info_sha256": "6a3388c201d4d374412d25f780590386141da68901ff50e144c44bb82932ba5b"
+  },
+  "method": "Actual bin/webtorrent seed validates its owned torrent/payload and announces to an owned loopback WebSocket tracker. Independent browser-only fixture starts with hash-only magnet, sends a BEP3 handshake, learns two BEP9 metadata blocks through BEP10 mapping, verifies exact info SHA1 with WebCrypto, then requests three blocks and verifies both piece hashes plus the complete deterministic payload. It sends HAVE and real dc.close(). PC stays alive until actual native owner0, CLOSED/reset-drained state and record/actor retirement; only then is pc.close() called.",
+  "tracker_stop": "After native completion and40000 uploaded bytes, harness sends TERM only to its owned CLI. Both cases exit143 as permitted and send stopped(uploaded40000), then Close1000; server replies1000 and handler exits0. EOF is a strict failure. Each wrapper exits0 and original/static input hashes pass.",
+  "retention": "Existing app-lock is acquired only after seed-attached/initial lock release. It delays record deletion, changes no packets/gather, and is released on every observer exit. Actual contact deletion and25 recorded actor retirements are mandatory.",
+  "cases": "ref/os-transport/safari-cli-seed-cases.json",
+  "failures_and_limits": "ref/os-transport/safari-cli-seed-failures.json",
+  "scope": "Both IPv4/dash and IPv6/system-shell actual CLI seed to independent Safari transfers. Public ICE servers empty; DHT disabled; local Safari/LAN mDNS owner-approved. No public STUN/TURN, NAT, prebuilt archive, background-browser reliability, final suite or merge claim. Raw SDP, addresses, credentials, packet bodies and payload remain private."
+}

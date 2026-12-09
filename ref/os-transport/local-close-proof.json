@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-09",
+  "kind": "authored local execution evidence; no upstream implementation",
+  "runtime_base": "2894909dd5ad6e3cdde99701c4edf97d3470fee5",
+  "runtime_promotion": "b8eff2bea81e2ee8a2fdfede0576e2b10ed942b2",
+  "runtime_change": {
+    "path": "lib/rtc/channel-stream-close.sh",
+    "sha256": "dc5f48e5910b643ccb013c43a0c9d77fe1d992bd32b72a9a2b33ab7b1c211487",
+    "source_increase_bytes": 297,
+    "behavior": "Drain accepted outbound bytes; request local stream reset when a channel exists and reset is negotiated; wait for the CLOSE notice to drain behind held inbound output; then shut down the association. No-channel and reset-unsupported release use association shutdown. A rejected reset command fails closed."
+  },
+  "input_manifest": {
+    "path": "ref/os-transport/local-close-inputs.sha256",
+    "files": 384,
+    "scope": "Retained prototype lib/src/bin/script regular files and seven direct test inputs; captured after the final gate. All lib files were independently compared with runtime_base afterward: only channel-stream-close.sh differs. This is not a pre-gate full-environment manifest or a claim that every source file matches runtime_base.",
+    "prototype": "/private/tmp/webtorrent-local-reset-prototype.ls3wti3y/project"
+  },
+  "before": {
+    "session": 28505,
+    "case_exit": 1,
+    "runtime": "Unchanged old channel-stream-close.sh; new local-release regression",
+    "log": "ref/os-transport/local-close-before.log",
+    "log_sha256": "8c309aa028162c2c3ce36618fee7c2146a1a178d36622c21af6a365a8c3ffa66",
+    "failure": "association closed before peer CLOSE notice",
+    "retained_case": "/tmp/webtorrent-stream-reset.6VhwZSiW"
+  },
+  "final_gate": {
+    "session": 71478,
+    "terminal_exit": 0,
+    "cases": 20,
+    "log": "ref/os-transport/local-close-matrix.log",
+    "log_sha256": "c8bf3e8c64eae25646b31859f011f8944898dfb1a2c260cd26b31d78104322c1",
+    "shells": ["dash", "/bin/sh"],
+    "interleaving": ["yes", "no"],
+    "reset_default_modes": ["local", "empty", "reset", "association"],
+    "reset_unsupported_modes": ["local"],
+    "reproduce": "dash test/rtc-stream-close.sh",
+    "execution_note": "Final gate used an external equivalent loop with KEEP_WORK=yes and CASE labels. The focused wrapper and all.sh registration were assembled after the gate; they select the same 20 invocations and were not themselves re-executed by this child.",
+    "local_assertions": ["4096 bytes in each direction match exact binary input", "peer CLOSE before association shutdown when reset negotiated", "held inbound output delays consuming CLOSE and association shutdown", "all transmit and reset queues drain", "both associations CLOSED", "adapter status 0 shutdown", "application EOF observed", "owned actors retired"],
+    "empty_assertions": ["release before channel OPEN", "no rejected stream reset", "association closes", "no received bytes", "adapter and owners succeed", "owned actors retired"],
+    "fallback_assertion": "With CHANNEL_STREAM_RESET=no, duplex output drains before association-only shutdown.",
+    "reader_status_caveat": "Darwin /bin/sh skips a background function EXIT trap on normal return; a diagnostic stream-input.status is optional and must be zero if present. Mandatory EOF, successful adapter supervision and actor-retirement checks remain. Runtime input-status logic was not changed."
+  },
+  "intermediate_failures": [
+    {"session": 28505, "cause": "Prototype AWK print lacked parentheses, redirected to a private file named 0, and waited until the unchanged 180-second guard. Corrected before final gate; file removed only after owned actors retired."},
+    {"session": 4706, "cause": "Dash ten cases passed; system-shell local case failed only because the test required the optional input EXIT diagnostic. Isolated shell semantics established the trap difference. Test assertion corrected before final gate; production IO unchanged."}
+  ],
+  "scope_limits": ["Framed SCTP pair and stream adapter with native monotonic clock; no DTLS/browser/network transfer is established by this matrix", "No current Safari CLI composition, NAT, public STUN/TURN, full-suite or merge completion claim", "No raw payload, SDP, ICE credentials, addresses or cookies are published"]
+}

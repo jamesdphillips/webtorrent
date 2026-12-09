@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-09",
+  "kind": "Authored local regression evidence; filtered, not upstream implementation code",
+  "baseline": "c5c6046ffdbbb84ccbbcbd854bb880f3588a43a8",
+  "runtime": "371b298d68af244df4ed2fac34e20943ccc60217",
+  "change": "Either ICE role may await an authenticated UDP peer when signaled candidates cannot form a pair. Removed the passive-TCP policy restriction; all credential, local-ownership, generation and resource bounds remain.",
+  "normative_basis": "Saved RFC8445 sections7.3,7.3.1.3-4 permit peer-reflexive learning and triggered checks in either role. Section7.2.5.1 requires failure on asymmetric response endpoints.",
+  "source_saving_bytes": 147,
+  "inputs": {
+    "manifest": "ice-await-inputs.sha256",
+    "manifest_sha256": "a4cb634c0a82a238b003a63d3246588237f59cee52afad1348333c050f84b38e",
+    "files": 7,
+    "all_match_committed_runtime": true,
+    "guard_before_sha256": "81dfa375cb98b2182a55ecd7a30bb2ce9c7421e3265961341f213788b018e652",
+    "guard_after_sha256": "e4c35669185a28729f202e62ed6c65ec6672da58ef348f1e63b39790a2fa09dd"
+  },
+  "old_counterexamples": {
+    "native_ipv4_dash_empty": {
+      "exit": 1,
+      "log_sha256": "c4ec7c598d66dae7b66d62cb9e0902d4499a735f131df05b5a3233072385e87e"
+    },
+    "native_ipv6_system_wrong_family": {
+      "case_exit": 1,
+      "counterexample_wrapper_exit": 0,
+      "log_sha256": "3947653592ca0a3c0ab0beb1607083db12db8ac494b345f9bc97a3253ae0557b"
+    },
+    "failure": "either role awaits an authenticated UDP peer: INVALID != WAITING",
+    "scope": "Real owned loopback sockets opened; failure occurs at the original controlling await guard, before any learned peer is accepted."
+  },
+  "final_gate": {
+    "session": 83993,
+    "exit": 0,
+    "log_sha256": "8501073316284bf00480b872808ac9feb9a27d9a1014b50aa44fe9c2e9f07101",
+    "positive_native_cases": 16,
+    "wrong_source_native_cases": 8,
+    "shells": [
+      "dash",
+      "/bin/sh"
+    ],
+    "families": [
+      4,
+      6
+    ],
+    "roles": [
+      "controlling",
+      "controlled"
+    ],
+    "candidate_profiles": [
+      "empty",
+      "wrong-family"
+    ],
+    "positive_contract": [
+      "Wrong HMAC emits no authenticated packet and creates no prflx candidate",
+      "Authenticated input on an unowned local endpoint is ignored",
+      "Native socket source endpoints are checked byte-exactly",
+      "Exactly one prflx is learned; selection remains pending before triggered validation",
+      "Paced, bound checks and controlling nomination select the real endpoints; both agents reach Completed"
+    ],
+    "negative_contract": "A valid-HMAC response replayed through the wrong real socket terminally fails the check and creates no valid path.",
+    "existing_tcp_model_checks_per_shell": [
+      46,
+      26,
+      96,
+      16,
+      33,
+      159,
+      149,
+      268
+    ]
+  },
+  "fixture_corrections": [
+    "Initial fixture omitted BASE_CONTROL_PRIORITY=yes and expected a nonexistent STUN priority queue.",
+    "Initial helper reused caller source/destination variables; wire-specific variable names corrected the fixture.",
+    "First wrapper lacked fail-fast behavior: its terminal0 is excluded as validation.",
+    "Wrong-source assertion initially expected ignored0; RFC-correct terminal-1 is asserted in isolated negative cases. Only final83993 proves the expanded matrix."
+  ],
+  "limits": "Local native transport plus shared production ICE models, not independent browser or NAT/TURN proof. No SDK edits were made by the prototype agent; raw runtime artifacts stay private."
+}

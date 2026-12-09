@@ -1,0 +1,144 @@
+[
+  {
+    "case": "v4-dash",
+    "rpcSamples": 20,
+    "maxSampleGapMs": 10572,
+    "spanMs": 73190,
+    "firstObservedMs": {
+      "opened": 22407,
+      "metadataVerified": 40108,
+      "payloadVerified": 58297,
+      "closed": 58297,
+      "nativeComplete": 73190
+    },
+    "nativeFamilies": [
+      4,
+      4
+    ],
+    "matchingNominatedSamples": 9,
+    "finalSummary": {
+      "secure": true,
+      "authorized": true,
+      "error": null,
+      "hash": "1e0f3ea89b75bd9b1ea2ee3cfae9ddac0780bd63",
+      "ice": "connected",
+      "connection": "connected",
+      "sctp": "connected",
+      "offerReady": true,
+      "opened": true,
+      "closed": true,
+      "header": true,
+      "metadataParts": [
+        0,
+        1
+      ],
+      "metadataBytes": 20129,
+      "metadataVerified": true,
+      "blocks": [
+        "0:0:16384",
+        "0:16384:16384",
+        "1:0:7232"
+      ],
+      "pieces": [
+        0,
+        1
+      ],
+      "received": 40000,
+      "payloadVerified": true,
+      "closeRequested": true,
+      "buffered": 0
+    },
+    "session": 94755,
+    "wrapperExit": 0,
+    "cliExit": 143,
+    "trackerHandlerExit": 0,
+    "trackerStoppedUploaded": 40000,
+    "trackerCloseCode": 1000,
+    "nativeOwnerExit": 0,
+    "nativePhase": "transport-drain",
+    "nativeSctp": "CLOSED",
+    "reset": 1,
+    "closedChannels": 1,
+    "activeChannels": 0,
+    "pendingReset": [
+      0,
+      0,
+      0
+    ],
+    "recordedNativeActorsRetired": 25,
+    "postOpenMaxSampleGapMs": 6267,
+    "pcClosedAfterNativeComplete": true,
+    "ownedTabClosed": true
+  },
+  {
+    "case": "v6-system",
+    "rpcSamples": 23,
+    "maxSampleGapMs": 9029,
+    "spanMs": 67857,
+    "firstObservedMs": {
+      "opened": 19964,
+      "metadataVerified": 36871,
+      "payloadVerified": 51812,
+      "closed": 57159,
+      "nativeComplete": 67857
+    },
+    "nativeFamilies": [
+      6,
+      6
+    ],
+    "matchingNominatedSamples": 14,
+    "finalSummary": {
+      "secure": true,
+      "authorized": true,
+      "error": null,
+      "hash": "1e0f3ea89b75bd9b1ea2ee3cfae9ddac0780bd63",
+      "ice": "connected",
+      "connection": "connected",
+      "sctp": "connected",
+      "offerReady": true,
+      "opened": true,
+      "closed": true,
+      "header": true,
+      "metadataParts": [
+        0,
+        1
+      ],
+      "metadataBytes": 20129,
+      "metadataVerified": true,
+      "blocks": [
+        "0:0:16384",
+        "0:16384:16384",
+        "1:0:7232"
+      ],
+      "pieces": [
+        0,
+        1
+      ],
+      "received": 40000,
+      "payloadVerified": true,
+      "closeRequested": true,
+      "buffered": 0
+    },
+    "session": 51312,
+    "wrapperExit": 0,
+    "cliExit": 143,
+    "trackerHandlerExit": 0,
+    "trackerStoppedUploaded": 40000,
+    "trackerCloseCode": 1000,
+    "nativeOwnerExit": 0,
+    "nativePhase": "transport-drain",
+    "nativeSctp": "CLOSED",
+    "reset": 1,
+    "closedChannels": 1,
+    "activeChannels": 0,
+    "pendingReset": [
+      0,
+      0,
+      0
+    ],
+    "recordedNativeActorsRetired": 25,
+    "postOpenMaxSampleGapMs": 5076,
+    "pcClosedAfterNativeComplete": true,
+    "ownedTabClosed": true
+  }
+]

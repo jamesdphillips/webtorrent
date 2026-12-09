@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-09",
+  "kind": "Authored filtered local Safari27.2 to actual CLI magnet/download evidence",
+  "runtime": "371b298d68af244df4ed2fac34e20943ccc60217",
+  "source_manifest_sha256": "29f63461775030e996c9f461bf129609b98fba8caf71c3216e23d63af394cda7",
+  "approval": "Previously approved local Safari/LAN mDNS only; public ICE servers disabled.",
+  "completed_cases": [
+    {
+      "case": "IPv4/dash",
+      "native_session": 53397,
+      "native_exit": 0,
+      "cli_exit": 0,
+      "wrapper_exit": 0,
+      "metadata_bytes": 20129,
+      "metadata_parts": [
+        0,
+        1
+      ],
+      "payload_bytes": 40000,
+      "expected_payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "actual_payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "browser_payload_served": 40000,
+      "final_browser_sha256": "49520e9211990a0a619614c805c2df6f0e2a83066609b528558b60e34970353f",
+      "native_phases": [
+        {
+          "owner_exit": 0,
+          "native_sctp": "CLOSED",
+          "active_reset_closed_pending": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "shutdown_complete": true,
+          "artifact_set_sha256": "1b76b72882abdebc50b38341a1c1e6b120f7aad48d4726eb0dfd30941c93a3ef"
+        },
+        {
+          "owner_exit": 0,
+          "native_sctp": "CLOSED",
+          "active_reset_closed_pending": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "shutdown_complete": true,
+          "artifact_set_sha256": "b5300bde8a2f68f4f4b15ff1930b16fc1868b598c147037adb2480a81f3085d5"
+        }
+      ],
+      "browser_final_closed_error_free": true
+    },
+    {
+      "case": "IPv6/system-shell",
+      "cli_exit": 0,
+      "wrapper_exit": 0,
+      "metadata_bytes": 20129,
+      "metadata_parts": [
+        0,
+        1
+      ],
+      "payload_bytes": 40000,
+      "expected_payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "actual_payload_sha256": "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+      "browser_payload_served": 40000,
+      "final_browser_sha256": "49520e9211990a0a619614c805c2df6f0e2a83066609b528558b60e34970353f",
+      "native_session": 37843,
+      "native_exit": 0,
+      "native_phases": [
+        {
+          "owner_exit": 0,
+          "native_sctp": "CLOSED",
+          "active_reset_closed_pending": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "shutdown_complete": true,
+          "artifact_set_sha256": "af50e34ed913e023105528b0d04bd456d4366a2e3fedfd42615342d4404b920e"
+        },
+        {
+          "owner_exit": 0,
+          "native_sctp": "CLOSED",
+          "active_reset_closed_pending": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "shutdown_complete": true,
+          "artifact_set_sha256": "a87821bc3fdf6f95d6972bc82e0c381063c5d3288f610d2a883400273d354710"
+        }
+      ],
+      "browser_final_closed_error_free": true
+    }
+  ],
+  "limits": "Local Safari CLI composition; no asynchronous DNS, public NAT/STUN/TURN or final full-suite claim. Raw addresses, mDNS names, SDP, credentials, packet bodies, cookies and payload stay private. Native artifacts are retained tracker copies; artifact_set_sha256 hashes ordered client-owner.status, client-channel.stats, client-app.metrics, client-shutdown-complete SHA256 lines.",
+  "diagnostic": "safari-await-diagnostic-proof.json",
+  "retirement": "Parent observed both real channel CLOSE events and both phase owner exits before closing each browser PC; owned-path process metadata found all actors retired; owned Safari tab closed.",
+  "browser_final_contract": "Both channels, peer connections, ICE and browser SCTP closed; no browser error."
+}

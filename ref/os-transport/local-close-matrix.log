@@ -1,0 +1,60 @@
+CASE dash yes local reset-default
+PASS: dash local reset1 before association shutdown, held output, duplex4096 bytes and retired actors (I-DATA1)
+Stream reset files: /tmp/webtorrent-stream-reset.ZA9YhxsO
+CASE dash yes empty reset-default
+PASS: dash early accept release before channel OPEN uses association shutdown without rejected reset (I-DATA1)
+Stream reset files: /tmp/webtorrent-stream-reset.LBeoMHmI
+CASE dash yes reset reset-default
+PASS: dash stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+Stream reset files: /tmp/webtorrent-stream-reset.1zAIxsOf
+CASE dash yes association reset-default
+PASS: dash stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+Stream reset files: /tmp/webtorrent-stream-reset.U34tuaWU
+CASE dash yes local reset-no
+PASS: dash local reset0 before association shutdown, held output, duplex4096 bytes and retired actors (I-DATA1)
+Stream reset files: /tmp/webtorrent-stream-reset.8gOXzxqq
+CASE dash no local reset-default
+PASS: dash local reset1 before association shutdown, held output, duplex4096 bytes and retired actors (I-DATA0)
+Stream reset files: /tmp/webtorrent-stream-reset.JkocaLXd
+CASE dash no empty reset-default
+PASS: dash early accept release before channel OPEN uses association shutdown without rejected reset (I-DATA0)
+Stream reset files: /tmp/webtorrent-stream-reset.7ee7Yxpe
+CASE dash no reset reset-default
+PASS: dash stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+Stream reset files: /tmp/webtorrent-stream-reset.UXC95dvl
+CASE dash no association reset-default
+PASS: dash stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+Stream reset files: /tmp/webtorrent-stream-reset.ZkW8a51P
+CASE dash no local reset-no
+PASS: dash local reset0 before association shutdown, held output, duplex4096 bytes and retired actors (I-DATA0)
+Stream reset files: /tmp/webtorrent-stream-reset.VwFumQpV
+CASE /bin/sh yes local reset-default
+PASS: /bin/sh local reset1 before association shutdown, held output, duplex4096 bytes and retired actors (I-DATA1)
+Stream reset files: /tmp/webtorrent-stream-reset.pGMTG8SH
+CASE /bin/sh yes empty reset-default
+PASS: /bin/sh early accept release before channel OPEN uses association shutdown without rejected reset (I-DATA1)
+Stream reset files: /tmp/webtorrent-stream-reset.tsB51qTO
+CASE /bin/sh yes reset reset-default
+PASS: /bin/sh stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+Stream reset files: /tmp/webtorrent-stream-reset.lpxey08o
+CASE /bin/sh yes association reset-default
+PASS: /bin/sh stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+Stream reset files: /tmp/webtorrent-stream-reset.LB7yiMKd
+CASE /bin/sh yes local reset-no
+PASS: /bin/sh local reset0 before association shutdown, held output, duplex4096 bytes and retired actors (I-DATA1)
+Stream reset files: /tmp/webtorrent-stream-reset.8rloSn7n
+CASE /bin/sh no local reset-default
+PASS: /bin/sh local reset1 before association shutdown, held output, duplex4096 bytes and retired actors (I-DATA0)
+Stream reset files: /tmp/webtorrent-stream-reset.iPNHyT0D
+CASE /bin/sh no empty reset-default
+PASS: /bin/sh early accept release before channel OPEN uses association shutdown without rejected reset (I-DATA0)
+Stream reset files: /tmp/webtorrent-stream-reset.zZvoqW10
+CASE /bin/sh no reset reset-default
+PASS: /bin/sh stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+Stream reset files: /tmp/webtorrent-stream-reset.SE7nJ5wi
+CASE /bin/sh no association reset-default
+PASS: /bin/sh stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+Stream reset files: /tmp/webtorrent-stream-reset.QWg494vc
+CASE /bin/sh no local reset-no
+PASS: /bin/sh local reset0 before association shutdown, held output, duplex4096 bytes and retired actors (I-DATA0)
+Stream reset files: /tmp/webtorrent-stream-reset.ljodbVVg
