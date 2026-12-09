@@ -585,3 +585,6 @@ fbd458878a243c270bbfebcafc055bbe522ae10374ca584192d053e40ce89453  ref/os-transpo
 4eaa924ff7eee787d5d15a646c78e871128f1344ae0b476764b1ff8f219395fc  ref/os-transport/packaged-rtc-inputs.sha256
 a3a12a0446ad858ee4a45478fcb485399bd1d4924b0b181c9bb34b4254508f74  ref/os-transport/packaged-rtc-proof.json
 24392501dd8bd495ac6d8394630e54ec170c12cc0469790dcc2a8176306f5704  ref/os-transport/packaged-rtc.log
+e6ab46aab9cb339775256b76c7a3e2bb36006cbac1df9b4764929a565b97b470  ref/os-transport/safari-idle-proof.json
+a6ff7c554f58c4b86cd7571e6a6b11166be463ea50a9e22663b37d4dfb268d76  ref/os-transport/safari-idle-details.json
+cb9000083c1eda7793d4aa6647c5a979bb49193d2bb1b0038abcec92064f8725  ref/os-transport/safari-idle-files.sha256

@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-09",
+  "baseline": {
+    "wallMs": 1796853498355,
+    "documentVisibility": "hidden",
+    "consentReceiptCountObserved": 6,
+    "browser": {
+      "ordered": true,
+      "stream": 1,
+      "sentBytes": 16384,
+      "receivedMessages": 1,
+      "verifiedBytes": 16384,
+      "buffered": 0
+    },
+    "nativeOpenMessageNoticeNext": 3,
+    "nativeCommandNext": 3
+  },
+  "afterGap": {
+    "wallMs": 1796853596390,
+    "documentVisibility": "hidden",
+    "visibilityEvents": [
+      {
+        "state": "hidden",
+        "wall": 1796853385864
+      }
+    ],
+    "browserIceSnapshot": "disconnected",
+    "iceFailedEventObserved": true,
+    "channelClosed": false,
+    "statsSamePairId": true,
+    "beforePair": {
+      "state": "in-progress",
+      "nominated": true,
+      "requestsReceived": 7,
+      "responsesSent": 7,
+      "requestsSent": 16,
+      "responsesReceived": 15
+    },
+    "afterPair": {
+      "state": "waiting",
+      "nominated": false,
+      "requestsReceived": 5,
+      "responsesSent": 5,
+      "requestsSent": 0,
+      "responsesReceived": 0
+    },
+    "counterLimit": "Counters are nonmonotonic across the failed interval even with same reported pair ID, so subtracting them is invalid. Five post-resume receives/replies coincide numerically with five gap requests but do not timestamp individual response emission."
+  },
+  "sourceAndTimers": "Source hashes pass before/after. Native consent30s, normal check interval4–6s, SCTP, candidate selection and payload flow unchanged. Only existing owned capture flag and read-only observer/gap helpers added and sealed before execution.",
+  "setupFailure": {
+    "fixture": "/private/tmp/webtorrent-safari-current.h5oCLqOa",
+    "nativeSession": 74058,
+    "nativeCleanupExit": 143,
+    "observerExit": 1,
+    "cause": "Private observer initially consumed binary clock output directly instead of transport_now decoder; failed before answer application/channel open. Exact owned worker verified then terminated, tab/actors retired. Helper corrected, numeric decode verified with existing built clock, and a fresh fixture prepared. This is no protocol pass or native defect."
+  },
+  "cleanup": {
+    "nativeSession99373": 1,
+    "observerSession74475": 0,
+    "gapSession1899": 0,
+    "exactFixtureProcessInspection": "No live aVyQJDEB actors after terminal; no retained PID signaled.",
+    "pcClose": "Explicit cleanup after native failure; no graceful channel/reset/shutdown success claimed.",
+    "ownedTabsClosed": 2
+  },
+  "followup": "After full-suite serialization, a real visible owned Safari automation window (verified window/tab visibility, not only selected MCP context) could distinguish hidden-surface servicing from ordinary background behavior. No security control, public service or timer change is warranted from current evidence."
+}
