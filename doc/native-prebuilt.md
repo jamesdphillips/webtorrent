@@ -6,4 +6,4 @@ Builders try a bundle before SDK discovery or the [build cache](native-cache.md)
 
 Damaged or incompatible bundles rebuild when shcc exists; otherwise they fail with a reinstall hint. Hashes check package contents; publisher trust stays separate. Outputs retain the cache builder’s atomic copy rules.
 
-[Checks](../test/native-prebuilt.sh) use real native helpers and mutual DTLS, with no consumer compiler and SDK discovery disabled. Profile packaging remains in progress.
+[Checks](../test/native-prebuilt.sh) use real native helpers and mutual DTLS, with no consumer compiler and SDK discovery disabled. Use [profiles](profiles.md) for packaging.

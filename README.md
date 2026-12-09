@@ -1,4 +1,4 @@
-Download torrents using shell/awk and OS commands. Native helpers build on demand into your user cache. A separate small WebRTC transport uses under 8 KiB of C compiled with `shcc`; its limited binary data channel works with Safari. Browser torrent transfers are pending.
+Download and seed torrents with shell/awk and OS commands. Native helpers build on demand into your user cache, or come with [prebuilt profiles](man/profiles.md). [WebRTC](doc/rtc.md) has native transfer checks; see [browser validation](doc/sctp-work.md) for current limits.
 
 Read a local torrent:
 

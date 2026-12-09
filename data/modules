@@ -1,0 +1,18 @@
+required core native metainfo merkle tracker peer pex resume torrent
+core
+native core
+metainfo core
+merkle core
+tracker core native
+peer core native pex merkle metainfo
+pex core native
+resume core
+torrent core native metainfo merkle tracker peer pex resume
+dht core native
+utp core native
+rtc core native peer sctp ice dtls ws json
+sctp core
+ice core
+dtls core native
+ws core native json
+json core

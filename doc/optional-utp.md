@@ -6,4 +6,4 @@ The seed controller keeps its UDP socket when the [DHT](glossary.md#dht) module 
 
 [Checks](../test/optional-utp.sh) physically remove WebRTC and µTP, first without DHT and then with it. Both copies pass library/resume checks and concurrent magnet/TCP transfers in dash and the system shell. They check upload totals, launcher-death cleanup, rejection of forced µTP and absence of a bare seed UDP socket. The DHT copy also passes local IPv4/IPv6 discovery and PORT probes.
 
-Configurable profile packaging remains in progress. [Budgets](modules.md).
+[Profiles](profiles.md) select the installed module set. [Budgets](modules.md).

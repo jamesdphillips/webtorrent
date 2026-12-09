@@ -6,4 +6,4 @@ The complete WebRTC set uses `rtc`, `sctp`, `ice`, `dtls`, `ws`, `json`, `native
 
 [Tests](../test/optional-rtc.sh) physically remove `rtc`, `sctp`, `ice`, `dtls` and `ws` from a copied project. They run library calls and cached resume, then two overlapping 40000-byte magnet downloads plus seed supervision in both shells. The full checkout still runs the WebRTC seed-data checks.
 
-This proves the boundary. [Prebuilt selection](native-prebuilt.md) has checks; configurable bare/default/full packaging remains in progress. [Budgets](modules.md).
+[Profiles](profiles.md) select this boundary; [prebuilt selection](native-prebuilt.md) checks the bundled helpers. [Budgets](modules.md).
