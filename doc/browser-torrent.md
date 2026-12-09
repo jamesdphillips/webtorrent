@@ -1,11 +1,9 @@
-# Live browser torrent fixtures
+# Safari seeding to the CLI
 
-Safari 27.2 seeded 40000 binary bytes in two hash-checked pieces over [ICE](glossary.md#ice), [DTLS](glossary.md#dtls) and [SCTP](glossary.md#sctp). The historical native prototype used pipe dialing and supplied tasks.
+Safari 27.2 seeds the actual CLI through a local tracker and [WebRTC](glossary.md#webrtc). IPv4/dash and IPv6/system-shell cases pass magnet discovery, two metadata blocks totaling 20129 bytes, and two hash-checked pieces totaling 40000 bytes. Native owners finish with channel reset and association shutdown; browser connections and owned actors retire. [Current proof](../ref/os-transport/safari-cli-await-proof.json).
 
-[IPv4 proof](../ref/os-transport/safari-torrent-channel-proof.json) and [forced-IPv6 proof](../ref/os-transport/safari-torrent-channel-v6-proof.json) have both HAVE messages, matching endpoint ports and empty queues. Recorded jobs retire; the owned tab closes.
+The IPv6 case resolves only IPv4 signaled candidates, then learns an authenticated IPv6 [peer-reflexive candidate](glossary.md#peer-reflexive-candidate). [Guard fix](ice-udp-await.md) · [Observations](../ref/os-transport/safari-await-diagnostic-proof.json).
 
-The IPv6 fixture polled Safari RPC and renewed consent beyond 77 seconds. Idle locked runs batched replies 21–29 seconds late, then expired consent, without recorded ring drops. The pause's cause is unproven.
+[Earlier fixed-path probes](../ref/UPSTREAM) bypassed CLI discovery.
 
-That fixture bypasses CLI discovery. The [current runtime](rtc.md) has native discovery, sender, reset and partial-reliability checks; independent current Safari validation remains open. [Run records](../ref/UPSTREAM).
-
-[Native seeding](browser-seed.md).
+Background Safari reliability and public network traversal remain unproved. [CLI seeding](browser-seed.md) · [Remaining work](rtc-work.md).

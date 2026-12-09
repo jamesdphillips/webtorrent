@@ -4,4 +4,4 @@
 
 Pass `1` as the sixth argument for all six modes, adding unordered, policy and reliability fields. Reliable modes ignore the reliability parameter. The reactor uses this shared decoder and checks negotiated policy support itself; no RTC-specific copy remains.
 
-`dash test/dcep.sh` covers modes, parity, lengths, reserved types, UTF-8 bounds and legacy fields. [Reactor reset/reuse](rtc-reset-pair.md) and [sender checks](rtc-sender.md) cover integration. Saved [Safari probe](browser-check.md) evidence is limited; current browser validation remains open. [Wire rules](../ref/os-transport/rfc8832.txt).
+`dash test/dcep.sh` covers modes, parity, lengths, reserved types, UTF-8 bounds and legacy fields. [Reactor reset/reuse](rtc-reset-pair.md) and [sender checks](rtc-sender.md) cover integration. [Current Safari](browser.md) verifies channel reset and actual CLI transfers. [Wire rules](../ref/os-transport/rfc8832.txt).

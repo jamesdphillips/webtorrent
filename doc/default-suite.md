@@ -4,4 +4,4 @@ The uninterrupted suite on `a0888c8` exits zero, including all trailing cases. A
 
 This covers native torrent transfers and discovery, [WebRTC](glossary.md#webrtc) relay transfers, [SCTP](glossary.md#sctp) regressions and [TCP integration](ice-tcp-route.md), including both-shell mixed-carrier restarts, IPv6 restart and concurrent CLI pairs. No other protocol tests overlapped the run.
 
-Fixtures use owned loopback and offline data. Independent current Safari, [NAT](glossary.md#nat) and [TURN](glossary.md#turn) validation remains open. [Profile gaps](sctp-work.md) · [Checks](checks.md).
+Those fixtures use owned loopback and offline data. [Current Safari checks](browser.md) are separate; independent [NAT](glossary.md#nat) and [TURN](glossary.md#turn) checks remain. A fresh full suite is still required. [Profile gaps](sctp-work.md) · [Checks](checks.md).

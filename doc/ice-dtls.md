@@ -6,4 +6,4 @@ A forced IPv6 run also passed, using a local STUN fixture to gather the browser 
 
 A wrong browser certificate fingerprint produced no plaintext. Owner-death checks retired the DTLS helper and socket actors. [Rejection](../ref/os-transport/safari-ice-dtls-reject-proof.json).
 
-Production controller, consent, relays, signaling, full SCTP and browser torrent transfers remain unfinished. [Current channel](ice-channel.md).
+These historical selected-path probes predate the [current runtime](rtc.md) and [actual CLI/browser transfers](browser.md).

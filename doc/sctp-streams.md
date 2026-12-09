@@ -4,4 +4,4 @@ The private [SCTP](glossary.md#sctp) adapter connects stdin/stdout to one reliab
 
 Both shells transfer 40000/70001 duplex bytes with loss/duplicates. The production torrent seed worker and download transfer loop also exchange two hash-checked pieces, exactly 40000 bytes, through the adapter. The fixture replaces dialing and supplies tasks; it does not run the full CLI.
 
-These are framed-file brokers, not fresh browser or [DTLS](glossary.md#dtls) transfers. Input EOF drains sends but does not signal remote EOF. Stream reset, browser-controller wiring and production integration remain pending. [Run records](../ref/UPSTREAM) · [Messages](sctp-messages.md).
+These historical framed-file brokers drained input EOF without signaling remote EOF. [Current streams](rtc-stream-reset.md) include reset and shutdown; [actual CLI/browser transfers](browser.md) cover integration. [Run records](../ref/UPSTREAM) · [Messages](sctp-messages.md).

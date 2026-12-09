@@ -12,6 +12,6 @@ URL metadata has a 60-second and 16 MiB limit; redirects stay on HTTP/HTTPS. Mag
 
 `--state DIR` selects the cache; default: `OUT/.webtorrent-state`. `--no-dht` disables DHT; `WEBTORRENT_DHT=no` disables it by default. Private torrents use tracker peers only.
 
-UDP tracker URLs require a port; paths and queries are preserved. V2-only magnets remain pending.
+UDP tracker URLs require a port; paths and queries are preserved. V2-only magnets are supported.
 
 [Usage](README.md) · [Seed files](seed.md)

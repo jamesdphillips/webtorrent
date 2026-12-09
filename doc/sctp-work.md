@@ -6,4 +6,4 @@ Reset is offered by default. [Safari evidence](../ref/os-transport/safari-curren
 
 [SDP](glossary.md#sdp) [limits](rtc-sdp-update.md), [ports/zero](rtc-sdp-port.md), [DTLS identities](rtc-sdp-identity.md) and [rejected media](rtc-sdp-media.md) have native checks.
 
-The [DTLS record ceiling](dtls-record-limit.md) preserves path probing below the record cap. CLI/browser composition and network checks remain in [RTC work](rtc-work.md). General-purpose SCTP extensions stay separate.
+The [DTLS record ceiling](dtls-record-limit.md) bounds path probing. [CLI/browser checks](browser.md) pass locally; network and full-suite checks remain in [RTC work](rtc-work.md). General-purpose SCTP extensions stay separate.

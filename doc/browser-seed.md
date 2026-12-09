@@ -1,11 +1,9 @@
 # WebRTC seeding
 
-The CLI advertises through ws/wss trackers and connects [WebRTC](glossary.md#webrtc) offers to seed workers sharing its verified file snapshot and identity.
+The CLI advertises through ws/wss trackers and connects [WebRTC](glossary.md#webrtc) peers to workers sharing one verified file snapshot and identity.
 
-Run `dash test/rtc-seed.sh`. In each CLI/channel shell profile, one real CLI seed serves two simultaneous CLI downloaders. Every client verifies 40000 binary bytes; the fixture requires overlapping live workers and exactly 80000 uploaded bytes. [Concurrent evidence](../ref/os-transport/rtc-seed-concurrent-proof.json).
+Current Safari 27.2 downloads from the actual CLI in IPv4/dash and IPv6/system shell. Browser hash checks verify 20129 metadata bytes and 40000 payload bytes. Channel reset and native shutdown finish before a stopped announcement with 40000 uploaded bytes and Close 1000. Both native owners exit 0; owned actors and tabs retire. [Proof and limits](../ref/os-transport/safari-cli-seed-proof.json) · [Tracker shutdown](peer-stop.md).
 
-Worker data includes the native clock for [PEX](glossary.md#pex) polling. [Clock regression](../ref/os-transport/rtc-seed-clock-proof.json).
+Run `dash test/rtc-seed.sh`: two overlapping CLI clients verify 80000 bytes. [Concurrent proof](../ref/os-transport/rtc-seed-concurrent-proof.json) · [Clock regression](../ref/os-transport/rtc-seed-clock-proof.json).
 
-The older [Safari proof](../ref/os-transport/safari-native-seed-proof.json) checks IPv4/IPv6 worker transfers but bypasses CLI discovery and snapshot setup. Current independent browser validation remains open.
-
-[Opposite direction](browser-torrent.md) · [Remaining work](rtc-work.md) · [Run records](../ref/UPSTREAM).
+Public services were off. Background Safari reliability and independent network traversal remain open. [Opposite direction](browser-torrent.md) · [Remaining work](rtc-work.md).

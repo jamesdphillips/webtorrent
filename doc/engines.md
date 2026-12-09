@@ -1,9 +1,9 @@
 # Engine scope
 
-The route is a small [DTLS](glossary.md#dtls) pipe using OS libraries, with protocol logic in shell/awk. A limited [WebRTC](glossary.md#webrtc) binary channel works with Safari; browser torrent transfers are pending. See [progress](transport.md).
+The CLI uses shell/awk for torrent and transport protocols, with small native helpers for OS calls. There is no alternate engine to select or install.
 
-The Go adapter is removed. The downloader uses shell/awk, curl, nc, and OpenSSL for HTTP seeds, HTTP/UDP trackers, and [DHT](dht.md). TCP peers provide checked pieces. The UDP/TCP helper uses OS sockets via shcc. [Peer scope](peers.md).
+Downloads use HTTP seeds, trackers, [DHT](glossary.md#dht), TCP and [µTP](glossary.md#utp) peers. The full [profile](profiles.md) adds [WebRTC](glossary.md#webrtc) through ws/wss trackers. [Actual Safari transfers](browser.md) pass in both directions over local IPv4 and IPv6.
 
-The [seed command](../man/seed.md) checks local data and serves one snapshot through a shared native listener and 16 shell peer workers. [Concurrency](concurrency.md).
+The [seed command](../man/seed.md) serves one checked snapshot through concurrent TCP, µTP and WebRTC workers. [Concurrency](concurrency.md) · [Browser seeding](browser-seed.md).
 
-No alternate engine is selected or installed. The saved libtorrent and aria2 sources are past research, not runtime dependencies. [Build](setup.md) · [Checks](checks.md)
+curl, nc, OpenSSL and OS libraries supply transport primitives. Native helpers build on demand with shcc and use a cache. Saved libtorrent and aria2 sources are historical research, not runtime dependencies. [Build](setup.md) · [Checks](checks.md).

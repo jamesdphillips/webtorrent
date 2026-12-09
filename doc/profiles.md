@@ -1,9 +1,11 @@
 # Build profiles
 
-`data/profiles/{bare,default,full}` list one [module](glossary.md#module) per line. `data/modules` records each module and its dependencies; its `required` row defines the CLI core. A custom list must include that core and their dependencies. Register added modules there; selection copies files without adding workflow hooks.
+`data/profiles/{bare,default,full}` select [modules](glossary.md#module). `data/modules` lists dependencies and the required CLI core. Custom lists need both. Added modules are copied; registration does not add workflow hooks.
 
-`script/package-profile PROFILE OUTPUT.tar` is an internal publisher binding. PROFILE can be a preset or a list path. It copies runtime bindings and libraries, checks their budgets, builds matching [native prebuilts](native-prebuilt.md), then publishes a new archive atomically. Existing outputs stay intact.
+`script/package-profile PROFILE OUTPUT.tar` is an internal publisher. It copies selected bindings/libraries, checks budgets, builds matching [native prebuilts](native-prebuilt.md) and publishes atomically, preserving existing outputs.
 
-Selected source and interfaces each stay within 576 KiB; default source stays within 512 KiB. Files stay within 4 KiB; C stays below 8 KiB. Publisher code counts toward the shared source budget.
+Source and interfaces each stay within 576 KiB; default source within 512 KiB. Files stay within 4 KiB; C below 8 KiB. Publisher code counts toward source.
 
-[Checks](../test/profiles.sh) cover both shells, relocation, SDK-free consumers, dependency/quota rejection and publication failures. [Use](../man/profiles.md).
+Packaged [WebRTC](glossary.md#webrtc) checks on `db663aa` pass in both shells: two verified downloads of 40000 bytes, 80000 uploaded bytes, overlapping workers, stopped then Close 1000. Consumers have no SDK, compiler or cache. [Repeat](../test/profiles-rtc.sh). A fresh full suite remains pending.
+
+[Other checks](../test/profiles.sh) · [Use](../man/profiles.md).

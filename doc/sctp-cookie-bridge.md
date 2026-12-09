@@ -6,4 +6,4 @@ Two running reactors over framed files pass normal/passive and crossed setup, lo
 
 A paused MAC job exposed a shutdown stall. Tracking the helper as a background job lets the broker interrupt its wait. All ten owner, worker and helper cancellation cases pass, including paused crypto.
 
-Running brokers also verify complete 16 KiB captures and retain incomplete replies with fresh identifiers and real signing. These are local packet and replay checks; new Safari or [DTLS](glossary.md#dtls) interoperability is unproven. [Remaining work](sctp-association.md).
+Running brokers also verify complete 16 KiB captures and retain incomplete replies with fresh identifiers and real signing. These local packet/replay checks predate [current Safari transfers](browser.md). [Association work](sctp-association.md).

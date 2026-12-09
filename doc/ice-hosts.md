@@ -1,6 +1,6 @@
 # Host addresses
 
-The [ICE](glossary.md#ice) host library plans macOS interface addresses, then binds chosen addresses to real ports. Full ICE remains pending.
+The [ICE](glossary.md#ice) host library plans macOS interface addresses, then binds chosen addresses to real ports. The [current controller](rtc.md) uses these bound hosts.
 
 `ice_host_plan COMPONENTS` reads `ifconfig -a` text on stdin. `ice_gather_plan COMPONENTS` takes a live snapshot. Both print [foundation](glossary.md#ice), component, priority, local preference, address and interface. Plans are bounded to 256 candidates and interleave IPv6/IPv4.
 

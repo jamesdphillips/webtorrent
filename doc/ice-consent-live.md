@@ -6,4 +6,4 @@ Native peers exchanged 50,005 binary bytes each way and sustained consent beyond
 
 The browser adapter now requires consent before [DTLS](glossary.md#dtls) output. All six native-peer cases pass in both shells; owner-death tests retire its loopback proxy and actors. This is adapter proof with synthetic offers, not a new Safari transfer proof.
 
-Safari consent, credential restart, complete production integration and browser torrents remain pending. [Run records](../ref/UPSTREAM).
+These historical adapter checks are separate from [current Safari transfers](browser.md) and [ICE restarts](rtc-sdp-update.md). [Run records](../ref/UPSTREAM).

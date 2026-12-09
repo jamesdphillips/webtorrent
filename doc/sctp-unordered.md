@@ -6,4 +6,4 @@ The shared [SCTP](glossary.md#sctp) [receiver](sctp-forward.md) identifies unord
 
 Both-shell checks cover reversed fragments, wrap, duplicates, mixed streams, loss, empty messages and buffer pressure. [Safari IPv4/IPv6 proof](../ref/os-transport/safari-unordered-proof.json) verifies binary, text and empty messages. [Runs](../ref/UPSTREAM).
 
-[Partial reliability](sctp-partial.md) passes Safari loss checks. Reset and full integration remain open.
+[Partial reliability](sctp-partial.md) passes Safari loss checks. [Reset](sctp-reset.md) and [actual CLI/browser integration](browser.md) have separate evidence.

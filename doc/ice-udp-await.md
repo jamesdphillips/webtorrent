@@ -4,4 +4,4 @@ Both [ICE](glossary.md#ice) roles can learn a [peer-reflexive candidate](glossar
 
 A controlling [UDP](glossary.md#udp) agent previously needed a passive [TCP](glossary.md#tcp) listener to wait for an unknown peer. That guard is removed. Candidate limits, local ownership and transaction checks remain. Hostname resolution still precedes initial receipt.
 
-`dash test/ice-await.sh` checks both shells, both IP families and both roles with absent or wrong-family candidates. Real sockets reject bad authentication and unowned local endpoints, then verify peer learning, validation and nomination. Authenticated responses from the wrong socket fail their check. Safari CLI verification remains separate.
+`dash test/ice-await.sh` checks both shells, both IP families and both roles with absent or wrong-family candidates. Real sockets reject bad authentication and unowned local endpoints, then verify peer learning, validation and nomination. Authenticated responses from the wrong socket fail their check. [Actual Safari CLI metadata](../ref/os-transport/safari-cli-await-proof.json) verifies this path separately.

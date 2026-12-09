@@ -1,7 +1,9 @@
-# Safari proof
+# Current Safari checks
 
-On 2026-11-15, Safari 27.2 exchanged binary data with our [WebRTC](glossary.md#webrtc) prototype on macOS 27.2.1 arm64. It received `00 ff 0a 0d` and returned a fragmented 16 KiB byte pattern. Every byte passed reassembly checks. The channel stayed open with connected [ICE](glossary.md#ice)/DTLS and matched certificate fingerprints.
+Safari 27.2 and the actual CLI pass local [WebRTC](glossary.md#webrtc) torrent transfers in both directions: IPv4/dash and IPv6/system shell. Cases use local trackers, exchange 20129 metadata bytes and verify 40000 payload bytes.
 
-That fixed-path [DCEP](glossary.md#dcep) probe predates the [current runtime](rtc.md), which has native association, congestion, heartbeat, reset, ICE and torrent checks. Current independent Safari validation remains open. [Profile work](sctp-work.md).
+[Safari to CLI](../ref/os-transport/safari-cli-await-proof.json) covers magnet discovery and download. [CLI to Safari](../ref/os-transport/safari-cli-seed-proof.json) covers checked seed data, browser hash checks, upload counts, stopped announcements and Close 1000. Native channel reset, association shutdown and actor retirement pass.
 
-That proof used no installs: three native processes shared a 38,784-byte binary, two shell routers used awk and OS commands, and 8,131 authored C bytes had five direct OS imports. [Current costs](dependencies.md) · [Repeat the probe](browser-check.md).
+[Peer learning](ice-udp-await.md), [reset/reuse](safari-current.md) and [unordered DATA](sctp-work.md) have separate checks.
+
+Public services were off. Background Safari reliability, [NAT](glossary.md#nat)/[TURN](glossary.md#turn) traversal and a fresh full suite remain unproved. [Work left](rtc-work.md) · [Early probe](browser-check.md).
