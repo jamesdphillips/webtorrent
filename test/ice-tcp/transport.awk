@@ -52,6 +52,6 @@ BEGIN{
  check(ice_await(s,p,q,c,100),"controlling passive-only agent also accepts incoming checks")
  array_clear(c);ice_reset(s,p,q,t,"controlling","8000000000000000",0,50)
  ice_candidate(c,"local",1,1,local,local,1000,"udp","host")
- check(!ice_await(s,p,q,c,100),"UDP controlling policy remains unchanged")
+ check(ice_await(s,p,q,c,100),"RFC 8445 7.3 permits controlling UDP peer-reflexive recovery")
 
 }

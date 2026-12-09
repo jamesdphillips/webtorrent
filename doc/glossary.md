@@ -207,3 +207,7 @@ An [SCTP](#sctp) message telling a receiver to skip abandoned data. I-FORWARD-TS
 ## mDNS
 
 Multicast DNS: local name lookup using queries on the local network. The saved [ICE candidate draft](../ref/os-transport/draft-ietf-mmusic-mdns-ice-candidates-03.txt) describes using temporary names to hide host addresses; it is expired work in progress, not an RFC.
+
+## Peer-reflexive candidate
+
+An [ICE](#ice) address learned from authenticated connectivity checks. A remote candidate can be learned from the source of a valid incoming request. See [RFC 8445 section 7.3.1.3](../ref/os-transport/rfc8445.txt).
