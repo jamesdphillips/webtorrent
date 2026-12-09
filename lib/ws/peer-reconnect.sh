@@ -38,7 +38,7 @@ peer_connection_start() {
 	peer_emit started||return 1
 	peer_update_deadline=$(($(transport_now "$peer_root/clock")+20000))
 	until [ -s "$work/update" ];do
-		[ ! -f "$peer_root/stop" ]||return 1
+		[ ! -f "$peer_root/stop" ]||return 0
 		peer_network_tick||return 1
 		[ "$peer_online" = yes ]||return 1
 		[ "$(transport_now "$peer_root/clock")" -lt "$peer_update_deadline" ]||return 1
@@ -58,6 +58,7 @@ peer_reconnect_tick() {
 	peer_connecting=yes
 	if peer_connection_start;then
 		peer_connecting=no
+		trap ': >"$peer_root/stop"' INT HUP TERM
 		rm -rf "$peer_previous"
 		peer_retry_delay=1000
 		printf '%s\n' "$work" >"$peer_root/ws-root"

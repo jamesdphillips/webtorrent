@@ -46,6 +46,7 @@ AWK
 wss_wait() {
 	tries=0
 	until [ -s "$work/$1" ];do
+		[ ! -f "${WSS_STOP_FILE-}" ]||return 1
 		[ ! -f "$work/failed" ] && kill -0 "$client" && kill -0 "$reader" || return 1
 		tries=$((tries+1));[ "$tries" -lt 100 ] || return 1
 		sleep .2

@@ -4,6 +4,7 @@ LIB_DIR=${LIB_DIR-$PWD/lib};WS_ROOT=${WS_ROOT-$LIB_DIR/ws};export LIB_DIR WS_ROO
 . "$LIB_DIR/core/clock.sh"
 . "$LIB_DIR/core/children.sh"
 peer_root=$1;WT_HASH=$2;WT_PEER=$3;WT_LEFT=$4;owner=$5
+WSS_STOP_FILE=$peer_root/stop
 WT_DOWN=0;WT_UP=0;WT_HANDLER=peer-receive.awk;WT_CLOCK=yes
 WT_NATIVE_OFFERS=${WT_NATIVE_OFFERS-yes}
 export WT_HASH WT_PEER WT_LEFT WT_DOWN WT_UP WT_HANDLER WT_CLOCK
@@ -49,10 +50,12 @@ peer_slots_open
 while [ ! -f "$peer_root/stop" ];do
 	peer_network_tick
 	peer_reconnect_tick
+	[ ! -f "$peer_root/stop" ]||break
 	[ "$peer_online" != yes ]||peer_schedule_tick
 	for slot in 1 2 3 4;do peer_slot_step "$slot";done
 	sleep .025
 done
+trap '' INT HUP TERM
 peer_slots_stop
 if [ "$peer_online" = yes ];then
 	peer_tracker_close
