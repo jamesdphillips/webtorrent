@@ -18,19 +18,13 @@ clean() {
 }
 trap clean 0
 trap 'exit 143' INT HUP TERM
-stream_wait_file() {
-    until [ -f "$1" ];do
-        if [ -f "$work/a/stream.status" ];then
-            printf 'FAIL: adapter exited before graceful reset shutdown: ' >&2
-            cat "$work/a/stream.status" >&2;return 1
-        fi
-        kill -0 "$adapter";pair_pump
-    done
-}
-close_mode=${2-reset};case $close_mode in reset|association) ;;*) exit 2;;esac
+. ./test/rtc-stream-wait.sh
+
+close_mode=${2-reset};case $close_mode in reset|association|local|empty) ;;*) exit 2;;esac
 CHANNEL_INTERLEAVING=${1-yes}
 case $CHANNEL_INTERLEAVING in yes) expected=1;;no) expected=0;;*) exit 2;;esac
 export CHANNEL_INTERLEAVING
+reset_expected=1;[ "${CHANNEL_STREAM_RESET-yes}" != no ]||reset_expected=0
 build_datagram "$work/clock"
 peer_shell=${RTC_METADATA_SHELL-dash};export peer_shell
 : >"$work/empty"
@@ -48,16 +42,18 @@ CHANNEL_ASSOC_MODE=passive CHANNEL_DTLS_CLIENT=no "$peer_shell" test/rtc-channel
 deadline=$(($(transport_now "$work/clock")+180000))
 pair_wait_file "$work/a/actors";pair_wait_file "$work/b/actors"
 pair_state a ESTABLISHED;pair_state b ESTABLISHED
-awk -v mode="$expected" '$21==1&&$26==mode{ok=1}END{exit !ok}' "$work/a/app.metrics"
+awk -v reset="$reset_expected" -v mode="$expected" '$21==reset&&$26==mode{ok=1}END{exit !ok}' "$work/a/app.metrics"
 mkfifo "$work/application.in" "$work/application.out"
 exec 3<>"$work/application.in"
 cat "$work/application.out" >"$work/received" 3>&- &sink=$!
 "$peer_shell" "$ICE_ROOT/channel-stream.sh" "$work/a" 1 accept "$left" \
     <"$work/application.in" >"$work/application.out" 3>&- 2>"$work/adapter.log" &adapter=$!
 stream_wait_file "$work/a/stream/ready"
+if [ "$close_mode" = empty ];then . ./test/rtc-stream-close-empty.sh;exit 0;fi
 pair_command b open 1 - -
 pair_notice b OPEN "$work/empty" 1
 stream_wait_file "$work/a/stream/open"
+if [ "$close_mode" = local ];then . ./test/rtc-stream-close-local.sh;exit 0;fi
 paused=$(sed -n '2p' "$work/a/stream/actors");kill -STOP "$paused"
 pair_command b send 1 53 "$hex"
 if [ "$close_mode" = reset ];then

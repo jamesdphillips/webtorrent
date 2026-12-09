@@ -9,6 +9,15 @@ channel_stream_shutdown_tick() {
 		: >"$stream/remote-eof"
 	fi
 	if [ -f "$stream/shutdown" ]&&{ [ -f "$stream/input-drained" ]||[ -f "$stream/channel-closed" ]; }&&[ ! -f "$stream/shutdown-requested" ]&&[ ! -f "$root/channel.shutdown" ];then
+		if [ ! -f "$stream/channel-closed" ];then
+			[ ! -f "$stream/close-requested" ]||return 0
+			case $(awk 'NF>=21{print ($21&&$1>0)}' "$root/app.metrics") in
+				1) channel_stream_command close "$sid"||return 1
+					: >"$stream/close-requested";return 0;;
+				0) ;;
+				*) return 0;;
+			esac
+		fi
 		shutdown_status=0;channel_stream_command shutdown ''||shutdown_status=$?
 		case $shutdown_status in
 			0) ;;

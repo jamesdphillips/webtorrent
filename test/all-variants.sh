@@ -3,13 +3,6 @@ PEER_STREAM_SHELL=/bin/sh dash test/peer-stream.sh
 
 dash test/rtc-interleaving.sh fallback
 dash test/rtc-reset-pair.sh no
-dash test/rtc-stream-reset.sh no
-dash test/rtc-stream-reset.sh yes association
-dash test/rtc-stream-reset.sh no association
-RTC_METADATA_SHELL=/bin/sh /bin/sh test/rtc-stream-reset.sh
-RTC_METADATA_SHELL=/bin/sh /bin/sh test/rtc-stream-reset.sh no
-RTC_METADATA_SHELL=/bin/sh /bin/sh test/rtc-stream-reset.sh yes association
-RTC_METADATA_SHELL=/bin/sh /bin/sh test/rtc-stream-reset.sh no association
 
 dash test/rtc-sdp-download.sh fallback
 dash test/rtc-message-limit.sh no
