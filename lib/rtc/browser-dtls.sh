@@ -1,3 +1,6 @@
+dtls_actors() {
+	printf '%s\n' "$client" "$dtls_guard" "$proxy" "$channel" "$channel_guard" >"$root/dtls-actors"
+}
 browser_dtls_client() {
 	awk '/^a=fingerprint:sha-256 /{
 	 $2=toupper($2);gsub(/[:\r]/,"",$2);if(length($2)!=64||$2~/[^0-9A-F]/)exit 1
@@ -40,7 +43,7 @@ browser_dtls_open() {
  browser_dtls_client
 	channel= channel_guard=
 	[ "${CHANNEL_WAIT_DTLS-no}" = yes ]||channel_open
-	printf '%s\n' "$client" "$dtls_guard" "$proxy" "$channel" "$channel_guard" > "$root/dtls-actors"
+	dtls_actors
 	probe_signal=$root
 	: > "$root/dtls-started"
 }
@@ -63,7 +66,7 @@ browser_dtls_tick() {
 		channel_open
 		channel_offset=4
 		printf '%s\n' "$(transport_now "$udp_binary")" >"$root/dtls-ready"
-		printf '%s\n' "$client" "$dtls_guard" "$proxy" "$channel" "$channel_guard" >"$root/dtls-actors"
+		dtls_actors
 	fi
 	browser_pmtu_tick
 	channel_tick

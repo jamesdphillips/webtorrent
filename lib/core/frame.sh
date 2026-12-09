@@ -17,6 +17,15 @@ frame_wrap() {
 		for (i=0; i<4; i++) { printf "%c",n%256; n=int(n/256) }
 	}' >"$1/header"
 }
+# Split a caller-checked byte count into native frames, written to descriptor 7.
+frame_chunks() {
+	frame_block=0
+	while [ "$frame_block" -lt "$((($3+4095)/4096))" ];do
+		dd if="$2" of="$1/payload" bs=4096 skip="$frame_block" count=1 2>/dev/null||return 1
+		frame_wrap "$1"&&cat "$1/header" "$1/payload" >&7||return 1
+		frame_block=$((frame_block+1))
+	done
+}
 # Writers sharing a FIFO must use the same lock for a complete header and body.
 frame_send() (
 	frame_locked=no

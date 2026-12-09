@@ -16,7 +16,7 @@ browser_dtls_replace() {
  mv "$root/wire-map" "$dtls_old/wire-map";mkdir "$root/wire-map"
  dtls_boundary=$(wc -c <"$root/app.out");dtls_replacing=yes
  browser_dtls_client
- printf '%s\n' "$client" "$dtls_guard" "$proxy" "$channel" "$channel_guard" >"$root/dtls-actors"
+ dtls_actors
  read -r dtls_base dtls_peer <"$root/selected"
  read -r dtls_connection <"$root/dtls-connection"||:
  ice_route "$dtls_peer" "$root/dtls-remote"

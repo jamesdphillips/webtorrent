@@ -1,11 +1,7 @@
 . "$ICE_ROOT/browser-pmtu.sh"
 . "$ICE_ROOT/browser-wire.sh"
 browser_proxy_send() {
-	read -r proxy_index < "$root/proxy/controller-out"
-	[ ! -f "$root/proxy/out/$proxy_index" ]||return 1
-	cat "$1" "$2" > "$root/proxy/out/.next"
-	mv "$root/proxy/out/.next" "$root/proxy/out/$proxy_index"
-	printf '%s\n' "$(((proxy_index+1)%32))" > "$root/proxy/controller-out"
+	ice_queue_send "$root/proxy" "$1" "$2"
 }
 browser_proxy_tick() {
 	base=$root/proxy;read -r index < "$base/controller-in"
