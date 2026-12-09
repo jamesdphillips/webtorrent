@@ -1,0 +1,3 @@
+PASS: packaged dash concurrent WebRTC seed/download, 2x40000 bytes, 80000 uploaded, archive runtime only; no compiler/SDK/cache or extra bindings
+PASS: packaged system concurrent WebRTC seed/download, 2x40000 bytes, 80000 uploaded, archive runtime only; no compiler/SDK/cache or extra bindings
+PASS: packaged full-profile WebRTC transfer checks

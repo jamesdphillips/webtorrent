@@ -1,0 +1,68 @@
+{
+  "kind": "authored offline review of retained failed-attempt snapshots",
+  "attempts": [
+    {
+      "shell": "dash",
+      "side": "client1",
+      "attempt": 3,
+      "status": 1,
+      "phase": "remote-answer",
+      "seconds_after_announce": 51.574,
+      "seconds_before_verified_output": 74.491,
+      "channel_stats_or_shutdown_marker_retained": false
+    },
+    {
+      "shell": "dash",
+      "side": "client1",
+      "attempt": 4,
+      "status": 1,
+      "phase": "remote-answer",
+      "seconds_after_announce": 51.735,
+      "seconds_before_verified_output": 74.329,
+      "channel_stats_or_shutdown_marker_retained": false
+    },
+    {
+      "shell": "dash",
+      "side": "client2",
+      "attempt": 2,
+      "status": 1,
+      "phase": "remote-answer",
+      "seconds_after_announce": 50.659,
+      "seconds_before_verified_output": 75.293,
+      "channel_stats_or_shutdown_marker_retained": false
+    },
+    {
+      "shell": "dash",
+      "side": "client2",
+      "attempt": 4,
+      "status": 1,
+      "phase": "remote-answer",
+      "seconds_after_announce": 51.044,
+      "seconds_before_verified_output": 74.908,
+      "channel_stats_or_shutdown_marker_retained": false
+    },
+    {
+      "shell": "system",
+      "side": "client1",
+      "attempt": 4,
+      "status": 1,
+      "phase": "remote-answer",
+      "seconds_after_announce": 51.955,
+      "seconds_before_verified_output": 95.711,
+      "channel_stats_or_shutdown_marker_retained": false
+    },
+    {
+      "shell": "system",
+      "side": "client2",
+      "attempt": 4,
+      "status": 1,
+      "phase": "remote-answer",
+      "seconds_after_announce": 51.377,
+      "seconds_before_verified_output": 94.255,
+      "channel_stats_or_shutdown_marker_retained": false
+    }
+  ],
+  "interpretation": "All failures are pre-answer offer attempts,50.659\u201351.955s after announce and74.329\u201395.711s before verified output. This matches the existing50000ms unanswered-offer deadline; no established association shutdown failure is evidenced. Exact exit branch is untraced, so timeout causality is inferred rather than proven.",
+  "baseline": "peer-session/peer_slots_step runs four offer slots. test/rtc-seed/handler.sh forwards only the first received offers[0] per downloader and ignores later offers after offer.json exists. browser_remote_wait and transport_setup_tick impose50000ms answer deadlines. This is the existing automated fixture, not a new production path.",
+  "successful_record_limit": "Both verified payloads, forwarded tracker answers and stopped/Close1000 markers prove successful transfer composition. peer_slot_reap deletes successful peer directories and the observer snapshots only last-failed; final successful native shutdown/status cannot be reconstructed. No native owner0 claim."
+}

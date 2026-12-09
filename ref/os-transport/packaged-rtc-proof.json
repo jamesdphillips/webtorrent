@@ -1,0 +1,88 @@
+{
+ "kind": "authored filtered local execution evidence",
+ "date": "2026-12-09",
+ "runtime_and_test_revision": "db663aa01f87d6075f92907ca6c734ec17463e6a",
+ "original_session": 88902,
+ "session_terminal_status": 0,
+ "status_provenance": "Owner terminal record; retained inner helper result also0.",
+ "archive_sha256": "7848a747a174ff6e05a741254f9414d02c0e5d24e2de7650afdb18467215f5b3",
+ "archive_bytes": 1839104,
+ "native": {
+  "datagram": {
+   "sha256": "0a7b83715e67d1b9ea760dd8a5fcf1d5d5ed55cbc1d3d2d6a46b6082bcd9376f",
+   "sourcekey": "000c5f39b5211d1bfb96347f629ab324c6df224487a1097bc939c68b04c1eb62"
+  },
+  "transport": {
+   "sha256": "b0f6e4a6a6e94946e93d694e3c9f3348d8e1faac2bd40254704001196935c019",
+   "sourcekey": "000c5f39b5211d1bfb96347f629ab324c6df224487a1097bc939c68b04c1eb62"
+  }
+ },
+ "cases": [
+  {
+   "shell": "dash",
+   "verified_downloads": 2,
+   "bytes_each": 40000,
+   "aggregate_uploaded": 80000,
+   "overlapping_workers": 2,
+   "strict_tracker_stopped_then_Close1000_roles": 3,
+   "consumer_files_unchanged": 383,
+   "consumer_compiler_present": false,
+   "sdk_calls": 0,
+   "consumer_cache_created": false,
+   "retained_diagnostic_owner_status_values": [
+    "1",
+    "1",
+    "1",
+    "1"
+   ]
+  },
+  {
+   "shell": "system",
+   "verified_downloads": 2,
+   "bytes_each": 40000,
+   "aggregate_uploaded": 80000,
+   "overlapping_workers": 2,
+   "strict_tracker_stopped_then_Close1000_roles": 3,
+   "consumer_files_unchanged": 383,
+   "consumer_compiler_present": false,
+   "sdk_calls": 0,
+   "consumer_cache_created": false,
+   "retained_diagnostic_owner_status_values": [
+    "1",
+    "1"
+   ]
+  }
+ ],
+ "unchanged_before_after_manifest_sha256": {
+  "publisher": "4eaa924ff7eee787d5d15a646c78e871128f1344ae0b476764b1ff8f219395fc",
+  "fixtures": "4eaa924ff7eee787d5d15a646c78e871128f1344ae0b476764b1ff8f219395fc",
+  "helper": "6558953cb5a483d0ed58f3dd43ec95bcc33ae7deb3656c0724af50c074c1e0c1",
+  "archive": "af912751fadb47f412ea5611c1f0b6dd0e397f8a7587957228989896b070ff73",
+  "dash": "fbd458878a243c270bbfebcafc055bbe522ae10374ca584192d053e40ce89453",
+  "system": "fbd458878a243c270bbfebcafc055bbe522ae10374ca584192d053e40ce89453"
+ },
+ "publisher_files_matching_exact_revision": 1015,
+ "retained_consumer_files_independently_rehashed_each": 383,
+ "artifact_selected_source_bytes": 585109,
+ "artifact_interface_bytes": 4730,
+ "SDK_quota_counts_owner_record": {
+  "source": 588932,
+  "interfaces": 4730,
+  "C": 8191,
+  "source_free": 892
+ },
+ "test_hashes": {
+  "test/profiles-rtc.sh": "10348fc721fc40702034e2b10199e514017b8178b97f87a808919ba1381c72d3",
+  "test/profiles/rtc.sh": "691a03db18287f058195187aedfb278eeedb02702ed9873eefc4571611513282",
+  "test/profiles/rtc-files.sh": "cef8ae936aa82526b84fa770ad36c412addcd26473b5849ab3cad939a9f2d612",
+  "test/rtc-seed/check.sh": "4e4ea9e9854ab8c49e277425e8d7a8033068d5a4f4ede645dbb91dbea3059b39",
+  "test/rtc-seed/handler.sh": "21f45a08da04fa7849cadec623f03f7831db5382c4a20c4bdfb57a09fc03ce26"
+ },
+ "platform": "Darwin arm64; native metadata minimum27.2.1; other platforms untested.",
+ "composition": "Only test fixtures/local gather seam attached. All production bindings/libs/native from fresh full archive. Failing xcrun shim, absent sibling compiler, empty per-consumer cache.",
+ "closure": "All three tracker roles stop then Close1000; pinned handler rejects bare EOF. Diagnostic owner.status values1 remain in snapshots; fixture does not assert them. No native-phase-zero claim.",
+ "limits": "Shared-code loopback fixture, not independent browser/STUN/TURN/NAT or final full-suite proof. No public traffic. No historical-PID signaling/process sweep during offline review.",
+ "raw_log_sha256": "3887b3b813f68849ed371b953ad418284208582b6849dcfc8d4d96e461b09dc0",
+ "privacy": "No addresses, credentials, raw signaling or payloads copied.",
+ "failed_attempt_review": "packaged-rtc-attempts.json"
+}

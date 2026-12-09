@@ -580,3 +580,8 @@ fc9664c006c69e770b27c942070f1a0804ae8b1952405df2eea14f7e6855d884  ref/os-transpo
 c5dcaa9ae87d3e9441c6e368ad8b4caefe09da0bfe7619b064ce1f159af9f3dc  ref/os-transport/safari-cli-seed-failures.json
 06ebde0b48023068fe3e9f332ad9e0442f2355ade8f93d1c15cc670e07341488  ref/os-transport/safari-cli-seed-inputs.sha256
 1f46b481df51c636320cdd22ee2912e28bfe1a1a8640d0ef06fe0fd438192666  ref/os-transport/safari-cli-seed-files.sha256
+456515561e77d5cdd0a49aa5587677457df1d75f0cefc261a8d1f76d14e62695  ref/os-transport/packaged-rtc-attempts.json
+fbd458878a243c270bbfebcafc055bbe522ae10374ca584192d053e40ce89453  ref/os-transport/packaged-rtc-consumer.sha256
+4eaa924ff7eee787d5d15a646c78e871128f1344ae0b476764b1ff8f219395fc  ref/os-transport/packaged-rtc-inputs.sha256
+a3a12a0446ad858ee4a45478fcb485399bd1d4924b0b181c9bb34b4254508f74  ref/os-transport/packaged-rtc-proof.json
+24392501dd8bd495ac6d8394630e54ec170c12cc0469790dcc2a8176306f5704  ref/os-transport/packaged-rtc.log
