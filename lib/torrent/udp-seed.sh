@@ -1,4 +1,7 @@
-. "$LIB_DIR/utp/listener.sh"
+. "$LIB_DIR/native/datagram.sh"
+. "$LIB_DIR/core/clock.sh"
+if [ -r "$LIB_DIR/utp/listener.sh" ];then . "$LIB_DIR/utp/listener.sh"
+else utp_pool_open(){ :; };utp_pool_poll(){ :; };utp_pool_close(){ :; };utp_pool_packet(){ return 1; };fi
 if [ -r "$LIB_DIR/dht/shared.sh" ];then . "$LIB_DIR/dht/shared.sh"
 else dht_shared_open(){ :; };dht_shared_in(){ :; };dht_shared_out(){ :; };fi
 utp_pool_application() {
@@ -6,6 +9,7 @@ utp_pool_application() {
 }
 seed_udp_open() {
 	udp_binary=$binary;udp_pid=;udp_reader=;seed_udp_guard=;utp_retired=0
+	[ -r "$LIB_DIR/utp/listener.sh" ]||[ -r "$LIB_DIR/dht/shared.sh" ]||return 0
 	mkdir "$root/utp-peers"
 	udp_open "$root/udp-socket" "$listen_port"||return 1
 	(exec 3>&- 7>&- 8<&-;watch_parent "$$" "$udp_pid") & seed_udp_guard=$!
@@ -26,6 +30,7 @@ seed_udp_collect() {
 	done
 }
 seed_udp_step() {
+	[ -n "$udp_pid" ]||{ sleep .025;return; }
 	seed_udp_collect
 	dht_shared_out||return 1
 	utp_pool_poll
@@ -40,6 +45,7 @@ seed_udp_step() {
 	done
 }
 seed_udp_close() {
+	[ -n "$udp_pid" ]||return 0
 	stop_children "$seed_udp_guard"
 	[ ! -d "$root/utp" ]||utp_pool_close
 	udp_close

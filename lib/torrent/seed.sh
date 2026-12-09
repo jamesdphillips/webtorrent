@@ -58,7 +58,8 @@ torrent_seed() {
 		kill -0 "$net" 2>/dev/null||fail 'seed tracker worker failed'
 		sleep 1
 	done
-	printf 'webtorrent: verified %s; seeding TCP/uTP port %s (Ctrl-C to stop)\n' "$name" "$listen_port" >&2
+	seed_protocols=TCP;[ ! -r "$LIB_DIR/utp/listener.sh" ]||seed_protocols=TCP/uTP
+	printf 'webtorrent: verified %s; seeding %s port %s (Ctrl-C to stop)\n' "$name" "$seed_protocols" "$listen_port" >&2
 	wait "$net"||:
 	fail 'seed listener stopped'
 }

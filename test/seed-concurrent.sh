@@ -42,6 +42,7 @@ tries=0
 until grep 'seeding TCP' "$work/seed.error" >/dev/null;do tries=$((tries+1));[ "$tries" -lt 100 ] || { cat "$work/seed.error";exit 1; };sleep .1;done
 root=$(dirname "$(find "$work/temp" -name tcp-ready)")
 controller=$(cat "$root/tcp-ready")
+. ./test/seed-profile.sh
 [ "$(wc -w < "$root/workers")" -eq 16 ]
 dash test/seed-hold-client.sh "$port" "$work/info" "$work/held.ready" "$work/hello" "${SEED_SECOND_TRANSPORT-auto}" > "$work/held.log" 2>&1 & held=$!
 tries=0

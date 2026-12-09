@@ -26,7 +26,7 @@ peer_connect() {
 	peer_got_hello=no
 	: > "$work/handshake"
 	peer_open&&peer_hello "$@"&&return 0
-	[ "${peer_transport-auto}" = auto ]&&[ "$peer_dial" = tcp ]&&
+	[ "${peer_transport-auto}" = auto ]&&[ "$peer_dial" = tcp ]&&[ -r "$LIB_DIR/utp/stream.sh" ]&&
 		[ "$peer_got_hello" = no ]&&[ ! -s "$work/handshake" ]||return 1
 	stop_children "$read_child" "$net"
 	read_child=;net=

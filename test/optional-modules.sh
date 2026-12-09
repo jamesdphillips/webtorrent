@@ -17,11 +17,28 @@ for name do
  rm -rf "lib/$name"
  [ ! -e "lib/$name" ]
 done
+if [ ! -r lib/utp/stream.sh ];then
+ (
+  LIB_DIR=$PWD/lib
+  . "$LIB_DIR/peer/connect.sh"
+  peer_open(){ printf '%s\n' "$peer_dial" >>"$work/calls";return 1; }
+  peer_transport=auto
+  if peer_connect;then exit 1;fi
+  [ "$(cat "$work/calls")" = tcp ]
+ )
+fi
 dash test/library.sh
 for runner in dash /bin/sh;do
+ if [ ! -r lib/utp/stream.sh ];then
+  : >"$work/empty.torrent"
+  if "$runner" bin/webtorrent info "$work/empty.torrent" --transport utp >"$work/out" 2>"$work/error";then exit 1;fi
+  grep 'uTP module is not included' "$work/error" >/dev/null
+  [ ! -s "$work/out" ]
+ fi
  SEED_POOL_SHELL=$runner "$runner" test/seed-concurrent.sh
  if [ "${OPTIONAL_TEST_UTP-no}" = yes ];then
   SEED_SECOND_TRANSPORT=utp SEED_POOL_SHELL=$runner "$runner" test/seed-concurrent.sh
  fi
 done
+if [ "${OPTIONAL_TEST_DHT-no}" = yes ];then DHT_TEST_TRANSPORT=tcp dash test/dht-cli.sh;fi
 printf 'PASS: physical module exclusion retains library isolation/resume and both-shell concurrent magnet seed transfers\n'
