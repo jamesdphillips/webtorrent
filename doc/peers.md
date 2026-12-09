@@ -15,4 +15,4 @@ dash test/peer-interop.sh
 
 Installed aria2 supplies an independent seeder, when present.
 
-[Four peers](peer-pool.md) can transfer distinct pieces at once. [TCP/HTTP resume](resume.md) works across runs; v2 payloads and browser peers remain unfinished. [PEX](pex.md) and [DHT](dht.md) supply more peers. [Seed](../man/seed.md) · [Magnets](../man/sources.md) · [Trackers](trackers.md) · [Sources](../ref/SOURCES).
+[Four peers](peer-pool.md) transfer distinct pieces at once. [Resume](resume.md), [v2 payloads](v2.md) and [browser peers](rtc.md) have native checks. [PEX](pex.md) and [DHT](dht.md) supply more peers. [Seed](../man/seed.md) · [Magnets](../man/sources.md) · [Trackers](trackers.md) · [Sources](../ref/SOURCES).
