@@ -39,7 +39,8 @@ kill -CONT "$paused";paused=
 stream_wait_file "$work/a/stream/shutdown-complete"
 pair_state a CLOSED;pair_state b CLOSED
 for side in a b;do
- awk -v reset="$reset_expected" '$2==0&&$3==0&&$4==0&&$5==0&&$6==0&&$8==0&&$9==0&&$10==0&&$21==reset&&$22==reset&&$23==0&&$24==0&&$25==0&&(!reset||$1==0){ok=1}END{exit !ok}' "$work/$side/app.metrics"
+ stream_metrics_snapshot "$work/$side/app.metrics"
+ awk -v reset="$reset_expected" '$2==0&&$3==0&&$4==0&&$5==0&&$6==0&&$8==0&&$9==0&&$10==0&&$21==reset&&$22==reset&&$23==0&&$24==0&&$25==0&&(!reset||$1==0){ok=1}END{exit !ok}' "$work/metrics"
 done
 : >"$work/a/stream/stop";wait "$adapter";adapter=
 wait "$sink";sink=

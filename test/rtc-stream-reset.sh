@@ -42,7 +42,8 @@ CHANNEL_ASSOC_MODE=passive CHANNEL_DTLS_CLIENT=no "$peer_shell" test/rtc-channel
 deadline=$(($(transport_now "$work/clock")+180000))
 pair_wait_file "$work/a/actors";pair_wait_file "$work/b/actors"
 pair_state a ESTABLISHED;pair_state b ESTABLISHED
-awk -v reset="$reset_expected" -v mode="$expected" '$21==reset&&$26==mode{ok=1}END{exit !ok}' "$work/a/app.metrics"
+stream_metrics_snapshot "$work/a/app.metrics"
+awk -v reset="$reset_expected" -v mode="$expected" 'NF==26&&$21==reset&&$26==mode{ok=1}END{exit !ok}' "$work/metrics"
 mkfifo "$work/application.in" "$work/application.out"
 exec 3<>"$work/application.in"
 cat "$work/application.out" >"$work/received" 3>&- &sink=$!
