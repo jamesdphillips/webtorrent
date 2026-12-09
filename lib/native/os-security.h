@@ -25,3 +25,4 @@ extern void *kSecImportItemIdentity, *kCFBooleanTrue;
 void sec_protocol_options_set_tls_server_name(void *, char *);
 unsigned short sec_protocol_metadata_get_negotiated_tls_ciphersuite(void *);
 unsigned short sec_protocol_metadata_get_negotiated_tls_protocol_version(void *);
+void sec_protocol_options_add_tls_application_protocol(void *, char *);

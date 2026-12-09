@@ -211,3 +211,7 @@ Multicast DNS: local name lookup using queries on the local network. The saved [
 ## Peer-reflexive candidate
 
 An [ICE](#ice) address learned from authenticated connectivity checks. A remote candidate can be learned from the source of a valid incoming request. See [RFC 8445 section 7.3.1.3](../ref/os-transport/rfc8445.txt).
+
+## ALPN
+
+Application-Layer Protocol Negotiation: a TLS or DTLS handshake identifies the application protocol that follows.

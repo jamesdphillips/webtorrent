@@ -13,4 +13,4 @@ DTLS imports: OS Security, Network, CoreFoundation, and libSystem. The test peer
 
 The awk [SCTP](glossary.md#sctp) and [STUN](stun.md) codecs pass wire checks. [Current Safari checks](browser.md) verify channel setup and actual CLI torrent transfers.
 
-See the [torrent runtime](rtc.md) and [remaining network/full-suite work](rtc-work.md). [Pipe contract](transport-io.md).
+See the [torrent runtime](rtc.md) and [remaining network/full-suite work](rtc-work.md). [Protocol labels](dtls-alpn.md) · [Pipe contract](transport-io.md).

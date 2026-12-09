@@ -5,11 +5,6 @@
 void*q,*conn,*verify,*rx,*sem,*st;
 int fail,up,tcp,note;
 char*name;
-void tls_name(void*s,void*o){
- o=nw_tls_copy_sec_protocol_options(o);
- sec_protocol_options_set_tls_server_name(o,name);
- sec_release(o);
-}
 void receive(void){
 	if(tcp)nw_connection_receive(conn,1,4096,rx);
 	else nw_connection_receive_message(conn,rx);
@@ -24,6 +19,7 @@ void dtls_receive(void*self,void*data,void*context,int end,void*err){
 	}
 	if(err||!data||(tcp&&end)||fail)dtls_state(self,4,err);else receive();
 }
+void sent(void*s,void*e){if(e)fail=1;dispatch_semaphore_signal(sem);}
 void dtls_state(void*self,int st,void*err){
 	if(st==3||st==4){
 		if(st==3){
@@ -31,10 +27,9 @@ void dtls_state(void*self,int st,void*err){
 			up=1;receive();
 		}
 		else{fail=1;if(up)frame(0,0);}
-		dispatch_semaphore_signal(sem);
+		sent(self,0);
 	}
 }
-void sent(void*s,void*e){if(e)fail=1;dispatch_semaphore_signal(sem);}
 void run(void){
 	nw_connection_set_queue(conn,q);
 	nw_connection_set_state_changed_handler(conn,st);
@@ -60,12 +55,12 @@ int main(int argc,char**argv){
 	q=dispatch_queue_create(argv[1],0);
 	sem=dispatch_semaphore_create(0);
 	def=_nw_parameters_configure_protocol_default_configuration;
-	cfg=secure?os_block(argv[3]):tcp==3?os_block("tls_name"):tcp==2?def:_nw_parameters_configure_protocol_disable;
+	cfg=secure?os_block(argv[3]):tcp==3?os_block("dtls_configure"):tcp==2?def:_nw_parameters_configure_protocol_disable;
 	verify=os_block(argv[4]);
 	st=os_block(argv[5]);
 	rx=os_block(argv[6]);
-	if(!cfg||!verify||!st||!rx)return 2;
-	data=os_block("sent");if(!data)return 2;
+	data=os_block("sent");
+	if(!cfg||!verify||!st||!rx||!data)return 2;
 	p=(tcp?nw_parameters_create_secure_tcp:nw_parameters_create_secure_udp)(cfg,def);
 	def=data;
 	if(argc==10)nw_parameters_set_local_endpoint(p,nw_endpoint_create_host(argv[8],argv[9]));

@@ -1,7 +1,6 @@
 #include "os.h"
 int io(int fd,void*data,int sz,int out){
- char*buf;int at;long n;
- buf=data;at=0;
+ char*buf=data;int at=0;long n;
  while(at<sz){
   n=out?write(fd,buf+at,sz-at):read(fd,buf+at,sz-at);
   if(n<=0)return at?-1:n;

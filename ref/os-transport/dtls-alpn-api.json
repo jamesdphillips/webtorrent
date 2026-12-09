@@ -1,0 +1,16 @@
+{
+  "SDK": "MacOSX27.2.sdk",
+  "public_api": "sec_protocol_options_add_tls_application_protocol",
+  "availability": "macOS10.14 onward",
+  "setter_semantics": "Adds a null-terminated supported application protocol to sec_protocol_options; native wire tests must verify role-specific selection.",
+  "getters": {
+    "get_negotiated_protocol": "Borrowed nullable string; deprecated in macOS15.5",
+    "copy_negotiated_protocol": "Nullable copied string; caller frees it; macOS15.5 onward"
+  },
+  "architecture": "Network.framework sec_protocol_options, not SecureTransport SSLContext",
+  "headers": {
+    "SecProtocolOptions.h": "88914c3f2017fcb39efa96b0ca44013c55f105dae5c976c9faa25d65fd31e8ee",
+    "SecProtocolMetadata.h": "ac7b56a1b318d9278176cfde67cd43ac3396d88653b8efd252f7435e02286628"
+  },
+  "runtime_policy": "Only DTLS config gets the two WebRTC labels. Named generic TLS retains only its server-name option. Absence of ALPN is treated as legacy webrtc, with no invented c-webrtc claim. This endpoint carries data channels, not protected RTP media."
+}

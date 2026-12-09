@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-09",
+  "scope": "Authored private Network.framework DTLS ALPN prototype over b11d488; no public STUN/TURN, NAT or browser interoperability claim.",
+  "normative_sources": [
+    "rfc8833.txt section2",
+    "rfc7301.txt section3.2",
+    "RFC8835 section3.5 already saved"
+  ],
+  "behavior": [
+    "DTLS client offers webrtc then c-webrtc",
+    "DTLS server prefers webrtc when both are offered; accepts either alone",
+    "No-ALPN peer retains legacy webrtc compatibility, never implied c-webrtc",
+    "Unsupported offered labels refuse the handshake without readiness, metadata or application plaintext",
+    "Generic named TLS retains OS name/trust behavior and receives no WebRTC-specific configuration"
+  ],
+  "implementation": {
+    "C_bytes_before": 8191,
+    "C_bytes_after": 8182,
+    "source_change": "Shared TLS-name/DTLS option callback, shared completion signal and direct local initialization free space for two public OS ALPN setter calls. No protocol implementation moved into headers.",
+    "ALPN_selection": "OS TLS/DTLS stack selects only configured protocols; independent wire traces prove labels and order. No copied-string getter or duplicate handshake parser added to production."
+  },
+  "baseline_counterexample": {
+    "expected_exit": 1,
+    "native_client_hello": "none",
+    "peer_server_hello": "none",
+    "native_application_bytes": "Exact duplex payload completed, but mandatory ALPN assertion failed",
+    "baseline_build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "final_gates": {
+    "5282": {
+      "exit": 0,
+      "positive_profiles": 40,
+      "shells": [
+        "dash",
+        "/bin/sh"
+      ],
+      "families": [
+        4,
+        6
+      ],
+      "roles": [
+        "client",
+        "server"
+      ],
+      "peer_modes": [
+        "both labels",
+        "reversed labels",
+        "webrtc only",
+        "c-webrtc only",
+        "legacy no ALPN"
+      ],
+      "IPv6_system_mismatch_profiles": 2,
+      "regressions": [
+        "TLS-name sends SNI and rejects untrusted peer despite DTLS credentials",
+        "Generic TLS keeps OS trust",
+        "Authenticated ready metadata precedes bytes; bound mode, framing order and wrong pin"
+      ],
+      "log_sha256": "e310b16dbe5e1891ec50d8f74d895119b5ee3e5b68d4ab97fcb71ee857248144"
+    },
+    "42560": {
+      "exit": 0,
+      "IPv4_dash_mismatch_profiles": 2,
+      "log_sha256": "06db82708f0c4c9379beb31f2b1f2c7ea07338fd7c51d0c744b6705dc4ed00ca"
+    }
+  },
+  "inputs": {
+    "recorded_before_after": 27,
+    "unchanged": true,
+    "manifest": "dtls-alpn-inputs.sha256",
+    "other_fixture_dependencies": "Private git archive of b11d488, with only the promoted native and ALPN fixture additions changed"
+  },
+  "peer_tools": {
+    "ALPN_trace": "Existing PATH OpenSSL4.1.0 with -msgfile; DTLS_OPENSSL selects a peer; no tool installed",
+    "existing_regressions": "Existing bundled LibreSSL default"
+  },
+  "fixture_corrections": [
+    "First attempt used bundled LibreSSL, which lacks separate -msgfile tracing.",
+    "Independent Hello parser session-ID offset corrected before successful matrix.",
+    "Mismatch guard raised from10s to70s to cover unchanged native60s initial handshake budget. Earlier guard failure is not a runtime ALPN failure."
+  ],
+  "retirement": "Original gate terminal0 collected; all27 input hashes unchanged; read-only owned-fixture process search found no remaining actors.",
+  "limits": "Data-channel endpoint only; no media confidentiality claim. No current full-suite or independent browser result for this prototype. Raw Hello/session/certificate dumps stay private."
+}

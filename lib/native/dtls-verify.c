@@ -5,18 +5,22 @@ void*id;
 char pin[33];
 int valid;
 unsigned short tls[2];
-void dtls_configure(void*self,void*opts){
-	opts=nw_tls_copy_sec_protocol_options(opts);
-	sec_protocol_options_set_peer_authentication_required(opts,1);
-	sec_protocol_options_set_local_identity(opts,id);
-	sec_protocol_options_set_verify_block(opts,verify,q);
-	sec_release(opts);
+void dtls_configure(void*s,void*o){
+	o=nw_tls_copy_sec_protocol_options(o);
+	if(tcp)sec_protocol_options_set_tls_server_name(o,name);
+	else{
+		sec_protocol_options_set_peer_authentication_required(o,1);
+		sec_protocol_options_set_local_identity(o,id);
+		sec_protocol_options_set_verify_block(o,verify,q);
+		sec_protocol_options_add_tls_application_protocol(o,"webrtc");
+		sec_protocol_options_add_tls_application_protocol(o,"c-webrtc");
+	}
+	sec_release(o);
 }
 void dtls_verify(void*self,void*meta,void*trust,char*reply){
-	void*ref,*chain,*der;
+	void*ref=sec_trust_copy_ref(trust),*chain=0,*der=0;
 	char sum[32];
-	ref=sec_trust_copy_ref(trust);
-	chain=0;der=0;valid=0;
+	valid=0;
 	if(ref)chain=SecTrustCopyCertificateChain(ref);
 	if(chain&&CFArrayGetCount(chain)>0)
 		der=SecCertificateCopyData(CFArrayGetValueAtIndex(chain,0));
