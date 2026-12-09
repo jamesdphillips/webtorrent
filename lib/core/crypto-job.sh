@@ -31,3 +31,8 @@ crypto_open() {
 	: > job||exit 1
 	(trap - 0;watch_parent "$$" "$guard" "$parent_guard";ice_stop "$(cat job)";rm -rf "$tree") & keeper=$!
 }
+# Match the expected MAC to the digest prefix.
+crypto_equal() {
+	ice_io od -An -v -tu1 expected mac >compare||return 1
+	ice_io awk -v size="$1" -v digest="$2" '{for(i=1;i<=NF;i++){n++;if(n<=size)e[n]=$i;else if(n<=2*size)different+=($i!=e[n-size])}}END{exit !(n==size+digest&&different==0)}' compare
+}

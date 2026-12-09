@@ -20,8 +20,7 @@ ice_crypto_exec() {
 	ice_io awk -v mode="$phase" -v expected=expected -f "$LIB_DIR/core/bytes.awk" -f "$LIB_DIR/ice/stun.awk" -f "$LIB_DIR/ice/packet.awk" bytes > input||exit 1
 	ice_io openssl dgst -sha1 -hmac "$2" -binary input > mac||exit 1
 	if [ "$1" = auth ];then
-		ice_io od -An -v -tu1 expected mac > compare||exit 1
-		ice_io awk '{for(i=1;i<=NF;i++){n++;if(n<=20)e[n]=$i;else different+=($i!=e[n-20])}}END{exit !(n==40&&different==0)}' compare||exit 1
+		crypto_equal 20 20||exit 1
 		ice_io cat packet
 	else
 		ice_io od -An -v -tu1 mac > mac.bytes||exit 1

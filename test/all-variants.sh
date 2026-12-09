@@ -51,3 +51,5 @@ DTLS_PROBE_BITS=128 /bin/sh test/dtls-probe-carrier.sh
 /bin/sh test/stream-poll.sh
 
 PREBUILT_TEST_SHELL=/bin/sh /bin/sh test/native-prebuilt.sh
+
+CRYPTO_FILTER_SHELL=/bin/sh /bin/sh test/crypto-filters.sh

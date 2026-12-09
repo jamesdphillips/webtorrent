@@ -20,9 +20,8 @@ turn_crypto_exec() {
 		-f "$LIB_DIR/ice/stun.awk" -f "$ICE_ROOT/turn-layout.awk" -f "$ICE_ROOT/turn-auth.awk" bytes >input||exit 1
 	ice_io openssl dgst "-$algorithm" -mac HMAC -macopt "hexkey:$2" -binary input >mac||exit 1
 	if [ "$1" = auth ];then
-		ice_io od -An -v -tu1 expected mac >compare||exit 1
 		size=$(wc -c <expected)
-		ice_io awk -v size="$size" -v digest="$digest_size" '{for(i=1;i<=NF;i++){n++;if(n<=size)e[n]=$i;else if(n<=2*size)different+=($i!=e[n-size])}}END{exit !(n==size+digest&&different==0)}' compare||exit 1
+		crypto_equal "$size" "$digest_size"||exit 1
 		ice_io cat packet
 	else
 		ice_io od -An -v -tu1 mac >mac.bytes||exit 1

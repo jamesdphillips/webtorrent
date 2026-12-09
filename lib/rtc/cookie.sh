@@ -19,8 +19,7 @@ assoc_cookie_exec() {
 	[ "$(wc -c < mac)" -eq 32 ]||exit 1
 	if [ "$1" = auth ];then
 		ice_io dd if=packet bs=1 skip=52 > expected 2>/dev/null||exit 1
-		ice_io od -An -v -tu1 expected mac > compare||exit 1
-		ice_io awk '{for(i=1;i<=NF;i++){n++;if(n<=32)e[n]=$i;else different+=($i!=e[n-32])}}END{exit !(n==64&&different==0)}' compare||exit 1
+		crypto_equal 32 32||exit 1
 		ice_io cat body
 	else ice_io cat body mac;fi
 }
