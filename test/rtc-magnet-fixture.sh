@@ -5,6 +5,7 @@ PROJECT_TEST_ROOT=$project/test;export LIB_DIR WS_ROOT TEST_WS_ROOT PROJECT_TEST
 . "$LIB_DIR/core/clock.sh"
 . "$LIB_DIR/native/build-datagram.sh"
 . "$project/test/listen-port.sh"
+. "$PROJECT_TEST_ROOT/rtc-record-snapshot.sh"
 base=$(mktemp -d /tmp/webtorrent-rtc-magnet.XXXXXXXX)
 server=;handler=;client=;answerer=;seeder=;observer=;identity_relay=;turn_jobs=
 clean(){
@@ -44,6 +45,14 @@ wait_file(){
         kill -0 "$2" 2>/dev/null || { [ -f "$1" ] && return 0;return 1; }
         [ "$(transport_now "$base/clock")" -lt "$deadline" ] || return 1;sleep .05
     done
+}
+rtc_snapshot_pump() {
+ for snapshot_owner in "${client-}" "${answerer-}";do
+  [ -n "$snapshot_owner" ]&&kill -0 "$snapshot_owner" 2>/dev/null||return 1
+ done
+ snapshot_now=$(transport_now "$base/clock")||return 1
+ [ "$snapshot_now" -lt "$deadline" ]||return 1
+ sleep .05||return 1
 }
 if [ "${RTC_TURN-no}" = yes ];then . "$project/test/rtc-turn-fixture.sh";rtc_turn_fixture;fi
 RTC_TRACKER_PHASES=1

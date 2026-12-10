@@ -37,7 +37,8 @@ deadline=$(($(transport_now "$work/clock")+180000))
 pair_wait_file "$work/a/actors";pair_wait_file "$work/b/actors"
 pair_state a ESTABLISHED;pair_state b ESTABLISHED
 for side in a b;do
-    awk -v mode="$expected" '$21==1&&$26==mode{ok=1}END{exit !ok}' "$work/$side/app.metrics"
+    pair_record_snapshot "$work/$side/app.metrics" "$work/metrics" 26
+    awk -v mode="$expected" '$21==1&&$26==mode{ok=1}END{exit !ok}' "$work/metrics"
 done
 pair_command a open 0 - -
 pair_notice a OPEN "$work/empty";pair_notice b OPEN "$work/empty"

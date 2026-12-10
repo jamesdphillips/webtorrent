@@ -1,3 +1,11 @@
+. "$PROJECT_TEST_ROOT/rtc-record-snapshot.sh"
+# The traffic runner's existing300s guard bounds incomplete-record waits.
+rtc_snapshot_pump() {
+ for snapshot_owner in "${left-}" "${right-}";do
+  [ -n "$snapshot_owner" ]&&kill -0 "$snapshot_owner" 2>/dev/null||return 1
+ done
+ sleep .02||return 1
+}
 traffic_wait() (
  limit=$(($(transport_now "$base/clock")+180000))
  until [ -f "$1" ];do

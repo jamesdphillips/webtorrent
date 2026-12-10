@@ -21,8 +21,9 @@ channel_stream_shutdown_tick() {
 		shutdown_status=0;channel_stream_command shutdown ''||shutdown_status=$?
 		case $shutdown_status in
 			0) ;;
-			2) [ ! -f "$root/channel.closed" ]&&
-				awk '$7~/^SHUTDOWN-/||$7=="CLOSED"{ok=1}END{exit !ok}' "$root/channel.stats"||return 1 ;;
+			2) [ ! -f "$root/channel.closed" ]||return 1
+				shutdown_state=$(awk 'NR==1&&NF==8{print $7}' "$root/channel.stats")||return 1
+				case $shutdown_state in '') return 0;;SHUTDOWN-*|CLOSED) ;;*) return 1;;esac ;;
 			*) return 1 ;;
 		esac
 		: >"$stream/shutdown-requested"

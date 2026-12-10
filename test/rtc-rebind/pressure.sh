@@ -9,7 +9,8 @@ rebind_pressure_fill() {
 }
 rebind_pressure_close() {
  pair_reject b retire||return 1
- awk '$1==1&&$4==64{ok=1}END{exit !ok}' "$work/b/app.metrics"||return 1
+ pair_record_snapshot "$work/b/app.metrics" "$work/metrics" 26||return 1
+ awk '$1==1&&$4==64{ok=1}END{exit !ok}' "$work/metrics"||return 1
  pair_notice b MESSAGE "$work/pressure-payload"||return 1
  pair_command b retire||return 1
  pressure_count=0

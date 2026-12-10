@@ -22,7 +22,10 @@ for generation in 1 2;do
   pair_reject a rebind $invalid
   cmp "$work/a/channel.ids" "$work/a.ids";cmp "$work/a/channel.key" "$work/a.key"
  done
- for side in a b;do awk '$1==0&&$2==0&&$4==0&&$6==0&&$8==0{ok=1}END{exit !ok}' "$work/$side/app.metrics";done
+ for side in a b;do
+  pair_record_snapshot "$work/$side/app.metrics" "$work/metrics" 26
+  awk '$1==0&&$2==0&&$4==0&&$6==0&&$8==0{ok=1}END{exit !ok}' "$work/metrics"
+ done
  wire_before=$(wc -c <"$work/a/wire")
  pair_command b rebind 6002 6001 512
  pair_command a rebind 6001 6002 512

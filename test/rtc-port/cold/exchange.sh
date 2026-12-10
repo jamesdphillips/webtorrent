@@ -3,7 +3,8 @@ read -r client_role <"$contact/dtls-client";sid=0;[ "$client_role" = yes ]||sid=
 for side in a b;do
  port_root=$base/$side;mkdir "$base/old-$side"
  [ -f "$port_root/sctp-disabled" ]&&[ ! -f "$port_root/channel.shutdown" ]||exit 1
- awk '$1==0&&$2==0&&$7=="CLOSED"{ok=1}END{exit !ok}' "$port_root/channel.stats"
+ rtc_record_snapshot "$port_root/channel.stats" "$port_root/test-channel.stats" 8 rtc_snapshot_pump||exit 1
+ awk '$1==0&&$2==0&&$7=="CLOSED"{ok=1}END{exit !ok}' "$port_root/test-channel.stats"
  for file in dtls-actors selected active-bases ufrag password dtls-base dtls-connection channel.ids channel.key;do cp "$port_root/$file" "$base/old-$side/$file";done
  read -r connection <"$port_root/dtls-connection"||:
  if [ -n "$connection" ];then owner_path=$port_root/tcp/$connection
@@ -22,7 +23,10 @@ idle_start=$(transport_now "$base/clock");idle_until=$((idle_start+idle_ms))
 while [ "$(transport_now "$base/clock")" -lt "$idle_until" ];do kill -0 "$left";kill -0 "$right";sleep .5;done
 idle_end=$(transport_now "$base/clock")
 printf '%s %s\n' "$idle_start" "$idle_end" >"$base/disabled-idle"
-for port_root in "$contact" "$answer";do awk '$1==0&&$2==0&&$7=="CLOSED"{ok=1}END{exit !ok}' "$port_root/channel.stats";done
+for port_root in "$contact" "$answer";do
+ rtc_record_snapshot "$port_root/channel.stats" "$port_root/test-channel.stats" 8 rtc_snapshot_pump||exit 1
+ awk '$1==0&&$2==0&&$7=="CLOSED"{ok=1}END{exit !ok}' "$port_root/test-channel.stats"
+done
 traffic_reject a open "$sid" - -
 offerer=$contact;receiver=$answer
 [ "${RTC_PORT_INITIAL_ZERO-offer}" != answer ]||{ offerer=$answer;receiver=$contact; }

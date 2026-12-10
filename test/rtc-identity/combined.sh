@@ -19,7 +19,8 @@ for identity_port in 6001 0 6001;do
  if [ "$identity_port" = 0 ];then
   for side in a b;do
    [ "$(cat "$base/$side/sctp")" = '0 65536' ];[ -f "$base/$side/sctp-disabled" ]
-   awk '$7=="CLOSED"{ok=1}END{exit !ok}' "$base/$side/channel.stats"
+   rtc_record_snapshot "$base/$side/channel.stats" "$base/$side/test-channel.stats" 8 rtc_snapshot_pump||exit 1
+   awk '$7=="CLOSED"{ok=1}END{exit !ok}' "$base/$side/test-channel.stats"
   done
   traffic_reject a open "$sid" - -
  else

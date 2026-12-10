@@ -1,19 +1,21 @@
+. "${PROJECT_TEST_ROOT-$LIB_DIR/../test}/rtc-record-snapshot.sh"
 pair_pump() {
-    [ "$(transport_now "$work/clock")" -lt "$deadline" ]
-    kill -0 "$left";kill -0 "$right"
+    [ "$(transport_now "$work/clock")" -lt "$deadline" ]||return 1
+    kill -0 "$left"&&kill -0 "$right"||return 1
     for direction in a b;do
         peer=b;[ "$direction" != b ] || peer=a
         [ -f "$work/$direction/wire" ] && [ ! -f "$work/$direction/hold" ] || continue
-        read -r offset <"$work/$direction/offset"
-        total=$(wc -c <"$work/$direction/wire")
+        read -r offset <"$work/$direction/offset"||return 1
+        total=$(wc -c <"$work/$direction/wire")||return 1
         if [ "$total" -gt "$offset" ];then
             dd if="$work/$direction/wire" bs=1 skip="$offset" count="$((total-offset))" \
-                2>/dev/null >>"$work/$peer/app.out"
-            printf '%s\n' "$total" >"$work/$direction/offset"
+                2>/dev/null >>"$work/$peer/app.out"||return 1
+            printf '%s\n' "$total" >"$work/$direction/offset"||return 1
         fi
     done
     sleep .01
 }
+pair_record_snapshot() { rtc_record_snapshot "$1" "$2" "$3" pair_pump; }
 pair_wait_file() { until [ -f "$1" ];do pair_pump;done; }
 pair_command() { pair_expect=ACCEPTED;pair_request "$@"; }
 pair_reject() { pair_expect=REJECTED;pair_request "$@"; }
@@ -49,7 +51,8 @@ pair_send_close() {
     : >"$work/$close_side/hold"
     pair_command "$close_side" send 0 53 "$hex"
     pair_command "$close_side" close 0
-    awk '$2>0&&$8>0{ok=1}END{exit !ok}' "$work/$close_side/app.metrics"
+    pair_record_snapshot "$work/$close_side/app.metrics" "$work/metrics" 26
+    awk '$2>0&&$8>0{ok=1}END{exit !ok}' "$work/metrics"
     for turn in 1 2 3 4 5;do pair_pump;done
     for target in a b;do
         read -r held_serial <"$work/$target/notice"

@@ -12,7 +12,8 @@ port_wait "$contact" restart.done 4 240000;port_wait "$answer" restart.done 4 24
 for peer in client answer;do
  side=a;restart_root=$contact;[ "$peer" != answer ]||{ side=b;restart_root=$answer; }
  [ "$(cat "$restart_root/sctp")" = '0 65536' ]&&[ -f "$restart_root/sctp-disabled" ]||exit 1
- awk '$7=="CLOSED"{ok=1}END{exit !ok}' "$restart_root/channel.stats"
+ rtc_record_snapshot "$restart_root/channel.stats" "$restart_root/test-channel.stats" 8 rtc_snapshot_pump||exit 1
+ awk '$7=="CLOSED"{ok=1}END{exit !ok}' "$restart_root/test-channel.stats"
  cmp "$restart_root/dtls-actors" "$tracker/restart-$peer/dtls-actors"
  cmp "$restart_root/channel.ids" "$base/$side.before-ice.ids";cmp "$restart_root/channel.key" "$base/$side.before-ice.key"
  ! cmp -s "$restart_root/ufrag" "$tracker/restart-$peer/ufrag"||exit 1

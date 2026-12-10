@@ -11,7 +11,6 @@ for side in client answer;do
  restart_root=$contact;[ "$side" != answer ]||restart_root=$answer
  rtc_restart_snapshot "$side"||return 1
  cp "$restart_root/cert.pem" "$tracker/restart-$side/cert.pem"||return 1
- cp "$restart_root/channel.stats" "$tracker/restart-$side/stats"||return 1
 done
 rtc_restart_signal "$contact" identity-offer||return 1
 wait_file "$contact/restart.out.ready" "$client"||return 1
@@ -28,7 +27,7 @@ for side in client answer;do
  [ "$(cat "$restart_root/dtls-generation")" = 1 ]&&[ ! -f "$restart_root/wire-map/failed" ]||return 1
  cp "$restart_root/dtls-actors" "$tracker/restart-$side/new-actors"||return 1
  cp "$restart_root/cert.pem" "$tracker/restart-$side/new-cert.pem"||return 1
- cp "$restart_root/channel.stats" "$tracker/restart-$side/new-stats"||return 1
+ rtc_record_snapshot "$restart_root/channel.stats" "$tracker/restart-$side/new-stats" 8 rtc_snapshot_pump||return 1
  rtc_restart_retired "$side"||return 1
 done
 rtc_tcp_selected||return 1

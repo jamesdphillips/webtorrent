@@ -13,14 +13,17 @@ for generation in 1 2;do
   cp "$base/$side/dtls-actors" "$base/old-$side/previous-actors"
  done
  traffic_post a send "$sid" 53 "$hex";traffic_post b send "$sid" 53 "$hex"
- for side in a b;do awk '$6>0{ok=1}END{exit !ok}' "$base/$side/channel.stats";done
+ for side in a b;do
+  rtc_record_snapshot "$base/$side/channel.stats" "$base/old-$side/flight-before$generation.stats" 8 rtc_snapshot_pump||exit 1
+  awk '$6>0{ok=1}END{exit !ok}' "$base/old-$side/flight-before$generation.stats"
+ done
  for side in a b;do
   traffic_wait "$base/$side/old-data-dropped"
   drop_deadline=$(($(transport_now "$base/clock")+15000))
   until [ "$(tail -n 1 "$base/$side/old-data-dropped"|cut -d' ' -f1)" = "$((generation-1))" ];do
    kill -0 "$left";kill -0 "$right";[ "$(transport_now "$base/clock")" -lt "$drop_deadline" ];sleep .02
   done
-  cp "$base/$side/channel.stats" "$base/old-$side/flight$generation.stats"
+  rtc_record_snapshot "$base/$side/channel.stats" "$base/old-$side/flight$generation.stats" 8 rtc_snapshot_pump||exit 1
   awk '$6>0{ok=1}END{exit !ok}' "$base/old-$side/flight$generation.stats"
   role=$(cat "$base/$side/dtls-client")
   if [ "$generation" = 2 ];then if [ "$role" = yes ];then role=no;else role=yes;fi;fi

@@ -3,7 +3,8 @@ rtc_restart_snapshot() {
  for restart_file in channel.ids channel.key dtls-actors;do
   cp "$restart_root/$restart_file" "$tracker/restart-$1/$restart_file"||return 1
  done
- awk '$7=="ESTABLISHED"{print $8}' "$restart_root/channel.stats" >"$tracker/restart-$1/tag"
+ rtc_record_snapshot "$restart_root/channel.stats" "$tracker/restart-$1/stats" 8 rtc_snapshot_pump||return 1
+ awk '$7=="ESTABLISHED"{print $8}' "$tracker/restart-$1/stats" >"$tracker/restart-$1/tag"
  [ -s "$tracker/restart-$1/tag" ]||return 1
  read -r restart_socket <"$restart_root/dtls-connection"||return 1
  printf '%s\n' "$restart_socket" >"$tracker/restart-$1/socket"
@@ -32,7 +33,8 @@ rtc_restart_association() {
  for restart_file in channel.ids channel.key dtls-actors;do
   cmp "$restart_root/$restart_file" "$tracker/restart-$1/$restart_file"||return 1
  done
- restart_tag=$(awk '$7=="ESTABLISHED"{print $8}' "$restart_root/channel.stats")||return 1
+ rtc_record_snapshot "$restart_root/channel.stats" "$tracker/restart-$1/current.stats" 8 rtc_snapshot_pump||return 1
+ restart_tag=$(awk '$7=="ESTABLISHED"{print $8}' "$tracker/restart-$1/current.stats")||return 1
  [ "$restart_tag" = "$(cat "$tracker/restart-$1/tag")" ]||return 1
  read -r restart_native <"$restart_root/dtls-actors"||return 1
  kill -0 "$restart_native"||return 1

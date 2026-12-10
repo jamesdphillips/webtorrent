@@ -9,7 +9,10 @@ grep -q '^a=mid:0$' "$contact/restart.out.sdp"
 cp "$answer/answer.sdp" "$contact/restart.in.sdp";media_signal "$contact" 1 remote-answer
 traffic_wait "$contact/restart.rejected";[ "$(cat "$contact/restart.rejected")" = '1 invalid-answer' ]
 [ -f "$contact/media-pending" ];[ ! -f "$contact/media-rejected" ]
-cp "$contact/channel.stats" "$base/pending.stats";sleep .2;cmp "$base/pending.stats" "$contact/channel.stats"
+rtc_record_snapshot "$contact/channel.stats" "$base/pending.stats" 8 rtc_snapshot_pump||exit 1
+sleep .2
+rtc_record_snapshot "$contact/channel.stats" "$base/pending-later.stats" 8 rtc_snapshot_pump||exit 1
+cmp "$base/pending.stats" "$base/pending-later.stats"
 sed 's/^a=mid:.*/a=mid:wrong/' "$contact/restart.out.sdp" >"$answer/restart.in.sdp"
 media_signal "$answer" 1 remote-offer;traffic_wait "$answer/restart.rejected"
 [ "$(cat "$answer/restart.rejected")" = '1 invalid-offer' ];[ ! -f "$answer/media-rejected" ]

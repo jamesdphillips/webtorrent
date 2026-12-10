@@ -13,10 +13,12 @@ limit_send() {
 }
 limit_idata=1;[ "$CHANNEL_INTERLEAVING" != no ]||limit_idata=0
 for side in a b;do
- awk -v n="$limit_idata" 'NF>=26&&$26==n{ok=1}END{exit !ok}' "$work/$side/app.metrics"
+ pair_record_snapshot "$work/$side/app.metrics" "$work/metrics" 26
+ awk -v n="$limit_idata" 'NF>=26&&$26==n{ok=1}END{exit !ok}' "$work/metrics"
  limit_idle "$side"
  cp "$work/$side/channel.ids" "$work/$side.ids"
- awk '{print $8}' "$work/$side/channel.stats" >"$work/$side.tag"
+ pair_record_snapshot "$work/$side/channel.stats" "$work/stats" 8
+ awk '{print $8}' "$work/stats" >"$work/$side.tag"
 done
 for bad in 0 00 00128 -1 +1 1.5 65537 999999999999999999999 nope;do pair_reject a peer-limit "$bad";done
 pair_command a peer-limit 128
@@ -55,7 +57,8 @@ limit_send a b 1024
 pair_reject a peer-limit-ready 1
 for side in a b;do
  cmp "$work/$side/channel.ids" "$work/$side.ids"
- [ "$(awk '{print $8}' "$work/$side/channel.stats")" = "$(cat "$work/$side.tag")" ]
+ pair_record_snapshot "$work/$side/channel.stats" "$work/stats" 8
+ [ "$(awk '{print $8}' "$work/stats")" = "$(cat "$work/$side.tag")" ]
  pair_state "$side" ESTABLISHED
 done
 pair_command a peer-limit 512
