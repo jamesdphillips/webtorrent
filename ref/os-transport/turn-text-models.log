@@ -1,0 +1,16 @@
+[dash old: expected1]
+FAIL: invalid NONCE accepted
+[dash new: 0]
+PASS: NONCE quoted pairs/LWS preserve exact bytes; malformed UTF8/grammar and128-scalar values reject before key work
+PASS: prepared TURN UTF8 byte admission, controls, realm scalar bounds, immutable credentials and challenge safety
+[dash optional: 0]
+PASS: NONCE quoted pairs/LWS preserve exact bytes; malformed UTF8/grammar and128-scalar values reject before key work
+PASS: prepared TURN UTF8 byte admission, controls, realm scalar bounds, immutable credentials and challenge safety
+[system old: expected1]
+FAIL: invalid NONCE accepted
+[system new: 0]
+PASS: NONCE quoted pairs/LWS preserve exact bytes; malformed UTF8/grammar and128-scalar values reject before key work
+PASS: prepared TURN UTF8 byte admission, controls, realm scalar bounds, immutable credentials and challenge safety
+[system optional: 0]
+PASS: NONCE quoted pairs/LWS preserve exact bytes; malformed UTF8/grammar and128-scalar values reject before key work
+PASS: prepared TURN UTF8 byte admission, controls, realm scalar bounds, immutable credentials and challenge safety

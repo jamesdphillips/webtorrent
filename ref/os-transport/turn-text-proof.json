@@ -1,0 +1,46 @@
+{
+ "kind": "authored filtered file-only TURN text/NONCE evidence",
+ "original_session": 78415,
+ "terminal_status": 0,
+ "outcomes": {
+  "old_auth_only_dash": 1,
+  "old_auth_only_system": 1,
+  "auth693_nonce_dash": 0,
+  "auth693_nonce_system": 0,
+  "auth609_nonce_dash": 0,
+  "auth609_nonce_system": 0
+ },
+ "old_failure": "Expected bare-NUL NONCE admission, after earlier prepared-credential checks. Failure is not conformance success.",
+ "promoted_candidate_source_added_bytes": 919,
+ "auth609_cleanup_saved_bytes": 84,
+ "nonce_added_bytes": 310,
+ "C_interfaces_added_bytes": 0,
+ "model_input_files": 44,
+ "model_input_manifest_sha256": "c2bbda4f056b8291f1b605f5b246a4ed59eba436cffc92004c032c068cb5b5e2",
+ "loaded_existing_dependencies_match936": true,
+ "runtime_code_comes_from_tested609_variant": true,
+ "before_after_full_tree_claim": false,
+ "raw_log_sha256": {
+  "old-dash.log": "c8a81310bcfe9d87f19d6dc69dc373e609e74479df35b4b72f85022090367e22",
+  "new-dash.log": "db66e83ae31c143a7514c19e67f431b8db91354b5a4481561424782e93aab3bc",
+  "optional-dash.log": "1417f2f0ca80c25d56101cf415b985765fa5b82403d88a07a722925736cb81b7",
+  "old-system.log": "6f0d9bb1dc24c970771660424b8365e21be4deda4eacbd336622d1a3f7698247",
+  "new-system.log": "be3f5543f049e3c19cc09d95dc3fe390e201c3711c7e8abe53f18787e185feb2",
+  "optional-system.log": "113e13bfbdb1f367c6f8ec2b1f05431d21288e8382707b99c22489bcbfa0929b"
+ },
+ "scope": [
+  "Prepared NFC Unicode username/password byte preservation and bounded immutable snapshots",
+  "Malformed UTF8, overlong/surrogate/out-of-range forms and controls rejected",
+  "Username508/password763 bounds; incoming USERNAME763-byte compatibility; realm127/128 scalars",
+  "Invalid/changed realm leaves key/manifest unchanged and makes no hash call",
+  "NONCE exact Unicode/C1/LWS/quoted ASCII controls, raw127/128-scalar bounds, malformed grammar and padding-boundary rejection",
+  "Both shells, exact USERNAME/USERHASH/key bytes and no invalid field publication/reflection"
+ ],
+ "contract": "Provisioner supplies already-OpaqueString-prepared UTF8. No automatic normalization/all FreeformClass/context enforcement. NONCE uses distinct quoted-text grammar, never normalization.",
+ "limits": "Only shell/AWK/OD/OpenSSL file models; no native/compiler/network or independent TURN interoperability. No SDK integration/full-suite/merge claim.At bea rebase,919 bytes fit the fixed cap: planned source589034/free790. No quota change.",
+ "source_refs": "Saved RFC8489/3629 plus new raw RFC3261/8264/8265 with original notices and dated-check records.",
+ "privacy": "Filtered output omits temporary paths. No real credentials, endpoint addresses, raw signaling or payloads retained.",
+ "private_model_base_revision": "9368583c6e33e9dc3edab6c6d83b7f37b2934ca4",
+ "promotion_rebase_revision": "bea7caebe110f65c4987261fe925eee19e181757",
+ "promotion_rebase_scope": "Metadata/test registration/docs/reference catalogs only; tested runtime bodies unchanged. New SDK text-model gate required before commit."
+}

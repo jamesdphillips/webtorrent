@@ -1,6 +1,6 @@
 . "$LIB_DIR/ice/check.sh"
 . "$ICE_ROOT/turn-crypto.sh"
-turn_awk() { ice_check_awk -f "$ICE_ROOT/turn-layout.awk" -f "$ICE_ROOT/turn-address.awk" -f "$ICE_ROOT/turn-security.awk" -f "$ICE_ROOT/turn-redirect.awk" "$@"; }
+turn_awk() { ice_check_awk -f "$LIB_DIR/core/utf8.awk" -f "$ICE_ROOT/turn-layout.awk" -f "$ICE_ROOT/turn-address.awk" -f "$ICE_ROOT/turn-security.awk" -f "$ICE_ROOT/turn-redirect.awk" "$@"; }
 turn_hex() { od -An -v -tx1 "$1" | tr -d ' \n'; }
 turn_unhex() {
 	awk '{for(i=1;i<=length($0);i+=2)printf "%c",(index("0123456789abcdef",substr($0,i,1))-1)*16+index("0123456789abcdef",substr($0,i+1,1))-1}'

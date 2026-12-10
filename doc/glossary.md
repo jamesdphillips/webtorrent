@@ -215,3 +215,15 @@ An [ICE](#ice) address learned from authenticated connectivity checks. A remote 
 ## ALPN
 
 Application-Layer Protocol Negotiation: a TLS or DTLS handshake identifies the application protocol that follows.
+
+## UTF-8
+
+A Unicode encoding using one to four bytes per scalar value. [RFC 3629](../ref/os-transport/rfc3629.txt).
+
+## OpaqueString
+
+The [RFC 8265](../ref/os-transport/rfc8265.txt) profile for prepared Unicode text: allowed characters, space mapping and NFC normalization, preserving case. The credential provisioner applies it before supplying TURN files; UTF-8 validity alone is insufficient.
+
+## LWS
+
+Linear whitespace: spaces/tabs, optionally with carriage-return/line-feed folding followed by a space or tab. [RFC 3261 §25.1](../ref/os-transport/rfc3261.txt).

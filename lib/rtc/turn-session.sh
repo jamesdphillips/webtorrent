@@ -8,10 +8,14 @@ turn_pump() { :; }
 turn_client_init() {
 	[ "$#" -eq 3 ]&&[ "$(wc -c <"$2")" -eq 28 ]||return 1
 	turn_dir=$1;turn_credentials=$3;turn_guard_pid=;umask 077
-	[ -s "$turn_credentials/username" ]&&[ -s "$turn_credentials/password" ]||return 1
-	[ "$(wc -c <"$turn_credentials/username")" -le 508 ]&&[ "$(wc -c <"$turn_credentials/password")" -le 763 ]||return 1
 	mkdir "$turn_dir" "$turn_dir/permissions" "$turn_dir/data"||return 1
 	cp "$2" "$turn_dir/server"||return 1
+ for text in username password;do
+  [ -s "$turn_credentials/$text" ]&&dd if="$turn_credentials/$text" of="$turn_dir/$text" bs=1 count=764 2>/dev/null||return 1
+  od -An -v -tu1 "$turn_dir/$text"|turn_awk -v credential=yes -f "$ICE_ROOT/turn-fields.awk"||return 1
+ done
+ turn_credentials=$turn_dir
+	[ "$(wc -c <"$turn_credentials/username")" -le 508 ]&&[ "$(wc -c <"$turn_credentials/password")" -le 763 ]||return 1
 	turn_keyhex= turn_nonce= turn_realm= turn_selection= turn_anonymous=0
 	turn_data_in=0;turn_data_out=0
 }

@@ -4,7 +4,7 @@ Choose an archive for the features you need:
 
 - `bare`: TCP peers, HTTP seeds/trackers, UDP trackers, magnets, v1/v2 metadata, [peer exchange](pex.md), [resume](resume.md) and concurrent seeding.
 - `default`: bare plus [DHT](../doc/glossary.md#dht) and [µTP](transport.md).
-- `full`: default plus browser/[WebRTC](../doc/glossary.md#webrtc) transport modules.
+- `full`: default plus browser/[WebRTC](../doc/glossary.md#webrtc) transport modules. [ICE server files](ice.md).
 
 Extract the archive into its own directory:
 

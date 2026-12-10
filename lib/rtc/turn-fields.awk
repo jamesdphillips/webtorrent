@@ -1,5 +1,6 @@
 {for(i=1;i<=NF;i++)b[++n]=$i}
 END{
+ if(credential)exit turn_text(b,1,n)<1
 	if(!turn_layout(b,n,a)||((32808 in a)&&!stun_fingerprint(b,n,a)))exit 1
 	type=be_get(b,1,2);m=type%16;c=int(type/256)%2*2+int(type/16)%2
 	if(m!~/^(1|3|4|6|7|8|9)$/||type!=m+(c%2)*16+int(c/2)*256)exit 1
@@ -15,6 +16,7 @@ END{
 	for(key in a){
 		at=a[key];len=be_get(b,at+2,2)
 		if((key==6||key==20||key==21)&&(len<1||len>763))exit 1
+		if((key==6||key==20||key==21)&&(!(chars=turn_text(b,at+4,len,key==21))||key!=6&&chars>127))exit 1
 		if(key==10){if(!len||len%2)exit 1;for(i=0;i<len;i+=2)if(be_get(b,at+4+i,2)==26)unknown_df=1}
 		if(key==26&&len)exit 1
 		if(key==13&&len!=4)exit 1
