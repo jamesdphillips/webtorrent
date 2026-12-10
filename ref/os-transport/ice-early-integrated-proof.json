@@ -1,0 +1,39 @@
+{
+  "base": "9dd118c; plain private snapshot, not SDK promotion",
+  "date": "2026-12-09",
+  "source_bytes": 597347,
+  "source_delta": 8659,
+  "interfaces_bytes": 4837,
+  "C_bytes": 8182,
+  "cap": "576KiB unchanged;584KiB approval pending; default profile512KiB unchanged",
+  "runtime": "Prior shared reply/TURN auth, WFQ/ALPN, greeting reduction and audit opt-in all composed. Native test setup explicitly opts in; default audit remains off.",
+  "gates": {
+    "95638": "terminal0: permanent both-shell stage/role/minimal-consent/clock/bounds models plus four audit routes",
+    "56757": "terminal0: permanent20 native cases; both shells, IPv4 UDP/TCP/relay and IPv6 UDP/TCP, withheld answer/held DNS, matching-only replay, bound stranger reply/no state, owned retirement",
+    "64602": "terminal0: permanent4 native restart cases, both shells x UDP/TCP; independent early replies, strict advancement of BOTH old consent expirations/unchanged tuples, exact duplex before/during/after staged await/DNS/postapply-preselection, identity/handoff/shutdown/retirement",
+    "1440": "wrapper99, NOT gate0: freezer called with wrong argument order before/after; no source writes. Runtime log independently records20 PASS/cancel result0/actors0 for both shells x answer/DNS x stop/release/TERM/parent SIGKILL/owned-agent TERM. Correct subsequent pins below establish unchanged inputs; no rerun claimed."
+  },
+  "pin_chain": "All8 listed project/compiler manifest files are byte-identical: model before/after, native before/after, restart before/after, corrected cancellation during/after. Restart-after precedes cancellation. Frozen source/compiler inputs unchanged; wrapper invocation error is retained.",
+  "private_sha256": {
+    "integrated-models.log": "b74b106f0183d482c1fa4c570283de511954d6b75e14fa093eabfe155107362c",
+    "integrated-audit.log": "61ba36b9f78cb94fd8ba838473d06d15481fcd0384a0eb95344aaedbe8f3fbdd",
+    "integrated-native20.log": "e85b145416fe28875fd145a3731979a47c2e98a0d99aefb216b711ce15f0523a",
+    "integrated-restart4.log": "d835a04d20cfe13b671ee959a7ff5358b056ff89800e0eee4b307b12353dff9a",
+    "integrated-cancel20.log": "0ae926b65db7c5253f775de4f2635563ba3cf34cb77e48b041f39e9d11a67210",
+    "integrated-models-before.json": "84d997acca068698a6a6405c088189a7582c6573c53c32fc6a2ebdf0a718fd5c",
+    "integrated-models-after.json": "84d997acca068698a6a6405c088189a7582c6573c53c32fc6a2ebdf0a718fd5c",
+    "integrated-native-before.json": "84d997acca068698a6a6405c088189a7582c6573c53c32fc6a2ebdf0a718fd5c",
+    "integrated-native-after.json": "84d997acca068698a6a6405c088189a7582c6573c53c32fc6a2ebdf0a718fd5c",
+    "integrated-restart-before.json": "84d997acca068698a6a6405c088189a7582c6573c53c32fc6a2ebdf0a718fd5c",
+    "integrated-restart-after.json": "84d997acca068698a6a6405c088189a7582c6573c53c32fc6a2ebdf0a718fd5c",
+    "integrated-cancel-during.json": "84d997acca068698a6a6405c088189a7582c6573c53c32fc6a2ebdf0a718fd5c",
+    "integrated-cancel-after.json": "84d997acca068698a6a6405c088189a7582c6573c53c32fc6a2ebdf0a718fd5c"
+  },
+  "limits": [
+    "No new actual Safari or public STUN/TURN/NAT proof.",
+    "Fresh full suite and actual SDK promotion/required checks pending.",
+    "Source exceeds unchanged576KiB cap; no quota override.",
+    "Older prototype failures and historical restart scope remain in ice-early-proof.json."
+  ],
+  "metadata_note": "Promotion trims one trailing space from tested browser-peer and one from model roles; frozen native/model inputs remain unchanged. No semantic edit; actual-SDK final-suite revalidation pending."
+}

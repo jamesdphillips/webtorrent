@@ -25,6 +25,7 @@ browser_restart_command() {
   if ! browser_identity_plan answer;then printf '%s invalid-answer\n' "$input_serial" >"$root/restart.rejected";return;fi
   browser_association_hold||return 1
   if [ "$restart_state" = await-update-answer ];then restart_state=update-apply;return;fi
+		browser_restart_early_peer||return 1
 		cp "$restart_stage/remote-plan" "$restart_stage/gather/remote-plan.next"&&mv "$restart_stage/gather/remote-plan.next" "$restart_stage/gather/remote-plan"||return 1
 		restart_state=resolve;return
 	fi

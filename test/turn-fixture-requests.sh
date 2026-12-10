@@ -61,7 +61,8 @@ fixture_send() {
     [ "$allocated" = yes ] && [ -s "$root/permission" ] && [ "$turn_have_data" = yes ] || return 1
     case $turn_peer in 4:7f000001:*:0|6:00000000000000000000000000000001:*:0) ;;*) return 1;;esac
     [ "${turn_peer%%:*}" = "$relay_family" ] || return 1
-    [ "$turn_peer" = "$(cat "$root/permission")" ] || return 1
+    allowed_peer=$(cat "$root/permission") || return 1
+    [ "${turn_peer%:*:*}" = "${allowed_peer%:*:*}" ] || return 1
     printf '%s\n' "$turn_peer" | turn_awk -v base_endpoint="$turn_peer" -f "$ICE_ROOT/srflx-server.awk" >"$root/peer-plan" || return 1
     read -r peer_endpoint peer_host peer_port <"$root/peer-plan" || return 1
     "$udp_binary" resolve "$peer_host" "$peer_port" >"$root/peer-to" || return 1

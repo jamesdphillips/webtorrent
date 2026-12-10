@@ -621,3 +621,6 @@ f7dcba06c3ace2e59b91ef2c92683e50c22d0008cd0686e2708c581018864511  ref/os-transpo
 b974c1e5270b24314891cd75a83e062c103359e16d2ed31ead3be3e64148cbf4  ref/os-transport/peer-handshake/proof.json
 d06f942f2c19a543dc20cc85f3960aebbe559c9488507e1351daade9a5e90f1f  ref/os-transport/peer-handshake/raw-logs.sha256
 4be43171a65922f6139e4f6790649364b5bb018b012b69efd53ffffc41d67029  ref/os-transport/peer-handshake/run.sh
+438597deb679740b4b94d4f1dcfc61c55546837613cc99bbc26435aa0ebb53f2  ref/os-transport/ice-early-proof.json
+9ff4d770760aa5ec183f1a587d4af3731eb7c87c5e6cc4539cd37038b98c0d4b  ref/os-transport/ice-early-inputs.sha256
+bd42c8097e6ce25938203f19e9085826f60a22e75258abb9931bd79174949536  ref/os-transport/ice-early-integrated-proof.json

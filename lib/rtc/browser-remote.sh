@@ -15,9 +15,8 @@ browser_remote_read() {
 browser_remote_wait() {
 	answer_deadline=$(($(transport_now "$udp_binary")+50000))
 	until [ -f "$root/remote-answer-ready" ];do
-		[ ! -f "$root/stop" ]&&[ ! -f "$root/release" ]||return 1
 		[ "$(transport_now "$udp_binary")" -lt "$answer_deadline" ]||return 1
-		for child in $jobs;do kill -0 "$child"||return 1;done
+		browser_early_tick||return 1
 		sleep .025
 	done
  media_status=0;browser_media_initial answer||media_status=$?

@@ -42,3 +42,13 @@ $1=="consent-send"{
 	if(!n)exit 1
 	answer((cs["connection"]!=""?"TCP-CONSENT":"CONSENT") " SEND " bytes_hex(packet,1,n) (cs["connection"]!=""?" "cs["connection"]:""));next
 }
+function agent_consent_bound(source,base,connection,    id,key,pair_connection){
+ if(connection!=""){
+  if(!((connection SUBSEP "source") in k)||!((connection SUBSEP "peer") in k))return 0
+  base=k[connection,"source"]
+  if(!ice_tcp_socket(k,connection,base,source))return 0
+ }
+ key="selected" SUBSEP 1 SUBSEP 1;if(!(key in s))return 0
+ id=s[key];key=id SUBSEP "connection";pair_connection=(key in p?p[key]:"")
+ return id&&!((id SUBSEP "invalid") in p&&p[id,"invalid"])&&p[id,"base"]==base&&p[id,"remote"]==source&&"x"pair_connection=="x"connection
+}

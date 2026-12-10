@@ -1,13 +1,3 @@
-. "$ICE_ROOT/browser-receive.sh"
-udp_dir=$root/received;mkdir "$udp_dir"
-. "$ICE_ROOT/nomination-buffer.sh"
-nomination_buffer_open
-if [ "${BROWSER_CONSENT-yes}" = yes ];then . "$ICE_ROOT/consent-helper.sh";fi
-case ${BROWSER_REVERSE_RECEIVE-no} in
-	yes) sort -k1,1nr "$root/bases" > "$root/receive-bases" ;;
-	no) cp "$root/bases" "$root/receive-bases" ;;
-	*) exit 1 ;;
-esac
 deadline=$(($(transport_now "$udp_binary")+180000))
 [ "${BROWSER_DTLS:-no}" != yes ]||. "$ICE_ROOT/browser-dtls.sh"
 restart_state=idle
@@ -26,11 +16,7 @@ while [ ! -f "$root/stop" ];do
 		fi
 	done
 	[ ! -f "$root/stop" ]||break
-	tcp_connection=;tcp_receive_base=
-	while read -r id local_endpoint ignored ignored;do
-		browser_receive_base
-	done < "$root/receive-bases"
-	browser_tcp_poll
+	browser_receive_tick
 	nomination_flush
 	ice_event tick "$(transport_now "$udp_binary")"
 	if [ "$event" = RETRY ];then ice_multi_retry "$token";fi

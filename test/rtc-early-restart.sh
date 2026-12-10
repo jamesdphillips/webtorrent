@@ -1,0 +1,9 @@
+set -eu
+cd "$(dirname "$0")/.."
+RTC_PROJECT=${RTC_PROJECT-$PWD}
+EARLY_RESTART_ROOT=$PWD/test/rtc-early-restart
+TRAFFIC_ROOT=$EARLY_RESTART_ROOT/traffic
+RTC_TRAFFIC_CARRIER=${RTC_TRAFFIC_CARRIER-udp}
+case $RTC_TRAFFIC_CARRIER:${RTC_TCP_HOST-127.0.0.1} in udp:127.0.0.1|tcp:127.0.0.1) ;;*) exit 2;;esac
+export EARLY_RESTART_ROOT RTC_PROJECT TRAFFIC_ROOT RTC_TRAFFIC_CARRIER
+exec "${RTC_METADATA_SHELL-dash}" "$RTC_PROJECT/test/rtc-traffic/run.sh"

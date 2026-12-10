@@ -2,7 +2,7 @@ browser_tcp_discover() {
  while read -r tcp_base_id tcp_logical ignored ignored tcp_local_role;do
   [ "$tcp_local_role" = passive ]||continue
   case ${restart_state-idle} in
-   gather-offer|gather-answer|await-answer|resolve) [ "$tcp_base_id" -lt "$((restart_serial*256))" ]||continue;;
+   gather-offer|gather-answer|await-answer|resolve) [ "$tcp_base_id" -lt "$((restart_serial*256))" ]||[ -n "${staged_password-}" ]||continue;;
   esac
   for tcp_directory in "$root/base$tcp_base_id"/connections/*;do
    [ -f "$tcp_directory/ready" ]&&[ ! -f "$tcp_directory/registry" ]||continue

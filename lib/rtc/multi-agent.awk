@@ -9,10 +9,11 @@ function answer(text,    i,valid){
 	}
 	print text>output;close(output);print "ready">ready;close(ready)
 }
-$1=="init"{
+$1=="init"||$1=="init-local"{
 	if(s["generation"])exit 1
-	remote_ufrag=$7
-	if(NF!=7||!ice_reset(s,p,q,t,$3,$4,$2,50)||!ice_credentials(s,$5,$6)||!ice_credentials_valid($7,$6))exit 1
+	local_only=($1=="init-local");remote_ufrag=(local_only?"":$7)
+	if(NF!=(local_only?6:7)||!ice_reset(s,p,q,t,$3,$4,$2,50)||!ice_credentials(s,$5,$6)||(!local_only&&!ice_credentials_valid($7,$6)))exit 1
+	if(local_only&&!agent_stage_open($5,$6))exit 1
 	answer("READY");next
 }
 $1=="local"||$1=="remote"{
@@ -22,11 +23,16 @@ $1=="local"||$1=="remote"{
 		key=ice_net_key($4,$9)
 		if((key in owned)&&(owned[key,"list"]!=$2||owned[key,"component"]!=$3))exit 1
 		owned[key]=1;owned[key,"list"]=$2;owned[key,"component"]=$3
+		if(local_only&&!agent_stage_own($2,$3,$4,$9))exit 1
 	}
 	answer(id?"CANDIDATE " id:"INVALID");next
 }
-$1=="start"{answer(ice_form(s,p,q,c,$2)?"FORMED " p["n"]:"INVALID");next}
-$1=="await"{answer(ice_await(s,p,q,c,$2)?"WAITING":"INVALID");next}
+$1=="start"||$1=="await"{
+ if(local_only&&!agent_stage_adopt()){answer("INVALID");next}
+ formed=($1=="start"?ice_form(s,p,q,c,$2):ice_await(s,p,q,c,$2))
+ if(formed&&adopting)agent_resume()
+ answer(formed?($1=="start"?"FORMED " p["n"]:"WAITING"):"INVALID");next
+}
 $1=="send"{
 	token=ice_next(s,p,q,t,$2)
 	if(token==""){answer("WAIT");next}

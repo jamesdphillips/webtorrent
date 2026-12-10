@@ -33,25 +33,29 @@ else mid=0;fi
 browser_local_open
 browser_tcp_open
 ice_role=controlled
-if [ "$signal_role" = offer ];then
-	. "$ICE_ROOT/browser-description.sh";browser_description offer
-	browser_remote_wait;[ ! -f "$root/media-rejected" ]||exit 0;ice_role=controlling
-fi
-read -r remote_lite <"$root/ice-lite"
-[ "$remote_lite" != 1 ]||ice_role=controlling
+[ "$signal_role" != offer ]||ice_role=controlling
 mkfifo "$root/events";exec 5<>"$root/events"
 ice_audit=;[ "${BROWSER_ICE_AUDIT-no}" != yes ]||ice_audit=$root/events.audit
 ice_multi_awk -v output="$root/output" -v ready="$root/ready" -v audit="$ice_audit" -f "$ICE_ROOT/multi-agent.awk" < "$root/events" 5>&- 2> "$root/agent.error" & agent=$!
 (exec 5>&-;watch_parent "$$" "$agent") & agent_guard=$!
-ice_event init "$(transport_now "$udp_binary")" "$ice_role" "$own_tie" "$own_ufrag" "$own_password" "$remote_ufrag"
+ice_event init-local "$(transport_now "$udp_binary")" "$ice_role" "$own_tie" "$own_ufrag" "$own_password"
 [ "$event" = READY ]
 . "$ICE_ROOT/browser-candidates.sh"
 browser_candidates_local "$root/bases"
+. "$ICE_ROOT/browser-receive-open.sh"
+browser_early=yes
+if [ "$signal_role" = offer ];then
+ . "$ICE_ROOT/browser-description.sh";browser_description offer
+ browser_remote_wait;[ ! -f "$root/media-rejected" ]||exit 0
+fi
+read -r remote_lite <"$root/ice-lite"
+ice_event peer "$remote_ufrag" "$remote_lite";[ "$event" = PEER ]
 . "$ICE_ROOT/browser-resolve.sh"
 resolver=
 browser_resolve_plan
 browser_candidates_resolved "$root/resolved"
 browser_candidates_start
+browser_early=no
 if [ "$signal_role" = answer ];then . "$ICE_ROOT/browser-answer.sh";fi
 if [ "${BROWSER_WAIT_START:-no}" = yes ];then
 	tries=0

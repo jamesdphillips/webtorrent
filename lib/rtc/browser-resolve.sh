@@ -2,7 +2,12 @@ browser_resolve_plan() {
 	: >"$root/resolved.next"||return 1
 	while read -r foundation priority host port type tcp;do
 		"$udp_binary" resolve "$host" "$port" all >"$root/addresses" &resolver=$!
+		if [ "${browser_early-no}" = yes ];then
+   (exec 5>&-;watch_parent "$$" "$resolver") &resolver_guard=$!
+   while kill -0 "$resolver" 2>/dev/null;do browser_early_tick||return 1;sleep .01;done
+  fi
 		code=0;wait "$resolver"||code=$?;resolver=
+  stop_children "${resolver_guard-}";resolver_guard=
 		[ "$code" -eq 0 ]||continue
 		records=$(($(wc -c <"$root/addresses")/28));index=0
 		while [ "$index" -lt "$records" ];do

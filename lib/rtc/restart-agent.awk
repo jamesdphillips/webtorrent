@@ -40,14 +40,18 @@ function agent_old_receive(now,source,base,hex,connection,    transaction,result
 	answer(consent_report() " " result);return
 }
 $1=="old-request"{agent_old_request($2,$3,$4,$5,"");next}
-function agent_old_request(now,source,base,hex,connection,    transaction,result,code,count,ep) {
+function agent_old_request(now,source,base,hex,connection,    code,parsed,role_result) {
 	if("x"connection!="x"cs["connection"]||(connection!=""&&!ice_tcp_socket(k,connection,base,source))||!previous["live"]||!ice_consent_time(now)||now<previous["clock"]||"x"source!="x"cs["peer"]||"x"base!="x"cs["base"]||!agent_packet(hex)){answer("IGNORE");return}
 	code=ice_request_fields(packet,n,attributes,request,previous["ufrag"],previous["remote"])
-	if(code){answer("IGNORE");return}
-	if(request["role"]==previous["role"]){answer("IGNORE");return}
-	previous["clock"]=now
-	split(source,ep,":")
-	count=ice_stun_response(response,packet,n,0,ep[2],ep[3],unknown)
-	if(!count){answer("IGNORE");return}
-	answer("REPLY 0 " bytes_hex(response,1,count));return
+	if(code==400){
+  parsed=ice_consent_fields(packet,n,attributes,request,previous["ufrag"])
+  if(parsed>=0)code=parsed
+ }
+ if(!code&&request["role"]!=""&&"x"request["remote-ufrag"]=="x"previous["remote"]){
+  role_result=ice_role_request(previous,previous_pairs,request["role"],request["tie"])
+  if(role_result<0){answer("IGNORE");return}
+  if(role_result==487)code=487
+ }
+	if("x"request["remote-ufrag"]=="x"previous["remote"])previous["clock"]=now
+	agent_reply(code,source);return
 }

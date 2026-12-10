@@ -7,23 +7,29 @@ browser_receive_packet() {
 		if [ -f "$root/dtls-started" ];then browser_dtls_in "$local_endpoint"||return 1;fi
 		return 0 ;;
 	esac
-	key=$password;[ "$kind" != 0001 ]||key=$own_password
-	previous_key=no
+	[ "$kind" = 0001 ]||[ -n "${password-}" ]||return 0
+	key=${password-};[ "$kind" != 0001 ]||key=$own_password
+	previous_key=no;staged_key=no
 	if ! ice_auth "$key" < "$udp_dir/body" > "$root/accepted";then
+		if [ "$kind" = 0001 ]&&[ -n "${staged_password-}" ]&&ice_auth "$staged_password" <"$udp_dir/body" >"$root/accepted";then
+			key=$staged_password;staged_key=yes
+		else
 		[ "${restart_previous-no}" = yes ]||return 0
 		key=$old_password;[ "$kind" != 0001 ]||key=$old_own_password
 		ice_auth "$key" < "$udp_dir/body" > "$root/accepted"||return 0
 		previous_key=yes
+		fi
 	fi
 	command=receive;[ "$kind" != 0001 ]||command=request
 	[ "$previous_key" != yes ]||command=old-$command
-	if [ "$command" = request ]&&[ -z "${tcp_connection-}" ];then
+	[ "$staged_key" != yes ]||command=stage-request
+	if [ "${browser_early-no}" != yes ]&&[ "$command" = request ]&&[ -z "${tcp_connection-}" ];then
 		staged=0;nomination_stage "$source_endpoint" "$local_endpoint"||staged=$?
 		case $staged in 0) return 0 ;; 1) ;; *) return 1 ;; esac
 	fi
 	if [ -n "${tcp_connection-}" ];then
 		case $command in
-			request|old-request) ice_event "tcp-$command" "$(transport_now "$udp_binary")" "$tcp_connection" "$tcp_role" "$(ice_hex_file "$root/accepted")"||return 1;;
+			request|old-request|stage-request) ice_event "tcp-$command" "$(transport_now "$udp_binary")" "$tcp_connection" "$tcp_role" "$(ice_hex_file "$root/accepted")"||return 1;;
 			*) ice_event "tcp-$command" "$(transport_now "$udp_binary")" "$tcp_connection" "$(ice_hex_file "$root/accepted")" "$(openssl rand -hex 8)"||return 1;;
 		esac
 		case $event:$token:$payload in REPLY:0:*|STATE:*:1|TCP-CONSENT:active:*) : >"$tcp_receive_base/ice-valid";;esac

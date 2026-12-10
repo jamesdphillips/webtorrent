@@ -1,0 +1,47 @@
+{
+  "scope": "Private implementation prototype; c8 integration and fresh full suite remain pending.",
+  "runtime_patch_sha256": "cfefe03d13d55b385c6b24098e3682bb82ea6cd8ae94cf615b90fe15d48a39a1",
+  "C_bytes": 8182,
+  "source_delta_on_c8": 8660,
+  "source_and_helpers_unchanged": {
+    "role28634": [
+      "role-final2-before.json",
+      "role-final2-after.json"
+    ],
+    "native15040": [
+      "native20-before.json",
+      "native20-after.json"
+    ],
+    "cancellation35118": [
+      "cancel-before.json",
+      "cancel-after.json"
+    ]
+  },
+  "passed": {
+    "role28634": "Both shells; immutable UDP/TCP current/staged/retained-old contexts, same-role strangers ties0/ffff and minimal strangers; full roles/nominations/clocks/queues/consent unchanged. Independent HMAC/FP/nonce/mapped checks. Matching role repair,64 pending/256 owned bounds, stale/noninteger clock and exact credential negatives.",
+    "native15040": "20cases: both shells; IPv4 UDP/TCP/loopback TURN relay and IPv6 UDP/TCP; withheld answer/held DNS, matching-only deferred replay, post-bind stranger reply then fresh selected snapshot, no stranger pair. Identity-aware actor retirement0; relay selected/deallocated.",
+    "cancellation35118": "20cases: both shells, answer/DNS, stop/release/TERM/SIGKILL/verified-owned-agent TERM. Every recorded owner retired; immutable inputs.",
+    "historical_restart84569_67124": "IPv4 UDP/dash and TCP/system, earlier prototype before final stranger-role/getter fix. Seven exact512B duplex rounds; both retained-old consent expirations strictly advance in await/DNS/postapply-preselection; tuple stable, DTLS/SCTP identity retained, new nomination, owner retirement and graceful shutdown."
+  },
+  "counterexamples": {
+    "SDK936_preanswer": "Gate2939 expected1: no authenticated response before answer; cleanup retained.",
+    "SDK936_minimal": "Corrected gate46514 expected400 for authenticated matching-username minimal consent; fixture recipient-key correction disclosed.",
+    "private_prerole": "Gate67548: exact unpromoted8293B prototype. Losing stranger tie incorrectly487; winning tie response0 followed by semantic mutation. This was NOT shipped SDK behavior.",
+    "private_without_resolver_watcher": "Gate35118 negative expected1 after owned parent SIGKILL: held resolver survived; start/argv-verified cleanup0."
+  },
+  "limitations": [
+    "No public STUN/TURN/NAT tests or claims.",
+    "No new actual Safari transfer for this prototype yet.",
+    "c8 unrelated normalization/reply fixes not part of native prototype; integrated revalidation required."
+  ],
+  "diagnostics": "79705 first10passed; system-relay immediate historical-PID assertion failed, all actors later retired. Identity-aware pre-stop/first-live start/argv/CWD checks and bounded watcher retirement replaced it; all20 then passed.",
+  "private_artifact_sha256": {
+    "role-final2-before.json": "2286fe377b37a6726f826b85b8d562900d854713bcaa4c5aa94571606de9354e",
+    "native20-before.json": "2286fe377b37a6726f826b85b8d562900d854713bcaa4c5aa94571606de9354e",
+    "cancel-before.json": "78f401f143470504ca5ad4b86e52059a9f7344e64304f0e50b8299f95d642d89",
+    "role-final2.log": "c9ad4af5753a464297361742c3fc4175e939719dc23c61009d1d53fc61f6570b",
+    "native20.log": "84a9eb091cee17b6f2779d6cd1bf38a3fa43cfe5f3493542ee999eb87d847c20",
+    "cancel-matrix.log": "cad4f81d0ad2a03bcbc50e171f3ab3b7f0cd1a5e502544c129a4a06b4bc57c73",
+    "cancel-old.log": "02f4bfdfb183776301cf42ad497be2bd425a9be744fc190eedab4964043d7b76"
+  }
+}

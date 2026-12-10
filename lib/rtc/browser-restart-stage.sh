@@ -1,4 +1,6 @@
+. "$ICE_ROOT/browser-restart-early.sh"
 browser_restart_describe() {
+	browser_restart_early_open||return 1
 	saved_ufrag=$own_ufrag;saved_password=$own_password;saved_setup=${DTLS_SETUP-active}
 	read -r own_ufrag own_password <"$restart_stage/gather/credentials"||return 1
 	description_bases=$restart_stage/new-bases;description_target=$restart_stage/local;description_version=$((local_sdp_version+1))
@@ -14,6 +16,10 @@ browser_restart_describe() {
  browser_restart_publish "$1"
 }
 browser_restart_discard() {
+	if [ -n "${staged_password-}" ];then
+		ice_event stage-drop||return 1;[ "$event" = STAGED ]||return 1
+		unset staged_ufrag staged_password
+	fi
 	if [ -d "$restart_stage/gather" ];then : >"$restart_stage/gather/stop";browser_owned_wait "$restart_manager";fi
 	if [ -f "$restart_stage/new-bases" ];then
 		while read -r id ignored;do rm -f "$root/base$id"||return 1;done <"$restart_stage/new-bases"
@@ -41,7 +47,10 @@ browser_restart_apply() {
 	cp "$restart_stage/ice-lite" "$root/ice-lite"&&cp "$restart_stage/ufrag" "$root/ufrag"&&cp "$restart_stage/password" "$root/password"||return 1
 	rm -f "$root/nominations/"*;: >"$root/nominations/index"
 	nomination_done=no;nomination_serial=0;nomination_due=0
-	browser_candidates_local "$restart_stage/new-bases"&&browser_candidates_resolved "$restart_stage/gather/resolved"&&browser_candidates_start||return 1
+	browser_candidates_local "$restart_stage/new-bases"||return 1
+	ice_event stage-adopt||return 1;[ "$event" = STAGED ]||return 1
+	unset staged_ufrag staged_password
+	browser_candidates_resolved "$restart_stage/gather/resolved"&&browser_candidates_start||return 1
 	restart_state=checking;restart_limit=$(($(transport_now "$udp_binary")+180000))
 }
 . "$ICE_ROOT/browser-restart-commit.sh"
