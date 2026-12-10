@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-09",
+  "baseline": "c8fabc79a6f1e2bd97b8107cdea0289137e3e6bc",
+  "change": "Browser ICE audit defaults off; only literal BROWSER_ICE_AUDIT=yes passes private events.audit path. No protocol/timer changes; source+70B,C unchanged.",
+  "permanent_test": "test/rtc-ice-audit.sh, registered in test/all.sh",
+  "gate": {"session":2784,"exit":0,"runner":"dash run-gate.sh"},
+  "baseline_result": "Exit1 at explicit default-file absence assertion AFTER existing ICE-Lite fixture returns0 with selected route and PASS. Baseline events.audit is nonempty. No source failure is inferred from a generic test exit.",
+  "candidate_result": "Exit0; real loopback routes in dash and system /bin/sh, each with audit unset and literal yes. Unset requires no events.audit; yes requires nonempty selected and pair rows. Existing fixture selection/nomination, child wait and cleanup remain mandatory.",
+  "retirement": "Read-only post-gate ps check finds all30 exact recorded base owner/actor PIDs absent. No historical PID signals. This records actual absence, not a PID-reuse assumption.",
+  "inputs": {
+    "fixture":"/private/tmp/webtorrent-audit-gate.kPf1BfaZ",
+    "full_manifest_files":3831,
+    "full_manifest_sha256":"ecb35947cf20105978876b5dcde11cc3c2dc92288310bb4e294862a6e988c3da",
+    "before_after":"Full frozen baseline/candidate repository and copied compiler manifests verify identically before and after; source files read-only, separate private caches initially empty.",
+    "compiler_origin_revision":"c97fc2e015cc2df6fbca39ce80038ce68938a678",
+    "compiler_origin":"Snapshot includes owner-local modifications recorded in origin.dirty; not claimed clean upstream. Exact compiler bytes are part of full3831-file manifest.",
+    "selected_hashes":"ice-audit-inputs.sha256 pins runner, patch, full private manifest, raw logs/exits, recorded PID absence and selected source/test inputs. Whole3831-file manifest remains private."
+  },
+  "consumers":"New early native replay/pair assertions explicitly opt in. Direct AWK models supply their own audit path. Existing Safari/TCP snapshot collectors tolerate absence; media rejection still requires no file.",
+  "limits":["Local IPv4 ICE-Lite route only; no DTLS, browser, relay or public runtime.","Candidate snapshot is c8+audit, not integrated later early-ICE code; integrated regression remains required.","Opt-in debug log remains unbounded and exposes endpoint/state; default off prevents indefinite diagnostic growth.","No full-suite or final-profile completion claim."]
+}

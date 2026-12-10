@@ -1,0 +1,17 @@
+Authored labeled evidence excerpt,2026-12-09; gate2784 terminal0.
+
+Baseline c8, exit1 only after successful route and normal peer exit:
+FAIL: default audit file exists after successful selected route and peer exit
+ICE audit files: /private/tmp/webtorrent-ice-audit.fm9dQeUG
+PASS: passive ICE-Lite offerer receives controlling authenticated checks and nomination from full answerer
+Lite files: /private/tmp/webtorrent-ice-lite.M2GccDFB
+
+Candidate c8+70B opt-in, exit0:
+PASS: dash real selected ICE route, audit default
+PASS: dash real selected ICE route, audit yes
+PASS: /bin/sh real selected ICE route, audit default
+PASS: /bin/sh real selected ICE route, audit yes
+ICE audit files: /private/tmp/webtorrent-ice-audit.YXktWLKm
+
+Post-gate observer: all30 recorded actor PIDs absent; read-only ps, no signals.
+Both manifests verify the same3,831 frozen files; no full-suite claim.

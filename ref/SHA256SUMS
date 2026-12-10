@@ -612,3 +612,6 @@ ec987e39b242228e870b8d1df836451e19cdb2bd66b1ac105355adeae36ff32f  ref/os-transpo
 c2bbda4f056b8291f1b605f5b246a4ed59eba436cffc92004c032c068cb5b5e2  ref/os-transport/turn-text-inputs.sha256
 f601a8ad16b3d822711f6756ec84d53fecb1d82c7287a63241535edd1e1b8bdb  ref/os-transport/turn-text-models.log
 cf0c075ffd65c5cb4693efa28e691a408713c4935d13c948e0ac5739f5104de0  ref/os-transport/turn-text-proof.json
+948d3236588b18074ec0c8d3c7b163c6da4f397bac21b8d5c9702f0507b099e8  ref/os-transport/ice-audit-proof.json
+d13114ae154e9f2606e4e0feb28a653859b00d7af2ae3fcd35fcc48edcdce4b1  ref/os-transport/ice-audit-inputs.sha256
+dee3ace4b1e9db5f3ad1444f9dd82ca873c737f6358738b30ea1610c3f2136be  ref/os-transport/ice-audit.log
