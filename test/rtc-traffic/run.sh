@@ -21,6 +21,8 @@ trap 'exit 143' HUP INT TERM
 trap 'exit 124' USR2
 mkdir "$base/a" "$base/b" "$base/runtime" "$base/check"
 for file in "$LIB_DIR/rtc/"*.sh "$LIB_DIR/rtc/"*.awk;do ln -s "$file" "$base/runtime/${file##*/}";done
+. "$project/test/rtc-traffic/server-trace.sh"
+traffic_server_trace_install
 rm "$base/runtime/browser-local.sh"
 RTC_TRAFFIC_CARRIER=${RTC_TRAFFIC_CARRIER-tcp}
 case $RTC_TRAFFIC_CARRIER in tcp) local_fixture=rtc-tcp-local;;mixed) local_fixture=rtc-mixed-local;;udp) local_fixture=rtc-loopback-local;;*) exit 2;;esac
