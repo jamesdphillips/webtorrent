@@ -1,0 +1,46 @@
+{
+  "kind": "authored focused SCTP DATA-fallback WFQ regression evidence",
+  "date": "2026-12-09",
+  "baseline": "b11d488ca51582b05359fa923c768294f24ad65f",
+  "prototype": "private DATA-WFQ patch; four AWK runtime files, +173 bytes; no C change",
+  "requirements": ["RFC8831 section6.4", "RFC8260 section3.6"],
+  "change": "DATA uses full-message weighted finish cost committed only after successful first-fragment allocation; its remaining fragments stay contiguous. I-DATA retains per-fragment weighted service. Retries spend no additional service; final cancellation clears pending scheduler metadata.",
+  "inputs": {
+    "manifest": "data-wfq-inputs.sha256",
+    "files": 48,
+    "sha256": "48d1ec83c4ee175d9cb31ccf138dae7d772338851c28dca082f36df8a80599db",
+    "runner_sha256": "e20e1c06ab9c928048d30d1558613d78146e069335dd5a5c20d08452c5f5008d"
+  },
+  "sender_gate": {
+    "session": 98955,
+    "exit": 0,
+    "shells": ["dash", "/bin/sh"],
+    "old_runtime": "Same new tests over original four runtime files: seven existing groups pass, then newly required weighted DATA wire order fails in each shell. Failure is asserted by the runner, not accepted as an unexplained test error.",
+    "old_log_sha256_each": "ad4a248400fcf03f94440c4fa6c5fdf6841f1173cd97ae4f724093dec778bbb6",
+    "new_runtime": "All nine sender groups pass in each shell; new DATA groups report57073 and8360 checks.",
+    "new_log_sha256_each": "1057d91d3e4729c76238b38761f1b2bbbc34f3738bbf813c5e4838e9c84896fb",
+    "checks": ["1:8 byte shares", "17-byte versus4096-byte whole-message costs", "contiguous DATA fragments", "late high-weight arrival", "full64-application queue and per-stream order", "flow-credit blocking/recovery", "byte-identical retry", "partial-message expiry/FORWARD-TSN", "reliable DCEP control", "exact reassembled payloads and retired ownership"]
+  },
+  "generic_scheduler": {
+    "shells": ["dash", "/bin/sh"],
+    "checks_each": 131687,
+    "result": "Both test/sctp-wfq.sh calls print PASS, including the65536-byte message-cost bound. Their combined session35295 later exits1 on a separate private early-ICE fixture AWK syntax error; that unrelated fixture was corrected and rerun separately. No combined-session pass is claimed."
+  },
+  "promotion": {
+    "commit": "fa24cdc6f9025284a46784d687a556eb91b51874",
+    "gate": 87216,
+    "exit": 0,
+    "scope": "SDK sender and generic scheduler checks in both shells, then all20 real rtc-stream-close adapter cases. Model output is retained only in the parent tool terminal, not as a raw saved model log.",
+    "stream_log": "data-wfq-stream-close.log",
+    "stream_log_sha256": "ac9e7b1e6dc674104fd250079e409160b7a106e845a8abb23999a464297f7f42",
+    "checks_gate": 26871,
+    "checks_exit": 0,
+    "checks": "contribution, quotas and git diff checks",
+    "private_contrib_log_sha256": "9636021d816dec729ea5ea9da7a949b0de891994feb0d16303845d4545c0d340",
+    "source_bytes": 589105,
+    "interface_bytes": 4730,
+    "C_bytes": 8191
+  },
+  "retention": "data-wfq.log is a labeled excerpt of the two new group lines and expected old failure, shared by identical per-shell logs. Full original private logs and runner are pinned above, not copied wholesale.",
+  "limits": "Existing sender harness supplies an established association and stubs reset/inbox boundaries. Emitted CRC/tag, DATA headers and exact reassembly are checked, but the receiver library is shared project code. This proves the independent expected scheduling/wire-order assertions, not independent-browser negotiation, real reset, sockets, ALPN, NAT/TURN, or a full-suite pass."
+}

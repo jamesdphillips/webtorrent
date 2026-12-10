@@ -1,0 +1,7 @@
+874db987de64c6a0bfaf86480171f3c415daa6439a98458025b58e79cd6b98fd  test/rtc-stream-wait.sh
+53b25dc42d8aaa0a8b6cfad72d09fd66002390e3ac61b681de1a5f7efd297fc7  test/rtc-stream-reset.sh
+044e432de0c67db00189d2636ef3cd63e7d94071a529720e3480faedbc11f8eb  test/rtc-stream-close-local.sh
+6f5f66cffbb8d2ba66c1e44a4c470130554ade955ed5ae677be69ba83ef0b472  test/rtc-stream-close-empty.sh
+9fa0672fe9a191e9a5c286872c2f915dd7907e4bdbe2a868b4af1f4c13797795  test/rtc-stream-close.sh
+d5aa7fdcd86df758a6e087f93c18527a45e2a3dc15570e20b30dbbf4653cc6b8  test/rtc-channel-pair.sh
+981f28bb39826c82cdd9b5066a6924badab565cf536645fc2dc4a79bb54fe416  test/rtc-channel-peer.sh

@@ -1,7 +1,7 @@
 # Application sender check
 
-Run `dash test/rtc-sender.sh` to drive the production application queue, [SCTP](glossary.md#sctp) sender, weighted scheduling and packet emitter against the receipt library. The test supplies an established association and replaces reset and inbox boundaries; it does not prove negotiation or reset behavior.
+Run `dash test/rtc-sender.sh` to drive the production queue, [SCTP](glossary.md#sctp) sender, weighted scheduler and packet emitter against the receipt library. The fixture supplies an established association and replaces reset/inbox boundaries; it does not prove negotiation or reset.
 
-Checks cover weighted stream service, exact interleaved binary messages, variable-size fragments, immutable retries, blocked allocation, cancellation cleanup and separate ordered/unordered message counters including wrap. Local DCEP OPEN advertises normal priority 256; remote priorities reach the scheduler, with zero mapped to weight 1. Ordinary DATA is checked too.
+Checks cover weighted byte shares in I-DATA and ordinary DATA, unequal message costs, contiguous DATA fragments, late flows, a full queue, flow credit, immutable retry, abandonment and reliable [DCEP](glossary.md#dcep). Exact bytes and per-stream order survive reordering; ordered/unordered counters wrap independently. Local OPEN advertises priority 256; remote priorities reach the scheduler and zero maps to weight 1.
 
-[Startup](sctp-capabilities.md) negotiates I-DATA. Broader admission and independent-peer coverage remain. [Receipt/reset](rtc-receive.md) · [Sender state](sctp-isend.md) · [Scheduler](sctp-wfq.md) · [Budget](sctp-irx-budget.md).
+[Startup](sctp-capabilities.md) negotiates I-DATA. [DATA proof](../ref/os-transport/data-wfq-proof.json) · [Receipt/reset](rtc-receive.md) · [Sender state](sctp-isend.md) · [Scheduler](sctp-wfq.md) · [Budget](sctp-irx-budget.md).

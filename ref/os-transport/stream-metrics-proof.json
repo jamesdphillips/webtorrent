@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-09",
+  "kind": "authored local failure/fix evidence; test-only correction",
+  "failed_suite": {
+    "session": 47171,
+    "exit": 1,
+    "revision": "d467b1b04d499de36c5bf2e0482d4c4940ee94a0",
+    "private_root": "/private/tmp/webtorrent-final-suite.Ljvxmk6H",
+    "started_utc": "2026-12-09 22:04:02",
+    "finished_utc": "2026-12-09 22:57:59",
+    "raw_log_lines": 1009,
+    "raw_log_sha256": "2d00b84118f3feb3cba97a10e7e6a472d572426054e793c91a0004cd23ead83f",
+    "inputs": 1195,
+    "before_after_identical": true,
+    "before_after_manifest_sha256": "129adfeeaba0982a006d9312354c683d4e3e926ec7d885cadd9f20640be08470",
+    "retained_fixture": "/tmp/webtorrent-stream-reset.UmniGNTJ",
+    "both_retained_metrics_sha256": "6df7d90a73b6158af706f5346b3807d71afd8b5824312f4850da5d1e4fcb7cf7",
+    "profile": "dash, interleaving=no, local reset-enabled close",
+    "assertion": "test/rtc-stream-reset.sh line45: one-shot reset/idata check of a/app.metrics after both pair_state ESTABLISHED calls, before mkfifo/adapter launch",
+    "observed": "No application FIFOs, adapter.log, a/stream, commands/messages or b-received existed. Both reactors' retained state ESTABLISHED; both final metrics contain reset1/idata0 as expected. Fixture birth1796857078 and cleanup status files1796857079 exclude the180s deadline. Cleanup terminated both reactors143.",
+    "inference_limit": "The exact bytes read by the failed assertion were not captured. Direct truncate/print/close app.metrics publication can expose an incomplete read, while channel.stats is a separate publication. channel.awk publishes metrics before stats, then rewrites metrics on later ticks. This supports a sampling-race explanation; it does not prove the failed read was empty or establish a reset runtime defect."
+  },
+  "fix": {
+    "commit": "0b93e38de2bf9199c8ab40846fbdefa0cd35d037",
+    "runtime_unchanged": "517cd6d; no native/RTC runtime or timer change",
+    "contract": "stream_metrics_snapshot copies a regular app.metrics file to work/metrics until the copy has exactly one26-field record. Only incomplete copies retry through existing pair_pump and180s deadline. Initial/local/empty checks apply their original exact predicates once to the copied record; complete wrong flags/queues fail immediately.",
+    "file_only_helper_check": "Root reports3 deterministic checks passed: empty publication retries once to full record; complete wrong flags snapshot once then predicate fails; truncating source afterward cannot alter the copied snapshot.",
+    "private_helper": "/private/tmp/webtorrent-stream-metrics-snapshot/check-helper.sh",
+    "private_helper_sha256": "7d553f5a1ad7184b28d62095a6b9ff2f077384a209b51e8c70d818df492dbb3f",
+    "helper_output_limit": "No separate retained helper stdout log supplied; result is attributed to the root execution report."
+  },
+  "targeted_gate": {
+    "session": 36740,
+    "exit": 0,
+    "cases": 20,
+    "command": "KEEP_WORK=yes dash test/rtc-stream-close.sh",
+    "coverage": "Both shells, DATA/I-DATA, local/early/remote reset/association closure, and reset-unsupported fallback; exact duplex bytes and retirement assertions retained",
+    "log": "ref/os-transport/stream-metrics-after.log",
+    "log_sha256": "d50930720e26638632e93aef8e452f6a6ef5fac3ff8a98402806710aff6cfa55"
+  },
+  "inputs": "ref/os-transport/stream-metrics-tests.sha256",
+  "scope": "No full-suite pass is claimed. Final test-file hashes were captured after the targeted gate/promotion. The failed full log/1195-file manifest remain private with hashes above; only its exact final six lines are retained here. No new upstream source or implementation."
+}

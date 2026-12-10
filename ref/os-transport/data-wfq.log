@@ -1,0 +1,5 @@
+old runtime, dash and /bin/sh (identical retained logs):
+FAIL: application sender DATA fallback serves weighted bytes rather than FIFO
+new runtime, dash and /bin/sh (identical retained logs):
+PASS: DATA weighted byte shares, whole-message cost, contiguous fragments and late arrivals (57073 checks)
+PASS: DATA WFQ credit pressure, immutable retry, abandonment and reliable DCEP (8360 checks)

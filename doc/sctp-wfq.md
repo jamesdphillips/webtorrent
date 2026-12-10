@@ -1,7 +1,7 @@
 # Weighted stream service
 
-The [SCTP](glossary.md#sctp) scheduler accepts one pending fragment per stream, up to 64 streams. `sctp_wfq_offer` takes a stream number, 1–1024 payload bytes and a positive 16-bit weight. `sctp_wfq_pick` returns the stream with the earliest weighted finish tag, or -1 when empty. Ties use stream number.
+The [SCTP](glossary.md#sctp) scheduler accepts one head per stream, at most 64 streams. `sctp_wfq_offer` takes a stream number, 1–65536 payload bytes and a positive 16-bit weight. The earliest weighted finish tag wins; ties use stream number.
 
-Call `sctp_wfq_sent` only after credit and transmission-number allocation succeed. It spends service and removes that head; retries do not spend service again. `sctp_wfq_cancel` removes an abandoned head without spending service. Idle streams bank no credit. Tags are relative to the last selected finish, keeping the virtual clock bounded.
+[I-DATA](rtc-sender.md) spends service per fragment. Ordinary DATA selects at message boundaries, spends the whole message cost on its first allocated fragment, then keeps its fragments contiguous. Credit and transmission-number allocation must succeed before `sctp_wfq_sent`; retries spend no extra service. Cancellation removes pending service. Idle streams bank no credit; relative tags bound the clock.
 
-Run `dash test/sctp-wfq.sh`. Tests cover 128/256/512/1024 byte shares, unequal fragment sizes, extreme weights, idle return and limits. The [queue](rtc-sender.md) maps zero priority to weight 1 and defaults local OPEN to 256. [Rules](../ref/os-transport/rfc8260.txt), §3.6; [channel priorities](../ref/os-transport/rfc8831.txt), §6.4.
+Run `dash test/sctp-wfq.sh` and `dash test/rtc-sender.sh`. [Proof](../ref/os-transport/data-wfq-proof.json) covers byte shares, unequal message sizes, late arrivals, credit, retry and abandonment. [Rules](../ref/os-transport/rfc8260.txt), §3.6; [priorities](../ref/os-transport/rfc8831.txt), §6.4.
