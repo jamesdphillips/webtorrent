@@ -1,0 +1,32 @@
+{
+  "kind": "authored standalone STUN responder structural-reuse evidence",
+  "date": "2026-12-09",
+  "baseline": "9368583c6e33e9dc3edab6c6d83b7f37b2934ca4",
+  "change": "Reuse shared ICE packet auth/seal and guarded constant-time HMAC comparison. Keep standalone username/subset/endpoint checks, nonempty ASCII key contract, IPv4 output and4096-byte input bound. No C change.",
+  "sizes": {"before": 2608, "after": 1627, "saved": 981},
+  "original_source_sha256": {
+    "lib/ice/reply.sh": "e397c53d7dcdaf9ca6fa940af465754398067296c33a676c8320c45ce104fc54",
+    "lib/ice/reply.awk": "01cc7dd8e5ccb490901981272c275ff7c7dbc5e4b2343f0646c950c89b61bed1"
+  },
+  "final_inputs": {"manifest": "stun-reply-share-inputs.sha256", "files": 18, "sha256": "4a927c245dd634c1dd0b8eb44cbefd57db9e35642178857382fc35b7ab271ce6"},
+  "discarded_prototypes": [
+    "First shared-MAC wrapper used a foreground subshell. Its public TERM cancellation fixture stalled after term-sent while OpenSSL was paused; the outer trap waited for the foreground child and the child's guard still saw the owner alive. This was private, never promoted. The retained foreground log is an expected counterexample, not an SDK regression claim.",
+    "First async variant used child stdin duplication from fd0; it exited before reaching the fake MAC. Final code captures stdin on parent fd6 before launching the child, then uses explicit wait. Wire checks were repeated after this fix."
+  ],
+  "gates": {
+    "97095": "exit0; first shared prototype: both-shell published STUN, responder, packet rejection, route and shared crypto checks; eight owner-cancellation plus four paused-native-job cases",
+    "56309": "exit0; first shared prototype: exact old/new response bytes/status,1/22/257-byte keys, mapped IPv4 extremes, IPv6-output rejection, valid4096/rejected4097",
+    "97923": "exit0; final fd6/async variant: both-shell direct public paused-MAC TERM cancellation, repeated exact old/new contract and responder/route checks",
+    "90735": "exit0; exact permanent stun-reply-contract.sh and stun-reply-cancel.sh, each checking dash and /bin/sh; default all.sh registration prepared"
+  },
+  "private_log_sha256": {
+    "existing.log": "8744183591f60514f61b73bbbd7e0b3a47bfddbbfbb6a74bcad39fed766b0f74",
+    "contract-async.log": "7feea92d69aaf0e2dd3f9a1a61c6ea30368b3e5da82bfc28314469592261c0f1",
+    "public-cancel-async-fd.log": "092abcfb0a0dfdb59f51ddeaeb0da154d115b2c10e0f7621dc25ff4ca21e30be",
+    "public-cancel-foreground.log": "1492c65b195aed9433856be56dd49c75118e21893cb6d8c84249a804391819f0",
+    "permanent.log": "bdf570a49136ee6307ed6c90a725394caa36ed0b467741be95cc0689c5462a1e"
+  },
+  "independence": "Test request emitter is byte-identical to published RFC5769 request. Independent response parser checks both published IPv4/IPv6 responses, integrity, fingerprint, nonce and mapped fields. Current responder checks use that independent parser and OpenSSL. Private baseline comparison additionally requires exact old/new bytes/status; old code is not copied into permanent tests.",
+  "cancellation": "Final public binding is held inside a fake OpenSSL job, with verified bounded ancestry. TERM must retire wrapper, MAC, observed guards and both temporary trees, preserve empty output and leave caller alive in each shell. Existing shared-helper tests separately cover worker TERM/KILL and owner death. Public-wrapper KILL cleanup is not claimed.",
+  "retention": "stun-reply-share.log is a labeled excerpt including discarded foreground failure, final direct cancellation, final private wire comparison and exact permanent fixture stdout. Full private logs are retained separately; no sockets, public traffic, browser, NAT/TURN, full ICE server or final-suite proof."
+}

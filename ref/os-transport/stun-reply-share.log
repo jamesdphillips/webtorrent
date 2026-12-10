@@ -1,0 +1,17 @@
+Discarded foreground prototype, paused-MAC public TERM counterexample:
+Observed dash owned public/MAC ancestry depth1
+cancel result=1 phase=term-sent files=/private/tmp/webtorrent-reply-public.2nPfwbhd
+Final asynchronous wait and captured-input variant:
+Observed dash owned public/MAC ancestry depth1
+PASS: dash public responder TERM retires paused MAC, wrapper, guards and both temporary trees; caller remains alive
+Observed /bin/sh owned public/MAC ancestry depth1
+PASS: /bin/sh public responder TERM retires paused MAC, wrapper, guards and both temporary trees; caller remains alive
+cancel result=0 phase=retired files=/private/tmp/webtorrent-reply-public.TPzAwpgh
+Final independent old/new wire contract:
+PASS: dash old/new identical wire;1/22/257-byte keys; mapped IPv4 extremes; IPv6-output rejection; wrong credentials; valid4096/invalid4097 bound
+PASS: /bin/sh old/new identical wire;1/22/257-byte keys; mapped IPv4 extremes; IPv6-output rejection; wrong credentials; valid4096/invalid4097 bound
+Exact permanent regression forms:
+PASS: dash independent RFC STUN framing, keyed reply, mapped address, short/long keys and4096/4097 bounds
+PASS: /bin/sh independent RFC STUN framing, keyed reply, mapped address, short/long keys and4096/4097 bounds
+PASS: dash public responder TERM retires paused MAC, guards and temporary trees; caller remains alive
+PASS: /bin/sh public responder TERM retires paused MAC, guards and temporary trees; caller remains alive

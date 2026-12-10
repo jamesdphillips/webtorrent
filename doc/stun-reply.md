@@ -1,9 +1,9 @@
 # STUN reply
 
-Internal prototype: `script/reply-stun USERNAME PASSWORD PEER_IPV4 PEER_PORT` reads one [STUN](glossary.md#stun) packet from stdin, up to 4096 bytes. It emits a 64-byte Binding success response only after the expected username, keyed digest, and fingerprint pass. Failure emits no response.
+Internal `script/reply-stun USERNAME PASSWORD PEER_IPV4 PEER_PORT` reads one [STUN](glossary.md#stun) packet, at most4096 bytes, and emits a64-byte authenticated Binding success. The caller supplies the actual peer address. Username, keyed digest and fingerprint must pass; failure emits nothing.
 
-The caller supplies the actual UDP peer address. Username and password use the ASCII [ICE](glossary.md#ice) alphabet; username also permits `:`. Replies encode IPv4 only. Required attributes outside this subset are rejected. This does not handle ICE roles, nomination, timers, or errors.
+The shared packet filter handles [HMAC](glossary.md#hmac) and fingerprint work. Its child runs behind an interruptible wait; the parent captures stdin on fd6 before launch. Guards watch both the outer owner and immediate parent. TERM retires a paused digest job and leaves its caller alive.
 
-Shell/awk handles wire data; `/usr/bin/openssl` computes keyed digests. It is the existing macOS LibreSSL 3.3.6 binary (1,704,416 bytes), using OS libssl, libcrypto, TrustEvaluationAgent, and libSystem. No install or new C.
+This responder retains nonempty ASCII keys and IPv4 replies; it does not handle [ICE](glossary.md#ice) roles, nomination, timers or errors. Full ICE uses its own credential rules.
 
-`dash test/stun-reply.sh` checks the RFC request, response fields and digest, wrong keys/names, invalid endpoints, changed MACs, and ignored attributes after integrity.
+Run `dash test/stun-reply.sh`, `dash test/stun-reply-contract.sh` and `dash test/stun-reply-cancel.sh`. [Proof and limits](../ref/os-transport/stun-reply-share-proof.json).

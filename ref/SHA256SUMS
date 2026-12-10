@@ -603,3 +603,6 @@ d50930720e26638632e93aef8e452f6a6ef5fac3ff8a98402806710aff6cfa55  ref/os-transpo
 09565ccdb0c44662a4e9e73cca8ef9227c2ec2e6904b9d72f8722745a093a998  ref/os-transport/data-wfq-proof.json
 48d1ec83c4ee175d9cb31ccf138dae7d772338851c28dca082f36df8a80599db  ref/os-transport/data-wfq-inputs.sha256
 ac9e7b1e6dc674104fd250079e409160b7a106e845a8abb23999a464297f7f42  ref/os-transport/data-wfq-stream-close.log
+0d71286ef1b230827421280396d644b0100df7b934887d803eef1f17e7dde867  ref/os-transport/stun-reply-share-proof.json
+4a927c245dd634c1dd0b8eb44cbefd57db9e35642178857382fc35b7ab271ce6  ref/os-transport/stun-reply-share-inputs.sha256
+56690b66b1f46fead71755f3372e6adff2fa373f4e69791e35e0d73fb52c697e  ref/os-transport/stun-reply-share.log
