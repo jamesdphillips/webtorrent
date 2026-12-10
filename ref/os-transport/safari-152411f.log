@@ -1,0 +1,12 @@
+T/v4-dash: PASS: original source, snapshot, browser fixture and payload hashes
+T/v4-dash: PASS: original source, snapshot, browser fixture and payload hashes
+T/v4-dash: PASS: actual CLI magnet metadata and40000-byte download from independent Safari seeder
+T/v6-system: PASS: original source, snapshot, browser fixture and payload hashes
+T/v6-system: PASS: original source, snapshot, browser fixture and payload hashes
+T/v6-system: PASS: actual CLI magnet metadata and40000-byte download from independent Safari seeder
+L/v4-dash: PASS: original source, snapshot, browser fixture and payload hashes
+L/v4-dash: PASS: original source, snapshot, browser fixture and payload hashes
+L/v4-dash: PASS: Safari magnet metadata and40000-byte verified download from actual CLI seed
+L/v6-system: PASS: original source, snapshot, browser fixture and payload hashes
+L/v6-system: PASS: original source, snapshot, browser fixture and payload hashes
+L/v6-system: PASS: Safari magnet metadata and40000-byte verified download from actual CLI seed

@@ -1,0 +1,18 @@
+{
+ "kind":"authored filtered current-runtime package evidence",
+ "date":"2026-12-10",
+ "revision":"152411f0d3a0ebcd50647ee4eb68e286ba53b2a7",
+ "session":75256,
+ "terminal":0,
+ "status_provenance":"Root terminal record; retained inner result also0.",
+ "archive":{"sha256":"34ae5b4afd8db1267a39c8d6c0168ba6bec5eac42046555a4ea34cb17d75ed85","bytes":1860096,"selected_source_bytes":593524,"interface_bytes":4837},
+ "native":{"sourcekey":"4abd31841ed73212cd278d5072ca535366be8d9c67b9b11c97ab7b0a10992975","datagram_sha256":"0a7b83715e67d1b9ea760dd8a5fcf1d5d5ed55cbc1d3d2d6a46b6082bcd9376f","transport_sha256":"17a6f74dd9fc10f95c1c56eddc2876e29c01fb0b127f5e17070e85ee15aac0a0","platform":"Darwin arm64; metadata minimum27.2.1"},
+ "each_shell":{"shells":["dash","system /bin/sh"],"exact_downloads":2,"bytes_each":40000,"uploaded":80000,"overlapping_workers":2,"tracker_roles_stopped_before_Close1000":3,"consumer_files_unchanged":387,"compiler_present":false,"SDK_calls":0,"consumer_cache_created":false},
+ "composition":"Fresh full archive built from152411f; consumers use its own production bindings/libraries/native binaries. Only test fixtures and owned loopback gathering seam attached. Consumer path contains a space; no production bindings copied. Failing xcrun shim, absent compiler and empty cache prohibit rebuild fallback. Both exact outputs were independently compared offline and all387 consumer files rehashed.",
+ "unchanged_manifest_sha256":{"publisher_and_fixtures":"925733e84910b5968c0cb93701b81b860c6ff810af73f5beb287878d70e7f366","publisher_files":1077,"helpers":"6558953cb5a483d0ed58f3dd43ec95bcc33ae7deb3656c0724af50c074c1e0c1","archive":"2096f843bd532299ffaf3fbf0e042bdc3e239c4b80eb9e3ec97598e327a3ba21","each_consumer":"fb8016e64e901580693179abcd3ae35cff13b50b5e2accfef08a945f927f7d0d"},
+ "closure":"All three tracker roles in each case retain stopped and closed markers; pinned handler rejects bare EOF and Close1000 before stopped. Retained diagnostics contain two owner.status=1 per shell, each phase remote-answer. This fixture does not assert every native owner.status, retain successful owner0 or prove native-phase-zero closure; do not equate tracker close with native association shutdown.",
+ "SDK_counts_root_record":{"source":597347,"interfaces":4837,"C":8182,"source_cap":598016},
+ "raw_log_sha256":"e7bf2afc0c745c676381500448a60ecc11203fda1a284091210a60f2f0b737f0",
+ "private_bundle":"webtorrent-profile-rtc.X366NaKp/webtorrent-package-rtc.UECJp4WX",
+ "limits":"Shared-code owned IPv4 loopback, not independent Safari/browser, NAT/public STUN/TURN or full-suite proof. No public traffic. No process sweeps/signals during offline review. Historical db663aa evidence remains unchanged; this record supersedes only its package-runtime age. No credentials, signaling or payload bytes copied."
+}

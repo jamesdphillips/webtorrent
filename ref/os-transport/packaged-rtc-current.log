@@ -1,0 +1,5 @@
+PASS: packaged dash concurrent WebRTC seed/download, 2x40000 bytes, 80000 uploaded, archive runtime only; no compiler/SDK/cache or extra bindings
+PASS: packaged system concurrent WebRTC seed/download, 2x40000 bytes, 80000 uploaded, archive runtime only; no compiler/SDK/cache or extra bindings
+PASS: packaged full-profile WebRTC transfer checks
+Package RTC evidence: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-profile-rtc.X366NaKp/webtorrent-package-rtc.UECJp4WX
+Packaged RTC bundle: /var/folders/gf/np3x18rj3ns090ny28n6ktym0000gn/T//webtorrent-profile-rtc.X366NaKp

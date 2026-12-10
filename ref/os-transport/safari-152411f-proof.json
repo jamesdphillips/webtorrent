@@ -1,0 +1,161 @@
+{
+  "runtime": "152411f0d3a0ebcd50647ee4eb68e286ba53b2a7",
+  "date": "2026-12-10",
+  "all_four_pass": true,
+  "scope": "actual CLI plus owned independent v1 Safari fixtures, regular Safari-MCP requests; no CUA",
+  "space": [
+    597347,
+    4837,
+    8182
+  ],
+  "source_pins": {
+    "T": {
+      "runtime": 385,
+      "fixture": 27,
+      "original_snapshot_fixture_after_match": true,
+      "runtime_sha256": "fb397b847c69a2d74605d484eee337ae6cf45c220afaab203c07e0e1bd1deba1",
+      "fixture_sha256": "ee8ad97459c1f2f2422e642fbe5b6bc2add85e3935230df5603ce9a1a717e515"
+    },
+    "L": {
+      "runtime": 385,
+      "fixture": 26,
+      "original_snapshot_fixture_after_match": true,
+      "runtime_sha256": "fb397b847c69a2d74605d484eee337ae6cf45c220afaab203c07e0e1bd1deba1",
+      "fixture_sha256": "d06dbe17e71e00629e4fc49172b478c8b7bf0bba5cc13f94e4e77d65ea50bd4d"
+    }
+  },
+  "cases": {
+    "T/v4-dash": {
+      "native_session": 94631,
+      "terminal": 0,
+      "wrapper": 0,
+      "cli": 0,
+      "metadata_bytes": 20129,
+      "verified_payload": 40000,
+      "unique_blocks": 3,
+      "final_browser_PC_closed": true,
+      "direction": "Safari to CLI",
+      "native_phase_owners": [
+        0,
+        0
+      ],
+      "metadata_parts": [
+        0,
+        1
+      ],
+      "HAVE": [
+        0,
+        1
+      ],
+      "payload_cmp": true,
+      "native_CLOSED_shutdown": true,
+      "native_family": 4,
+      "phase2_nominated_pairs": 1,
+      "phase2_ports_match": true,
+      "phase1_stats": "empty; no correlation claim"
+    },
+    "T/v6-system": {
+      "native_session": 65016,
+      "terminal": 0,
+      "wrapper": 0,
+      "cli": 0,
+      "metadata_bytes": 20129,
+      "verified_payload": 40000,
+      "unique_blocks": 3,
+      "final_browser_PC_closed": true,
+      "direction": "Safari to CLI",
+      "native_phase_owners": [
+        0,
+        0
+      ],
+      "metadata_parts": [
+        0,
+        1
+      ],
+      "HAVE": [
+        0,
+        1
+      ],
+      "payload_cmp": true,
+      "native_CLOSED_shutdown": true,
+      "native_family": 6,
+      "phase2_nominated_pairs": 1,
+      "phase2_ports_match": true,
+      "phase1_stats": "empty; no correlation claim"
+    },
+    "L/v4-dash": {
+      "native_session": 97358,
+      "terminal": 0,
+      "wrapper": 0,
+      "cli": 143,
+      "metadata_bytes": 20129,
+      "verified_payload": 40000,
+      "unique_blocks": 3,
+      "final_browser_PC_closed": true,
+      "direction": "CLI to Safari",
+      "observer": "0 complete",
+      "native_owner": 0,
+      "metadata_parts": [
+        0,
+        1
+      ],
+      "pieces": [
+        0,
+        1
+      ],
+      "WebCrypto_metadata_piece_hashes": true,
+      "seed_uploaded": 40000,
+      "stopped_uploaded": 40000,
+      "native_CLOSED_shutdown_drained": true,
+      "slot_removed_and_recorded_actors_retired": true,
+      "native_family": 4,
+      "browser_pair_count": 0,
+      "endpoint_correlation": "not claimed; retained browser stats empty"
+    },
+    "L/v6-system": {
+      "native_session": 58658,
+      "terminal": 0,
+      "wrapper": 0,
+      "cli": 143,
+      "metadata_bytes": 20129,
+      "verified_payload": 40000,
+      "unique_blocks": 3,
+      "final_browser_PC_closed": true,
+      "direction": "CLI to Safari",
+      "observer": "0 complete",
+      "native_owner": 0,
+      "metadata_parts": [
+        0,
+        1
+      ],
+      "pieces": [
+        0,
+        1
+      ],
+      "WebCrypto_metadata_piece_hashes": true,
+      "seed_uploaded": 40000,
+      "stopped_uploaded": 40000,
+      "native_CLOSED_shutdown_drained": true,
+      "slot_removed_and_recorded_actors_retired": true,
+      "native_family": 6,
+      "browser_pair_count": 0,
+      "endpoint_correlation": "not claimed; retained browser stats empty"
+    }
+  },
+  "excluded_attempt": {
+    "native_session": 48151,
+    "terminal": 1,
+    "answer_after_ready_seconds": 79.81334,
+    "existing_offer_limit_seconds": 50,
+    "interpretation": "late operator signaling; fresh batched signaling solved without shipped-code change"
+  },
+  "limits": [
+    "no visible/background/unpolled claim; no maximum RPC gap claimed",
+    "no public STUN/TURN/NAT/cross-NAT",
+    "no stock library or v2 browser interoperability",
+    "no fresh full-suite pass",
+    "retirement is existing fixture assertions, not complete identity census"
+  ],
+  "inputs_sha256": "f33a273c034328544c3d23ef66a14d8b6063b07ef28621c75cf74ce2ad593af1",
+  "private_hashes_sha256": "a20c787f824843b00f0855428d7e3c0766f03000896a5833e9c837c7846586db"
+}

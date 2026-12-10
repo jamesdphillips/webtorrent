@@ -1,9 +1,7 @@
 # Current Safari checks
 
-Safari 27.2 and the actual CLI pass local [WebRTC](glossary.md#webrtc) torrent transfers in both directions: IPv4/dash and IPv6/system shell. Cases use local trackers, exchange 20129 metadata bytes and verify 40000 payload bytes.
+Runtime `152411f` and Safari27.2 pass actual CLI [WebRTC](glossary.md#webrtc) transfers both ways: IPv4/dash and IPv6/system shell. The [fresh proof](../ref/os-transport/safari-152411f-proof.json) pins four cases,20129 metadata bytes and40000 checked payload bytes each. Safari checks metadata and piece hashes with WebCrypto when downloading; the CLI verifies the reverse transfer.
 
-[Safari to CLI](../ref/os-transport/safari-cli-await-proof.json) covers magnet discovery and download. [CLI to Safari](../ref/os-transport/safari-cli-seed-proof.json) covers checked seed data, browser hash checks, upload counts, stopped announcements and Close 1000. Native channel reset, association shutdown and actor retirement pass.
+Native owners reach0/CLOSED/drained. The seed CLI then stops with143 as expected. Trackers finish stopped/Close1000. Source and static fixture hashes match.
 
-[Peer learning](ice-udp-await.md), [reset/reuse](safari-current.md) and [unordered DATA](sctp-work.md) have separate checks.
-
-Public services were off. Background Safari reliability, [NAT](glossary.md#nat)/[TURN](glossary.md#turn) traversal and a fresh full suite remain unproved. [Work left](rtc-work.md) · [Early probe](browser-check.md).
+These owned v1 fixtures use regular Safari-MCP requests. No visible, background or unpolled behavior is proved. Public services stay off; [NAT](glossary.md#nat)/[TURN](glossary.md#turn), stock browser libraries and v2 browser peers remain unproved. A fresh full suite is still needed. [Work left](rtc-work.md).
