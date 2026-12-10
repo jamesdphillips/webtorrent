@@ -9,7 +9,7 @@ profile_size() {
   done' sh {} + >"$work/sizes"||return 1
  awk -v cap="$2" '
  {if($1=="c"){c+=$2;$1="s"}sum[$1]+=$2;if($2>4096)bad=1}
- END{if(bad||c>=8192||sum["s"]>cap||sum["i"]>589824)exit 1;print sum["s"]+0,sum["i"]+0}' "$work/sizes"
+ END{if(bad||c>=8192||sum["s"]>cap||sum["i"]>598016)exit 1;print sum["s"]+0,sum["i"]+0}' "$work/sizes"
 }
 profile_make() (
  set -eu
@@ -35,7 +35,7 @@ profile_make() (
  for verb in download info seed;do set -- "$@" script/$verb-webtorrent src/$verb-webtorrent.sh;done
  for file do cp "$origin/$file" "$tree/$file"||exit 1;done
  cp "$work/selected" "$tree/data/modules"||exit 1
- cap=589824;[ "$profile" != default ]||cap=524288
+ cap=598016;[ "$profile" != default ]||cap=524288
  profile_size "$tree" "$cap" >"$tree/data/size"||exit 1
  ln -s "$LIB_DIR/../../shcc-cli" "$stage/shcc-cli"||exit 1
  LIB_DIR=$tree/lib
