@@ -1,15 +1,7 @@
 . "$LIB_DIR/merkle/piece.sh"
 . "$LIB_DIR/peer/hashes.sh"
 seed_exchange() {
-	dd if="$work/handshake" bs=1 count=20 2>/dev/null > "$work/protocol"
-	printf '\023BitTorrent protocol' > "$work/expected-protocol"
-	cmp -s "$work/protocol" "$work/expected-protocol"||return 1
-	dd if="$work/handshake" bs=1 skip=28 count=20 2>/dev/null > "$work/remote-sha"
-	cmp -s "$work/remote-sha" "$work/info-sha"||return 1
-	if [ "${expected_id--}" != - ];then
-		received_id=$(dd if="$work/handshake" bs=1 skip=48 count=20 2>/dev/null|od -An -v -tx1|tr -d ' \n')
-		[ "$received_id" = "$expected_id" ]||return 1
-	fi
+	peer_validate_hello "${expected_id--}"||return 1
 	peer_greeting extended||return 1
 	peer_dht||return 1
 	awk -v count="$num_pieces" '
