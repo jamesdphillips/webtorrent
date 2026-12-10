@@ -1,0 +1,52 @@
+before-dash/aria2.log: PASS: download from independent aria2 TCP seeder, no HTTP seeds
+before-dash/concurrent.log: PASS: WebRTC seed worker data supports negotiated PEX clock polling and identity
+before-dash/concurrent.log: PASS: WebRTC seed worker data supports negotiated PEX clock polling and identity
+before-dash/concurrent.log: PASS: concurrent seed peers, shared snapshot/identity, summed uploads and supervision
+before-dash/mixed.log: PASS: WebRTC seed worker data supports negotiated PEX clock polling and identity
+before-dash/mixed.log: PASS: WebRTC seed worker data supports negotiated PEX clock polling and identity
+before-dash/mixed.log: PASS: concurrent seed peers, shared snapshot/identity, summed uploads and supervision
+before-dash/private.log: PASS: tracker-only torrent, two partial TCP peers, binary blocks, cross-file pieces
+before-dash/stream.log: PASS: pooled byte-stream download, peer identity, owner survival, no PEX endpoint and invalid owners
+before-dash/utp-metadata.log: PASS: CLI auto/forced uTP magnet lookup, multi-block binary metadata and verified hash
+before-dash/utp-seed.log: PASS: verified seeding (--transport=utp), cross-file output, stopped announce, corrupt data rejected
+before-dash/v2-tcp.log: PASS: dash tcp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+before-dash/v2-utp.log: PASS: dash utp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+before-sh/aria2.log: PASS: download from independent aria2 TCP seeder, no HTTP seeds
+before-sh/concurrent.log: PASS: WebRTC seed worker data supports negotiated PEX clock polling and identity
+before-sh/concurrent.log: PASS: WebRTC seed worker data supports negotiated PEX clock polling and identity
+before-sh/concurrent.log: PASS: concurrent seed peers, shared snapshot/identity, summed uploads and supervision
+before-sh/mixed.log: PASS: WebRTC seed worker data supports negotiated PEX clock polling and identity
+before-sh/mixed.log: PASS: WebRTC seed worker data supports negotiated PEX clock polling and identity
+before-sh/mixed.log: PASS: concurrent seed peers, shared snapshot/identity, summed uploads and supervision
+before-sh/private.log: PASS: tracker-only torrent, two partial TCP peers, binary blocks, cross-file pieces
+before-sh/stream.log: PASS: pooled byte-stream download, peer identity, owner survival, no PEX endpoint and invalid owners
+before-sh/utp-metadata.log: PASS: CLI auto/forced uTP magnet lookup, multi-block binary metadata and verified hash
+before-sh/utp-seed.log: PASS: verified seeding (--transport=utp), cross-file output, stopped announce, corrupt data rejected
+before-sh/v2-tcp.log: PASS: /bin/sh tcp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+before-sh/v2-utp.log: PASS: /bin/sh utp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+after-dash/aria2.log: PASS: download from independent aria2 TCP seeder, no HTTP seeds
+after-dash/concurrent.log: PASS: WebRTC seed worker data supports negotiated PEX clock polling and identity
+after-dash/concurrent.log: PASS: WebRTC seed worker data supports negotiated PEX clock polling and identity
+after-dash/concurrent.log: PASS: concurrent seed peers, shared snapshot/identity, summed uploads and supervision
+after-dash/mixed.log: PASS: WebRTC seed worker data supports negotiated PEX clock polling and identity
+after-dash/mixed.log: PASS: WebRTC seed worker data supports negotiated PEX clock polling and identity
+after-dash/mixed.log: PASS: concurrent seed peers, shared snapshot/identity, summed uploads and supervision
+after-dash/private.log: PASS: tracker-only torrent, two partial TCP peers, binary blocks, cross-file pieces
+after-dash/stream.log: PASS: pooled byte-stream download, peer identity, owner survival, no PEX endpoint and invalid owners
+after-dash/utp-metadata.log: PASS: CLI auto/forced uTP magnet lookup, multi-block binary metadata and verified hash
+after-dash/utp-seed.log: PASS: verified seeding (--transport=utp), cross-file output, stopped announce, corrupt data rejected
+after-dash/v2-tcp.log: PASS: dash tcp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+after-dash/v2-utp.log: PASS: dash utp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+after-sh/aria2.log: PASS: download from independent aria2 TCP seeder, no HTTP seeds
+after-sh/concurrent.log: PASS: WebRTC seed worker data supports negotiated PEX clock polling and identity
+after-sh/concurrent.log: PASS: WebRTC seed worker data supports negotiated PEX clock polling and identity
+after-sh/concurrent.log: PASS: concurrent seed peers, shared snapshot/identity, summed uploads and supervision
+after-sh/mixed.log: PASS: WebRTC seed worker data supports negotiated PEX clock polling and identity
+after-sh/mixed.log: PASS: WebRTC seed worker data supports negotiated PEX clock polling and identity
+after-sh/mixed.log: PASS: concurrent seed peers, shared snapshot/identity, summed uploads and supervision
+after-sh/private.log: PASS: tracker-only torrent, two partial TCP peers, binary blocks, cross-file pieces
+after-sh/stream.log: PASS: pooled byte-stream download, peer identity, owner survival, no PEX endpoint and invalid owners
+after-sh/utp-metadata.log: PASS: CLI auto/forced uTP magnet lookup, multi-block binary metadata and verified hash
+after-sh/utp-seed.log: PASS: verified seeding (--transport=utp), cross-file output, stopped announce, corrupt data rejected
+after-sh/v2-tcp.log: PASS: /bin/sh tcp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
+after-sh/v2-utp.log: PASS: /bin/sh utp outgoing hashes before payload, after HAVE and while idle; missing data rejects and a partial prefix survives task assignment
