@@ -4,4 +4,4 @@
 
 Native peers, [PEX](glossary.md#pex) and [DHT](glossary.md#dht) run first. Up to four tracker sessions allow 120 seconds for discovery. A metadata attempt checks peer identity and has a 30-second idle/five-minute total limit. Partial reads refresh idle time. Cancellation retires the worker and releases the stream. Piece downloads share session ownership.
 
-`dash test/rtc-metadata.sh` checks rejection. `dash test/rtc-magnet.sh` checks lookup; `dash test/rtc-magnet-download.sh` verifies 40000 bytes across metadata/piece sessions. Both shells pass on loopback; independent interoperability remains open. [Wire rules](../ref/bittorrent/bep_0009.rst).
+`dash test/rtc-metadata.sh` checks rejection; `dash test/rtc-magnet.sh` checks lookup. `dash test/rtc-magnet-download.sh` verifies 40000 bytes across both sessions. [Safari v1](browser.md) passes; browser v2 and current stock-client checks remain. [Wire rules](../ref/bittorrent/bep_0009.rst).
