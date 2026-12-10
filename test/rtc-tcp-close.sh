@@ -41,6 +41,7 @@ ice_event(){
  event=WAIT
  if [ "$1" = status ];then event=STATUS;token=Failed;: >"$root/stop";fi
 }
+. "$LIB_DIR/rtc/browser-receive-open.sh"
 . "${BROWSER_LOOP_SOURCE-$LIB_DIR/rtc/browser-loop.sh}"
 [ -f "$root/dtls-drained" ]
 printf 'PASS: completed SCTP/stream shutdown survives selected TCP EOF and failed ICE status\n'
