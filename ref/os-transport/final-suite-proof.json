@@ -1,0 +1,67 @@
+{
+ "date": "2026-12-10",
+ "tested_revision": "38baa57adc42d0532eb12a50058ec8014b49e186",
+ "command": "dash test/all.sh",
+ "session": 38517,
+ "suite_exit": 0,
+ "original_tool_terminal": 0,
+ "wrapper_terminal": 0,
+ "terminal_provenance": "Root observed original38517 terminal0 and explicit source/compiler-unchanged wrapper verdict. This preparation independently read actual suite.exit0, complete manifests/status and current compiler alias.",
+ "record": "/private/tmp/webtorrent-final-frozen.y0oqENCD",
+ "started": "Thu Dec 10 21:53:48 UTC 2026",
+ "finished": "Thu Dec 10 23:58:18 UTC 2026",
+ "duration_seconds": 7470,
+ "raw_log": {
+  "sha256": "a517d48f45b5e261d2072ea89303fc8f28b1b4c421389856f45a75b642fa944c",
+  "bytes": 128990,
+  "lines": 1748,
+  "published_excerpt": "final-suite.log"
+ },
+ "project_inputs": {
+  "files": 1932,
+  "manifest_bytes": 184316,
+  "manifest_sha256": "a8cd63a348fe5be86c4284be87883ebea7f194c5ff62f3b477cf72b2059521f0",
+  "before": "final-suite-source-before.sha256",
+  "after": "final-suite-source-after.sha256",
+  "identical": true,
+  "scope": "Complete find-L logical paths through bin/script/src/lib/data/test/doc/man/ref/.og/AGENTS.md/README.md; raw NUL inventories retained privately."
+ },
+ "compiler_inputs": {
+  "files": 99,
+  "manifest_sha256": "8f73fc5404398b82114d272ed30d1b45220a0c37fdeee975de52bc8ded772495",
+  "before": "final-suite-compiler-before.sha256",
+  "after": "final-suite-compiler-after.sha256",
+  "identical": true,
+  "alias": "/private/tmp/shcc-cli",
+  "physical_root": "/private/tmp/webtorrent-shcc-snapshot.sNIBxepG",
+  "current_alias_matches": true,
+  "origin": "c97fc2e015cc2df6fbca39ce80038ce68938a678 plus7 owner-local changes; not clean-upstream"
+ },
+ "git_status": {
+  "before_empty": true,
+  "after_empty": true,
+  "identical": true
+ },
+ "serialization": "Root controlled sole serial protocol/compile/contribution slot.",
+ "skips": [
+  "SKIP: set WEBTORRENT_INTEROP=yes for installed Transmission checks",
+  "SKIP: trusted TURN TLS checks need an explicit certificate/key archive and chain"
+ ],
+ "coverage": "All registered default cases and trailing variants completed, including required WebRTC ICE/SCTP profile. Representative exact positive lines are retained in final-suite-coverage.txt.",
+ "budgets": {
+  "source": 597428,
+  "interfaces": 4837,
+  "C": 8182,
+  "source_and_interface_cap_each": 598016,
+  "default_profile_source_cap": 524288,
+  "C_strictly_below": 8192
+ },
+ "separate_current_source_proofs": [
+  "safari-38baa57-proof.json",
+  "packaged-rtc-38baa57-proof.json",
+  "publication-proof.json"
+ ],
+ "history": "final-suite-attempts.json retains four failed full suites; attempt53945.json keeps original-tool/wrapper terminal unknown. Earlier27223 startup cause remains unexplained.",
+ "limits": "Owned local/offline/native checks are not public NAT/STUN/TURN, stock/v2-browser or ordinary visible/background/unpolled Safari proof. Safari required activeRPC; package successful native phase-zero status is not retained/asserted.",
+ "postproof_requirement": "Root must verify metadata-only commit leaves bin/script/src/lib/data/test unchanged versus tested38, compiler unchanged and .og untouched before clean authorized FF merge. Full docs/ref-inclusive manifests will then differ by design."
+}

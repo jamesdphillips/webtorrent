@@ -1,0 +1,20 @@
+EXACT REPRESENTATIVE POSITIVES from full raw log; this list is not the full log or a replacement for default-suite scope.
+URL sources | raw line 815 | PASS: torrent URLs, redirects, verified download, seeding, invalid data, cleanup
+v1 magnet | raw line 821 | PASS: CLI WebRTC v1 magnet download, two binary metadata blocks, verified bytes and graceful phase owners
+v2/uTP | raw line 768 | PASS: IPv4/IPv6 TCP/uTP btmh metadata and payloads, full SHA-256 identity, and offline payload resume
+DHT | raw line 743 | PASS: CLI DHT IPv4/IPv6, nodes, magnets, cache, metadata, payload, PORT probes, private exclusion, shutdown
+UDP trackers | raw line 843 | PASS: UDP tracker discovery, verified download, magnet lookup, seed start/stop, URL data
+PEX | raw line 886 | PASS: CLI PEX discovery, per-peer IDs, disabled/unknown IDs, metadata and payload
+parallel requests | raw line 878 | PASS: eight-request TCP pipeline, reversed replies, good, dash shell
+TCP resume | raw line 888 | PASS: CLI TCP resume across runs, missing-only peer, offline cache, corruption rejection
+HTTP resume | raw line 889 | PASS: HTTP partial resume, byte ranges, ignored ranges, changed bytes, full-cache rechecks
+WebRTC/TURN | raw line 834 | PASS: TURN v2 download, exact 40000 bytes, 2164-byte probe confirmation and graceful relay deletion
+SCTP DATA fairness | raw line 1107 | PASS: DATA weighted byte shares, whole-message cost, contiguous fragments and late arrivals (57073 checks)
+early ICE | raw line 1345 | PASS: immediate authenticated udp responses during answer wait, deferred matching replay, other-peer exclusion and established pair (dash)
+ICE restarts | raw line 1365 | PASS: exact duplex application bytes before, during asymmetric ICE restart checks and after nomination; unchanged DTLS/SCTP identity, old owners retired and graceful SCTP shutdown
+concurrent TCP pairs | raw line 1518 | PASS: concurrent dash/system TCP-only CLI pairs use distinct owned paths, verify both40000-byte payloads and retire phase owners
+concurrent WebRTC seed | raw line 895 | PASS: two WebRTC seed workers overlap for the same seed snapshot
+prebuilt consumers | raw line 713 | PASS: verified prebuilts without compiler/SDK, real DTLS, relocation, corruption and compatibility rejection
+Counts from actual log: record-snapshot positives=26; rejected-shutdown positives=18; early live transport cases=20.
+Independent current-source Safari and packaged consumer evidence are separate: safari-38baa57-proof.json and packaged-rtc-38baa57-proof.json.
+No public field, stock/v2-browser or background/unpolled guarantee follows from these owned loopback cases.

@@ -1,0 +1,5 @@
+Authored read-only classification of retained package failures; no runtime rerun.
+
+The rtc-seed observer captures last-failed records. All six owner.status1 snapshots retain owner.phase=remote-answer; one also has component.status=browser1. transport_setup_tick sets remote-answer after offer-ready, uses50s setup budget, and changes to channel when answer-ready is observed; peer-transport then advances to stream/connected. Thus these are failed pre-channel/pre-stream owners, not successful transfer cleanup. The failed snapshots lack channel.stats/app.metrics/stream.status/dtls-ready and retain no offer ID.
+
+Tracker selected-offer files precede the failed owner.status timestamps by48.4–50.5s; matching output-file timestamps follow by99.4–144.5s. Timestamp comparison is not an exact failed-owner-to-offer identity map. The fixture forwards only the first advertised offer and permits other attempts to fail, but retained evidence does not identify each failed attempt as unused or establish timeout as the cause. Successful native owner-zero status is not retained/asserted. The complete payload/upload/overlap/tracker proofs remain valid separately.

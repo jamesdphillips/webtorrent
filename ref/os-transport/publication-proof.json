@@ -1,0 +1,50 @@
+{
+ "runtime_revision": "38baa57adc42d0532eb12a50058ec8014b49e186",
+ "change": "channel-stream-close retries missing/incomplete eight-field state on the next ordinary tick after REJECTED shutdown. It creates no shutdown-requested marker until valid shutdown/closed state. Complete wrong state, fatal closed marker, command errors and dead-owner guard still fail.",
+ "source_delta_bytes": 81,
+ "C_delta_bytes": 0,
+ "timer_changes": false,
+ "test_change": "Shared immutable record copy requires one newline, one record and26 metrics/eight stats fields. Only structurally incomplete copies retry through existing bounded pumps. Complete wrong predicates fail once; wc/awk/I/O and owner/deadline errors propagate.",
+ "permanent_regressions": {
+  "record_snapshots": {
+   "cases": 26,
+   "command": "dash test/rtc-record-snapshot-check.sh",
+   "actual_root_observed_exit": 0,
+   "log": "/private/tmp/webtorrent-resume-record-check.log"
+  },
+  "stream_shutdown": {
+   "cases": 18,
+   "command": "dash test/rtc-stream-shutdown-check.sh",
+   "actual_root_observed_exit": 0,
+   "log": "/private/tmp/webtorrent-resume-shutdown-check.log"
+  },
+  "status_provenance": "Root tool results; this prep only read log tails and did not execute tests."
+ },
+ "private_prototypes": {
+  "record_cases": 26,
+  "native_callbacks": "Both shells, exact captured fields and dead/expired owner guards",
+  "runtime_before_after_cases": 36,
+  "initial_errors": "Private AWK generator syntax and old seven-field expectation were corrected before final prototype runs; original failures remain private. Do not describe those as production regressions."
+ },
+ "native_gate": {
+  "session": 13325,
+  "record": "/private/tmp/webtorrent-publication-resume.uGC9o2z9",
+  "suite_exit": 0,
+  "original_tool_terminal": 0,
+  "source_files": 1932,
+  "source_manifest_sha256": "a8cd63a348fe5be86c4284be87883ebea7f194c5ff62f3b477cf72b2059521f0",
+  "compiler_manifest_sha256": "8f73fc5404398b82114d272ed30d1b45220a0c37fdeee975de52bc8ded772495",
+  "source_compiler_status_before_after_equal": true,
+  "status_scope": "Expected dirty working tree was captured and unchanged; fix committed afterward as38baa57.",
+  "started": "Thu Dec 10 21:29:35 UTC 2026",
+  "finished": "Thu Dec 10 21:33:30 UTC 2026"
+ },
+ "pause_history": {
+  "session": 26628,
+  "exit": 143,
+  "meaning": "User requested pause; owned fixture stopped, group retired, inputs unchanged. Not a passing whole gate or spontaneous failure."
+ },
+ "inference_limit": "The fourth failed full suite retained correct states/counts after failure but not exact sampled bytes. Publication-race explanation remains inference; the separate runtime empty-read defect has controlled old-fails/new-passes evidence.",
+ "date": "2026-12-10",
+ "full_suite": "final-suite-proof.json: permanent26 snapshot and18 shutdown regressions also pass in uninterrupted38517."
+}

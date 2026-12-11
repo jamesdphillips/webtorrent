@@ -1,0 +1,165 @@
+{
+ "kind": "Authored sanitized case observations",
+ "cases": [
+  {
+   "direction": "Safari-to-CLI",
+   "case": "v4-dash",
+   "tool_session": 9339,
+   "native_tool_terminal": 0,
+   "wrapper_status": 0,
+   "cli_status": 0,
+   "metadata_bytes": 20129,
+   "payload_bytes": 40000,
+   "browser_stats_entries": 0,
+   "native_families": [
+    [
+     "4",
+     "4"
+    ],
+    [
+     "4",
+     "4"
+    ]
+   ],
+   "phases": [
+    {
+     "phase": 1,
+     "owner_status": 0,
+     "owner_phase": "transport-drain",
+     "stream_status": "0 shutdown",
+     "state": "CLOSED",
+     "native_family": [
+      "4",
+      "4"
+     ],
+     "shutdown_complete": true,
+     "handler_status": 0,
+     "stopped": true,
+     "server_complete": true
+    },
+    {
+     "phase": 2,
+     "owner_status": 0,
+     "owner_phase": "transport-drain",
+     "stream_status": "0 shutdown",
+     "state": "CLOSED",
+     "native_family": [
+      "4",
+      "4"
+     ],
+     "shutdown_complete": true,
+     "handler_status": 0,
+     "stopped": true,
+     "server_complete": true
+    }
+   ],
+   "browser_metadata_parts": [
+    0,
+    1
+   ],
+   "blocks": [
+    "0:0:16384",
+    "0:16384:16384",
+    "1:0:7232"
+   ],
+   "haves": [
+    0,
+    1
+   ],
+   "browser_error_null": true,
+   "phase1_summary_ice": "failed",
+   "phase1_summary_connection": "failed",
+   "phase2_summary_ice": "connected",
+   "final_pc_ice": [
+    "closed",
+    "closed"
+   ],
+   "final_sctp_getter": [
+    "connected",
+    "connected"
+   ],
+   "buffered": 0,
+   "wrapper_status_file_mtime_utc": "2026-12-10T21:44:46.747186+00:00"
+  },
+  {
+   "direction": "Safari-to-CLI",
+   "case": "v6-system",
+   "tool_session": 6084,
+   "native_tool_terminal": 0,
+   "wrapper_status": 0,
+   "cli_status": 0,
+   "metadata_bytes": 20129,
+   "payload_bytes": 40000,
+   "browser_stats_entries": 0,
+   "native_families": [
+    [
+     "6",
+     "6"
+    ],
+    [
+     "6",
+     "6"
+    ]
+   ],
+   "phases": [
+    {
+     "phase": 1,
+     "owner_status": 0,
+     "owner_phase": "transport-drain",
+     "stream_status": "0 shutdown",
+     "state": "CLOSED",
+     "native_family": [
+      "6",
+      "6"
+     ],
+     "shutdown_complete": true,
+     "handler_status": 0,
+     "stopped": true,
+     "server_complete": true
+    },
+    {
+     "phase": 2,
+     "owner_status": 0,
+     "owner_phase": "transport-drain",
+     "stream_status": "0 shutdown",
+     "state": "CLOSED",
+     "native_family": [
+      "6",
+      "6"
+     ],
+     "shutdown_complete": true,
+     "handler_status": 0,
+     "stopped": true,
+     "server_complete": true
+    }
+   ],
+   "browser_metadata_parts": [
+    0,
+    1
+   ],
+   "blocks": [
+    "0:0:16384",
+    "0:16384:16384",
+    "1:0:7232"
+   ],
+   "haves": [
+    0,
+    1
+   ],
+   "browser_error_null": true,
+   "phase1_summary_ice": "failed",
+   "phase1_summary_connection": "failed",
+   "phase2_summary_ice": "connected",
+   "final_pc_ice": [
+    "closed",
+    "closed"
+   ],
+   "final_sctp_getter": [
+    "connected",
+    "connected"
+   ],
+   "buffered": 0,
+   "wrapper_status_file_mtime_utc": "2026-12-10T21:48:25.101082+00:00"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+PUBLICATION EVIDENCE EXCERPTS, not full raw logs. Full hashes are in publication-private.sha256.
+Resumed gate13325 actual terminal0/recorded suite0; source/compiler/expected-dirty-status matched.
+Interrupted26628 actual143 was intentional user pause, not a passing whole gate.
+
+Exact resumed gate final12 lines:
+PASS: /bin/sh local reset1 before association shutdown, held output, duplex4096 bytes and retired actors (I-DATA1)
+PASS: /bin/sh early accept release before channel OPEN uses association shutdown without rejected reset (I-DATA1)
+PASS: /bin/sh stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+PASS: /bin/sh stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 1)
+PASS: /bin/sh local reset0 before association shutdown, held output, duplex4096 bytes and retired actors (I-DATA1)
+PASS: /bin/sh local reset1 before association shutdown, held output, duplex4096 bytes and retired actors (I-DATA0)
+PASS: /bin/sh early accept release before channel OPEN uses association shutdown without rejected reset (I-DATA0)
+PASS: /bin/sh stream reset close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+PASS: /bin/sh stream association close, binary output, blocked input EOF and SCTP shutdown (I-DATA 0)
+PASS: /bin/sh local reset0 before association shutdown, held output, duplex4096 bytes and retired actors (I-DATA0)
+PASS: two native DTLS handoffs retain SCTP/reactor/TCP/ICE, recover dropped accepted messages, reload certificates, reset wire mapping and change DCEP parity after role flip
+PASS: two native DTLS handoffs retain SCTP/reactor/TCP/ICE, recover dropped accepted messages, reload certificates, reset wire mapping and change DCEP parity after role flip
+
+Permanent26 snapshots exact final4 lines:
+PASS: system owner record snapshot status1 pumps0
+PASS: system io record snapshot status1 pumps0
+PASS: system wc-fail record snapshot status1 pumps0
+PASS: system awk-fail record snapshot status1 pumps0
+
+Permanent18 shutdowns exact final4 lines:
+PASS: rejected shutdown cookie preserves progress, rejection and owner guards
+PASS: rejected shutdown closed-marker preserves progress, rejection and owner guards
+PASS: rejected shutdown command-error preserves progress, rejection and owner guards
+PASS: rejected shutdown owner-dead preserves progress, rejection and owner guards
+
+Privatebefore/after36 exact final4 lines:
+PASS: /bin/sh after cookie result1 requestedno
+PASS: /bin/sh after closed-marker result1 requestedno
+PASS: /bin/sh after command-error result1 requestedno
+PASS: /bin/sh after owner-dead result1 requestedno

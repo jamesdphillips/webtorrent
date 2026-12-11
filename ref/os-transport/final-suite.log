@@ -1,0 +1,35 @@
+EXACT EXCERPT, not the full raw log. Full raw log SHA256 a517d48f45b5e261d2072ea89303fc8f28b1b4c421389856f45a75b642fa944c
+Command dash test/all.sh; observed original tool38517 terminal0; recorded suite.exit0.
+Started Thu Dec 10 21:53:48 UTC 2026
+Finished Thu Dec 10 23:58:18 UTC 2026
+Root observed wrapper verdict: source/compiler unchanged.
+
+Exact SKIP lines:
+SKIP: set WEBTORRENT_INTEROP=yes for installed Transmission checks
+SKIP: trusted TURN TLS checks need an explicit certificate/key archive and chain
+
+Exact final24 raw-log lines:
+PASS: plaintext 1024 bytes, encrypted UDP payload 1061 bytes
+PASS: plaintext 4096 bytes, encrypted UDP payload 4133 bytes
+PASS: native carrier, negotiated suite 49195, plaintext sizes32/512/1024/4096, exact bytes
+PASS: TCP peer reset during framed sends, producer pending=yes, helper status3 without a stuck write wait
+PASS: PMTU states, confirmed packet binding, stale/path rejection, losses, recovery and raise timer (127 checks)
+PASS: PMTU input atomicity, DF requirement, path budgets, deadline and nonce bounds (55 checks)
+PASS: PMTU simulated capacities, loss patterns, path changes and separate association counters (4110 checks)
+PASS: local DTLS record ordinals, handshake epochs, gaps, replay, bundling and overflow (125 checks)
+PASS: production channel emitter bounds its plaintext queue at64 and continues after overflow
+PASS: proxy mapping, malformed states, cipher changes, lost records and safe forwarding fallback
+PASS: runtime PMTU challenge, wire report, ACK, growth, path invalidation and loss isolation (21 checks)
+PASS: route budget, path epochs, pause invalidation, exact probe-only DF, IPv4/IPv6 sizes, stale records and relay fallback
+PASS: real SCTP probes, receiver boundary, full control packet, growth and path/probe authentication (276 checks)
+PASS: DTLS plaintext ceiling, bounded PMTU growth, smaller routes, TCP control budget and exact DF mapping
+PASS: 24 TURN route profiles, exact wrapper budgets, negotiated DF gates and conservative fallback
+PASS: exact plain/extended v2-capable handshakes reach the stream in one write despite slow header generation; preparation failures send no bytes
+PASS: metadata cancel, actual worker retired and FIFO writer released
+PASS: metadata progress, actual worker retired and FIFO writer released
+PASS: metadata worker-fail, actual worker retired and FIFO writer released
+PASS: metadata handshake, actual worker retired and FIFO writer released
+PASS: metadata prefix, actual worker retired and FIFO writer released
+PASS: nonblocking stream polls avoid clock helpers, preserve fairness, EOF, failure, deadlines and ring wrap (24 checks)
+PASS: verified prebuilts without compiler/SDK, real DTLS, relocation, corruption and compatibility rejection
+PASS: published SHA-1, complete cookie MAC, TURN full/truncated MACs, changed prefixes and invalid lengths

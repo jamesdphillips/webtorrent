@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-10",
+ "kind": "Authored local current-source packaged full-profile RTC evidence",
+ "runtime_commit": "38baa57adc42d0532eb12a50058ec8014b49e186",
+ "tool_session": 78732,
+ "native_tool_terminal": 0,
+ "inner_recorded_result": 0,
+ "archive": {
+  "sha256": "21cb63d9f0a1ebc59d53379143bd79fb38d8ffe867922eaedb7de8064581df90",
+  "bytes": 1860096,
+  "unchanged_record": true
+ },
+ "cases": "packaged-rtc-38baa57-cases.json",
+ "both_shell_outcome": "Each consumer verifies two40000-byte downloads,80000 uploaded and overlapping workers from one snapshot. Tracker complete/stopped/Close1000 assertions pass. No consumer compiler, SDK, cache or extra bindings; archive production runtime only, with test-only local gather seam.",
+ "manifest_pairs": [
+  {
+   "name": "publisher",
+   "files": 1083,
+   "sha256": "6c73ab275584ed1aef6e650bdae15e4bbf6acc6c0b7d0d629a4ba56ea22c9f0c",
+   "equal": true
+  },
+  {
+   "name": "fixtures",
+   "files": 1083,
+   "sha256": "6c73ab275584ed1aef6e650bdae15e4bbf6acc6c0b7d0d629a4ba56ea22c9f0c",
+   "equal": true
+  },
+  {
+   "name": "consumer-dash",
+   "files": 387,
+   "sha256": "7f8dec9e0316ab5b2ce6ff959e7ae9116fea5fbd36f09df148032485cdfaceb6",
+   "equal": true
+  },
+  {
+   "name": "consumer-system",
+   "files": 387,
+   "sha256": "7f8dec9e0316ab5b2ce6ff959e7ae9116fea5fbd36f09df148032485cdfaceb6",
+   "equal": true
+  }
+ ],
+ "helpers": {
+  "files": 2,
+  "sha256": "6558953cb5a483d0ed58f3dd43ec95bcc33ae7deb3656c0724af50c074c1e0c1",
+  "equal": true
+ },
+ "ownership_limit": "Two dash/four system owner1 records are pre-channel/pre-stream remote-answer failures; one browser1. They occur48.4-50.5s after each tracker-selected-offer file and99.4-144.5s before the corresponding output file timestamp, not successful-transfer cleanup. Exact offer identities/causes are unproved: do not label unused offers. Successful native phase-zero status is not retained/asserted; payload/accounting/overlap/trackers are separate verified outcomes.",
+ "scope": "Owned shared-code loopback, native Darwin arm64/minimum27.2.1 build scope. No current independent public NAT/TURN, stock/v2-browser or background reliability result. Safari four-case proof is separate. Full-suite result is recorded separately in final-suite-proof.json.",
+ "raw_evidence": "packaged-rtc-38baa57-private.sha256 pins raw log/archive/manifests/statuses. Full captured before/after publisher,fixture,consumer manifests are published separately without altering old152411f proofs."
+}

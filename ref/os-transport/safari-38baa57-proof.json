@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-10",
+ "kind": "Authored local Safari/actual CLI transfer evidence; four current-source cases",
+ "runtime_commit": "38baa57adc42d0532eb12a50058ec8014b49e186",
+ "source_dirty_bytes": [
+  0,
+  0
+ ],
+ "runtime_inputs": {
+  "file": "safari-38baa57-inputs.sha256",
+  "files": 385,
+  "sha256": "3d560ed6dfe2321ecb7e04df593fe56f38dbd7db39f7a05f73df6a59993ecf5a",
+  "both_fixture_manifests_identical": true,
+  "verification": "Parent observed both prepared verify-source commands exit0 after all cases. Preparation and percase run logs also contain original/snapshot/fixture/payload hash PASS lines; this artifact preparation did not rerun a source verifier."
+ },
+ "fixtures": {
+  "torrent": {
+   "files": 27,
+   "sha256": "634ed31c8fbeb9e51774d4fe70cde83a1f0be8855df9edc9620dabdd0e9f8865"
+  },
+  "leecher": {
+   "files": 26,
+   "sha256": "59e4069ffc975ab6cef3b299b26304d9122e33de3c5c717ef2a31f1b81d90e27"
+  }
+ },
+ "cases": {
+  "Safari_to_CLI": "safari-38baa57-torrent-cases.json",
+  "CLI_to_Safari": "safari-38baa57-leecher-cases.json",
+  "native_tool_sessions": [
+   9339,
+   6084,
+   30708,
+   27060
+  ],
+  "native_terminals": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "metadata_bytes_each": 20129,
+  "payload_bytes_each": 40000,
+  "blocks": [
+   "0:0:16384",
+   "0:16384:16384",
+   "1:0:7232"
+  ]
+ },
+ "completion": "All wrappers0. T CLI0; L CLI143 is the intentional seed stop after native completion and40000 uploaded. L observers0 complete. Native owners0/CLOSED, stream shutdown markers/retirement assertions pass. L retained markers explicitly include dtls-drained. T owner phase is transport-drain. Trackers complete/stopped and handlers0; fixture asserts Close1000.",
+ "browser": "Dedicated Safari-MCP, UA Version27.2. L independently verifies metadata and pieces with WebCrypto. T summaries verify requested metadata, exact blocks and HAVE0/1; native CLI verifies payload. Parent kept PCs until native completion, then WT.finish and closed only owned tabs. No failed fresh case is reported.",
+ "observed_limits": "All four browser-stats arrays are EMPTY: no nominated pair/port correlation claim. Native selected endpoints alone establish forced families4/6. T phase1 summary ICE/connection is failed after metadata while phase2 is connected; final PC ICE/connection is closed, but all final SCTP getters still report connected. Do not claim browser SCTP getter closed or continuous healthy ICE at every timestamp.",
+ "scope": "Regular active RPC is a condition. No ordinary visible/background/unpolled behavior, public NAT/STUN/TURN, stock-library or v2-browser interoperability proof. Public services were disabled; local Safari/LAN mDNS is owner-approved. Older152411f proofs remain historical, not overwritten. Full-suite result is recorded separately in final-suite-proof.json.",
+ "raw_evidence": "safari-38baa57-private.sha256 pins exact private summaries/statuses/logs/markers without publishing signaling, credentials, endpoints, keys or payload bytes."
+}

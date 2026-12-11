@@ -1,0 +1,87 @@
+{
+ "kind": "Authored sanitized case observations",
+ "cases": [
+  {
+   "direction": "CLI-to-Safari",
+   "case": "v4-dash",
+   "tool_session": 30708,
+   "native_tool_terminal": 0,
+   "wrapper_status": 0,
+   "cli_status": 143,
+   "metadata_bytes": 20129,
+   "payload_bytes": 40000,
+   "browser_stats_entries": 0,
+   "native_families": [
+    "4",
+    "4"
+   ],
+   "observer_status": "0 complete",
+   "seed_uploaded": 40000,
+   "native_owner_status": 0,
+   "native_state": "CLOSED",
+   "native_markers": [
+    "stream/shutdown-complete",
+    "dtls-drained",
+    "consent-started",
+    "channel-established"
+   ],
+   "metadata_verified": true,
+   "payload_verified": true,
+   "pieces": [
+    0,
+    1
+   ],
+   "close_requested": true,
+   "browser_error_null": true,
+   "final_pc_ice": "closed",
+   "final_sctp_getter": "connected",
+   "buffered": 0,
+   "metadata_parts": [
+    0,
+    1
+   ],
+   "wrapper_status_file_mtime_utc": "2026-12-10T21:50:36.616082+00:00"
+  },
+  {
+   "direction": "CLI-to-Safari",
+   "case": "v6-system",
+   "tool_session": 27060,
+   "native_tool_terminal": 0,
+   "wrapper_status": 0,
+   "cli_status": 143,
+   "metadata_bytes": 20129,
+   "payload_bytes": 40000,
+   "browser_stats_entries": 0,
+   "native_families": [
+    "6",
+    "6"
+   ],
+   "observer_status": "0 complete",
+   "seed_uploaded": 40000,
+   "native_owner_status": 0,
+   "native_state": "CLOSED",
+   "native_markers": [
+    "stream/shutdown-complete",
+    "dtls-drained",
+    "consent-started",
+    "channel-established"
+   ],
+   "metadata_verified": true,
+   "payload_verified": true,
+   "pieces": [
+    0,
+    1
+   ],
+   "close_requested": true,
+   "browser_error_null": true,
+   "final_pc_ice": "closed",
+   "final_sctp_getter": "connected",
+   "buffered": 0,
+   "metadata_parts": [
+    0,
+    1
+   ],
+   "wrapper_status_file_mtime_utc": "2026-12-10T21:52:52.578539+00:00"
+  }
+ ]
+}

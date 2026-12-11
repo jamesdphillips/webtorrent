@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-10",
+ "kind": "authored local failed fourth full suite; no passing claim",
+ "revision": "90d0591bda0c4207c732569804db16edad5b34f8",
+ "command": "dash test/all.sh",
+ "record": "/private/tmp/webtorrent-final-frozen.DHjXdv5I",
+ "suite_exit_recorded": 1,
+ "observation": {
+  "original_tool_session": 53945,
+  "original_tool_terminal": null,
+  "wrapper_terminal": null,
+  "limit": "Handle disappeared during run. Parent observed original wrapper30430/child30524, same start ThuDec10 13:14:11local2026, live until termination. Foreground command exit1 is recorded; original-tool/wrapper status stays unknown."
+ },
+ "started": "Thu Dec 10 20:14:11 UTC 2026",
+ "finished": "Thu Dec 10 21:02:02 UTC 2026",
+ "raw_log": {
+  "sha256": "19242fbd339fc7c31d190411ed6b098828cc833ad55668c0b1597070161aa34d",
+  "bytes": 64740,
+  "lines": 1048
+ },
+ "inputs": {
+  "project_files": 1927,
+  "project_manifest_sha256": "66286bb50278ebe3014d16fd6f66b974a9c7556ddcf36bfce5daff30892dcc69",
+  "compiler_files": 99,
+  "compiler_manifest_sha256": "8f73fc5404398b82114d272ed30d1b45220a0c37fdeee975de52bc8ded772495",
+  "before_after_identical": true,
+  "status_before_after_empty": true,
+  "complete_copies": "failed-manifests/53945/"
+ },
+ "case": {
+  "private_root": "/tmp/webtorrent-rtc-rebind.BIY1Pfwc",
+  "mode": "/bin/sh, interleaving=no, expected reset1; FIRST rebind generation",
+  "progress": "Prior3 mode cases and this64-message pressure retirement passed. Notices end at firstCLOSE; both new-ID snapshots/old-received counters exist; new-payload absent. Actual failed assertion/sample was not traced.",
+  "a_frames": [
+   75,
+   73,
+   148
+  ],
+  "b_frames": [
+   76,
+   74,
+   150
+  ],
+  "frame_order": "before_replay, old_opposite_emitted, after_replay; both exact targets reached",
+  "final_state": "BothESTABLISHED; metrics26 fields, zero channel/queue/inbox/receive, reset1/idata0. Owner143 is fixture cleanup.",
+  "elapsed_seconds": 20.742583,
+  "bound": "20.74s excludes180s deadline. Old5000 ports mismatch new6001/6002; channel_receive rejects them before chunks."
+ },
+ "inference": "Leading location: one of two final replay.sh zero-queue metrics assertions. app_report directly truncates/prints/closes app.metrics repeatedly; concurrent one-shot reads can see incomplete bytes. Final correct metrics/exact frame counts support publication-race inference, not proof of sampled bytes or runtime defect.",
+ "proposal": "Reuse complete26-field snapshots as in0b93e38. Retry incomplete copies only under existing pair_pump/deadline; apply original predicate once to immutable copy; complete wrong values fail immediately. No production/timer change.",
+ "scope": "No SDK edits/tests/signals by this audit. Parent reports90d0591 clean. No payload/key values retained; selected regular public metadata hashes only."
+}

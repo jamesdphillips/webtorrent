@@ -1,0 +1,63 @@
+{
+ "kind": "Four historical failed full suites preceding passing38baa57 suite38517",
+ "attempts": [
+  {
+   "session": 17396,
+   "revision": "18e72a523c03ec6f1703e26c0cae92dace278b29",
+   "suite_exit": 1,
+   "record": "/private/tmp/webtorrent-final-frozen.Xuvpdnz0",
+   "raw_log_sha256": "3f28a4b723f12866edb86ecdeac1af347e156c5cf511083cf755c8070b214eff",
+   "failure": "Profile source/interface negatives padded589825 after cap raised598016; Unexpected profile success. Obsolete test boundary, not demonstrated quota enforcement failure.",
+   "inputs": "Root previously recorded complete before/after project/compiler equality and clean status; not rerun by this preparation."
+  },
+  {
+   "session": 27223,
+   "revision": "7531d847efc3d5422bdc5be2bc877695a90c537f",
+   "suite_exit": 1,
+   "record": "/private/tmp/webtorrent-final-frozen.Oif8A1y3",
+   "raw_log_sha256": "6cc6283ff0bbca6c1da154dcd26e63e86b6ee704e8c67749672eaff0982342c3",
+   "failure": "First rtc-early-restart-all,dash/UDP: traffic_wait reports peer gone. In noK6yxSD both ICE selected/consent started; A DTLS server has empty server.sockets but no bound/started/ready. No initial channel, restart/probe or verified round began. No native waitstatus/lsof stderr/poll count retained; native exit vs listener-discovery exhaustion UNKNOWN.",
+   "inputs": "Root previously recorded complete before/after project/compiler equality and clean status; not rerun by this preparation."
+  },
+  {
+   "session": 69777,
+   "revision": "89bde374cfb844e450266975953e07b9fcfa70cf",
+   "suite_exit": 127,
+   "record": "/private/tmp/webtorrent-final-frozen.5UbHFX7O",
+   "raw_log_sha256": "167fc3a31b307285334988f2d015a5f8b3989064f1a031d599a02ec7c534563b",
+   "failure": "rtc-tcp-close direct-sources browser-loop without receive-open; browser_receive_tick undefined,127. Production browser-peer loads receive-open. Stale fixture contract, not demonstrated production failure.",
+   "inputs": "Root previously recorded complete before/after project/compiler equality and clean status; not rerun by this preparation."
+  },
+  {
+   "session": 53945,
+   "revision": "90d0591bda0c4207c732569804db16edad5b34f8",
+   "suite_exit": 1,
+   "original_tool_terminal": null,
+   "wrapper_terminal": null,
+   "record": "/private/tmp/webtorrent-final-frozen.DHjXdv5I",
+   "raw_log_sha256": "19242fbd339fc7c31d190411ed6b098828cc833ad55668c0b1597070161aa34d",
+   "failure": "System shell/no-interleaving rebind generation1 replay: retained exact frame counts, ESTABLISHED states and matching new IDs/keys. Leading failure is a one-shot zero-queue metrics assertion; sampled bytes unknown. Partial publication is inferred, not captured.",
+   "observation": "Original tool handle disappeared. Root observed original process identities until termination; foreground suite exit1 is authoritative. Tool/wrapper terminal stays unknown.",
+   "detail": "attempt53945.json"
+  }
+ ],
+ "non_full_runs": [
+  {
+   "session": 54349,
+   "exit": 0,
+   "scope": "Historical remaining suffix on90d0591, not full-suite success."
+  },
+  {
+   "session": 26628,
+   "exit": 143,
+   "scope": "Intentional user-pause interruption of dirty publication-fix focused gate; earlier completed cases count individually only."
+  },
+  {
+   "session": 13325,
+   "exit": 0,
+   "scope": "Resumed reset/20close/DTLS replacement gate; complete captured project/compiler/status unchanged."
+  }
+ ],
+ "unresolved": "The initial DTLS startup failure in27223 remains unexplained and was not demonstrated fixed. Later successful cases do not establish its cause.",
+ "current_full_success": "final-suite-proof.json records passing38517 separately; no historical failure is relabeled."
+}

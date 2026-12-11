@@ -1,7 +1,7 @@
 # Default suite checkpoint
 
-The uninterrupted suite on `a0888c8` exits zero, including all trailing cases. All 830 recorded inputs match before and after the run. Installed Transmission checks are explicitly skipped. [Record](../ref/os-transport/tcp-integration-suite-proof.json) · [Raw log](../ref/os-transport/tcp-integration-suite.log) · [Inputs](../ref/os-transport/tcp-integration-files.sha256).
+The uninterrupted suite on `38baa57` exits zero, including trailing cases. Complete project/compiler inputs and Git status match before/after; compiler aliases are recorded. [Verdict](../ref/os-transport/final-suite-proof.json) · [Inputs](../ref/os-transport/final-suite-source-before.sha256).
 
-This covers native torrent transfers and discovery, [WebRTC](glossary.md#webrtc) relay transfers, [SCTP](glossary.md#sctp) regressions and [TCP integration](ice-tcp-route.md), including both-shell mixed-carrier restarts, IPv6 restart and concurrent CLI pairs. No other protocol tests overlapped the run.
+Owned local checks cover torrent discovery/transfers, resume, concurrent seeding, [WebRTC](glossary.md#webrtc), [ICE](glossary.md#ice) and [SCTP](glossary.md#sctp). No independent protocol or compile gates overlapped.
 
-Those fixtures use owned loopback and offline data. [Current Safari checks](browser.md) are separate; independent [NAT](glossary.md#nat) and [TURN](glossary.md#turn) checks remain. A fresh full suite is still required. [Profile gaps](sctp-work.md) · [Checks](checks.md).
+[History](../ref/os-transport/final-suite-attempts.json) preserves four failed runs. The earlier [DTLS](glossary.md#dtls) startup failure remains unexplained. Transmission and explicit-certificate [TURN](glossary.md#turn)/[TLS](glossary.md#tls) checks skip. [Safari](browser.md) and [packages](profiles.md) pass separately. Public [NAT](glossary.md#nat)/[TURN](glossary.md#turn), stock/v2-browser and background/unpolled validation remain. [Checks](checks.md).

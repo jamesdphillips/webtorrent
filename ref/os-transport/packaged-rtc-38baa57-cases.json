@@ -1,0 +1,101 @@
+{
+ "kind": "Authored sanitized packaged transfer case observations",
+ "cases": [
+  {
+   "shell": "dash",
+   "consumer_inputs": 387,
+   "consumer_manifest_sha256": "7f8dec9e0316ab5b2ce6ff959e7ae9116fea5fbd36f09df148032485cdfaceb6",
+   "before_after_equal": true,
+   "downloads": 2,
+   "bytes_each": 40000,
+   "uploaded": 80000,
+   "workers_overlap": true,
+   "tracker_complete": true,
+   "retained_owner1_attempts": [
+    {
+     "path": "client1-failure/4/owner.status",
+     "status": 1,
+     "phase": "remote-answer",
+     "classification": "pre-channel/pre-stream remote-answer failure; not successful-transfer cleanup",
+     "seconds_after_tracker_selected_offer_file_mtime": 49.685088,
+     "seconds_before_same_client_output_file_mtime": 102.938893
+    },
+    {
+     "path": "client2-failure/4/owner.status",
+     "status": 1,
+     "phase": "remote-answer",
+     "classification": "pre-channel/pre-stream remote-answer failure; not successful-transfer cleanup",
+     "seconds_after_tracker_selected_offer_file_mtime": 49.425658,
+     "seconds_before_same_client_output_file_mtime": 99.432545
+    }
+   ],
+   "payload_and_outputs_bytes": [
+    40000,
+    40000,
+    40000
+   ],
+   "payload_and_outputs_sha256": [
+    "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+    "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+    "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb"
+   ]
+  },
+  {
+   "shell": "system",
+   "consumer_inputs": 387,
+   "consumer_manifest_sha256": "7f8dec9e0316ab5b2ce6ff959e7ae9116fea5fbd36f09df148032485cdfaceb6",
+   "before_after_equal": true,
+   "downloads": 2,
+   "bytes_each": 40000,
+   "uploaded": 80000,
+   "workers_overlap": true,
+   "tracker_complete": true,
+   "retained_owner1_attempts": [
+    {
+     "path": "client1-failure/1/owner.status",
+     "status": 1,
+     "phase": "remote-answer",
+     "classification": "pre-channel/pre-stream remote-answer failure; not successful-transfer cleanup",
+     "seconds_after_tracker_selected_offer_file_mtime": 50.049744,
+     "seconds_before_same_client_output_file_mtime": 144.478345
+    },
+    {
+     "path": "client1-failure/3/owner.status",
+     "status": 1,
+     "phase": "remote-answer",
+     "classification": "pre-channel/pre-stream remote-answer failure; not successful-transfer cleanup",
+     "seconds_after_tracker_selected_offer_file_mtime": 50.252829,
+     "seconds_before_same_client_output_file_mtime": 144.27526
+    },
+    {
+     "path": "client1-failure/4/owner.status",
+     "status": 1,
+     "phase": "remote-answer",
+     "component_status": "browser 1",
+     "classification": "pre-channel/pre-stream remote-answer failure; not successful-transfer cleanup",
+     "seconds_after_tracker_selected_offer_file_mtime": 50.49437,
+     "seconds_before_same_client_output_file_mtime": 144.033719
+    },
+    {
+     "path": "client2-failure/4/owner.status",
+     "status": 1,
+     "phase": "remote-answer",
+     "classification": "pre-channel/pre-stream remote-answer failure; not successful-transfer cleanup",
+     "seconds_after_tracker_selected_offer_file_mtime": 48.365792,
+     "seconds_before_same_client_output_file_mtime": 144.344603
+    }
+   ],
+   "payload_and_outputs_bytes": [
+    40000,
+    40000,
+    40000
+   ],
+   "payload_and_outputs_sha256": [
+    "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+    "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb",
+    "93355f732da855314573919fb13233b6652e824f360b3f989d816cfd00de73bb"
+   ]
+  }
+ ],
+ "limit": "No successful native phase-zero status is retained/asserted. Failed snapshots omit offer IDs, so each exact selected-versus-other offer identity and failure cause remain unproved; do not call them unused offers. Timestamps and transport phase show pre-transfer setup, not cleanup of successful transfers."
+}
